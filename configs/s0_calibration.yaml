@@ -1,0 +1,21 @@
+runs: 3
+cooldown_s: 180
+abort_temp_c: 74
+scenarios:
+  - id: "idle"
+    kind: "idle"
+    duration_s: 30
+  - id: "surya_batch8"
+    kind: "parser"
+    model: "surya"
+    batch_size: 8
+    pdf: "data/s0_corpus/s0_test_10pp.pdf"
+    warmup_iters: 5
+    measure_iters: 10
+  - id: "qwen2p5_1p5b_2k"
+    kind: "generator"
+    model: "qwen2.5-1.5b-instruct-q4_k_m"
+    gguf_path: "models/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+    context: 2048
+    warmup_iters: 3
+    measure_iters: 5
