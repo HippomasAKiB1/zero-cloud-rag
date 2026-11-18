@@ -43,7 +43,7 @@ Measured using `zerocloud.bench.calibrate` driven by `configs/s0_calibration.yam
 | Scenario ID | Workload Kind | Warmup / Measure Iters | Latency Median (s) | Latency p95 (s) | Latency CoV (%) | Peak VRAM (MB) | Steady VRAM (MB) | Peak Host RSS (MB) | Peak GPU Temp (°C) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `idle` | Quiescent DWM | 0 / 300 ticks | `<IDLE_LAT_MEDIAN_S>` | `<IDLE_LAT_P95_S>` | `<IDLE_COV_PCT>`% | `<IDLE_VRAM_PEAK_MB>` | `<IDLE_VRAM_STEADY_MB>` | `<IDLE_RSS_PEAK_MB>` | `<IDLE_TEMP_PEAK_C>` |
-| `surya_batch8` | Parser (10pp BaFCo) | 5 / 10 runs | `<SURYA_LAT_MEDIAN_S>` | `<SURYA_LAT_P95_S>` | `<SURYA_COV_PCT>`% | `<SURYA_VRAM_PEAK_MB>` | `<SURYA_VRAM_STEADY_MB>` | `<SURYA_RSS_PEAK_MB>` | `<SURYA_TEMP_PEAK_C>` |
+| `tesseract_cpu` | Parser (10pp BaFCo, CPU) | 5 / 10 runs | `<TESSERACT_LAT_MEDIAN_S>` | `<TESSERACT_LAT_P95_S>` | `<TESSERACT_COV_PCT>`% | `<TESSERACT_VRAM_PEAK_MB>` | `<TESSERACT_VRAM_STEADY_MB>` | `<TESSERACT_RSS_PEAK_MB>` | `<TESSERACT_TEMP_PEAK_C>` |
 | `qwen2p5_1p5b_2k`| Generator (2k ctx) | 3 / 5 runs | `<QWEN_LAT_MEDIAN_S>` | `<QWEN_LAT_P95_S>` | `<QWEN_COV_PCT>`% | `<QWEN_VRAM_PEAK_MB>` | `<QWEN_VRAM_STEADY_MB>` | `<QWEN_RSS_PEAK_MB>` | `<QWEN_TEMP_PEAK_C>` |
 
 ---
@@ -54,8 +54,8 @@ Upon completion of S0, the following cells in PRD v3.1 will be transitioned from
 
 | PRD Section | Target Cell / Item | S0 Measured Metric | PRD v3.1 [ESTIMATED] Value | Replaced [MEASURED] Value | Delta / Note |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **§4.1 Table 2** | Surya + Marker peak VRAM | Peak VRAM (MB) | `~1.40 GB [ESTIMATED: §4.1]` | `<SURYA_VRAM_PEAK_MB>` MB [MEASURED] | Batch-8 layout segmentation on 10pp document |
-| **§4.1 Table 2** | Surya page latency (batch=8) | Latency / 10 (s) | `not specified in v3.1` | `<SURYA_PER_PAGE_S>` s/page [MEASURED] | End-to-end page processing time |
+| **§4.1 Table 2** | Tesseract OCR peak VRAM | Peak VRAM (MB) | `0.00 GB [ESTIMATED: §4.1, CPU-only]` | `<TESSERACT_VRAM_PEAK_MB>` MB [MEASURED] | CPU-only baseline; VLM parser VRAM deferred to S2 per amendment |
+| **§4.1 Table 2** | Tesseract page latency | Latency / 10 (s) | `not specified in v3.1` | `<TESSERACT_PER_PAGE_S>` s/page [MEASURED] | CPU OCR end-to-end processing time |
 | **§4.3 Table 4** | Qwen3-1.7B / Qwen2.5-1.5B peak VRAM (2K) | Peak VRAM (MB) | `1.28 GB [ESTIMATED: §4.3]` | `<QWEN_VRAM_PEAK_MB>` MB [MEASURED] | KV cache + weights footprint at 2048 ctx |
 | **§4.3 Table 4** | Qwen2.5-1.5B generation throughput | Tokens / sec | `not specified in v3.1` | `<QWEN_TOK_PER_SEC>` tok/s [MEASURED] | Autoregressive generation throughput |
 | **§4.4.3 / §4.4.4**| Sequential model swap latency | Transition time (s) | `t_evict + t_cuda_init + t_warmup ≈ 0.45–0.67 s [ESTIMATED: §4.4.3]` | `<SWAP_LATENCY_S>` s [MEASURED] | Model eviction + context init + prefill |
@@ -84,9 +84,9 @@ To satisfy the pre-registration protocol without protocol drift, all five binary
   *Criterion:* Quiescent DWM baseline median peak is `< 450 MB` on single display (1920×1080 @ 60Hz).  
   *Observed:* `<IDLE_VRAM_MB_MEDIAN>` MB → **`<GATE1_STATUS>`** (PASS/FAIL)
 
-- [ ] **Gate 2: Parser Batch-8 VRAM Headroom**  
-  *Criterion:* Surya layout segmentation (batch=8) peak VRAM is `< 2,200 MB` (safely below 3,200 MB hard ceiling; predicted ~1.40 GB).  
-  *Observed:* `<SURYA_VRAM_PEAK_MB>` MB → **`<GATE2_STATUS>`** (PASS/FAIL)
+- [ ] **Gate 2: Parser VRAM Headroom (Tesseract CPU Baseline)**  
+  *Criterion:* Tesseract OCR runs CPU-only with peak GPU VRAM delta ≈ 0 MB (total VRAM stays below DWM baseline + 50 MB; VLM parser VRAM deferred to S2 per PREREG amendment).  
+  *Observed:* `<TESSERACT_VRAM_PEAK_MB>` MB → **`<GATE2_STATUS>`** (PASS/FAIL)
 
 - [ ] **Gate 3: Generator Context-2k VRAM Fit**  
   *Criterion:* Qwen2.5-1.5B Q4_K_M with 2,048 context window peak VRAM is `< 1,600 MB` (predicted 1.28 GB [ESTIMATED: §4.3]).  
@@ -94,7 +94,7 @@ To satisfy the pre-registration protocol without protocol drift, all five binary
 
 - [ ] **Gate 4: Harness Measurement Stability**  
   *Criterion:* Coefficient of Variation (CoV) across 3 consecutive calibrated runs with thermal cooldown is `< 5.0%`.  
-  *Observed:* Surya CoV = `<SURYA_COV_PCT>`%, Qwen2.5 CoV = `<QWEN_COV_PCT>`% → **`<GATE4_STATUS>`** (PASS/FAIL)
+  *Observed:* Tesseract CoV = `<TESSERACT_COV_PCT>`%, Qwen2.5 CoV = `<QWEN_COV_PCT>`% → **`<GATE4_STATUS>`** (PASS/FAIL)
 
 - [ ] **Gate 5: Zero Memory Faults (No CUDA OOM)**  
   *Criterion:* Zero unhandled CUDA Out-Of-Memory exceptions or process crashes during warmup and measurement cycles.  

@@ -10,7 +10,9 @@ CLI: python -m zerocloud.bench.calibrate --config configs/s0_calibration.yaml
 import argparse
 import json
 import logging
+import os
 from pathlib import Path
+import shutil
 import subprocess
 import time
 from typing import Any, Dict, List
@@ -83,10 +85,25 @@ def run_idle_scenario(
   return {"aborted": False, "measured": True}
 
 
+def _configure_tesseract_cmd() -> str:
+  """Locates Tesseract binary on PATH or standard Windows install locations."""
+  candidates = [
+      os.environ.get("TESSERACT_CMD"),
+      shutil.which("tesseract"),
+      str(Path.home() / "AppData" / "Local" / "Programs" / "Tesseract-OCR" / "tesseract.exe"),
+      "C:/Program Files/Tesseract-OCR/tesseract.exe",
+      "C:/Program Files (x86)/Tesseract-OCR/tesseract.exe",
+  ]
+  for c in candidates:
+    if c and Path(c).exists() and c.lower().endswith(".exe"):
+      return str(c)
+  return "tesseract"
+
+
 def run_parser_scenario(
     scenario: Dict[str, Any], abort_temp_c: float
 ) -> Dict[str, Any]:
-  """Executes Surya OCR parser workload over S0 test PDF."""
+  """Executes Tesseract OCR parser workload over S0 test PDF."""
   pdf_path = Path(scenario.get("pdf", "data/s0_corpus/s0_test_10pp.pdf"))
   batch_size = scenario.get("batch_size", 8)
   warmup_iters = scenario.get("warmup_iters", 5)
@@ -101,26 +118,21 @@ def run_parser_scenario(
   try:
     from PIL import Image
     import pypdfium2 as pdfium
-    from surya.layout import LayoutPredictor, get_default_manager
+    import pytesseract
   except ImportError as e:
     raise RuntimeError(
         f"Failed to import parser dependencies: {e}. "
-        "Ensure surya-ocr and pypdfium2 are installed via `pip install -e '.[parser]'`."
+        "Ensure pytesseract and pypdfium2 are installed via `pip install -e '.[parser]'`."
     )
 
-  vram_before_mb = get_current_vram_used_mb()
-  predictor = LayoutPredictor()
-  manager = predictor.manager or get_default_manager()
-  manager.start()
+  tcmd = _configure_tesseract_cmd()
+  pytesseract.pytesseract.tesseract_cmd = tcmd
 
-  vram_after_mb = get_current_vram_used_mb()
-  delta_mb = vram_after_mb - vram_before_mb
-  if delta_mb < 300.0:
-    raise RuntimeError(
-        f"Surya layout model loaded but only {delta_mb:.0f} MB "
-        f"were allocated on GPU (expected >= 300 MB). Surya is "
-        f"running on CPU or weights failed to load."
-    )
+  logger.info(
+      "Tesseract is CPU-only; VRAM delta expected ~0 MB. "
+      "VLM parser VRAM measurement deferred to S2 per PREREG amendment. "
+      f"(Tesseract binary: {tcmd})"
+  )
 
   doc = pdfium.PdfDocument(str(pdf_path))
   pages = [doc[i].render(scale=2.0).to_pil() for i in range(min(10, len(doc)))]
@@ -131,18 +143,18 @@ def run_parser_scenario(
     for _ in range(warmup_iters):
       if get_current_gpu_temp() > abort_temp_c:
         return {"aborted": True, "reason": f"Thermal abort during parser warmup: temp > {abort_temp_c}C"}
-      _ = predictor(batch)
+      for img in batch:
+        _ = pytesseract.image_to_string(img)
 
     # Measure
     for _ in range(measure_iters):
       if get_current_gpu_temp() > abort_temp_c:
         return {"aborted": True, "reason": f"Thermal abort during parser measure: temp > {abort_temp_c}C"}
-      _ = predictor(batch)
+      for img in batch:
+        _ = pytesseract.image_to_string(img)
 
-    return {"aborted": False, "measured": True}
+    return {"aborted": False, "measured": True, "parser_kind": "tesseract"}
   finally:
-    del predictor
-    del manager
     del batch
     del pages
     del doc

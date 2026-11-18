@@ -38,6 +38,7 @@ s0 = [
     "mypy==1.13.0",             # Static type checking [USER CONFIRM]
 ]
 parser = [
+    "pytesseract>=0.3.10",      # CPU OCR engine interface
     "surya-ocr>=0.4.15",        # Layout analysis and line recognition [USER CONFIRM]
     "pypdfium2>=4.30.0",        # PDF rasterization engine [USER CONFIRM]
     "pillow>=10.4.0",           # Image processing for parser inputs [USER CONFIRM]

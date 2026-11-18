@@ -5,9 +5,9 @@ scenarios:
   - id: "idle"
     kind: "idle"
     duration_s: 30
-  - id: "surya_batch8"
+  - id: "tesseract_cpu"
     kind: "parser"
-    model: "surya"
+    model: "tesseract-5.x"
     batch_size: 8
     pdf: "data/s0_corpus/s0_test_10pp.pdf"
     warmup_iters: 5
