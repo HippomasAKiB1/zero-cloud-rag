@@ -43,6 +43,6 @@ jobs:
         run: |
           mypy src/
 
-      - name: Run Unit Tests (Excluding GPU-dependent tests)
+      - name: Run Unit Tests
         run: |
-          pytest tests/ -v -k "not requires_gpu"
+          pytest tests/ -v

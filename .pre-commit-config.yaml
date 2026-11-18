@@ -17,7 +17,7 @@ repos:
     hooks:
       - id: pytest-fast
         name: pytest-fast
-        entry: python -m pytest tests/ -v -k "not requires_gpu"
+        entry: python -m pytest tests/ -v
         language: system
         pass_filenames: false
         always_run: true

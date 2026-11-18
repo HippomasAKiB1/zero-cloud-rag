@@ -54,9 +54,6 @@ minversion = "7.0"
 addopts = "-ra -q"
 testpaths = ["tests"]
 pythonpath = ["src"]
-markers = [
-    "requires_gpu: marks tests as requiring physical NVIDIA GPU (skipped on CI without GPU)",
-]
 
 [tool.ruff]
 line-length = 100
