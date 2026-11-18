@@ -101,51 +101,49 @@ def run_parser_scenario(
   try:
     from PIL import Image
     import pypdfium2 as pdfium
-    from surya.detection import batch_text_detection
-    from surya.model.detection.model import (
-        load_model as load_det_model,
-        load_processor as load_det_processor,
-    )
+    from surya.layout import LayoutPredictor, get_default_manager
   except ImportError as e:
     raise RuntimeError(
         f"Failed to import parser dependencies: {e}. "
         "Ensure surya-ocr and pypdfium2 are installed via `pip install -e '.[parser]'`."
     )
 
-  det_model = load_det_model()
-  det_processor = load_det_processor()
+  vram_before_mb = get_current_vram_used_mb()
+  predictor = LayoutPredictor()
+  manager = predictor.manager or get_default_manager()
+  manager.start()
 
-  vram_after_load_mb = get_current_vram_used_mb()
-  if vram_after_load_mb < 400:
+  vram_after_mb = get_current_vram_used_mb()
+  delta_mb = vram_after_mb - vram_before_mb
+  if delta_mb < 300.0:
     raise RuntimeError(
-        f"Surya layout model loaded but VRAM footprint is only {vram_after_load_mb:.0f} MB "
-        "— expected ≥ 400 MB. The model may be running on CPU or failed to load GPU weights."
+        f"Surya layout model loaded but only {delta_mb:.0f} MB "
+        f"were allocated on GPU (expected >= 300 MB). Surya is "
+        f"running on CPU or weights failed to load."
     )
 
   doc = pdfium.PdfDocument(str(pdf_path))
   pages = [doc[i].render(scale=2.0).to_pil() for i in range(min(10, len(doc)))]
+  batch = pages[:batch_size]
 
   try:
     # Warmup
     for _ in range(warmup_iters):
       if get_current_gpu_temp() > abort_temp_c:
         return {"aborted": True, "reason": f"Thermal abort during parser warmup: temp > {abort_temp_c}C"}
-      _ = batch_text_detection(
-          pages[:batch_size], det_model, det_processor
-      )
+      _ = predictor(batch)
 
     # Measure
     for _ in range(measure_iters):
       if get_current_gpu_temp() > abort_temp_c:
         return {"aborted": True, "reason": f"Thermal abort during parser measure: temp > {abort_temp_c}C"}
-      _ = batch_text_detection(
-          pages[:batch_size], det_model, det_processor
-      )
+      _ = predictor(batch)
 
     return {"aborted": False, "measured": True}
   finally:
-    del det_model
-    del det_processor
+    del predictor
+    del manager
+    del batch
     del pages
     del doc
     import gc
@@ -181,6 +179,7 @@ def run_generator_scenario(
         "via `pip install -e '.[generator]'`."
     )
 
+  vram_before_mb = get_current_vram_used_mb()
   llm = Llama(
       model_path=str(gguf_path),
       n_ctx=context_len,
@@ -188,13 +187,14 @@ def run_generator_scenario(
       verbose=False,
   )
 
-  vram_after_load_mb = get_current_vram_used_mb()
-  if vram_after_load_mb < 500:
+  vram_after_mb = get_current_vram_used_mb()
+  delta_mb = vram_after_mb - vram_before_mb
+  if delta_mb < 800.0:
     raise RuntimeError(
-        f"Generator loaded but VRAM footprint is only {vram_after_load_mb:.0f} MB "
-        "— expected ≥ 800 MB. llama-cpp-python is probably CPU-only. Check the install: "
-        "python -c 'import llama_cpp; print(llama_cpp.__file__)' and verify the "
-        "package was built with GGML_CUDA=ON."
+        f"llama-cpp-python loaded but only {delta_mb:.0f} MB were "
+        f"allocated on GPU (expected >= 800 MB for Qwen2.5-1.5B "
+        f"Q4_K_M). llm is running on CPU. Reinstall from a CUDA "
+        f"wheel per scripts/preflight_check.py Check 5."
     )
 
   prompt = "বাংলাদেশ একটি সুন্দর দেশ। এর ইতিহাস সম্পর্কে সংক্ষেপে বলো।"

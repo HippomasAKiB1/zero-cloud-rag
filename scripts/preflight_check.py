@@ -151,12 +151,55 @@ def main() -> int:
     c6_pass = False
     c6_msg = ""
     try:
-        from surya.model.detection.model import load_model
-        load_model()
-        c6_pass = True
-        c6_msg = "Surya layout model loaded successfully from cache"
+        import gc
+        import pynvml
+        import torch
+        from surya.layout import LayoutPredictor, get_default_manager
+
+        pynvml.nvmlInit()
+        h = pynvml.nvmlDeviceGetHandleByIndex(0)
+        vram_before = pynvml.nvmlDeviceGetMemoryInfo(h).used / (1024 ** 2)
+
+        predictor = LayoutPredictor()
+        manager = predictor.manager or get_default_manager()
+        manager.start()
+
+        vram_after = pynvml.nvmlDeviceGetMemoryInfo(h).used / (1024 ** 2)
+        delta = vram_after - vram_before
+
+        del predictor
+        del manager
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+        pynvml.nvmlShutdown()
+
+        if delta < 300.0:
+            c6_msg = (
+                f"Surya loaded but only {delta:.1f} MB on GPU. Surya is "
+                f"running on CPU or weights failed to load. Check: python "
+                f"-c 'import surya; print(surya.__file__)'."
+            )
+        else:
+            c6_pass = True
+            c6_msg = f"Surya allocated {delta:.1f} MB on GPU"
     except Exception as e:
         c6_msg = f"Surya weights load failed: {e}. Run RUN_S0.md §2.1 to cache weights."
+    finally:
+        try:
+            if "predictor" in locals():
+                del predictor
+            if "manager" in locals():
+                del manager
+            import gc
+            gc.collect()
+            import torch
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+            import pynvml
+            pynvml.nvmlShutdown()
+        except Exception:
+            pass
     if not c6_pass:
         all_passed = False
     print_check(6, "Surya layout model cached locally", c6_pass, c6_msg)
