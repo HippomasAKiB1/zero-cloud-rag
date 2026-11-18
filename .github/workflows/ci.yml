@@ -1,0 +1,48 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - dev
+  pull_request:
+    branches:
+      - main
+      - dev
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11"]
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Install zerocloud and Test Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[s0]"
+
+      - name: Run Ruff Linter
+        run: |
+          ruff check .
+
+      - name: Run Ruff Format Check
+        run: |
+          ruff format --check .
+
+      - name: Run Static Type Checking (mypy)
+        run: |
+          mypy src/
+
+      - name: Run Unit Tests (Excluding GPU-dependent tests)
+        run: |
+          pytest tests/ -v -k "not requires_gpu"

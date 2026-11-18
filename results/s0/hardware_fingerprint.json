@@ -1,0 +1,19 @@
+{
+  "gpu_name": "NVIDIA GeForce GTX 1650",
+  "gpu_memory_type": "[USER_CONFIRM \u2014 GDDR5 or GDDR6, inspect GPU-Z or laptop spec sheet, record in S0_REPORT_MEASURED.md]",
+  "gpu_vram_total_mb": 4096.0,
+  "gpu_driver_version": "621.24",
+  "cuda_version": "13.5",
+  "cpu_model": "12th Gen Intel(R) Core(TM) i5-12500H",
+  "cpu_cores": 12,
+  "cpu_threads": 16,
+  "ram_total_mb": 7860.05,
+  "os_build": "Windows 11 (Build 26200)",
+  "bios_version": "F.20",
+  "nvme_read_mbps": 17.03,
+  "python_version": "3.14.4",
+  "llama_cpp_git_commit": "[USER_CONFIRM]",
+  "torch_version": "2.14.0+cpu",
+  "scheduled_thermal_state": "warm",
+  "fingerprint_sha256": "4b723c510c2a2f9bb5d2be74603c383c8f6bab49846e05d01382b72c6fc562e6"
+}
