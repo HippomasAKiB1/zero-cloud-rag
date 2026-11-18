@@ -7,7 +7,7 @@ name = "zerocloud"
 version = "0.1.0"
 description = "Zero-Cloud RAG: Residency-Aware Multimodal Document QA for Bangla/English on 4 GB Edge Devices"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.12"
 license = { text = "Apache-2.0" }
 authors = [
     { name = "Zero-Cloud RAG Research Team", email = "research@zero-cloud.org" }

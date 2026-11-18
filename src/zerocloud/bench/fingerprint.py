@@ -25,6 +25,17 @@ except ImportError:
   _PYNVML_AVAILABLE = False
 
 
+def detect_python_environment() -> str:
+  """Detects whether running under conda, venv, or system Python."""
+  conda_env = os.environ.get("CONDA_DEFAULT_ENV")
+  if conda_env:
+    return f"conda:{conda_env}"
+  venv_path = os.environ.get("VIRTUAL_ENV")
+  if venv_path:
+    return f"venv:{Path(venv_path).name}"
+  return "system"
+
+
 def _get_registry_value(key_path: str, value_name: str) -> str:
   """Reads a Windows registry value via winreg if on Windows."""
   if sys.platform != "win32":
@@ -261,6 +272,7 @@ def collect_hardware_fingerprint(
       "bios_version": bios_version,
       "nvme_read_mbps": nvme_speed_mbps,
       "python_version": python_version,
+      "python_environment": detect_python_environment(),
       "llama_cpp_git_commit": llama_commit,
       "torch_version": torch_version,
       "scheduled_thermal_state": scheduled_thermal_state,
@@ -280,6 +292,8 @@ def main():
   )
   parser.add_argument(
       "--out",
+      "--output",
+      dest="out",
       default="results/s0/hardware_fingerprint.json",
       help="Output JSON path",
   )

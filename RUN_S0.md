@@ -16,6 +16,16 @@ Executing S0 produces empirical hardware fingerprints and execution metrics that
 
 ## Step 1: Python Environment & Hardware Prerequisites
 
+### 1.0 Using conda instead of venv (optional)
+To establish the frozen Python 3.11.9 runtime using Conda:
+```powershell
+conda create -n zerocloud python=3.11.9 -y
+conda run -n zerocloud python -m pip install --upgrade pip setuptools wheel
+conda run -n zerocloud python -m pip install torch --index-url https://download.pytorch.org/whl/cu121
+conda run -n zerocloud python -m pip install -e ".[s0,parser,generator]"
+conda run -n zerocloud python -c "import torch; print(torch.cuda.is_available())"
+```
+
 ### 1.1 Verify GPU and Driver
 Open PowerShell and verify NVIDIA drivers and NVML availability:
 ```powershell
@@ -28,6 +38,13 @@ Expected output:
 
 ### 1.2 Install the Package in Editable Mode with All Extras
 From the repository root `e:\AIUB\Research\zero-cloud-rag`:
+
+**Using Conda (Recommended):**
+```powershell
+conda run -n zerocloud python -m pip install -e ".[s0,parser,generator]"
+```
+
+**Using Standard venv (if conda is not available):**
 ```powershell
 # Upgrade pip and build tools
 python -m pip install --upgrade pip setuptools wheel
