@@ -55,6 +55,21 @@ def get_current_gpu_temp(device_index: int = 0) -> float:
     return 40.0
 
 
+def get_current_vram_used_mb(device_index: int = 0) -> float:
+  """Reads instantaneous GPU used VRAM in MB."""
+  if not _PYNVML_AVAILABLE:
+    return 0.0
+  try:
+    pynvml.nvmlInit()
+    handle = pynvml.nvmlDeviceGetHandleByIndex(device_index)
+    mem = pynvml.nvmlDeviceGetMemoryInfo(handle)
+    used_mb = float(mem.used / (1024 * 1024))
+    pynvml.nvmlShutdown()
+    return used_mb
+  except Exception:
+    return 0.0
+
+
 def run_idle_scenario(
     duration_s: int, abort_temp_c: float
 ) -> Dict[str, Any]:
@@ -65,7 +80,7 @@ def run_idle_scenario(
     if cur_temp > abort_temp_c:
       return {"aborted": True, "reason": f"Thermal abort: {cur_temp}C > {abort_temp_c}C"}
     time.sleep(0.5)
-  return {"aborted": False}
+  return {"aborted": False, "measured": True}
 
 
 def run_parser_scenario(
@@ -74,15 +89,14 @@ def run_parser_scenario(
   """Executes Surya OCR parser workload over S0 test PDF."""
   pdf_path = Path(scenario.get("pdf", "data/s0_corpus/s0_test_10pp.pdf"))
   batch_size = scenario.get("batch_size", 8)
-  warmup_iters = scenario.get("warmup_iters", 3)
-  measure_iters = scenario.get("measure_iters", 5)
+  warmup_iters = scenario.get("warmup_iters", 5)
+  measure_iters = scenario.get("measure_iters", 10)
 
   if not pdf_path.exists():
-    logger.warning(
-        f"S0 test PDF not found at {pdf_path}. Simulating synthetic workload."
+    raise RuntimeError(
+        f"S0 test PDF not found at {pdf_path}. "
+        "Place the 10-page BaFCo document or generate fallback via `python scripts/make_synthetic_pdf.py`."
     )
-    time.sleep(2.0)
-    return {"aborted": False, "simulated": True}
 
   try:
     from PIL import Image
@@ -92,17 +106,30 @@ def run_parser_scenario(
         load_model as load_det_model,
         load_processor as load_det_processor,
     )
+  except ImportError as e:
+    raise RuntimeError(
+        f"Failed to import parser dependencies: {e}. "
+        "Ensure surya-ocr and pypdfium2 are installed via `pip install -e '.[parser]'`."
+    )
 
-    det_model = load_det_model()
-    det_processor = load_det_processor()
+  det_model = load_det_model()
+  det_processor = load_det_processor()
 
-    doc = pdfium.PdfDocument(str(pdf_path))
-    pages = [doc[i].render(scale=2.0).to_pil() for i in range(min(10, len(doc)))]
+  vram_after_load_mb = get_current_vram_used_mb()
+  if vram_after_load_mb < 400:
+    raise RuntimeError(
+        f"Surya layout model loaded but VRAM footprint is only {vram_after_load_mb:.0f} MB "
+        "— expected ≥ 400 MB. The model may be running on CPU or failed to load GPU weights."
+    )
 
+  doc = pdfium.PdfDocument(str(pdf_path))
+  pages = [doc[i].render(scale=2.0).to_pil() for i in range(min(10, len(doc)))]
+
+  try:
     # Warmup
     for _ in range(warmup_iters):
       if get_current_gpu_temp() > abort_temp_c:
-        return {"aborted": True, "reason": "Thermal abort during parser warmup"}
+        return {"aborted": True, "reason": f"Thermal abort during parser warmup: temp > {abort_temp_c}C"}
       _ = batch_text_detection(
           pages[:batch_size], det_model, det_processor
       )
@@ -110,90 +137,92 @@ def run_parser_scenario(
     # Measure
     for _ in range(measure_iters):
       if get_current_gpu_temp() > abort_temp_c:
-        return {"aborted": True, "reason": "Thermal abort during parser measure"}
+        return {"aborted": True, "reason": f"Thermal abort during parser measure: temp > {abort_temp_c}C"}
       _ = batch_text_detection(
           pages[:batch_size], det_model, det_processor
       )
 
-    return {"aborted": False}
-  except ImportError as ie:
-    logger.info(
-        f"Surya-OCR not installed ({ie}). To run real calibration, execute:"
-        " pip install surya-ocr."
-    )
-    time.sleep(2.0)
-    return {"aborted": False, "simulated": True}
-  except Exception as e:
-    if "out of memory" in str(e).lower():
-      return {"aborted": False, "oom": True, "error": str(e)}
-    logger.error(f"Parser execution failed: {e}")
-    return {"aborted": True, "reason": str(e)}
+    return {"aborted": False, "measured": True}
+  finally:
+    del det_model
+    del det_processor
+    del pages
+    del doc
+    import gc
+    gc.collect()
+    try:
+      import torch
+      if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    except ImportError:
+      pass
 
 
 def run_generator_scenario(
     scenario: Dict[str, Any], abort_temp_c: float
 ) -> Dict[str, Any]:
-  """Executes Qwen3-1.7B GGUF generator workload via llama-cli or mock."""
-  gguf_path = Path(scenario.get("gguf_path", "models/qwen3-1.7b-q4_k_m.gguf"))
+  """Executes Qwen2.5-1.5B GGUF generator workload via llama_cpp.Llama Python API."""
+  gguf_path = Path(scenario.get("gguf_path", "models/qwen2.5-1.5b-instruct-q4_k_m.gguf"))
   context_len = scenario.get("context", 2048)
-  warmup_iters = scenario.get("warmup_iters", 2)
-  measure_iters = scenario.get("measure_iters", 3)
+  warmup_iters = scenario.get("warmup_iters", 3)
+  measure_iters = scenario.get("measure_iters", 5)
 
   if not gguf_path.exists():
-    logger.warning(
-        f"Generator model file not found at {gguf_path}. Mark as [USER"
-        " DOWNLOAD REQUIRED]."
+    raise RuntimeError(
+        f"Generator model file not found at {gguf_path}. "
+        "Follow RUN_S0.md §2.2 to download the model GGUF artifact."
     )
-    time.sleep(2.0)
-    return {"aborted": False, "simulated": True}
 
-  # Attempt execution via llama-cli
+  try:
+    from llama_cpp import Llama
+  except ImportError as e:
+    raise RuntimeError(
+        f"Failed to import llama_cpp: {e}. Ensure llama-cpp-python is installed "
+        "via `pip install -e '.[generator]'`."
+    )
+
+  llm = Llama(
+      model_path=str(gguf_path),
+      n_ctx=context_len,
+      n_gpu_layers=-1,   # -1 = all layers on GPU
+      verbose=False,
+  )
+
+  vram_after_load_mb = get_current_vram_used_mb()
+  if vram_after_load_mb < 500:
+    raise RuntimeError(
+        f"Generator loaded but VRAM footprint is only {vram_after_load_mb:.0f} MB "
+        "— expected ≥ 800 MB. llama-cpp-python is probably CPU-only. Check the install: "
+        "python -c 'import llama_cpp; print(llama_cpp.__file__)' and verify the "
+        "package was built with GGML_CUDA=ON."
+    )
+
   prompt = "বাংলাদেশ একটি সুন্দর দেশ। এর ইতিহাস সম্পর্কে সংক্ষেপে বলো।"
-  cmd = [
-      "llama-cli",
-      "-m",
-      str(gguf_path),
-      "-c",
-      str(context_len),
-      "-ngl",
-      "999",
-      "-p",
-      prompt,
-      "-n",
-      "64",
-      "--no-display-prompt",
-  ]
 
-  for _ in range(warmup_iters):
-    if get_current_gpu_temp() > abort_temp_c:
-      return {"aborted": True, "reason": "Thermal abort during generator warmup"}
+  try:
+    # Warmup
+    for _ in range(warmup_iters):
+      if get_current_gpu_temp() > abort_temp_c:
+        return {"aborted": True, "reason": f"Thermal abort during generator warmup: temp > {abort_temp_c}C"}
+      _ = llm("test", max_tokens=8)
+
+    # Measure
+    for _ in range(measure_iters):
+      if get_current_gpu_temp() > abort_temp_c:
+        return {"aborted": True, "reason": f"Thermal abort during generator measure: temp > {abort_temp_c}C"}
+      _ = llm(prompt, max_tokens=64)
+
+    return {"aborted": False, "measured": True}
+  finally:
+    del llm
+    import gc
+    gc.collect()
     try:
-      subprocess.run(
-          cmd,
-          capture_output=True,
-          timeout=30,
-          check=False,
-      )
-    except Exception:
-      break
-
-  for _ in range(measure_iters):
-    if get_current_gpu_temp() > abort_temp_c:
-      return {"aborted": True, "reason": "Thermal abort during generator measure"}
-    try:
-      res = subprocess.run(
-          cmd,
-          capture_output=True,
-          text=True,
-          timeout=60,
-          check=False,
-      )
-      if "CUDA out of memory" in res.stderr:
-        return {"aborted": False, "oom": True}
-    except Exception as e:
-      logger.warning(f"Generator subprocess execution error: {e}")
-
-  return {"aborted": False}
+      import torch
+      if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    except ImportError:
+      pass
 
 
 def execute_calibration(config_path: Path | str) -> Dict[str, Any]:
@@ -228,6 +257,7 @@ def execute_calibration(config_path: Path | str) -> Dict[str, Any]:
     logger.info(f"\n--- Scenario [{sc_idx}/{len(scenarios)}]: {sc_id} (kind={kind}) ---")
 
     run_paths = []
+    run_results = []
     oom_count = 0
     temp_abort_count = 0
 
@@ -254,8 +284,9 @@ def execute_calibration(config_path: Path | str) -> Dict[str, Any]:
         else:
           logger.warning(f"Unknown scenario kind: {kind}. Sleeping 5s.")
           time.sleep(5)
-          res = {"aborted": False}
+          res = {"aborted": False, "measured": True}
 
+      run_results.append(res)
       if res.get("aborted"):
         logger.warning(f"Run {r} aborted: {res.get('reason')}")
         temp_abort_count += 1
@@ -264,6 +295,14 @@ def execute_calibration(config_path: Path | str) -> Dict[str, Any]:
         oom_count += 1
       else:
         run_paths.append(out_jsonl)
+
+    valid_runs = sum(1 for r_res in run_results if r_res.get("measured") is True)
+    if valid_runs < runs:
+      raise RuntimeError(
+          f"Scenario {sc_id} produced only {valid_runs}/{runs} valid runs. "
+          f"Refusing to aggregate. This prevents silent S0 contamination. "
+          f"Fix the underlying failure and re-run."
+      )
 
     # Aggregate scenario metrics
     sc_agg = aggregate_scenario_runs(run_paths, oom_count, temp_abort_count)

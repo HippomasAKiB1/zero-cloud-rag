@@ -137,6 +137,20 @@ Output:
 
 ---
 
+## Step 4.5 — Run preflight check (MANDATORY)
+
+Before starting the calibration, verify every dependency:
+
+```powershell
+conda run -n zerocloud python scripts/preflight_check.py
+```
+
+Expected output: `"ALL PREFLIGHT CHECKS PASSED — ready for S0"`
+
+If any check fails, follow the printed remediation and do NOT proceed to Step 5.
+
+---
+
 ## Step 5: Execute S0 Calibration Harness
 
 Run the full automated multi-scenario calibration suite:
