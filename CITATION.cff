@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, codebase, or pre-registered protocol, please cite it as below."
+authors:
+  - family-names: "Research Team"
+    given-names: "Zero-Cloud RAG"
+    affiliation: "Anonymous Institution for Peer Review"
+title: "Zero-Cloud RAG: Residency-Aware Multimodal Document QA for Bangla/English on 4 GB Edge Devices"
+version: 0.1.0
+date-released: 2026-11-18
+license: Apache-2.0
+repository-code: "https://github.com/anonymous-tallip-author/zero-cloud-rag"
+keywords:
+  - "multimodal-rag"
+  - "bengali-nlp"
+  - "edge-ai"
+  - "low-resource-nlp"
+  - "residency-scheduling"

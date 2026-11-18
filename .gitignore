@@ -1,0 +1,42 @@
+# Python Bytecode and Caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.venv/
+env/
+venv/
+
+# Testing & Quality Tooling Caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Model Checkpoints and Large Binaries (Standoff Distribution)
+*.gguf
+*.safetensors
+*.bin
+models/*
+!models/README.md
+
+# Corpus Document Artifacts
+data/s0_corpus/*.pdf
+data/s0_corpus/bafco_raw/
+!data/s0_corpus/README.md
+
+# Benchmark Raw Telemetry Logs
+results/s0/raw/
+!results/s0/hardware_fingerprint.json
+!results/s0/s0_calibration_summary.json
+
+# IDE and OS Artifacts
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+*.tmp
+temp_*

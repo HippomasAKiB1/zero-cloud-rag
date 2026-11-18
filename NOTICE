@@ -1,0 +1,28 @@
+Zero-Cloud RAG
+Copyright 2026 Zero-Cloud RAG Research Team
+
+This product includes software and dataset integrations developed for academic
+research targeting ACM TALLIP.
+
+Upstream Licences and Acknowledgements:
+======================================
+1. Qwen2.5 / Qwen Series GGUF Checkpoints:
+   - Licenced under Apache 2.0 / Qwen Community License.
+   - Upstream author: Alibaba Cloud / Qwen Team.
+
+2. BaFCo (Bangladeshi Government Forms and Gazettes):
+   - Licenced under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
+   - Upstream authors: Mausul et al. (2024).
+
+3. KhatianDoc (Certified Land Records):
+   - Licenced under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
+   - Upstream authors: Raiyan Khaan et al. (2024).
+
+4. llama.cpp:
+   - Licenced under MIT License.
+   - Copyright (c) 2023-2026 Georgi Gerganov and contributors.
+
+5. Surya OCR:
+   - Code licenced under Apache License 2.0.
+   - Model weights licenced under AI Pubs OpenRAIL-M.
+   - Copyright (c) 2024 Vik Paruchuri.

@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zerocloud"
+version = "0.1.0"
+description = "Zero-Cloud RAG: Residency-Aware Multimodal Document QA for Bangla/English on 4 GB Edge Devices"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Zero-Cloud RAG Research Team", email = "research@zero-cloud.org" }
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+    "pynvml==13.0.1",           # Direct NVML bindings for GPU VRAM and power metrics
+    "psutil==7.2.2",            # Host RSS memory tracking and CPU telemetry
+    "pydantic==2.13.3",         # Runtime schema validation and citation anchoring
+    "pyyaml==6.0.3",            # Benchmark and scenario configuration parser
+    "numpy==2.4.6",             # Metrics calculation (median, p95, CoV)
+    "gguf==0.19.0",             # GGUF model metadata parser for layer block count
+]
+
+[project.optional-dependencies]
+s0 = [
+    "pytest==8.4.2",            # Unit testing framework
+    "pytest-cov==5.0.0",         # Coverage analysis
+    "ruff==0.7.3",              # Fast linting and formatting [USER CONFIRM]
+    "mypy==1.13.0",             # Static type checking [USER CONFIRM]
+]
+parser = [
+    "surya-ocr>=0.4.15",        # Layout analysis and line recognition [USER CONFIRM]
+    "pypdfium2>=4.30.0",        # PDF rasterization engine [USER CONFIRM]
+    "pillow>=10.4.0",           # Image processing for parser inputs [USER CONFIRM]
+]
+generator = [
+    "llama-cpp-python>=0.2.90", # Local GGUF inference runtime [USER CONFIRM]
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q"
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "requires_gpu: marks tests as requiring physical NVIDIA GPU (skipped on CI without GPU)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true
