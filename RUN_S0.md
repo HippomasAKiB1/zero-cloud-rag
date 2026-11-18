@@ -6,6 +6,14 @@ Executing S0 produces empirical hardware fingerprints and execution metrics that
 
 ---
 
+## Pre-run reminders (do these first)
+
+1. **Verify Appendix A DOIs.** Open every DOI in `docs/prereg_v3.1.md` Appendix A in a browser. For each row, confirm the paper exists with the claimed authors, venue, year, and headline number. If any DOI does not resolve, strike it through in Appendix A with a note "(removed before S2 — did not resolve as of 2026-11-XX)". This is a hard prerequisite for S2 and can be done in parallel with S0 execution.
+
+2. **Freeze the 30-document list (§5.2.1).** Before S1 begins, the user must select and record the 30 complementary documents (Portals A/B/C) in a `docs/s0_document_list.md` file, with URL and SHA-256 per document. That list is part of the freeze for §5.2.1 and cannot be changed after annotation starts.
+
+---
+
 ## Step 1: Python Environment & Hardware Prerequisites
 
 ### 1.1 Verify GPU and Driver
@@ -81,12 +89,19 @@ Get-Item data/s0_corpus/s0_test_10pp.pdf
 Execute the unit tests to verify NVML sampling, VRAM guard logic, and citation validation schema:
 
 ```powershell
-# Run CI-safe tests (does not require physical GPU)
-python -m pytest tests/ -v -k "not requires_gpu"
-
-# Run all tests including physical GPU validation
 python -m pytest tests/ -v
 ```
+
+All 9 tests should pass:
+- `test_sampler_reproducibility` (from `tests/test_harness_reproducibility.py`)
+- `test_missing_gguf_layer_count_fallback` (from `tests/test_vram_guard.py`)
+- `test_vram_guard_dispatch_hot_vram` (from `tests/test_vram_guard.py`)
+- `test_vram_guard_dispatch_partial_offload` (from `tests/test_vram_guard.py`)
+- `test_vram_guard_dispatch_cpu_fallback` (from `tests/test_vram_guard.py`)
+- `test_measure_dwm_headroom` (from `tests/test_vram_guard.py`)
+- `test_unanchored_citation_triggers_forced_abstention` (from `tests/test_safety_guard.py`)
+- `test_empty_citations_triggers_forced_abstention` (from `tests/test_safety_guard.py`)
+- `test_valid_anchored_citation_passes` (from `tests/test_safety_guard.py`)
 
 ---
 
@@ -124,6 +139,8 @@ python -m zerocloud.bench.calibrate --config configs/s0_calibration.yaml
 ---
 
 ## Step 6: Fill Out `S0_REPORT_TEMPLATE.md`
+
+> **IMPORTANT:** `results/s0/hardware_fingerprint.json` does not yet exist in this repo. It will be created when you run Step 4. Do not proceed to Step 6 until Step 4 has completed successfully.
 
 1. Open `results/s0/hardware_fingerprint.json` and `results/s0/s0_calibration_summary.json`.
 2. Open `S0_REPORT_TEMPLATE.md` in your text editor.
