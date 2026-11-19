@@ -126,6 +126,26 @@ def parse_markdown_table_to_tree(md_str: str) -> Optional[TableNode]:
     return root
 
 
+def parse_flat_text_to_pseudo_tree(text: str) -> Optional[TableNode]:
+    """Reconstructs a pseudo-table tree from flat OCR text for TEDS structural baseline.
+
+    Lines with >= 2 tokens become <tr> rows with whitespace-separated tokens as <td> cells.
+    Single-token lines are skipped (treated as non-tabular prose).
+    """
+    if not text or not text.strip():
+        return None
+    lines = [line.strip() for line in text.strip().splitlines() if line.strip()]
+    root = TableNode("table")
+    for line in lines:
+        tokens = line.split()
+        if len(tokens) >= 2:
+            tr_node = TableNode("tr")
+            for tok in tokens:
+                tr_node.children.append(TableNode("td", text=normalize_text(tok)))
+            root.children.append(tr_node)
+    return root if root.children else None
+
+
 def tree_edit_distance(node1: Optional[TableNode], node2: Optional[TableNode]) -> float:
     """Computes tree edit distance between two TableNode trees.
 
@@ -195,10 +215,14 @@ def compute_teds(
             return None
         val_str = val.strip()
         if "<table" in val_str.lower():
-            return parse_html_table_to_tree(val_str)
+            tree = parse_html_table_to_tree(val_str)
+            if tree is not None:
+                return tree
         if "|" in val_str:
-            return parse_markdown_table_to_tree(val_str)
-        return None
+            tree = parse_markdown_table_to_tree(val_str)
+            if tree is not None:
+                return tree
+        return parse_flat_text_to_pseudo_tree(val_str)
 
     # Parse reference and hypothesis
     ref_tree = _parse_node(reference)

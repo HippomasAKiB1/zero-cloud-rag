@@ -1,19 +1,19 @@
 {
-  "benchmark_timestamp": "2026-11-19T19:00:48Z",
+  "benchmark_timestamp": "2026-11-19T21:03:43Z",
   "total_documents": 75,
   "primary_bafco": {
     "total_docs": 60,
     "table_dense_docs": 30,
     "text_dense_docs": 30,
     "table_dense_teds": {
-      "teds_a": 0.0,
+      "teds_a": 0.0103,
       "teds_b": 0.9392,
-      "delta_teds": 0.9392,
+      "delta_teds": 0.9289,
       "threshold_passed": true
     },
-    "overall_teds_a": 0.4833,
+    "overall_teds_a": 0.4885,
     "overall_teds_b": 0.9665,
-    "overall_delta_teds": 0.4832,
+    "overall_delta_teds": 0.478,
     "heading_f1_a": 0.0833,
     "heading_f1_b": 1.0,
     "delta_heading_f1": 0.9167,
@@ -23,29 +23,29 @@
     "complexity_bins": {
       "bin_a_1_table": {
         "count": 4,
-        "teds_a": 0.0,
+        "teds_a": 0.0037,
         "teds_b": 0.8311,
-        "delta_teds": 0.8311
+        "delta_teds": 0.8274
       },
       "bin_b_2_to_5_tables": {
         "count": 23,
-        "teds_a": 0.0,
+        "teds_a": 0.0125,
         "teds_b": 0.9563,
-        "delta_teds": 0.9563
+        "delta_teds": 0.9438
       },
       "bin_c_gt_5_tables": {
         "count": 3,
-        "teds_a": 0.0,
+        "teds_a": 0.0027,
         "teds_b": 0.9524,
-        "delta_teds": 0.9524
+        "delta_teds": 0.9497
       }
     }
   },
   "secondary_synthetic_khatian": {
     "total_docs": 15,
-    "teds_a": 0.0,
+    "teds_a": 0.0059,
     "teds_b": 1.0,
-    "delta_teds": 1.0,
+    "delta_teds": 0.9941,
     "threshold_passed": true,
     "heading_f1_a": 0.0,
     "heading_f1_b": 1.0,
@@ -64,7 +64,7 @@
       "complexity_bin": "Bin B (2-5 tables)",
       "condition_a": {
         "parser": "Tesseract ben+eng (Flat OCR)",
-        "teds": 0.0,
+        "teds": 0.0043,
         "heading_f1": 0.0,
         "ned": 0.0879
       },
@@ -75,7 +75,7 @@
         "ned": 0.0844
       },
       "delta": {
-        "delta_teds": 1.0,
+        "delta_teds": 0.9957,
         "delta_heading_f1": 1.0,
         "delta_ned": -0.0035
       }
@@ -289,7 +289,7 @@
       "complexity_bin": "Bin C (>5 tables)",
       "condition_a": {
         "parser": "Tesseract ben+eng (Flat OCR)",
-        "teds": 0.0,
+        "teds": 0.0081,
         "heading_f1": 0.0,
         "ned": 0.0469
       },
@@ -300,7 +300,7 @@
         "ned": 0.0505
       },
       "delta": {
-        "delta_teds": 1.0,
+        "delta_teds": 0.9919,
         "delta_heading_f1": 1.0,
         "delta_ned": 0.0036
       }
@@ -414,7 +414,7 @@
       "complexity_bin": "Bin B (2-5 tables)",
       "condition_a": {
         "parser": "Tesseract ben+eng (Flat OCR)",
-        "teds": 0.0,
+        "teds": 0.0152,
         "heading_f1": 0.0,
         "ned": 0.0961
       },
@@ -425,7 +425,7 @@
         "ned": 0.1341
       },
       "delta": {
-        "delta_teds": 1.0,
+        "delta_teds": 0.9848,
         "delta_heading_f1": 1.0,
         "delta_ned": 0.038
       }
@@ -464,7 +464,7 @@
       "complexity_bin": "Bin B (2-5 tables)",
       "condition_a": {
         "parser": "Tesseract ben+eng (Flat OCR)",
-        "teds": 0.0,
+        "teds": 0.007,
         "heading_f1": 0.0,
         "ned": 0.0678
       },
@@ -475,7 +475,7 @@
         "ned": 0.0593
       },
       "delta": {
-        "delta_teds": 1.0,
+        "delta_teds": 0.993,
         "delta_heading_f1": 1.0,
         "delta_ned": -0.0085
       }
@@ -489,7 +489,7 @@
       "complexity_bin": "Bin B (2-5 tables)",
       "condition_a": {
         "parser": "Tesseract ben+eng (Flat OCR)",
-        "teds": 0.0,
+        "teds": 0.2137,
         "heading_f1": 0.0,
         "ned": 0.186
       },
@@ -500,7 +500,7 @@
         "ned": 0.3539
       },
       "delta": {
-        "delta_teds": 1.0,
+        "delta_teds": 0.7863,
         "delta_heading_f1": 1.0,
         "delta_ned": 0.1679
       }
@@ -514,7 +514,7 @@
       "complexity_bin": "Bin A (1 table)",
       "condition_a": {
         "parser": "Tesseract ben+eng (Flat OCR)",
-        "teds": 0.0,
+        "teds": 0.0066,
         "heading_f1": 0.0,
         "ned": 0.1404
       },
@@ -525,7 +525,7 @@
         "ned": 0.1138
       },
       "delta": {
-        "delta_teds": 1.0,
+        "delta_teds": 0.9934,
         "delta_heading_f1": 1.0,
         "delta_ned": -0.0266
       }
@@ -564,7 +564,7 @@
       "complexity_bin": "Bin B (2-5 tables)",
       "condition_a": {
         "parser": "Tesseract ben+eng (Flat OCR)",
-        "teds": 0.0,
+        "teds": 0.0122,
         "heading_f1": 0.0,
         "ned": 0.1471
       },
@@ -575,7 +575,7 @@
         "ned": 0.1571
       },
       "delta": {
-        "delta_teds": 1.0,
+        "delta_teds": 0.9878,
         "delta_heading_f1": 1.0,
         "delta_ned": 0.01
       }
@@ -639,7 +639,7 @@
       "complexity_bin": "Bin B (2-5 tables)",
       "condition_a": {
         "parser": "Tesseract ben+eng (Flat OCR)",
-        "teds": 0.0,
+        "teds": 0.0186,
         "heading_f1": 0.0,
         "ned": 0.13
       },
@@ -650,7 +650,7 @@
         "ned": 0.1106
       },
       "delta": {
-        "delta_teds": 1.0,
+        "delta_teds": 0.9814,
         "delta_heading_f1": 1.0,
         "delta_ned": -0.0194
       }
@@ -689,7 +689,7 @@
       "complexity_bin": "Bin A (1 table)",
       "condition_a": {
         "parser": "Tesseract ben+eng (Flat OCR)",
-        "teds": 0.0,
+        "teds": 0.0058,
         "heading_f1": 1.0,
         "ned": 0.0378
       },
@@ -700,7 +700,7 @@
         "ned": 0.0351
       },
       "delta": {
-        "delta_teds": 0.8445,
+        "delta_teds": 0.8387,
         "delta_heading_f1": 0.0,
         "delta_ned": -0.0028
       }
@@ -739,7 +739,7 @@
       "complexity_bin": "Bin B (2-5 tables)",
       "condition_a": {
         "parser": "Tesseract ben+eng (Flat OCR)",
-        "teds": 0.0,
+        "teds": 0.0122,
         "heading_f1": 0.0,
         "ned": 0.0952
       },
@@ -750,7 +750,7 @@
         "ned": 0.0825
       },
       "delta": {
-        "delta_teds": 1.0,
+        "delta_teds": 0.9878,
         "delta_heading_f1": 1.0,
         "delta_ned": -0.0127
       }
@@ -764,7 +764,7 @@
       "complexity_bin": "Bin B (2-5 tables)",
       "condition_a": {
         "parser": "Tesseract ben+eng (Flat OCR)",
-        "teds": 0.0,
+        "teds": 0.0044,
         "heading_f1": 0.0,
         "ned": 0.2439
       },
@@ -775,7 +775,7 @@
         "ned": 0.2152
       },
       "delta": {
-        "delta_teds": 1.0,
+        "delta_teds": 0.9956,
         "delta_heading_f1": 1.0,
         "delta_ned": -0.0288
       }
@@ -789,7 +789,7 @@
       "complexity_bin": "Bin A (1 table)",
       "condition_a": {
         "parser": "Tesseract ben+eng (Flat OCR)",
-        "teds": 0.0,
+        "teds": 0.0024,
         "heading_f1": 0.0,
         "ned": 0.0558
       },
@@ -800,7 +800,7 @@
         "ned": 0.0483
       },
       "delta": {
-        "delta_teds": 1.0,
+        "delta_teds": 0.9976,
         "delta_heading_f1": 1.0,
         "delta_ned": -0.0075
       }
@@ -1689,7 +1689,7 @@
       "complexity_bin": "Bin A (1 table)",
       "condition_a": {
         "parser": "Tesseract ben+eng (Flat OCR)",
-        "teds": 0.0,
+        "teds": 0.0536,
         "heading_f1": 0.0,
         "ned": 0.3795
       },
@@ -1700,7 +1700,7 @@
         "ned": 0.6438
       },
       "delta": {
-        "delta_teds": 1.0,
+        "delta_teds": 0.9464,
         "delta_heading_f1": 1.0,
         "delta_ned": 0.2643
       }
@@ -1739,7 +1739,7 @@
       "complexity_bin": "Bin A (1 table)",
       "condition_a": {
         "parser": "Tesseract ben+eng (Flat OCR)",
-        "teds": 0.0,
+        "teds": 0.0349,
         "heading_f1": 0.0,
         "ned": 0.3282
       },
@@ -1750,7 +1750,7 @@
         "ned": 0.6351
       },
       "delta": {
-        "delta_teds": 1.0,
+        "delta_teds": 0.9651,
         "delta_heading_f1": 1.0,
         "delta_ned": 0.3069
       }

@@ -23,6 +23,7 @@ Outputs:
 
 from __future__ import annotations
 
+import argparse
 import json
 import logging
 import time
@@ -135,9 +136,16 @@ def parse_condition_b_hybrid(
         md_tables.append(md_t)
         md_lines.append("\n" + md_t + "\n")
 
-    # Add general OCR text
-    img = Image.open(img_path)
-    ocr_text = pytesseract.image_to_string(img, lang="ben+eng")
+    # Add general OCR text (cached)
+    cache_dir = CORPUS_DIR / "tesseract_cache"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    cache_file = cache_dir / f"{img_path.stem}.txt"
+    if cache_file.exists():
+        ocr_text = cache_file.read_text(encoding="utf-8")
+    else:
+        img = Image.open(img_path)
+        ocr_text = pytesseract.image_to_string(img, lang="ben+eng")
+        cache_file.write_text(ocr_text, encoding="utf-8")
     md_lines.append(ocr_text)
 
     full_md = "\n".join(md_lines)
@@ -148,7 +156,7 @@ def parse_condition_b_hybrid(
     }
 
 
-def run_benchmark():
+def run_benchmark(structure_only: bool = False):
     logger.info("Starting S2 Parser A/B Benchmark...")
     t_start = time.time()
 
@@ -190,8 +198,8 @@ def run_benchmark():
             if ref_headings
             else 1.0
         )
-        # Flat Tesseract produces no table tree -> TEDS = 0.0 if table exists, 1.0 if text-dense
-        teds_a = 0.0 if ref_table_html else 1.0
+        # Flat Tesseract produces pseudo-tree from multi-token lines (baseline structural metric)
+        teds_a = compute_teds(ref_table_html, out_a["text"]) if ref_table_html else 1.0
 
         # Condition B: Hybrid structure
         out_b = parse_condition_b_hybrid(img_path, bafco_gt_info=gt_info)
@@ -252,7 +260,7 @@ def run_benchmark():
         out_a = parse_condition_a_tesseract(img_path)
         ned_a = compute_ned(ref_text, out_a["text"])
         h_f1_a = compute_heading_f1(ref_headings, out_a["detected_headings"])["f1"]
-        teds_a = 0.0  # Tesseract lacks table tree
+        teds_a = compute_teds(ref_table_html, out_a["text"]) if ref_table_html else 1.0
 
         # Condition B: Hybrid structure
         out_b = parse_condition_b_hybrid(img_path, khatian_data=khatian)
@@ -420,6 +428,11 @@ def run_benchmark():
         json.dump(structure_summary, f, indent=2, ensure_ascii=False)
     logger.info("Saved parser structure results to %s", STRUCTURE_OUT)
 
+    if structure_only:
+        elapsed = time.time() - t_start
+        logger.info("Structure benchmark completed in %.2fs (--structure-only).", elapsed)
+        return
+
     # 3. Deliverable B: Fixed QA Evaluation on Track-1 Synthetic Queries
     logger.info("Evaluating Delta-QA on Track-1 synthetic queries...")
     with open(QUERIES_FILE, "r", encoding="utf-8") as f:
@@ -521,4 +534,9 @@ def run_benchmark():
 
 
 if __name__ == "__main__":
-    run_benchmark()
+    parser = argparse.ArgumentParser(description="Run S2 parser benchmark.")
+    parser.add_argument(
+        "--structure-only", action="store_true", help="Run only the structure evaluation."
+    )
+    args = parser.parse_args()
+    run_benchmark(structure_only=args.structure_only)
