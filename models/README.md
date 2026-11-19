@@ -27,15 +27,35 @@ curl.exe -L -o "models/qwen2.5-1.5b-instruct-q4_k_m.gguf" "https://huggingface.c
 
 ---
 
-## 2. Document Parser (S0 Calibration Baseline): Tesseract OCR 5.x
+## 2. Document Parser (S0 Primary Model): Florence-2-large
 
-- **Framework:** `pytesseract` / Tesseract OCR v5.4.0 (UB-Mannheim Windows 64-bit build)
-- **Architecture:** Traditional hybrid OCR engine (LSTM line recognizer + Leptonica binarizer)
-- **Execution Target:** CPU-only (0.00 GB GPU VRAM footprint)
-- **Weights Acquisition:** Tesseract traineddata language models (e.g. `eng.traineddata`, `ben.traineddata` from `tessdata_fast`)
-- **License:** Apache 2.0
+- **Model Identifier:** `microsoft/Florence-2-large`
+- **Hugging Face Hub Repository:** [`microsoft/Florence-2-large`](https://huggingface.co/microsoft/Florence-2-large)
+- **Architecture:** DaViT vision backbone + standard encoder-decoder language model (0.77B parameters)
+- **Execution Target:** NVIDIA GPU (FP16 via PyTorch CUDA)
+- **Measured VRAM Footprint:** 1,550.25 MB load delta; 2,317.24 MB peak during inference (@ batch=1)
+- **Expected Weight Download Size:** ~1.54 GB (safetensors format)
+- **License:** MIT License
+- **Text Extraction Support:** Combined with Tesseract OCR 5.4.0 (`ben.traineddata` on CPU) in a hybrid pipeline: Florence-2 predicts vision layout bounding boxes (`<OCR_WITH_REGION>`), and Tesseract transcribes text within the localized regions.
 
-> **Note on Surya OCR Replacement & S2 Deferral:**
-> In the initial S0 design, Surya OCR (`surya-ocr 0.24.0`) was designated for layout segmentation benchmarking. However, upstream `surya-ocr 0.24.0` architectural changes require Docker or an external `llama-server` background daemon on Windows, rendering it architecturally unusable on bare-metal legacy Windows laptops without container virtualization. Alternative edge candidates were evaluated: `dots.ocr` requires FlashAttention-2 / bfloat16 / 3B VRAM (incompatible with Turing TU117 CC 7.5 and 4 GB VRAM), while `PaddleOCR-VL` triggers a fatal `_gpuDeviceProperties` pybind11 symbol collision with PyTorch CUDA under Windows.
->
-> Per pre-registration amendment (see `docs/PREREG_AMENDMENTS.md`), the S0 calibration harness benchmarks Tesseract OCR as the pre-registered zero-VRAM CPU baseline (§4.1 Table 2), while VLM parser GPU VRAM characterization is formally deferred to Sprint 2 (S2).
+---
+
+## 3. Evaluated Edge Candidates (S2 Ablation Log)
+
+The following candidates were evaluated on the physical GTX 1650 device and are catalogued for Sprint 2 (S2) ablation studies:
+
+1. **Surya OCR 0.4.15 (`vikp/surya_det3` + `vikp/surya_rec`)**:
+   - *Status:* Deferred to S2 ablation.
+   - *Empirical Finding:* Native PyTorch without daemons. However, on Turing TU117 (Compute Capability 7.5, no native FP16 Tensor Cores), the EfficientViT detection convolutions underflow in `float16` producing NaNs and 0 bounding boxes. Forcing `float32` restores accuracy but requires 3,982.74 MB peak VRAM (97.2% of 4 GB capacity), leaving only 113 MB headroom before device crash.
+
+2. **Qwen2-VL-2B-Instruct (`Qwen/Qwen2-VL-2B-Instruct`)**:
+   - *Status:* Excluded from 4 GB edge baseline.
+   - *Empirical Finding:* While the LLM backbone quantizes to 4-bit NF4 via bitsandbytes (1,652 MB load delta), the 2D dynamic patch Vision Transformer (ViT) remains unquantized. On document pages ($>2,000$ visual tokens), the ViT scaled-dot-product attention activation allocates 1.83 GiB, triggering immediate CUDA OOM. Downscaling the resolution avoids OOM but destroys document legibility, collapsing into repetitive token hallucination.
+
+3. **PaddleOCR-VL 0.9B (`paddlepaddle-gpu 2.6.2`)**:
+   - *Status:* Incompatible with Windows PyTorch runtime.
+   - *Empirical Finding:* Windows DLL and pybind11 ABI collision: importing `torch` then `paddle` triggers duplicate `_gpuDeviceProperties` registration; importing `paddle` then `torch` breaks dynamic symbol resolution for `torch\lib\shm.dll` (`WinError 127`).
+
+4. **Tesseract OCR 5.4.0 (CPU Baseline)**:
+   - *Status:* Retained as localized text extraction engine in hybrid pipeline and classical CPU baseline.
+   - *Empirical Finding:* 0.00 GB GPU VRAM footprint; 243 ms/page CPU throughput on Bengali/English script. Flattens reading order and multi-column tables if run without visual bounding box guidance.

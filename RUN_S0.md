@@ -56,25 +56,32 @@ python -m pip install -e ".[s0,parser,generator]"
 ### 1.3 Preflight Dependency Check
 Verify that all core, parser, and telemetry libraries import cleanly without errors:
 ```powershell
-python -c "import pynvml, psutil, gguf, pydantic, pytesseract, pypdfium2, PIL; print('all deps OK')"
+python -c "import pynvml, psutil, gguf, pydantic, transformers, timm, einops, pytesseract, pypdfium2, PIL; print('all deps OK')"
 ```
 
 ---
 
 ## Step 2: Download Model Artifacts & Place Test PDF
 
-### 2.1 Tesseract OCR (CPU Baseline)
-Tesseract OCR runs CPU-only (0.00 GB VRAM), establishing the PRD §4.1 baseline.
-*(Note: Surya OCR 0.24.0 requires Docker or external `llama-server` daemons on Windows; its VLM parser VRAM characterization is deferred to S2 per the PREREG amendment).*
+### 2.1 Florence-2-large Multimodal Vision-Language Model
+Florence-2-large (`microsoft/Florence-2-large`, 0.77B parameters) serves as the primary multimodal document parser. It is loaded in FP16 on CUDA to perform vision layout analysis, table boundary detection, and localized region proposals:
+
+```powershell
+# Cache Florence-2-large weights and processor into local Hugging Face cache (~1.5 GB)
+python -c "from transformers import AutoProcessor, AutoModelForCausalLM; AutoProcessor.from_pretrained('microsoft/Florence-2-large', trust_remote_code=True); AutoModelForCausalLM.from_pretrained('microsoft/Florence-2-large', trust_remote_code=True); print('Florence-2 weights cached!')"
+```
+
+### 2.1b Tesseract OCR (Bengali + English Hybrid Text Extractor)
+To guarantee high-precision OCR on complex Bengali script conjuncts (*juktakkhor*) and administrative forms, Zero-Cloud RAG employs a hybrid vision-language pipeline: Florence-2 detects bounding box regions on GPU, and Tesseract transcribes text inside those regions on CPU.
 
 1. **Verify Tesseract Binary:**
-   Ensure Tesseract 5.x is available at `%LOCALAPPDATA%\Programs\Tesseract-OCR\tesseract.exe` or `C:\Program Files\Tesseract-OCR\tesseract.exe`, or on your system `PATH`.
+   Ensure Tesseract 5.x is available at `%LOCALAPPDATA%\Programs\Tesseract-OCR\tesseract.exe` or `C:\Program Files\Tesseract-OCR\tesseract.exe`, or on your system `PATH`:
    ```powershell
    tesseract --version
    ```
 
-2. **Language Pack Support:**
-   If processing Bengali text, ensure `ben.traineddata` is present in the `tessdata` directory (e.g. `%LOCALAPPDATA%\Programs\Tesseract-OCR\tessdata\ben.traineddata`).
+2. **Bengali Language Pack (`ben.traineddata`):**
+   Ensure `ben.traineddata` is located in your `tessdata` directory (e.g. `%LOCALAPPDATA%\Programs\Tesseract-OCR\tessdata\ben.traineddata`).
 
 3. **Verify OCR via Python:**
    ```powershell
@@ -172,7 +179,7 @@ python -m zerocloud.bench.calibrate --config configs/s0_calibration.yaml
 
 ### What Happens During Calibration:
 1. **Idle Baseline (30s):** Samples Windows 11 Desktop Window Manager (DWM) baseline at 10 Hz to determine real dynamic headroom.
-2. **Tesseract CPU Parsing:** Warms up for 5 cycles, then measures 10 iterations over `s0_test_10pp.pdf` on CPU.
+2. **Florence-2-large Hybrid Parsing:** Warms up for 2 cycles, then measures 3 iterations over `s0_test_10pp.pdf` (Florence-2 on GPU + Tesseract on CPU).
 3. **Thermal Cooldown (180s):** Waits for GPU temperature to subside below 74°C to eliminate thermal throttling variance.
 4. **Qwen2.5-1.5B Generator:** Warms up for 3 cycles, then measures 5 iterations with 2,048 context tokens.
 5. **JSONL Log Streaming:** Real-time 100ms ticks recorded to `results/s0/raw/<scenario_id>_run<N>.jsonl`.
@@ -190,9 +197,9 @@ python -m zerocloud.bench.calibrate --config configs/s0_calibration.yaml
    - `<OS_VERSION_BUILD>` with OS string from `hardware_fingerprint.json`.
    - `<GPU_NAME>` with GPU name (e.g., `NVIDIA GeForce GTX 1650`).
    - `<IDLE_VRAM_MB_MEDIAN>` with idle baseline median VRAM.
-   - `<TESSERACT_VRAM_PEAK_MB>` with Tesseract CPU peak VRAM.
+   - `<FLORENCE2_VRAM_PEAK_MB>` with Florence-2-large peak VRAM.
    - `<QWEN_VRAM_PEAK_MB>` with Qwen2.5-1.5B peak VRAM.
-   - `<TESSERACT_COV_PCT>` and `<QWEN_COV_PCT>` with the computed CoV percentages.
+   - `<FLORENCE2_COV_PCT>` and `<QWEN_COV_PCT>` with the computed CoV percentages.
 4. Review the **S0 Acceptance Checklist** (Section 5) and mark each gate **PASS** or **FAIL**.
 5. Save the populated report as `docs/S0_REPORT_MEASURED.md`.
 
@@ -203,7 +210,7 @@ python -m zerocloud.bench.calibrate --config configs/s0_calibration.yaml
 | Failure Mode | Probable Root Cause | Remediation Protocol |
 | :--- | :--- | :--- |
 | **Gate 1 Fails:** Idle VRAM > 450 MB | Web browser (Chrome/Edge/Brave) hardware acceleration or background game launcher active | Close all electron/browser windows; disable hardware acceleration in Windows display settings; disconnect external 4K monitor if attached. |
-| **Gate 2 Fails:** Tesseract VRAM > DWM + 50 MB | GPU leak or unexpected GPU memory allocation during CPU OCR | Verify Tesseract runs strictly CPU-only; ensure no CUDA memory is allocated during parser scenario. |
+| **Gate 2 Fails:** Florence-2 VRAM > 3,000 MB | Batch size too aggressive or memory fragmentation | Verify `batch_size: 1` in `configs/s0_calibration.yaml`; set environment variable `$env:PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True"`. |
 | **Gate 3 Fails:** Qwen2.5 VRAM > 1,600 MB | Context length or KV cache quantization mismatch | Ensure GGUF quantization is `Q4_K_M` and KV cache is set to `q8_0` or `f16`. |
 | **Gate 4 Fails:** CoV > 5.0% | Thermal throttling or background Windows Defender scan | Increase `cooldown_s: 240`; verify laptop is connected to wall AC power and fan profile is set to Performance mode. |
 | **Gate 5 Fails:** CUDA OOM crash | System exceeded 4,096 MB physical boundary | Verify VRAM guard is running; verify `torch.cuda.empty_cache()` was invoked between runs. |

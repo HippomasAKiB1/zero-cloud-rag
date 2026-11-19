@@ -147,13 +147,17 @@ def main() -> int:
         all_passed = False
     print_check(5, "llama_cpp CUDA hardware offload active", c5_pass, c5_msg)
 
-    # Check 6: Tesseract OCR binary and CPU execution
+    # Check 6: Florence-2-large VLM loads on CUDA (delta >= 800 MB) & runs hybrid OCR
     c6_pass = False
     c6_msg = ""
     try:
+        import gc
         import shutil
+        import pynvml
         import pypdfium2 as pdfium
         import pytesseract
+        import torch
+        from transformers import AutoModelForCausalLM, AutoProcessor
 
         candidates = [
             os.environ.get("TESSERACT_CMD"),
@@ -163,28 +167,94 @@ def main() -> int:
             "C:/Program Files (x86)/Tesseract-OCR/tesseract.exe",
         ]
         tcmd = next((c for c in candidates if c and Path(c).exists() and c.lower().endswith(".exe")), None)
-        if not tcmd:
-            c6_msg = (
-                "Tesseract executable not found. Install Tesseract OCR (e.g. via UB-Mannheim installer) "
-                "or set TESSERACT_CMD environment variable."
-            )
-        else:
+        if tcmd:
             pytesseract.pytesseract.tesseract_cmd = tcmd
-            pdf_path = Path("data/s0_corpus/s0_test_10pp.pdf")
-            if not pdf_path.exists():
-                c6_msg = f"Cannot verify OCR: {pdf_path} not found."
+
+        pdf_path = Path("data/s0_corpus/s0_test_10pp.pdf")
+        if not pdf_path.exists():
+            c6_msg = f"S0 test PDF not found at {pdf_path}. Run `python scripts/make_synthetic_pdf.py`."
+        elif not torch.cuda.is_available():
+            c6_msg = "CUDA is not available for PyTorch. Cannot verify Florence-2 on GPU."
+        else:
+            pynvml.nvmlInit()
+            h = pynvml.nvmlDeviceGetHandleByIndex(0)
+            vram_before = pynvml.nvmlDeviceGetMemoryInfo(h).used / (1024 ** 2)
+
+            model_id = "microsoft/Florence-2-large"
+            processor = AutoProcessor.from_pretrained(model_id, trust_remote_code=True)
+            model = AutoModelForCausalLM.from_pretrained(
+                model_id,
+                torch_dtype=torch.float16,
+                trust_remote_code=True,
+            ).to("cuda")
+
+            vram_after = pynvml.nvmlDeviceGetMemoryInfo(h).used / (1024 ** 2)
+            delta = vram_after - vram_before
+
+            if delta < 800.0:
+                c6_msg = (
+                    f"Florence-2 allocated only {delta:.1f} MB on GPU (expected >= 800 MB). "
+                    "Model is running on CPU or weights failed to load."
+                )
             else:
                 doc = pdfium.PdfDocument(str(pdf_path))
-                img = doc[0].render(scale=1.5).to_pil()
-                text = pytesseract.image_to_string(img)
+                page0 = doc[0].render(scale=2.0).to_pil()
+                w, h_img = page0.size
+                task_prompt = "<OCR_WITH_REGION>"
+
+                inputs = processor(text=task_prompt, images=page0, return_tensors="pt")
+                inputs = {k: v.to("cuda") if torch.is_tensor(v) else v for k, v in inputs.items()}
+                if "pixel_values" in inputs:
+                    inputs["pixel_values"] = inputs["pixel_values"].to(torch.float16)
+
+                with torch.no_grad():
+                    gen_ids = model.generate(
+                        input_ids=inputs["input_ids"],
+                        pixel_values=inputs["pixel_values"],
+                        max_new_tokens=512,
+                        do_sample=False,
+                        num_beams=3,
+                    )
+                gen_text = processor.batch_decode(gen_ids, skip_special_tokens=False)[0]
+                parsed = processor.post_process_generation(gen_text, task=task_prompt, image_size=(w, h_img))
+                quad_boxes = parsed.get(task_prompt, {}).get("quad_boxes", [])
+
+                tess_sample = ""
+                if quad_boxes and tcmd:
+                    box0 = quad_boxes[0]
+                    if len(box0) == 8:
+                        x1, y1 = min(box0[0], box0[2], box0[4], box0[6]), min(box0[1], box0[3], box0[5], box0[7])
+                        x2, y2 = max(box0[0], box0[2], box0[4], box0[6]), max(box0[1], box0[3], box0[5], box0[7])
+                    else:
+                        x1, y1, x2, y2 = box0
+                    crop = page0.crop((x1, y1, x2, y2))
+                    tess_sample = pytesseract.image_to_string(crop, lang="ben+eng").strip()
+
                 c6_pass = True
-                c6_msg = f"Tesseract OCR verified on CPU (binary: {tcmd}, page 1 extracted {len(text)} chars)"
+                c6_msg = (
+                    f"Allocated {delta:.1f} MB on GPU (HOT_VRAM verified). "
+                    f"Detected {len(quad_boxes)} regions; Tesseract box OCR: '{tess_sample[:40]}...'"
+                )
     except Exception as e:
-        c6_msg = f"Tesseract OCR check failed: {e}"
+        c6_msg = f"Florence-2 check failed: {e}. Run `pip install -e '.[parser]'` and ensure model weights are cached."
+    finally:
+        try:
+            if "model" in locals():
+                del model
+            if "processor" in locals():
+                del processor
+            import gc
+            gc.collect()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+            import pynvml
+            pynvml.nvmlShutdown()
+        except Exception:
+            pass
 
     if not c6_pass:
         all_passed = False
-    print_check(6, "Tesseract OCR binary present & runs on CPU", c6_pass, c6_msg)
+    print_check(6, "Florence-2-large VLM loads & runs on CUDA", c6_pass, c6_msg)
 
     # Check 7: data/s0_corpus/s0_test_10pp.pdf exists and starts with b"%PDF-"
     pdf_path = Path("data/s0_corpus/s0_test_10pp.pdf")

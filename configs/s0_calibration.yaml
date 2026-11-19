@@ -5,13 +5,13 @@ scenarios:
   - id: "idle"
     kind: "idle"
     duration_s: 30
-  - id: "tesseract_cpu"
+  - id: "florence2_large"
     kind: "parser"
-    model: "tesseract-5.x"
-    batch_size: 8
+    model: "microsoft/Florence-2-large"
+    batch_size: 1
     pdf: "data/s0_corpus/s0_test_10pp.pdf"
-    warmup_iters: 5
-    measure_iters: 10
+    warmup_iters: 2
+    measure_iters: 3
   - id: "qwen2p5_1p5b_2k"
     kind: "generator"
     model: "qwen2.5-1.5b-instruct-q4_k_m"

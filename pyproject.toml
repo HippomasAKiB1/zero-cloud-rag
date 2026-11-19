@@ -38,10 +38,12 @@ s0 = [
     "mypy==1.13.0",             # Static type checking [USER CONFIRM]
 ]
 parser = [
-    "pytesseract>=0.3.10",      # CPU OCR engine interface
-    "surya-ocr>=0.4.15",        # Layout analysis and line recognition [USER CONFIRM]
-    "pypdfium2>=4.30.0",        # PDF rasterization engine [USER CONFIRM]
-    "pillow>=10.4.0",           # Image processing for parser inputs [USER CONFIRM]
+    "transformers>=4.44.0,<=4.46.3", # Vision-language transformer backbone (pinned for Florence-2)
+    "timm>=1.0.0",                   # Deep learning vision models / DaViT backbone for Florence-2
+    "einops>=0.8.0",                 # Tensor dimension operations for Florence-2 attention
+    "pypdfium2>=4.30.0",             # PDF rasterization engine [USER CONFIRM]
+    "pillow>=10.4.0",                # Image processing for parser inputs [USER CONFIRM]
+    "pytesseract>=0.3.10",           # Classical CPU OCR engine for localized text extraction
 ]
 generator = [
     "llama-cpp-python>=0.2.90", # Local GGUF inference runtime [USER CONFIRM]
