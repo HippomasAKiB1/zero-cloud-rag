@@ -1,0 +1,925 @@
+{
+  "status": "Preliminary. Synthetic queries. Full test set pending C4 annotation (parallel track).",
+  "total_queries": 50,
+  "primary_bafco": {
+    "queries_count": 40,
+    "em_a": 0.0,
+    "em_b": 30.0,
+    "delta_em": 30.0,
+    "em_threshold_passed": true,
+    "f1_a": 7.32,
+    "f1_b": 37.28,
+    "delta_f1": 29.96
+  },
+  "secondary_synthetic_khatian": {
+    "queries_count": 10,
+    "em_a": 0.0,
+    "em_b": 0.0,
+    "delta_em": 0.0,
+    "f1_a": 0.0,
+    "f1_b": 0.0,
+    "delta_f1": 0.0
+  },
+  "per_query_results": [
+    {
+      "query_id": "q_track1_001",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1918 এর সারণীতে 'পদের নাম' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "পদের নাম",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 5.13,
+        "predicted": "VX বাংলাদেশ স্ট্যান্ডার্ড সএন্ড টেস্টিং ইন্সটিটিউশন BST মান ভবন ১১৬/ক, তেজগীও শি"
+      },
+      "condition_b": {
+        "em": 100.0,
+        "f1": 100.0,
+        "predicted": "পদের নাম"
+      },
+      "delta_em": 100.0,
+      "delta_f1": 94.87
+    },
+    {
+      "query_id": "q_track1_002",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1347 এর সারণীতে 'পরীক্ষার নাম' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "পরীক্ষার নাম",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 9.52,
+        "predicted": "বাংলাদেশ তীত বোর্ড সাহেপ্রতাপ,নরসিংদী। bheti.portal.gov.bd/bhb.gov.bd প্রবেশ পত্"
+      },
+      "condition_b": {
+        "em": 100.0,
+        "f1": 100.0,
+        "predicted": "পরীক্ষার নাম"
+      },
+      "delta_em": 100.0,
+      "delta_f1": 90.48
+    },
+    {
+      "query_id": "q_track1_003",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1361 এর সারণীতে '[বিভাগ e' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "[বিভাগ e",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "বিভাগীয় প্রধানের স্বাক্ষর তারিখ তারিখ ১। লগ বইয়ের ৫নং কলামে গাড়ি ব্যবহারকারী "
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1361"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_004",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 2242 এর সারণীতে 'বয়লারের বর্ণনা ও বয়স ¢' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "বয়লারের বর্ণনা ও বয়স ¢",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 5.8,
+        "predicted": "প্রস্তাবিত ওয়ার্কশপের অবস্থান 3 স্থান ৪ রোড নং ৪ থানা ঃ জিলা ৪ (লে-আউট ও পারিপা"
+      },
+      "condition_b": {
+        "em": 100.0,
+        "f1": 100.0,
+        "predicted": "বয়লারের বর্ণনা ও বয়স ¢"
+      },
+      "delta_em": 100.0,
+      "delta_f1": 94.2
+    },
+    {
+      "query_id": "q_track1_005",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1793 এর সারণীতে 'FRAT' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "FRAT",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1793"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1793"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_006",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1626 এর সারণীতে 'নাম ও পিতা/স্বামীর নাম' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "নাম ও পিতা/স্বামীর নাম",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 6.06,
+        "predicted": "শিল্পপারখীনার নাম ই --০০--০০৮০--০-০০০০-িলললল হ.।সযোগামোগের ভিকীলা @ Heme weer ক)"
+      },
+      "condition_b": {
+        "em": 100.0,
+        "f1": 100.0,
+        "predicted": "নাম ও পিতা/স্বামীর নাম"
+      },
+      "delta_em": 100.0,
+      "delta_f1": 93.94
+    },
+    {
+      "query_id": "q_track1_007",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1880 এর সারণীতে 'মৌবাইল/টেলিফোন নম্বর' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "মৌবাইল/টেলিফোন নম্বর",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1880"
+      },
+      "condition_b": {
+        "em": 100.0,
+        "f1": 100.0,
+        "predicted": "মৌবাইল/টেলিফোন নম্বর"
+      },
+      "delta_em": 100.0,
+      "delta_f1": 100.0
+    },
+    {
+      "query_id": "q_track1_008",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1451 এর সারণীতে 'তালিকাভুক্তির শ্রেণি' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "তালিকাভুক্তির শ্রেণি",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 5.19,
+        "predicted": "তালিকাভুক্তি / নবায়ন / শ্রেণি উন্নতি এর আবেদিত শ্রেণি ক) পূর্ত, . . ......- শ্র"
+      },
+      "condition_b": {
+        "em": 100.0,
+        "f1": 100.0,
+        "predicted": "তালিকাভুক্তির শ্রেণি"
+      },
+      "delta_em": 100.0,
+      "delta_f1": 94.81
+    },
+    {
+      "query_id": "q_track1_009",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1850 এর সারণীতে 'প্রশিক্ষণের সময়' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "প্রশিক্ষণের সময়",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 8.16,
+        "predicted": "es বকুচিউব ইউক্সচবুই বঝসচিউব ইউক্সচ: 12. বাংলাদেশে প্রাপ্ত প্রশিক্ষণের বিবরণঃ প্"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 50.0,
+        "predicted": "প্রশিক্ষণের বিবরণ"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 41.84
+    },
+    {
+      "query_id": "q_track1_010",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1537 এর শীর্ষ সারণী বা ফর্মের শিরোনাম কী?",
+      "reference_answer": "পরমাণু = ৫ ২৯ রি ী SI পরমার বের সির / অহ BS - চি রি , ৮৮৭ ০০০৪ *",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1537"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 2123"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_011",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1922 এর সারণীতে 'বকেয়া ভাতা' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "বকেয়া ভাতা",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 2.53,
+        "predicted": "জীবনের জন্য বিজ্ঞান “শেখ হাসিনার দর্শন, সব মানুষের উন্নয়ন” বাংলাদেশ বিজ্ঞান ও শ"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "অবসর ভাতার বিবরণ"
+      },
+      "delta_em": 0.0,
+      "delta_f1": -2.53
+    },
+    {
+      "query_id": "q_track1_012",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1905 এর সারণীতে 'বোর্ড/বিশ্ববিদ্যালয়' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "বোর্ড/বিশ্ববিদ্যালয়",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1905"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "কলাম ১"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_013",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1424 এর সারণীতে '| পর্যন্ত পর্যন্ত' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "| পর্যন্ত পর্যন্ত",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 8.0,
+        "predicted": "বিষয়ঃ নৈমিত্তিক ছুটির আবেদন SS তত পাদবী...........,..১০১১১০০০০০০০০০০০০০০০০০০০০০"
+      },
+      "condition_b": {
+        "em": 100.0,
+        "f1": 100.0,
+        "predicted": "পর্যন্ত পর্যন্ত"
+      },
+      "delta_em": 100.0,
+      "delta_f1": 92.0
+    },
+    {
+      "query_id": "q_track1_014",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1466 এর সারণীতে 'বিক্রয়/হস্তান্তরকৃত সম্পদ/সম্পন্তির বিবরণ ও মূল্য ৮' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "বিক্রয়/হস্তান্তরকৃত সম্পদ/সম্পন্তির বিবরণ ও মূল্য ৮",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 4.0,
+        "predicted": "সম্পদের হিসাব বিবরণী ছক-ক স্থাবর) সরকারী কর্মচারী(আচরণ) বিধিমালা, ১৯৭৯ এর ১৩(১) "
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 44.44,
+        "predicted": "সম্পদ/সম্পন্তির বিবরণ ১"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 40.44
+    },
+    {
+      "query_id": "q_track1_015",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1944 এর শীর্ষ সারণী বা ফর্মের শিরোনাম কী?",
+      "reference_answer": "বার্ষিক/আংশিক গোপনীয় অনুবেদন",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1944"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1944"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_016",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1801 এর সারণীতে 'মঞ্জ্ররীকৃত অগ্রমের পরিমাণ' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "মঞ্জ্ররীকৃত অগ্রমের পরিমাণ",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1801"
+      },
+      "condition_b": {
+        "em": 100.0,
+        "f1": 100.0,
+        "predicted": "মঞ্জ্ররীকৃত অগ্রমের পরিমাণ"
+      },
+      "delta_em": 100.0,
+      "delta_f1": 100.0
+    },
+    {
+      "query_id": "q_track1_017",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1354 এর সারণীতে 'বিবেচ্য বিষয়' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "বিবেচ্য বিষয়",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 3.39,
+        "predicted": "পরিশিষ্ট-ক বাণিজ্যিকভিত্তিতে ভেনামি চিংড়ি চাষের জন্য আবেদন ফরম মহাপরিচালক মৎস্য"
+      },
+      "condition_b": {
+        "em": 100.0,
+        "f1": 100.0,
+        "predicted": "বিবেচ্য বিষয়"
+      },
+      "delta_em": 100.0,
+      "delta_f1": 96.61
+    },
+    {
+      "query_id": "q_track1_018",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1254 এর সারণীতে 'নাম' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "নাম",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1254"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "কলাম ১"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_019",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1858 এর শীর্ষ সারণী বা ফর্মের শিরোনাম কী?",
+      "reference_answer": "পরিচালক (অর্থ ও হিসাব) ও সদস্য সচিব, সমাজ কল্যান তহবিল ব্যবহার সংক্রান্ত কমিটি বিসিএসআইআর, ঢাকা ।",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 2123"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1858"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_020",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1474 এর সারণীতে 'পরীক্ষার নাম' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "পরীক্ষার নাম",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 13.33,
+        "predicted": "(সম্প্রতি তোলা পাসপোর্ট সাইজ তিন কপি ছবি) S, পদের নাম: . বিজ্ঞপ্তির নম্বর: a"
+      },
+      "condition_b": {
+        "em": 100.0,
+        "f1": 100.0,
+        "predicted": "পরীক্ষার নাম"
+      },
+      "delta_em": 100.0,
+      "delta_f1": 86.67
+    },
+    {
+      "query_id": "q_track1_021",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1823 এর শীর্ষ সারণী বা ফর্মের শিরোনাম কী?",
+      "reference_answer": "গোপনীয় বাংলাদেশ ফরম নং ২৯০-খ গোপনীয় অনুবেদন ফর্ম (২০২৩ পর্যন্ত সংশোধিত) গে Ve (১৩তম-১৬তম গ্রেড) ৯০ তু * te * * সবক গণপ্রজাতন্ত্রী বাংলাদেশ সরকার",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 8.33,
+        "predicted": "ফরম 1823"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 8.33,
+        "predicted": "ফরম 1823"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_022",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1693 এর সারণীতে 'প্রতি বর্গফুটের ভাড়া' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "প্রতি বর্গফুটের ভাড়া",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 66.67,
+        "predicted": "বাড়ীর নির্মাণের পরিমাণ/আয়তন প্রতি বর্গফুটের ভাড়া"
+      },
+      "condition_b": {
+        "em": 100.0,
+        "f1": 100.0,
+        "predicted": "প্রতি বর্গফুটের ভাড়া"
+      },
+      "delta_em": 100.0,
+      "delta_f1": 33.33
+    },
+    {
+      "query_id": "q_track1_023",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1541 এর সারণীতে 'a ats খণের পরিমাণ' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "a ats খণের পরিমাণ",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 3.64,
+        "predicted": "৪৩০৩০৩৪০৪৪৪ রএএ rare eases eee eessenee শস্য খণের আবেদন প্র ব্যবজ্ছাসপক পাশ বই ন"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 33.33,
+        "predicted": "জমির পরিমাণ"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 29.69
+    },
+    {
+      "query_id": "q_track1_024",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1937 এর সারণীতে 'CMT' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "CMT",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1937"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1937"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_025",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1816 এর সারণীতে 'প্রাপ্ত অনুদান (টাকা)' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "প্রাপ্ত অনুদান (টাকা)",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 3.08,
+        "predicted": "বাংলাদেশ আনসার কল্যাণ ংলাদেশ ভিডিপি কল্যাণ ও ভিডিপি বিভাগীয় কল্যাণ তহবিল থেকে চ"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 28.57,
+        "predicted": "চিকিৎসা প্রাপ্ত ব্যক্তির নাম"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 25.49
+    },
+    {
+      "query_id": "q_track1_026",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1956 এর সারণীতে 'বিষয়' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "বিষয়",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1956"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "# বিষয়ঃ পরিষদের সমাজকল্যাণ তহবিল হতে আর্থিক সাহায্যের আবেদন"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_027",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1257 এর সারণীতে 'পরীক্ষা অনুষ্ঠিত হওয়ার বছর' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "পরীক্ষা অনুষ্ঠিত হওয়ার বছর",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "গণপ্রজাতন্ত্রী বাংলাদেশ সরকার শিক্ষা মন্ত্রণালয় বিসিএস সাধারণ শিক্ষা ক্যাডারের "
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "পরীক্ষার নাম"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_028",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 2234 এর সারণীতে 'ঠিকানা]' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "ঠিকানা]",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 2234"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "কলাম ১"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_029",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1987 এর সারণীতে 'ইস্যু মূল্য' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "ইস্যু মূল্য",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 13.79,
+        "predicted": "অথবা বৃদ্ধাস্গুলির ছাপ ক্রেতা(গণ)এর THOMA) এর নাম Po র স্বাক্ষর র নমিনি(গণ)এর ইস"
+      },
+      "condition_b": {
+        "em": 100.0,
+        "f1": 100.0,
+        "predicted": "ইস্যু মূল্য"
+      },
+      "delta_em": 100.0,
+      "delta_f1": 86.21
+    },
+    {
+      "query_id": "q_track1_030",
+      "corpus_partition": "bafco_table",
+      "query": "ফরম 1913 এর সারণীতে 'রেট' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "রেট",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1913"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1913"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_031",
+      "corpus_partition": "bafco_text",
+      "query": "ফরম 2035 এর প্রশাসনিক শিরোনাম বা মূল বিষয়বস্তু কী?",
+      "reference_answer": "খ ফরম [সিএনজি বিধিমালা ২০০৪ এর বিধি ৫৪) দ্রষ্টব্য]",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 18.18,
+        "predicted": "ফরম 2035"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 18.18,
+        "predicted": "ফরম 2035"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_032",
+      "corpus_partition": "bafco_text",
+      "query": "ফরম 1511 এর প্রশাসনিক শিরোনাম বা মূল বিষয়বস্তু কী?",
+      "reference_answer": "৬০০৬ বাংলাদেশ গেজেট, অতিরিক্ত, মে ৩০, ২০০৭ তফসিল-২ “ফরম-১” [বিধি ৪ (১) দ্রষ্টব্য]",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1511"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1511"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_033",
+      "corpus_partition": "bafco_text",
+      "query": "ফরম 1271 এর প্রশাসনিক শিরোনাম বা মূল বিষয়বস্তু কী?",
+      "reference_answer": "আবেদন ফরম",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 50.0,
+        "predicted": "ফরম 2123"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 50.0,
+        "predicted": "ফরম 1271"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_034",
+      "corpus_partition": "bafco_text",
+      "query": "ফরম 1406 এর প্রশাসনিক শিরোনাম বা মূল বিষয়বস্তু কী?",
+      "reference_answer": "লীজ নবায়ন ফরম",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 40.0,
+        "predicted": "ফরম 2123"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 40.0,
+        "predicted": "ফরম 1406"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_035",
+      "corpus_partition": "bafco_text",
+      "query": "ফরম 2072 এর প্রশাসনিক শিরোনাম বা মূল বিষয়বস্তু কী?",
+      "reference_answer": "মৎস্য ও way আমদানিকারক হিসেবে নিবন্ধনের জন্য আবেদন ফরম",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 18.18,
+        "predicted": "ফরম 2072"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 18.18,
+        "predicted": "ফরম 2072"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_036",
+      "corpus_partition": "bafco_text",
+      "query": "ফরম 1350 এর প্রশাসনিক শিরোনাম বা মূল বিষয়বস্তু কী?",
+      "reference_answer": "বিষয়: অবসরোত্তর ছুটি পিআরএল) ও সকল পাওনা অর্থ মঞ্জুরের জন্য আবেদন।",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 2123"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 2123"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_037",
+      "corpus_partition": "bafco_text",
+      "query": "ফরম 1849 এর প্রশাসনিক শিরোনাম বা মূল বিষয়বস্তু কী?",
+      "reference_answer": "বাংলাদেশ বিজ্ঞান ও শিল্প গবেষণা পরিষদ ড. কুদরাত-এ-খুদা সড়ক, ধানমন্ডি, ঢাকা-১২০৫|",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 2123"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1849"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_038",
+      "corpus_partition": "bafco_text",
+      "query": "ফরম 1351 এর প্রশাসনিক শিরোনাম বা মূল বিষয়বস্তু কী?",
+      "reference_answer": "বিষয়: শ্রান্তি বিনোদন ছুটি ও ভাতা মগ্ুরের আবেদন।",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1351"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1351"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_039",
+      "corpus_partition": "bafco_text",
+      "query": "ফরম 2066 এর প্রশাসনিক শিরোনাম বা মূল বিষয়বস্তু কী?",
+      "reference_answer": "৩৫৮৮ বাংলাদেশ গেজেট, অতিরিক্ত, ফেব্রুয়ারি ৫, ২০২২ ফরম-২/৯ [বিধি ৫৫১) দ্রষ্টব্য]",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 2066"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 2066"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_040",
+      "corpus_partition": "bafco_text",
+      "query": "ফরম 1737 এর প্রশাসনিক শিরোনাম বা মূল বিষয়বস্তু কী?",
+      "reference_answer": "নমুনা স্বাক্ষর কার্ড",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1737"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "ফরম 1737"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_041",
+      "corpus_partition": "khatian_synthetic",
+      "query": "খতিয়ান 302 এ 1843 এর জমির শ্রেণী ও বার্ষিক খাজনা কত?",
+      "reference_answer": "24 টাকা 50 পয়সা, [সিলমোহর]",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "বাংলাদেশ ফরম নং ৫৪৬৩ / খতিয়ান Grafs) - আর. এস. জেলা: ময়মনসিংহ"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "302"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_042",
+      "corpus_partition": "khatian_synthetic",
+      "query": "খতিয়ান 831 এ 2582 এর জমির হিস্যা বা অংশ কত?",
+      "reference_answer": "OWNER_02_05",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "বাংলাদেশ ফরম নং ৫৪৬৩ / খতিয়ান Grafs) - আর. এস. জেলা: নারায়ণগঞ্জ"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "831"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_043",
+      "corpus_partition": "khatian_synthetic",
+      "query": "খতিয়ান 606 এ 1833 এর জমির শ্রেণী ও বার্ষিক খাজনা কত?",
+      "reference_answer": "21 টাকা 25 পয়সা, [সিলমোহর]",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "বাংলাদেশ ফরম নং ৫৪৬৩ / খতিয়ান Grafs) - আর. এস. জেলা: নারায়ণগঞ্জ"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "606"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_044",
+      "corpus_partition": "khatian_synthetic",
+      "query": "খতিয়ান 631 এ 3103 এর জমির হিস্যা বা অংশ কত?",
+      "reference_answer": "OWNER_04_01",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "বাংলাদেশ ফরম নং ৫৪৬৩ / খতিয়ান Grafs) - আর. এস. জেলা: নারায়ণগঞ্জ"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "631"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_045",
+      "corpus_partition": "khatian_synthetic",
+      "query": "খতিয়ান 732 এ 1658 এর জমির শ্রেণী ও বার্ষিক খাজনা কত?",
+      "reference_answer": "22 টাকা 25 পয়সা, [সিলমোহর]",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "বাংলাদেশ ফরম নং ৫৪৬৩ / খতিয়ান Grafs) - আর. এস. জেলা: নারায়ণগঞ্জ"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "732"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_046",
+      "corpus_partition": "khatian_synthetic",
+      "query": "খতিয়ান 219 এ 3335 এর জমির হিস্যা বা অংশ কত?",
+      "reference_answer": "OWNER_06_03",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "বাংলাদেশ ফরম নং ৫৪৬৩ / খতিয়ান Grafs) - আর. এস. জেলা: নারায়ণগঞ্জ"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "219"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_047",
+      "corpus_partition": "khatian_synthetic",
+      "query": "খতিয়ান 411 এ 3226 এর জমির শ্রেণী ও বার্ষিক খাজনা কত?",
+      "reference_answer": "14 টাকা 25 পয়সা, [সিলমোহর]",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "বাংলাদেশ ফরম নং ৫৪৬৩ / খতিয়ান Grafs) - আর. এস. জেলা: নারায়ণগঞ্জ"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "411"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_048",
+      "corpus_partition": "khatian_synthetic",
+      "query": "খতিয়ান 795 এ 2343 এর জমির হিস্যা বা অংশ কত?",
+      "reference_answer": "OWNER_08_07",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "বাংলাদেশ ফরম নং ৫৪৬৩ / খতিয়ান Grafs) - আর. এস. জেলা: নারায়ণগঞ্জ"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "795"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_049",
+      "corpus_partition": "khatian_synthetic",
+      "query": "খতিয়ান 855 এ 2171 এর জমির শ্রেণী ও বার্ষিক খাজনা কত?",
+      "reference_answer": "30 টাকা 75 পয়সা, [সিলমোহর]",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "বাংলাদেশ ফরম নং ৫৪৬৩ / খতিয়ান Grafs) - আর. এস. জেলা: নারায়ণগঞ্জ"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "855"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    },
+    {
+      "query_id": "q_track1_050",
+      "corpus_partition": "khatian_synthetic",
+      "query": "খতিয়ান 823 এ 3632 এর জমির হিস্যা বা অংশ কত?",
+      "reference_answer": "OWNER_10_03",
+      "condition_a": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "বাংলাদেশ ফরম নং ৫৪৬৩ / খতিয়ান Grafs) - আর. এস. জেলা: নারায়ণগঞ্জ"
+      },
+      "condition_b": {
+        "em": 0.0,
+        "f1": 0.0,
+        "predicted": "823"
+      },
+      "delta_em": 0.0,
+      "delta_f1": 0.0
+    }
+  ]
+}

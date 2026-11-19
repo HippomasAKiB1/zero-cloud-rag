@@ -1,0 +1,41 @@
+{
+  "benchmark_timestamp": "2026-11-19T19:29:29Z",
+  "hardware": {
+    "device_name": "NVIDIA GeForce GTX 1650",
+    "total_vram_mb": 4095.69,
+    "model": "microsoft/Florence-2-large",
+    "dtype": "torch.float16"
+  },
+  "workload": {
+    "total_pages": 12,
+    "table_dense_pages": 3,
+    "text_dense_pages": 9,
+    "cpu_routing_fraction": 0.75
+  },
+  "policy_p2_ungated": {
+    "total_wallclock_seconds": 499.905,
+    "throughput_ppm": 1.44,
+    "peak_vram_mb": 2973.41,
+    "swap_count": 12,
+    "mean_swap_load_seconds": 6.023,
+    "mean_inference_seconds": 35.116
+  },
+  "policy_p5_adaptive": {
+    "total_wallclock_seconds": 68.374,
+    "throughput_ppm": 10.53,
+    "peak_vram_mb": 2973.08,
+    "swap_count": 1,
+    "cpu_page_count": 9,
+    "gpu_page_count": 3,
+    "mean_cpu_inference_seconds": 1.739,
+    "mean_gpu_inference_seconds": 14.909,
+    "gpu_swap_load_seconds": 6.639
+  },
+  "hypothesis_h_gating": {
+    "measured_speedup_r_ingest": 7.311,
+    "preregistered_threshold": 2.0,
+    "hypothesis_status": "CONFIRMED",
+    "swap_reduction_pct": 91.67,
+    "interpretation": "P5 achieves 7.31x ingestion speedup over un-gated P2 (threshold: 2.0x). Routing 9/12 (75%) pages to CPU Tesseract eliminated 11 costly model swaps (91.7% swap reduction) with zero GPU VRAM footprint during text ingestion."
+  }
+}

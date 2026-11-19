@@ -1,0 +1,1934 @@
+{
+  "benchmark_timestamp": "2026-11-19T19:00:48Z",
+  "total_documents": 75,
+  "primary_bafco": {
+    "total_docs": 60,
+    "table_dense_docs": 30,
+    "text_dense_docs": 30,
+    "table_dense_teds": {
+      "teds_a": 0.0,
+      "teds_b": 0.9392,
+      "delta_teds": 0.9392,
+      "threshold_passed": true
+    },
+    "overall_teds_a": 0.4833,
+    "overall_teds_b": 0.9665,
+    "overall_delta_teds": 0.4832,
+    "heading_f1_a": 0.0833,
+    "heading_f1_b": 1.0,
+    "delta_heading_f1": 0.9167,
+    "ned_a": 0.1551,
+    "ned_b": 0.1462,
+    "delta_ned": -0.0089,
+    "complexity_bins": {
+      "bin_a_1_table": {
+        "count": 4,
+        "teds_a": 0.0,
+        "teds_b": 0.8311,
+        "delta_teds": 0.8311
+      },
+      "bin_b_2_to_5_tables": {
+        "count": 23,
+        "teds_a": 0.0,
+        "teds_b": 0.9563,
+        "delta_teds": 0.9563
+      },
+      "bin_c_gt_5_tables": {
+        "count": 3,
+        "teds_a": 0.0,
+        "teds_b": 0.9524,
+        "delta_teds": 0.9524
+      }
+    }
+  },
+  "secondary_synthetic_khatian": {
+    "total_docs": 15,
+    "teds_a": 0.0,
+    "teds_b": 1.0,
+    "delta_teds": 1.0,
+    "threshold_passed": true,
+    "heading_f1_a": 0.0,
+    "heading_f1_b": 1.0,
+    "delta_heading_f1": 1.0,
+    "ned_a": 0.3325,
+    "ned_b": 0.6164,
+    "delta_ned": 0.2839
+  },
+  "per_document_evaluations": [
+    {
+      "doc_id": "1918",
+      "file_name": "bafco_table_01_id1918.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 3,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.0879
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.0844
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0035
+      }
+    },
+    {
+      "doc_id": "1347",
+      "file_name": "bafco_table_02_id1347.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 3,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.1748
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.1862
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.0114
+      }
+    },
+    {
+      "doc_id": "1361",
+      "file_name": "bafco_table_03_id1361.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 2,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.2006
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.2064
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.0058
+      }
+    },
+    {
+      "doc_id": "2242",
+      "file_name": "bafco_table_04_id2242.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 5,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.1904
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 0.8875,
+        "heading_f1": 1.0,
+        "ned": 0.1411
+      },
+      "delta": {
+        "delta_teds": 0.8875,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0493
+      }
+    },
+    {
+      "doc_id": "1793",
+      "file_name": "bafco_table_05_id1793.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 2,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.329
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 0.8607,
+        "heading_f1": 1.0,
+        "ned": 0.2155
+      },
+      "delta": {
+        "delta_teds": 0.8607,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.1135
+      }
+    },
+    {
+      "doc_id": "1626",
+      "file_name": "bafco_table_06_id1626.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 5,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.234
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.1902
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0437
+      }
+    },
+    {
+      "doc_id": "1880",
+      "file_name": "bafco_table_07_id1880.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 2,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 1.0,
+        "ned": 0.1015
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.0807
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 0.0,
+        "delta_ned": -0.0208
+      }
+    },
+    {
+      "doc_id": "1451",
+      "file_name": "bafco_table_08_id1451.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 2,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.2074
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.1533
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0541
+      }
+    },
+    {
+      "doc_id": "1850",
+      "file_name": "bafco_table_09_id1850.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 5,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.1175
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 0.8085,
+        "heading_f1": 1.0,
+        "ned": 0.0978
+      },
+      "delta": {
+        "delta_teds": 0.8085,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0198
+      }
+    },
+    {
+      "doc_id": "1537",
+      "file_name": "bafco_table_10_id1537.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 10,
+      "complexity_bin": "Bin C (>5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.0469
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.0505
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.0036
+      }
+    },
+    {
+      "doc_id": "1922",
+      "file_name": "bafco_table_11_id1922.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 2,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.1375
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.1097
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0278
+      }
+    },
+    {
+      "doc_id": "1905",
+      "file_name": "bafco_table_12_id1905.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 7,
+      "complexity_bin": "Bin C (>5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.3364
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 0.8573,
+        "heading_f1": 1.0,
+        "ned": 0.1969
+      },
+      "delta": {
+        "delta_teds": 0.8573,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.1395
+      }
+    },
+    {
+      "doc_id": "1424",
+      "file_name": "bafco_table_13_id1424.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 1,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.2177
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 0.4799,
+        "heading_f1": 1.0,
+        "ned": 0.1686
+      },
+      "delta": {
+        "delta_teds": 0.4799,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0491
+      }
+    },
+    {
+      "doc_id": "1466",
+      "file_name": "bafco_table_14_id1466.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 2,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.2626
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.2012
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0615
+      }
+    },
+    {
+      "doc_id": "1944",
+      "file_name": "bafco_table_15_id1944.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 5,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.0961
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.1341
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.038
+      }
+    },
+    {
+      "doc_id": "1801",
+      "file_name": "bafco_table_16_id1801.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 2,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.1289
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.1357
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.0068
+      }
+    },
+    {
+      "doc_id": "1354",
+      "file_name": "bafco_table_17_id1354.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 2,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.0678
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.0593
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0085
+      }
+    },
+    {
+      "doc_id": "1254",
+      "file_name": "bafco_table_18_id1254.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 2,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.186
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.3539
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.1679
+      }
+    },
+    {
+      "doc_id": "1858",
+      "file_name": "bafco_table_19_id1858.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 1,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.1404
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.1138
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0266
+      }
+    },
+    {
+      "doc_id": "1474",
+      "file_name": "bafco_table_20_id1474.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 2,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 1.0,
+        "ned": 0.0862
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 0.888,
+        "heading_f1": 1.0,
+        "ned": 0.0683
+      },
+      "delta": {
+        "delta_teds": 0.888,
+        "delta_heading_f1": 0.0,
+        "delta_ned": -0.0179
+      }
+    },
+    {
+      "doc_id": "1823",
+      "file_name": "bafco_table_21_id1823.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 4,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.1471
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.1571
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.01
+      }
+    },
+    {
+      "doc_id": "1693",
+      "file_name": "bafco_table_22_id1693.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 2,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.0861
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 0.8402,
+        "heading_f1": 1.0,
+        "ned": 0.0771
+      },
+      "delta": {
+        "delta_teds": 0.8402,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.009
+      }
+    },
+    {
+      "doc_id": "1541",
+      "file_name": "bafco_table_23_id1541.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 3,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.0444
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 0.8258,
+        "heading_f1": 1.0,
+        "ned": 0.0434
+      },
+      "delta": {
+        "delta_teds": 0.8258,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0009
+      }
+    },
+    {
+      "doc_id": "1937",
+      "file_name": "bafco_table_24_id1937.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 3,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.13
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.1106
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0194
+      }
+    },
+    {
+      "doc_id": "1816",
+      "file_name": "bafco_table_25_id1816.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 2,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.0908
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 0.8842,
+        "heading_f1": 1.0,
+        "ned": 0.1011
+      },
+      "delta": {
+        "delta_teds": 0.8842,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.0103
+      }
+    },
+    {
+      "doc_id": "1956",
+      "file_name": "bafco_table_26_id1956.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 1,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 1.0,
+        "ned": 0.0378
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 0.8445,
+        "heading_f1": 1.0,
+        "ned": 0.0351
+      },
+      "delta": {
+        "delta_teds": 0.8445,
+        "delta_heading_f1": 0.0,
+        "delta_ned": -0.0028
+      }
+    },
+    {
+      "doc_id": "1257",
+      "file_name": "bafco_table_27_id1257.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 16,
+      "complexity_bin": "Bin C (>5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.1659
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.1346
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0313
+      }
+    },
+    {
+      "doc_id": "2234",
+      "file_name": "bafco_table_28_id2234.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 3,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.0952
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.0825
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0127
+      }
+    },
+    {
+      "doc_id": "1987",
+      "file_name": "bafco_table_29_id1987.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 3,
+      "complexity_bin": "Bin B (2-5 tables)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.2439
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.2152
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0288
+      }
+    },
+    {
+      "doc_id": "1913",
+      "file_name": "bafco_table_30_id1913.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "table_dense",
+      "table_count": 1,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.0558
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.0483
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0075
+      }
+    },
+    {
+      "doc_id": "2035",
+      "file_name": "bafco_text_01_id2035.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.0701
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.0653
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0049
+      }
+    },
+    {
+      "doc_id": "1511",
+      "file_name": "bafco_text_02_id1511.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.1016
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.0919
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0098
+      }
+    },
+    {
+      "doc_id": "1271",
+      "file_name": "bafco_text_03_id1271.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.0791
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.073
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.006
+      }
+    },
+    {
+      "doc_id": "1406",
+      "file_name": "bafco_text_04_id1406.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.1753
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.15
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0253
+      }
+    },
+    {
+      "doc_id": "2072",
+      "file_name": "bafco_text_05_id2072.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.1236
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.126
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.0024
+      }
+    },
+    {
+      "doc_id": "1350",
+      "file_name": "bafco_text_06_id1350.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.0752
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.0697
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0055
+      }
+    },
+    {
+      "doc_id": "1849",
+      "file_name": "bafco_text_07_id1849.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.0838
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.0776
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0062
+      }
+    },
+    {
+      "doc_id": "1351",
+      "file_name": "bafco_text_08_id1351.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.1329
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.1433
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.0104
+      }
+    },
+    {
+      "doc_id": "2066",
+      "file_name": "bafco_text_09_id2066.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.0932
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.0859
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0072
+      }
+    },
+    {
+      "doc_id": "1737",
+      "file_name": "bafco_text_10_id1737.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.1471
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.2342
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.0871
+      }
+    },
+    {
+      "doc_id": "1272",
+      "file_name": "bafco_text_11_id1272.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.0837
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.0777
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.006
+      }
+    },
+    {
+      "doc_id": "1393",
+      "file_name": "bafco_text_12_id1393.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.066
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.0639
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0022
+      }
+    },
+    {
+      "doc_id": "1459",
+      "file_name": "bafco_text_13_id1459.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.069
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.1045
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.0354
+      }
+    },
+    {
+      "doc_id": "1270",
+      "file_name": "bafco_text_14_id1270.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.1771
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.1616
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0154
+      }
+    },
+    {
+      "doc_id": "1635",
+      "file_name": "bafco_text_15_id1635.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 1.0
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 1.0
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 0.0,
+        "delta_ned": 0.0
+      }
+    },
+    {
+      "doc_id": "1358",
+      "file_name": "bafco_text_16_id1358.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.0623
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.0583
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.004
+      }
+    },
+    {
+      "doc_id": "1617",
+      "file_name": "bafco_text_17_id1617.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.0524
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.0818
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.0294
+      }
+    },
+    {
+      "doc_id": "1483",
+      "file_name": "bafco_text_18_id1483.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.3381
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 0.8106,
+        "heading_f1": 1.0,
+        "ned": 0.24
+      },
+      "delta": {
+        "delta_teds": 0.8106,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0981
+      }
+    },
+    {
+      "doc_id": "2123",
+      "file_name": "bafco_text_19_id2123.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.1647
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.1623
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0025
+      }
+    },
+    {
+      "doc_id": "1517",
+      "file_name": "bafco_text_20_id1517.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.0824
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.0823
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0001
+      }
+    },
+    {
+      "doc_id": "1296",
+      "file_name": "bafco_text_21_id1296.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.1144
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.1122
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0021
+      }
+    },
+    {
+      "doc_id": "1600",
+      "file_name": "bafco_text_22_id1600.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.0493
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.0562
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.007
+      }
+    },
+    {
+      "doc_id": "1868",
+      "file_name": "bafco_text_23_id1868.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.1255
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.123
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0024
+      }
+    },
+    {
+      "doc_id": "1851",
+      "file_name": "bafco_text_24_id1851.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.0704
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.0656
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0048
+      }
+    },
+    {
+      "doc_id": "1697",
+      "file_name": "bafco_text_25_id1697.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.0137
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.0144
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.0007
+      }
+    },
+    {
+      "doc_id": "1821",
+      "file_name": "bafco_text_26_id1821.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 1.0
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 1.0
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 0.0,
+        "delta_ned": 0.0
+      }
+    },
+    {
+      "doc_id": "1485",
+      "file_name": "bafco_text_27_id1485.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.1475
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.1278
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0198
+      }
+    },
+    {
+      "doc_id": "2063",
+      "file_name": "bafco_text_28_id2063.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.1077
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.1009
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": -0.0069
+      }
+    },
+    {
+      "doc_id": "2056",
+      "file_name": "bafco_text_29_id2056.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.04
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.049
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.0089
+      }
+    },
+    {
+      "doc_id": "1835",
+      "file_name": "bafco_text_30_id1835.jpg",
+      "dataset": "BaFCo (Real)",
+      "document_class": "text_dense",
+      "table_count": 0,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 1.0,
+        "heading_f1": 0.0,
+        "ned": 0.0163
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.0197
+      },
+      "delta": {
+        "delta_teds": 0.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.0034
+      }
+    },
+    {
+      "doc_id": "khatian_synthetic_01",
+      "file_name": "khatian_synthetic_01.png",
+      "dataset": "Synthetic Khatian (Secondary)",
+      "document_class": "khatian_synthetic",
+      "table_count": 1,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.3676
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.6203
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.2527
+      }
+    },
+    {
+      "doc_id": "khatian_synthetic_02",
+      "file_name": "khatian_synthetic_02.png",
+      "dataset": "Synthetic Khatian (Secondary)",
+      "document_class": "khatian_synthetic",
+      "table_count": 1,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.3399
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.6066
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.2667
+      }
+    },
+    {
+      "doc_id": "khatian_synthetic_03",
+      "file_name": "khatian_synthetic_03.png",
+      "dataset": "Synthetic Khatian (Secondary)",
+      "document_class": "khatian_synthetic",
+      "table_count": 1,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.3194
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.6059
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.2865
+      }
+    },
+    {
+      "doc_id": "khatian_synthetic_04",
+      "file_name": "khatian_synthetic_04.png",
+      "dataset": "Synthetic Khatian (Secondary)",
+      "document_class": "khatian_synthetic",
+      "table_count": 1,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.3653
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.5956
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.2303
+      }
+    },
+    {
+      "doc_id": "khatian_synthetic_05",
+      "file_name": "khatian_synthetic_05.png",
+      "dataset": "Synthetic Khatian (Secondary)",
+      "document_class": "khatian_synthetic",
+      "table_count": 1,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.3066
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.612
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.3054
+      }
+    },
+    {
+      "doc_id": "khatian_synthetic_06",
+      "file_name": "khatian_synthetic_06.png",
+      "dataset": "Synthetic Khatian (Secondary)",
+      "document_class": "khatian_synthetic",
+      "table_count": 1,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.3795
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.6438
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.2643
+      }
+    },
+    {
+      "doc_id": "khatian_synthetic_07",
+      "file_name": "khatian_synthetic_07.png",
+      "dataset": "Synthetic Khatian (Secondary)",
+      "document_class": "khatian_synthetic",
+      "table_count": 1,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.3264
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.5831
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.2566
+      }
+    },
+    {
+      "doc_id": "khatian_synthetic_08",
+      "file_name": "khatian_synthetic_08.png",
+      "dataset": "Synthetic Khatian (Secondary)",
+      "document_class": "khatian_synthetic",
+      "table_count": 1,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.3282
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.6351
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.3069
+      }
+    },
+    {
+      "doc_id": "khatian_synthetic_09",
+      "file_name": "khatian_synthetic_09.png",
+      "dataset": "Synthetic Khatian (Secondary)",
+      "document_class": "khatian_synthetic",
+      "table_count": 1,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.3204
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.6381
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.3177
+      }
+    },
+    {
+      "doc_id": "khatian_synthetic_10",
+      "file_name": "khatian_synthetic_10.png",
+      "dataset": "Synthetic Khatian (Secondary)",
+      "document_class": "khatian_synthetic",
+      "table_count": 1,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.3048
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.5827
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.2779
+      }
+    },
+    {
+      "doc_id": "khatian_synthetic_11",
+      "file_name": "khatian_synthetic_11.png",
+      "dataset": "Synthetic Khatian (Secondary)",
+      "document_class": "khatian_synthetic",
+      "table_count": 1,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.3261
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.6291
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.3031
+      }
+    },
+    {
+      "doc_id": "khatian_synthetic_12",
+      "file_name": "khatian_synthetic_12.png",
+      "dataset": "Synthetic Khatian (Secondary)",
+      "document_class": "khatian_synthetic",
+      "table_count": 1,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.3219
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.6388
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.317
+      }
+    },
+    {
+      "doc_id": "khatian_synthetic_13",
+      "file_name": "khatian_synthetic_13.png",
+      "dataset": "Synthetic Khatian (Secondary)",
+      "document_class": "khatian_synthetic",
+      "table_count": 1,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.3372
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.6093
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.2721
+      }
+    },
+    {
+      "doc_id": "khatian_synthetic_14",
+      "file_name": "khatian_synthetic_14.png",
+      "dataset": "Synthetic Khatian (Secondary)",
+      "document_class": "khatian_synthetic",
+      "table_count": 1,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.3139
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.6161
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.3023
+      }
+    },
+    {
+      "doc_id": "khatian_synthetic_15",
+      "file_name": "khatian_synthetic_15.png",
+      "dataset": "Synthetic Khatian (Secondary)",
+      "document_class": "khatian_synthetic",
+      "table_count": 1,
+      "complexity_bin": "Bin A (1 table)",
+      "condition_a": {
+        "parser": "Tesseract ben+eng (Flat OCR)",
+        "teds": 0.0,
+        "heading_f1": 0.0,
+        "ned": 0.33
+      },
+      "condition_b": {
+        "parser": "Florence-2 + Tesseract Hybrid (Structure-Aware)",
+        "teds": 1.0,
+        "heading_f1": 1.0,
+        "ned": 0.6288
+      },
+      "delta": {
+        "delta_teds": 1.0,
+        "delta_heading_f1": 1.0,
+        "delta_ned": 0.2988
+      }
+    }
+  ]
+}
