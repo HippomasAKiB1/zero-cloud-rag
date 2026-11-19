@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "timestamp": "2026-11-19T15:50:56Z",
+    "config_file": "configs/s0_calibration.yaml",
+    "runs_per_scenario": 3,
+    "cooldown_seconds": 180,
+    "abort_temperature_c": 74
+  },
+  "scenarios": {
+    "idle": {
+      "peak_vram_mb_median": 346.61,
+      "peak_vram_mb_p95": 352.94,
+      "peak_vram_mb_cov_pct": 1.16,
+      "peak_rss_mb_median": 58.0,
+      "peak_rss_mb_p95": 58.11,
+      "peak_rss_mb_cov_pct": 0.48,
+      "wall_time_s_median": 30.0,
+      "oom_count": 0,
+      "temp_abort_count": 0,
+      "valid_runs_count": 3
+    },
+    "florence2_large": {
+      "peak_vram_mb_median": 2355.71,
+      "peak_vram_mb_p95": 2364.51,
+      "peak_vram_mb_cov_pct": 0.35,
+      "peak_rss_mb_median": 1752.03,
+      "peak_rss_mb_p95": 2122.21,
+      "peak_rss_mb_cov_pct": 13.9,
+      "wall_time_s_median": 88.38,
+      "oom_count": 0,
+      "temp_abort_count": 0,
+      "valid_runs_count": 3
+    },
+    "qwen2p5_1p5b_2k": {
+      "peak_vram_mb_median": 1742.39,
+      "peak_vram_mb_p95": 1756.31,
+      "peak_vram_mb_cov_pct": 0.6,
+      "peak_rss_mb_median": 1252.71,
+      "peak_rss_mb_p95": 1266.16,
+      "peak_rss_mb_cov_pct": 1.53,
+      "wall_time_s_median": 6.55,
+      "oom_count": 0,
+      "temp_abort_count": 0,
+      "valid_runs_count": 3
+    }
+  }
+}
