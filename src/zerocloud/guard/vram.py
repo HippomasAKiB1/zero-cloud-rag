@@ -8,6 +8,7 @@ dynamic DWM headroom guards.
 
 import logging
 import time
+from enum import Enum
 from pathlib import Path
 from typing import Any, Dict
 
@@ -21,6 +22,14 @@ except ImportError:
     _PYNVML_AVAILABLE = False
 
 logger = logging.getLogger("zerocloud.guard")
+
+
+class DispatchDecision(str, Enum):
+    """VRAM allocation dispatch decision status."""
+
+    HOT_VRAM = "HOT_VRAM"
+    PARTIAL_OFFLOAD = "PARTIAL_OFFLOAD"
+    CPU_FALLBACK = "CPU_FALLBACK"
 
 
 def get_model_layer_count(model_path: Path | str) -> int:
