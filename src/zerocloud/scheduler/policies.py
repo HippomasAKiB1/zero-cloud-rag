@@ -15,6 +15,10 @@ from typing import Any, Callable, Dict, Optional
 
 from zerocloud.guard.vram import DispatchDecision, check_vram_and_dispatch
 from zerocloud.scheduler.cost_model import SwapCostModel
+from zerocloud.scheduler.gating import (
+    AdaptiveGatingClassifier,
+    RouteTarget,
+)
 from zerocloud.scheduler.state import ManagedModel, ModelState
 
 logger = logging.getLogger("zerocloud.scheduler.policies")
@@ -43,6 +47,7 @@ class ResidencyScheduler:
         parser_model: ManagedModel,
         generator_model: ManagedModel,
         cost_model: Optional[SwapCostModel] = None,
+        gating_classifier: Optional[AdaptiveGatingClassifier] = None,
         initial_policy: PolicyType = PolicyType.P2_PER_REQUEST_SWAP,
         total_vram_mb: float = 4096.0,
         dwm_baseline_mb: float = 346.61,
@@ -50,6 +55,7 @@ class ResidencyScheduler:
         self.parser = parser_model
         self.generator = generator_model
         self.cost_model = cost_model or SwapCostModel()
+        self.gating_classifier = gating_classifier or AdaptiveGatingClassifier()
         self.active_policy = initial_policy
         self.total_vram_mb = total_vram_mb
         self.dwm_baseline_mb = dwm_baseline_mb
@@ -144,6 +150,22 @@ class ResidencyScheduler:
                     if gpu_parser_fn
                     else {"status": "parsed_gpu_downgraded"}
                 )
+
+        elif pol == PolicyType.P5_ADAPTIVE_GATING:
+            decision = self.gating_classifier.classify(page_data)
+            gating_result = decision.to_dict()
+            if decision.target == RouteTarget.CPU_OCR:
+                routed_device = "CPU"
+                res = cpu_parser_fn(page_data) if cpu_parser_fn else {"status": "parsed_cpu_gated"}
+            else:
+                routed_device = "GPU"
+                if self.generator.state == ModelState.HOT_VRAM:
+                    swap_time_s += self.generator.transition_to(ModelState.WARM_RAM)
+                    self.total_swaps += 1
+                if self.parser.state != ModelState.HOT_VRAM:
+                    swap_time_s += self.parser.transition_to(ModelState.HOT_VRAM)
+                    self.total_swaps += 1
+                res = gpu_parser_fn(page_data) if gpu_parser_fn else {"status": "parsed_gpu_gated"}
         else:
             raise NotImplementedError(f"Policy {pol.value} handled by specialized module")
 
@@ -151,7 +173,7 @@ class ResidencyScheduler:
         self.total_swap_time_s += swap_time_s
         self.pages_processed += 1
 
-        return {
+        out: Dict[str, Any] = {
             "status": "success",
             "policy": pol.value,
             "routed_device": routed_device,
@@ -159,6 +181,9 @@ class ResidencyScheduler:
             "wall_time_s": round(wall_time_s, 4),
             "result": res,
         }
+        if pol == PolicyType.P5_ADAPTIVE_GATING and gating_result is not None:
+            out["gating_decision"] = gating_result
+        return out
 
     def generate_response(
         self,
@@ -187,7 +212,11 @@ class ResidencyScheduler:
                 self.total_swaps += 1
             res = gpu_gen_fn(query) if gpu_gen_fn else f"Answer to '{query}' (P1 Partial GPU)"
 
-        elif pol in (PolicyType.P2_PER_REQUEST_SWAP, PolicyType.P3_BATCHED_SWAP):
+        elif pol in (
+            PolicyType.P2_PER_REQUEST_SWAP,
+            PolicyType.P3_BATCHED_SWAP,
+            PolicyType.P5_ADAPTIVE_GATING,
+        ):
             # Evict parser if resident, load generator to GPU
             if self.parser.state == ModelState.HOT_VRAM:
                 swap_time_s += self.parser.transition_to(ModelState.WARM_RAM)
