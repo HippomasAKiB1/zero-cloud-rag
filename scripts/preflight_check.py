@@ -9,9 +9,9 @@ Exits 0 if all checks pass; non-zero if any check fails.
 from __future__ import annotations
 
 import os
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
 
 def print_check(idx: int, description: str, passed: bool, message: str = "") -> None:
@@ -42,8 +42,11 @@ def main() -> int:
     c2_msg = ""
     try:
         import torch
+
         c2_pass = torch.cuda.is_available()
-        c2_msg = f"torch {torch.__version__} | CUDA available: {c2_pass} (CUDA {torch.version.cuda})"
+        c2_msg = (
+            f"torch {torch.__version__} | CUDA available: {c2_pass} (CUDA {torch.version.cuda})"
+        )
     except ImportError as e:
         c2_msg = f"PyTorch import failed: {e}"
     if not c2_pass:
@@ -83,8 +86,10 @@ def main() -> int:
     c4_msg = ""
     try:
         from llama_cpp import Llama
+
         c4_pass = True
         import llama_cpp
+
         c4_msg = f"llama_cpp from {llama_cpp.__file__}"
     except Exception as e:
         c4_msg = f"llama_cpp import failed: {e}"
@@ -106,15 +111,16 @@ def main() -> int:
     else:
         try:
             import gc
+
             import pynvml
             from llama_cpp import Llama
 
             pynvml.nvmlInit()
             h = pynvml.nvmlDeviceGetHandleByIndex(0)
-            used_before = pynvml.nvmlDeviceGetMemoryInfo(h).used / (1024 ** 2)
+            used_before = pynvml.nvmlDeviceGetMemoryInfo(h).used / (1024**2)
 
             llm = Llama(model_path=str(gguf_path), n_gpu_layers=-1, n_ctx=512, verbose=False)
-            used_after = pynvml.nvmlDeviceGetMemoryInfo(h).used / (1024 ** 2)
+            used_after = pynvml.nvmlDeviceGetMemoryInfo(h).used / (1024**2)
             delta = used_after - used_before
 
             del llm
@@ -153,6 +159,7 @@ def main() -> int:
     try:
         import gc
         import shutil
+
         import pynvml
         import pypdfium2 as pdfium
         import pytesseract
@@ -166,19 +173,23 @@ def main() -> int:
             "C:/Program Files/Tesseract-OCR/tesseract.exe",
             "C:/Program Files (x86)/Tesseract-OCR/tesseract.exe",
         ]
-        tcmd = next((c for c in candidates if c and Path(c).exists() and c.lower().endswith(".exe")), None)
+        tcmd = next(
+            (c for c in candidates if c and Path(c).exists() and c.lower().endswith(".exe")), None
+        )
         if tcmd:
             pytesseract.pytesseract.tesseract_cmd = tcmd
 
         pdf_path = Path("data/s0_corpus/s0_test_10pp.pdf")
         if not pdf_path.exists():
-            c6_msg = f"S0 test PDF not found at {pdf_path}. Run `python scripts/make_synthetic_pdf.py`."
+            c6_msg = (
+                f"S0 test PDF not found at {pdf_path}. Run `python scripts/make_synthetic_pdf.py`."
+            )
         elif not torch.cuda.is_available():
             c6_msg = "CUDA is not available for PyTorch. Cannot verify Florence-2 on GPU."
         else:
             pynvml.nvmlInit()
             h = pynvml.nvmlDeviceGetHandleByIndex(0)
-            vram_before = pynvml.nvmlDeviceGetMemoryInfo(h).used / (1024 ** 2)
+            vram_before = pynvml.nvmlDeviceGetMemoryInfo(h).used / (1024**2)
 
             model_id = "microsoft/Florence-2-large"
             processor = AutoProcessor.from_pretrained(model_id, trust_remote_code=True)
@@ -188,7 +199,7 @@ def main() -> int:
                 trust_remote_code=True,
             ).to("cuda")
 
-            vram_after = pynvml.nvmlDeviceGetMemoryInfo(h).used / (1024 ** 2)
+            vram_after = pynvml.nvmlDeviceGetMemoryInfo(h).used / (1024**2)
             delta = vram_after - vram_before
 
             if delta < 800.0:
@@ -216,15 +227,23 @@ def main() -> int:
                         num_beams=3,
                     )
                 gen_text = processor.batch_decode(gen_ids, skip_special_tokens=False)[0]
-                parsed = processor.post_process_generation(gen_text, task=task_prompt, image_size=(w, h_img))
+                parsed = processor.post_process_generation(
+                    gen_text, task=task_prompt, image_size=(w, h_img)
+                )
                 quad_boxes = parsed.get(task_prompt, {}).get("quad_boxes", [])
 
                 tess_sample = ""
                 if quad_boxes and tcmd:
                     box0 = quad_boxes[0]
                     if len(box0) == 8:
-                        x1, y1 = min(box0[0], box0[2], box0[4], box0[6]), min(box0[1], box0[3], box0[5], box0[7])
-                        x2, y2 = max(box0[0], box0[2], box0[4], box0[6]), max(box0[1], box0[3], box0[5], box0[7])
+                        x1, y1 = (
+                            min(box0[0], box0[2], box0[4], box0[6]),
+                            min(box0[1], box0[3], box0[5], box0[7]),
+                        )
+                        x2, y2 = (
+                            max(box0[0], box0[2], box0[4], box0[6]),
+                            max(box0[1], box0[3], box0[5], box0[7]),
+                        )
                     else:
                         x1, y1, x2, y2 = box0
                     crop = page0.crop((x1, y1, x2, y2))
@@ -244,10 +263,12 @@ def main() -> int:
             if "processor" in locals():
                 del processor
             import gc
+
             gc.collect()
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
             import pynvml
+
             pynvml.nvmlShutdown()
         except Exception:
             pass

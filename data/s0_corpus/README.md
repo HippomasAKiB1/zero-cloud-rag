@@ -34,3 +34,10 @@ python scripts/make_synthetic_pdf.py --output data/s0_corpus/s0_test_10pp.pdf --
 ```
 
 This generates a valid, standard-compliant 10-page document matching the layout, page dimension, and administrative table fields required by the S0 parser scenario.
+
+For S1 scheduler benchmarking (mixed table vs prose pages):
+```powershell
+python scripts/make_s1_corpus.py
+```
+This generates `s0_mixed_page1.pdf` (table grid) and `s0_mixed_page2.pdf` (pure prose circular).
+

@@ -34,8 +34,14 @@ dependencies = [
 s0 = [
     "pytest==8.4.2",            # Unit testing framework
     "pytest-cov==5.0.0",         # Coverage analysis
+    "pytest-asyncio>=0.24.0",   # Async unit testing support
     "ruff==0.7.3",              # Fast linting and formatting [USER CONFIRM]
     "mypy==1.13.0",             # Static type checking [USER CONFIRM]
+]
+scheduler = [
+    "fastapi>=0.115.0",         # Asynchronous web API runtime
+    "uvicorn>=0.30.0",          # ASGI web server
+    "httpx>=0.27.0",            # Async HTTP test client
 ]
 parser = [
     "transformers==4.46.3",          # Vision-language transformer backbone (pinned for Florence-2)
@@ -57,6 +63,10 @@ minversion = "7.0"
 addopts = "-ra -q"
 testpaths = ["tests"]
 pythonpath = ["src"]
+markers = [
+    "gpu: marks tests that require physical GPU hardware",
+    "requires_gpu: marks tests that require physical GPU hardware",
+]
 
 [tool.ruff]
 line-length = 100
