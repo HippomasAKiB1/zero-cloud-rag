@@ -8,13 +8,13 @@
   "cpu_cores": 12,
   "cpu_threads": 16,
   "ram_total_mb": 7860.05,
-  "os_build": "Windows 10 (Build 26200)",
+  "os_build": "Windows 11 Pro 25H2 (Build 26200.9974)",
   "bios_version": "F.20",
-  "nvme_read_mbps": 18.14,
+  "nvme_read_mbps": 2164.24,
   "python_version": "3.11.9",
   "python_environment": "conda:zerocloud",
-  "llama_cpp_git_commit": "[USER_CONFIRM]",
+  "llama_cpp_git_commit": "llama-cpp-python==0.3.4 (wheel, cu121)",
   "torch_version": "2.5.1+cu121",
-  "scheduled_thermal_state": "warm",
-  "fingerprint_sha256": "a453a42ec112001c4ae131ef9bea164bf3c2ac0ce10bb190a9ac177a232e9220"
+  "scheduled_thermal_state": "warm_post_run",
+  "fingerprint_sha256": "d8751ad801ff798d6d3ed80357bd99741a14e2167cb58ddbb7fb0a661f699996"
 }

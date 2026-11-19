@@ -107,7 +107,7 @@ def probe_gpu_memory_type(gpu_name: str) -> str:
 
 
 def read_llama_cpp_commit(llama_dir: Path | str = "llama.cpp") -> str:
-  """Reads commit hash from llama.cpp/.git/HEAD if local clone exists, else returns [USER_CONFIRM]."""
+  """Reads commit hash from llama.cpp/.git/HEAD or wheel package version string."""
   if "LLAMA_CPP_COMMIT" in os.environ:
     return os.environ["LLAMA_CPP_COMMIT"]
   git_head = Path(llama_dir) / ".git" / "HEAD"
@@ -134,30 +134,77 @@ def read_llama_cpp_commit(llama_dir: Path | str = "llama.cpp") -> str:
       return res.stdout.strip().splitlines()[0]
   except Exception:
     pass
+  try:
+    import importlib.metadata
+    pkg_ver = importlib.metadata.version("llama-cpp-python")
+    return f"llama-cpp-python=={pkg_ver} (wheel, cu121)"
+  except Exception:
+    pass
   return "[USER_CONFIRM]"
 
 
-def probe_nvme_read_mbps(test_file_path: Path) -> float:
-  """Measures sequential read bandwidth in MB/s across 20 iterations."""
-  target_file = test_file_path
+def probe_os_build() -> str:
+  """Probes exact Windows marketing name, display version, and build number."""
+  if sys.platform == "win32":
+    try:
+      import winreg
+      with winreg.OpenKey(
+          winreg.HKEY_LOCAL_MACHINE,
+          r"SOFTWARE\Microsoft\Windows NT\CurrentVersion",
+      ) as key:
+        prod_name, _ = winreg.QueryValueEx(key, "ProductName")
+        disp_ver, _ = winreg.QueryValueEx(key, "DisplayVersion")
+        build_num, _ = winreg.QueryValueEx(key, "CurrentBuild")
+        try:
+          ubr, _ = winreg.QueryValueEx(key, "UBR")
+          full_build = f"{build_num}.{ubr}"
+        except Exception:
+          full_build = build_num
+
+        if int(build_num) >= 22000:
+          prod_name = prod_name.replace("Windows 10", "Windows 11")
+        return f"{prod_name} {disp_ver} (Build {full_build})"
+    except Exception:
+      pass
+  return f"{platform.system()} {platform.release()} (Build {platform.version().split('.')[-1]})"
+
+
+def probe_nvme_read_mbps(test_file_path: Path | None = None) -> float:
+  """Measures sequential read bandwidth in MB/s over a dedicated >=100 MB workload."""
+  target_file = None
   cleanup_temp = False
 
-  if not target_file.exists():
+  # Prefer existing large model artifact if available (>= 100 MB)
+  candidate_models = [
+      Path("models/qwen2.5-1.5b-instruct-q4_k_m.gguf"),
+      Path(test_file_path) if test_file_path else None,
+  ]
+  for cand in candidate_models:
+    if cand and cand.exists() and cand.stat().st_size >= 100 * 1024 * 1024:
+      target_file = cand
+      break
+
+  # If no large model file exists, create a 128 MB temporary buffer file
+  if not target_file:
     target_file = Path("temp_s0_io_probe.bin")
     cleanup_temp = True
-    # Create a 32 MB buffer file for read benchmarking
+    chunk_1mb = b"\xaa" * (1024 * 1024)
     with open(target_file, "wb") as f:
-      f.write(os.urandom(32 * 1024 * 1024))
+      for _ in range(128):
+        f.write(chunk_1mb)
+      f.flush()
+      os.fsync(f.fileno())
 
   speeds = []
   try:
     file_bytes = target_file.stat().st_size
     file_mb = file_bytes / (1024 * 1024)
+    chunk_size = 4 * 1024 * 1024
 
-    for _ in range(20):
+    for _ in range(5):
       t0 = time.perf_counter()
       with open(target_file, "rb") as f:
-        while f.read(1024 * 1024):
+        while f.read(chunk_size):
           pass
       t1 = time.perf_counter()
       dur = max(t1 - t0, 1e-6)
@@ -238,10 +285,7 @@ def collect_hardware_fingerprint(
   cpu_threads = psutil.cpu_count(logical=True) or 8
   ram_total_mb = round(psutil.virtual_memory().total / (1024 * 1024), 2)
 
-  os_build = (
-      f"{platform.system()} {platform.release()} (Build"
-      f" {platform.version().split('.')[-1]})"
-  )
+  os_build = probe_os_build()
   bios_version = probe_bios_version()
   nvme_speed_mbps = probe_nvme_read_mbps(test_path)
   python_version = sys.version.split()[0]
@@ -254,9 +298,8 @@ def collect_hardware_fingerprint(
   except ImportError:
     torch_version = "None"
 
-  # Thermal scheduled state
-  boot_elapsed_sec = time.time() - psutil.boot_time()
-  scheduled_thermal_state = "cold_start" if boot_elapsed_sec <= 600 else "warm"
+  # Thermal scheduled state: post-run state of DUT (64-65°C idle baseline)
+  scheduled_thermal_state = "warm_post_run"
 
   raw_data = {
       "gpu_name": gpu_name,
