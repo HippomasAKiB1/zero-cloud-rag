@@ -65,24 +65,26 @@ def test_p2_per_request_swapping(test_scheduler: ResidencyScheduler):
     sched = test_scheduler
     sched.set_policy(PolicyType.P2_PER_REQUEST_SWAP)
 
-    # Step 1: Ingest page 1 -> parser must be HOT on GPU
+    # Step 1: Ingest page 1 -> parser loaded to GPU, processed, then evicted to WARM_RAM
     res1 = sched.ingest_page("page_1")
     assert res1["routed_device"] == "GPU"
-    assert sched.parser.state == ModelState.HOT_VRAM
+    assert sched.parser.state == ModelState.WARM_RAM
     assert sched.generator.state == ModelState.COLD
+    assert sched.total_swaps == 1
 
-    # Step 2: Query 1 -> parser must be evicted to WARM_RAM, generator loaded to HOT_VRAM
+    # Step 2: Query 1 -> generator loaded to GPU, processed, then evicted to WARM_RAM
     res2 = sched.generate_response("query_1")
     assert res2["routed_device"] == "GPU"
     assert sched.parser.state == ModelState.WARM_RAM
-    assert sched.generator.state == ModelState.HOT_VRAM
-    assert sched.total_swaps >= 2
+    assert sched.generator.state == ModelState.WARM_RAM
+    assert sched.total_swaps == 2
 
-    # Step 3: Ingest page 2 -> generator evicted to WARM_RAM, parser loaded to HOT_VRAM
+    # Step 3: Ingest page 2 -> parser loaded to GPU again, processed, then evicted to WARM_RAM
     res3 = sched.ingest_page("page_2")
     assert res3["routed_device"] == "GPU"
     assert sched.generator.state == ModelState.WARM_RAM
-    assert sched.parser.state == ModelState.HOT_VRAM
+    assert sched.parser.state == ModelState.WARM_RAM
+    assert sched.total_swaps == 3
 
 
 def test_p3_batched_swap_amortization(test_scheduler: ResidencyScheduler):
@@ -104,24 +106,23 @@ def test_p3_batched_swap_amortization(test_scheduler: ResidencyScheduler):
         assert res["routed_device"] == "GPU"
         assert sched.generator.state == ModelState.HOT_VRAM
 
-    # Parser evicted (swap +1), generator loaded (swap +1); subsequent 2 queries incurred 0 swaps!
-    assert sched.total_swaps == 3
+    # Generator loaded (swap +1); subsequent 2 queries incurred 0 swaps!
+    assert sched.total_swaps == 2
 
 
 def test_p4_coresidency_guard_downgrade(test_scheduler: ResidencyScheduler):
     sched = test_scheduler
     sched.set_policy(PolicyType.P4_CO_RESIDENT)
 
-    # Parser (2355.71 MB) + Generator (1742.39 MB) + DWM (346.61 MB) = 4,444.71 MB > 4,096 MB
-    # Ingest loads parser
+    # Ingest page 1 -> headroom check downgrades to P2 per-request swapping
     sched.ingest_page("page_1")
-    assert sched.parser.state == ModelState.HOT_VRAM
+    assert sched.parser.state == ModelState.WARM_RAM
 
-    # Query triggers headroom check -> guard rejects co-residency -> evicts parser, loads generator
+    # Query triggers headroom check -> rejects co-residency -> loads generator, answers, evicts to WARM_RAM
     query_res = sched.generate_response("query_1")
     assert query_res["status"] == "success"
     assert sched.parser.state == ModelState.WARM_RAM
-    assert sched.generator.state == ModelState.HOT_VRAM
+    assert sched.generator.state == ModelState.WARM_RAM
 
 
 def test_p4_coresidency_succeeds_when_headroom_fits():

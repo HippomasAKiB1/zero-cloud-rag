@@ -133,4 +133,4 @@ def test_p5_scheduler_integration_saves_vram_and_swaps():
     assert res2["routed_device"] == "GPU"
     assert sched.parser.state == ModelState.HOT_VRAM
     assert sched.generator.state == ModelState.WARM_RAM
-    assert sched.total_swaps == 3  # +1 generator evict, +1 parser load
+    assert sched.total_swaps == 2  # 1 generator load + 1 parser load

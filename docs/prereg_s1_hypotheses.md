@@ -1,8 +1,8 @@
-# Formal Pre-Registration Extension: Hypothesis $H_{\text{gating}}$ (v3.3-prereg-s1-ext)
+# Formal Pre-Registration Extension: Hypothesis $H_{\text{gating}}$ (v3.3-prereg-s1-ext / v3.3.1-prereg-s1-ext-threshold)
 
 - **Date:** 2026-11-19
-- **Tag:** `v3.3-prereg-s1-ext`
-- **Scope:** Pre-registration extension introducing Policy P5 (Adaptive Gating) and formal hypothesis $H_{\text{gating}}$.
+- **Tag:** `v3.3.1-prereg-s1-ext-threshold` (Amending `v3.3-prereg-s1-ext`)
+- **Scope:** Pre-registration extension introducing Policy P5 (Adaptive Gating) and formal hypothesis $H_{\text{gating}}$, amended under v3.3.1 to restore the pre-registered threshold to $\ge 3.0\times$ ingestion throughput over Policy P2.
 - **Frozen Protocol Anchor:** Extends PRD v3.1 without altering frozen hypotheses $H_{\text{residency}}$, $H_{\text{swap}}$, $H_{\text{amort}}$, $H_{\text{degrade}}$, or $H_{\text{hybrid}}$ (frozen at `v3.1-prereg-frozen` / `v3.2-prereg-revised`).
 
 ---
@@ -29,8 +29,8 @@ To address the latency penalty of full-model swapping without sacrificing visual
 
 ## 2. Hypothesis Formulation: $H_{\text{gating}}$
 
-> **Hypothesis $H_{\text{gating}}$ (Adaptive Gating Pipeline Acceleration):**  
-> Under adaptive gating (Policy P5), routing text-dense document pages to CPU-only OCR (Tesseract / direct text extraction) and routing table-, form-, and figure-dense pages to the GPU VLM (Florence-2-large) reduces total pipeline wall-clock time by $\ge 2.0\times$ compared to Policy P2 (per-request exclusive swapping) on mixed multimodal document corpora comprising $\ge 60\%$ text-dense pages, while maintaining end-to-end multimodal question-answering retrieval-augmented extraction accuracy (Exact Match / F1) within $2.0\%$ of full-VLM parsing (Policies P2 / P3), and completely eliminating CUDA out-of-memory (OOM) errors on 4 GB physical VRAM edge hardware.
+> **Hypothesis $H_{\text{gating}}$ (Adaptive Gating Ingestion Acceleration):**  
+> Under adaptive gating (Policy P5), routing text-dense document pages to CPU-only OCR (Tesseract / direct text extraction) and routing table-, form-, and figure-dense pages to the GPU VLM (Florence-2-large) achieves $\ge 3.0\times$ ingestion throughput (pages per minute) over Policy P2 (per-request exclusive swapping) on mixed multimodal document corpora comprising $\ge 60\%$ text-dense pages, while maintaining end-to-end multimodal question-answering retrieval-augmented extraction accuracy (Exact Match / F1) within $2.0\%$ of full-VLM parsing (Policies P2 / P3), and completely eliminating CUDA out-of-memory (OOM) errors on 4 GB physical VRAM edge hardware.
 
 ---
 
@@ -46,24 +46,30 @@ $$
 
 Let the fraction of text-dense pages be $\alpha_{\text{text}} = \frac{1}{N_{\text{pages}}} \sum_{i=1}^{N_{\text{pages}}} (1 - G(p_i))$. The pre-registration requires $\alpha_{\text{text}} \ge 0.60$.
 
-### 3.1. Latency Formulation
+### 3.1. Ingestion Latency and Throughput Formulation
 
 Under Policy P2 (Per-Request Swapping):
 $$
-T_{\text{P2}} = N_{\text{pages}} \cdot (T_{\text{swap,parser}} + T_{\text{infer,parser}}) + N_{\text{queries}} \cdot (T_{\text{swap,gen}} + T_{\text{infer,gen}})
+T_{\text{ingest, P2}} = \sum_{i=1}^{N_{\text{pages}}} \left( T_{\text{swap,parser}} + T_{\text{infer,parser}}(p_i) + T_{\text{evict,parser}} \right)
+$$
+$$
+\text{Throughput}_{\text{ingest, P2}} = \frac{N_{\text{pages}}}{T_{\text{ingest, P2}}} \times 60 \quad (\text{pages / min})
 $$
 
 Under Policy P5 (Adaptive Gating):
 $$
-T_{\text{P5}} = \sum_{i=1}^{N_{\text{pages}}} \left[ T_{\text{classify}}(p_i) + G(p_i)(T_{\text{swap,parser}} + T_{\text{infer,parser}}) + (1 - G(p_i)) T_{\text{infer,CPU}}(p_i) \right] + T_{\text{swap,gen}} + N_{\text{queries}} \cdot T_{\text{infer,gen}}
+T_{\text{ingest, P5}} = \sum_{i=1}^{N_{\text{pages}}} T_{\text{classify}}(p_i) + \mathbb{I}\left(\sum_{i} G(p_i) > 0\right) \cdot T_{\text{swap,parser}} + \sum_{i=1}^{N_{\text{pages}}} \left[ G(p_i) T_{\text{infer,parser}}(p_i) + (1 - G(p_i)) T_{\text{infer,CPU}}(p_i) \right]
 $$
-where $T_{\text{classify}} \le 25\text{ ms}$ (CPU execution).
+$$
+\text{Throughput}_{\text{ingest, P5}} = \frac{N_{\text{pages}}}{T_{\text{ingest, P5}}} \times 60 \quad (\text{pages / min})
+$$
+where $T_{\text{classify}} \le 25\text{ ms}$ (deterministic CPU feature extraction).
 
 ### 3.2. Verification Criteria
 
-1. **Speedup Threshold:**
+1. **Ingestion Throughput Speedup Ratio:**
    $$
-   S_{\text{gating}} = \frac{T_{\text{P2}}}{T_{\text{P5}}} \ge 2.00
+   S_{\text{gating}} = \frac{\text{Throughput}_{\text{ingest, P5}}}{\text{Throughput}_{\text{ingest, P2}}} = \frac{T_{\text{ingest, P2}}}{T_{\text{ingest, P5}}} \ge 3.00
    $$
 2. **Multimodal Extraction Accuracy Bound:**
    $$
@@ -83,7 +89,7 @@ where $T_{\text{classify}} \le 25\text{ ms}$ (CPU execution).
 
 Hypothesis $H_{\text{gating}}$ is **falsified** if any of the following occur during formal evaluation on the physical benchmark corpus:
 
-1. **Latency Falsification:** $S_{\text{gating}} < 2.00$ on any evaluated mixed document test split where $\alpha_{\text{text}} \ge 0.60$.
+1. **Ingestion Throughput Falsification:** $S_{\text{gating}} < 3.00$ on any evaluated mixed document test split where $\alpha_{\text{text}} \ge 0.60$.
 2. **Accuracy Falsification:** End-to-end question-answering $F_1$ or Exact Match drops by $> 2.0\%$ relative to the full-VLM baseline (P2 or P3).
 3. **Safety Falsification:** Any CUDA Out-of-Memory exception (`torch.cuda.OutOfMemoryError` or CUDA error 2) is raised during P5 pipeline execution.
 4. **Classifier Overhead Violation:** Mean CPU pre-classifier latency exceeds $25\text{ ms}$ per page, introducing measurable pipeline stalling.

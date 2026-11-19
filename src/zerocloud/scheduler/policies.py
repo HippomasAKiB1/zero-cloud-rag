@@ -13,7 +13,6 @@ import time
 from enum import Enum
 from typing import Any, Callable, Dict, Optional
 
-from zerocloud.guard.vram import DispatchDecision, check_vram_and_dispatch
 from zerocloud.scheduler.cost_model import SwapCostModel
 from zerocloud.scheduler.gating import (
     AdaptiveGatingClassifier,
@@ -99,11 +98,26 @@ class ResidencyScheduler:
             routed_device = "CPU"
             res = cpu_parser_fn(page_data) if cpu_parser_fn else {"status": "parsed_cpu"}
 
-        elif pol in (PolicyType.P2_PER_REQUEST_SWAP, PolicyType.P3_BATCHED_SWAP):
-            # P2/P3: Parser requires exclusive GPU residency
+        elif pol == PolicyType.P2_PER_REQUEST_SWAP:
+            # P2: Per-request swap. Each page request loads the parser into GPU,
+            # parses the page, and evicts parser to WARM_RAM at request completion.
             if self.generator.state == ModelState.HOT_VRAM:
                 swap_time_s += self.generator.transition_to(ModelState.WARM_RAM)
+
+            if self.parser.state != ModelState.HOT_VRAM:
+                swap_time_s += self.parser.transition_to(ModelState.HOT_VRAM)
                 self.total_swaps += 1
+
+            res = gpu_parser_fn(page_data) if gpu_parser_fn else {"status": "parsed_gpu"}
+
+            # Enforce per-request lifecycle: evict parser so GPU is not held between requests
+            swap_time_s += self.parser.transition_to(ModelState.WARM_RAM)
+
+        elif pol == PolicyType.P3_BATCHED_SWAP:
+            # P3: Batched swap. Parser is loaded into HOT_VRAM once and remains resident
+            # across all pages in the ingestion batch (amortizing transition cost).
+            if self.generator.state == ModelState.HOT_VRAM:
+                swap_time_s += self.generator.transition_to(ModelState.WARM_RAM)
 
             if self.parser.state != ModelState.HOT_VRAM:
                 swap_time_s += self.parser.transition_to(ModelState.HOT_VRAM)
@@ -112,36 +126,29 @@ class ResidencyScheduler:
             res = gpu_parser_fn(page_data) if gpu_parser_fn else {"status": "parsed_gpu"}
 
         elif pol == PolicyType.P4_CO_RESIDENT:
-            # P4: Attempts co-residency, checks headroom guard
-            required_vram = self.parser.vram_footprint_mb
-            currently_used = self.dwm_baseline_mb + (
-                self.generator.vram_footprint_mb
-                if self.generator.state == ModelState.HOT_VRAM
-                else 0.0
+            # P4: Attempts co-residency by evaluating combined footprint against total VRAM
+            combined_required = (
+                self.dwm_baseline_mb
+                + self.parser.vram_footprint_mb
+                + self.generator.vram_footprint_mb
             )
+            can_co_reside = (combined_required + 150.0) <= self.total_vram_mb
 
-            dispatch = check_vram_and_dispatch(
-                model_path=self.parser.model_id,
-                required_vram_mb=required_vram,
-                dwm_headroom_mb=0.0,
-                safety_margin_mb=150.0,
-                mock_free_vram_mb=max(0.0, self.total_vram_mb - currently_used),
-            )
-
-            if dispatch["status"] == DispatchDecision.HOT_VRAM.value:
+            if can_co_reside:
                 if self.parser.state != ModelState.HOT_VRAM:
                     swap_time_s += self.parser.transition_to(ModelState.HOT_VRAM)
                     self.total_swaps += 1
                 res = gpu_parser_fn(page_data) if gpu_parser_fn else {"status": "parsed_gpu"}
             else:
-                # Co-residency exceeds 4 GB ceiling -> downgrade to exclusive swap (or CPU)
+                # Co-residency exceeds 4 GB ceiling -> downgrade to P2 per-request swapping
                 logger.warning(
-                    "P4 co-residency headroom check failed (%s); swapping generator to RAM",
-                    dispatch["status"],
+                    "P4 co-residency headroom check failed (combined %.2f MB > total %.2f MB); "
+                    "downgrading to P2 per-request swapping",
+                    combined_required,
+                    self.total_vram_mb,
                 )
                 if self.generator.state == ModelState.HOT_VRAM:
                     swap_time_s += self.generator.transition_to(ModelState.WARM_RAM)
-                    self.total_swaps += 1
                 if self.parser.state != ModelState.HOT_VRAM:
                     swap_time_s += self.parser.transition_to(ModelState.HOT_VRAM)
                     self.total_swaps += 1
@@ -150,6 +157,8 @@ class ResidencyScheduler:
                     if gpu_parser_fn
                     else {"status": "parsed_gpu_downgraded"}
                 )
+                # Evict after request per P2 fallback lifecycle
+                swap_time_s += self.parser.transition_to(ModelState.WARM_RAM)
 
         elif pol == PolicyType.P5_ADAPTIVE_GATING:
             decision = self.gating_classifier.classify(page_data)
@@ -161,7 +170,6 @@ class ResidencyScheduler:
                 routed_device = "GPU"
                 if self.generator.state == ModelState.HOT_VRAM:
                     swap_time_s += self.generator.transition_to(ModelState.WARM_RAM)
-                    self.total_swaps += 1
                 if self.parser.state != ModelState.HOT_VRAM:
                     swap_time_s += self.parser.transition_to(ModelState.HOT_VRAM)
                     self.total_swaps += 1
@@ -206,22 +214,33 @@ class ResidencyScheduler:
             # P1: Partially offloaded generator permanently resident on GPU
             if self.parser.state == ModelState.HOT_VRAM:
                 swap_time_s += self.parser.transition_to(ModelState.WARM_RAM)
-                self.total_swaps += 1
             if self.generator.state != ModelState.HOT_VRAM:
                 swap_time_s += self.generator.transition_to(ModelState.HOT_VRAM)
                 self.total_swaps += 1
             res = gpu_gen_fn(query) if gpu_gen_fn else f"Answer to '{query}' (P1 Partial GPU)"
 
+        elif pol == PolicyType.P2_PER_REQUEST_SWAP:
+            # P2: Per-request query execution. Swaps in generator, answers query,
+            # and evicts back to WARM_RAM at completion.
+            if self.parser.state == ModelState.HOT_VRAM:
+                swap_time_s += self.parser.transition_to(ModelState.WARM_RAM)
+            if self.generator.state != ModelState.HOT_VRAM:
+                swap_time_s += self.generator.transition_to(ModelState.HOT_VRAM)
+                self.total_swaps += 1
+
+            res = gpu_gen_fn(query) if gpu_gen_fn else f"Answer to '{query}' (GPU)"
+
+            # Evict after request to enforce per-request lifecycle
+            swap_time_s += self.generator.transition_to(ModelState.WARM_RAM)
+
         elif pol in (
-            PolicyType.P2_PER_REQUEST_SWAP,
             PolicyType.P3_BATCHED_SWAP,
             PolicyType.P5_ADAPTIVE_GATING,
         ):
-            # Evict parser if resident, load generator to GPU
+            # P3 / P5: Batched query phase. Evict parser once, load generator once,
+            # and leave generator resident across queries in the batch.
             if self.parser.state == ModelState.HOT_VRAM:
                 swap_time_s += self.parser.transition_to(ModelState.WARM_RAM)
-                self.total_swaps += 1
-
             if self.generator.state != ModelState.HOT_VRAM:
                 swap_time_s += self.generator.transition_to(ModelState.HOT_VRAM)
                 self.total_swaps += 1
@@ -229,29 +248,35 @@ class ResidencyScheduler:
             res = gpu_gen_fn(query) if gpu_gen_fn else f"Answer to '{query}' (GPU)"
 
         elif pol == PolicyType.P4_CO_RESIDENT:
-            # If parser is resident, check if both fit
-            if self.parser.state == ModelState.HOT_VRAM:
-                currently_used = self.dwm_baseline_mb + self.parser.vram_footprint_mb
-                dispatch = check_vram_and_dispatch(
-                    model_path=self.generator.model_id,
-                    required_vram_mb=self.generator.vram_footprint_mb,
-                    dwm_headroom_mb=0.0,
-                    safety_margin_mb=150.0,
-                    mock_free_vram_mb=max(0.0, self.total_vram_mb - currently_used),
+            combined_required = (
+                self.dwm_baseline_mb
+                + self.parser.vram_footprint_mb
+                + self.generator.vram_footprint_mb
+            )
+            can_co_reside = (combined_required + 150.0) <= self.total_vram_mb
+
+            if can_co_reside:
+                if self.generator.state != ModelState.HOT_VRAM:
+                    swap_time_s += self.generator.transition_to(ModelState.HOT_VRAM)
+                    self.total_swaps += 1
+                res = gpu_gen_fn(query) if gpu_gen_fn else f"Answer to '{query}' (GPU)"
+            else:
+                logger.warning(
+                    "P4 co-residency failed for generator (combined %.2f MB > total %.2f MB); "
+                    "evicting parser to RAM and downgrading to P2",
+                    combined_required,
+                    self.total_vram_mb,
                 )
-                if dispatch["status"] != DispatchDecision.HOT_VRAM.value:
-                    logger.warning(
-                        "P4 co-residency failed for generator (%s); evicting parser to RAM",
-                        dispatch["status"],
-                    )
+                if self.parser.state == ModelState.HOT_VRAM:
                     swap_time_s += self.parser.transition_to(ModelState.WARM_RAM)
+                if self.generator.state != ModelState.HOT_VRAM:
+                    swap_time_s += self.generator.transition_to(ModelState.HOT_VRAM)
                     self.total_swaps += 1
 
-            if self.generator.state != ModelState.HOT_VRAM:
-                swap_time_s += self.generator.transition_to(ModelState.HOT_VRAM)
-                self.total_swaps += 1
+                res = gpu_gen_fn(query) if gpu_gen_fn else f"Answer to '{query}' (GPU)"
 
-            res = gpu_gen_fn(query) if gpu_gen_fn else f"Answer to '{query}' (GPU)"
+                # Fallback to P2 lifecycle: evict generator after request
+                swap_time_s += self.generator.transition_to(ModelState.WARM_RAM)
         else:
             raise NotImplementedError(f"Policy {pol.value} query handled by specialized module")
 

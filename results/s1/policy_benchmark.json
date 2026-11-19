@@ -1,5 +1,16 @@
 {
-  "timestamp": "2026-11-19T17:23:07.804039+00:00",
+  "timestamp": "2026-11-19T17:47:25.480370+00:00",
+  "corpus_metadata": {
+    "total_pages": 12,
+    "table_dense_pages": 3,
+    "text_dense_pages": 9,
+    "text_dense_fraction": 0.75,
+    "files": [
+      "data/s0_corpus/s0_mixed_page1.pdf (3 pages)",
+      "data/s0_corpus/s0_mixed_page2.pdf (1 page)",
+      "data/s0_corpus/s0_test_10pp.pdf (pages 0-7)"
+    ]
+  },
   "hardware": {
     "gpu": "NVIDIA GeForce GTX 1650 4 GB",
     "driver_version": "552.22",
@@ -9,8 +20,14 @@
   "policies": {
     "P0": {
       "policy": "P0",
-      "total_pages": 4,
-      "pages_cpu": 4,
+      "outcome": {
+        "mode": "cpu_only_baseline",
+        "gpu_used": false,
+        "swaps_avoided": true,
+        "vram_allocated_above_dwm_mb": 0.0
+      },
+      "total_pages": 12,
+      "pages_cpu": 12,
       "pages_gpu": 0,
       "cpu_routing_fraction": 1.0,
       "total_queries": 2,
@@ -19,9 +36,92 @@
       "cost_model_predicted_swap_s": 0.0,
       "cost_model_error_pct": 0.0,
       "peak_vram_mb": 346.61,
-      "total_wall_s": 0.0929,
+      "ingest_wall_s": 0.1894,
+      "query_wall_s": 0.0316,
+      "total_wall_s": 0.221,
+      "ingest_throughput_pages_per_min": 3801.17,
       "oom_occurred": false,
       "ingest_details": [
+        {
+          "status": "success",
+          "policy": "P0",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_cpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P0",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_cpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P0",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_cpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P0",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_cpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P0",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_cpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P0",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_cpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P0",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_cpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P0",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_cpu"
+          }
+        },
         {
           "status": "success",
           "policy": "P0",
@@ -80,23 +180,113 @@
           "wall_time_s": 0.0,
           "answer": "Answer to '\u09aa\u09cd\u09b0\u09b6\u09be\u09b8\u09a8\u09bf\u0995 \u09b8\u09be\u09b0\u09cd\u0995\u09c1\u09b2\u09be\u09b0 \u098f\u09b0 \u09ae\u09c2\u09b2 \u09ac\u09bf\u09b7\u09af\u09bc\u09ac\u09b8\u09cd\u09a4\u09c1 \u0995\u09c0?' (CPU)"
         }
-      ]
+      ],
+      "throughput_ratio_vs_p2": 60.62
     },
     "P1": {
       "policy": "P1",
-      "total_pages": 4,
-      "pages_cpu": 4,
+      "outcome": {
+        "mode": "partial_gpu_offload",
+        "gpu_layers_offloaded": 16,
+        "static_residency": true,
+        "swaps_during_pipeline": 1
+      },
+      "total_pages": 12,
+      "pages_cpu": 12,
       "pages_gpu": 0,
       "cpu_routing_fraction": 1.0,
       "total_queries": 2,
       "total_swaps": 1,
       "total_swap_time_s": 1.2402,
       "cost_model_predicted_swap_s": 1.0123,
-      "cost_model_error_pct": 18.38,
+      "cost_model_error_pct": 18.37,
       "peak_vram_mb": 2089.0,
-      "total_wall_s": 1.3339,
+      "ingest_wall_s": 0.1896,
+      "query_wall_s": 1.2679,
+      "total_wall_s": 1.4576,
+      "ingest_throughput_pages_per_min": 3796.98,
       "oom_occurred": false,
       "ingest_details": [
+        {
+          "status": "success",
+          "policy": "P1",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_cpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P1",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_cpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P1",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_cpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P1",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_cpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P1",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_cpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P1",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_cpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P1",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_cpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P1",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_cpu"
+          }
+        },
         {
           "status": "success",
           "policy": "P1",
@@ -144,7 +334,7 @@
           "policy": "P1",
           "routed_device": "GPU",
           "swap_time_s": 1.2402,
-          "wall_time_s": 1.2405,
+          "wall_time_s": 1.2404,
           "answer": "Answer to '\u09ac\u09be\u0982\u09b2\u09be\u09a6\u09c7\u09b6\u09c7\u09b0 \u09b0\u09be\u099c\u09a7\u09be\u09a8\u09c0 \u0995\u09c0?' (P1 Partial GPU)"
         },
         {
@@ -155,29 +345,40 @@
           "wall_time_s": 0.0,
           "answer": "Answer to '\u09aa\u09cd\u09b0\u09b6\u09be\u09b8\u09a8\u09bf\u0995 \u09b8\u09be\u09b0\u09cd\u0995\u09c1\u09b2\u09be\u09b0 \u098f\u09b0 \u09ae\u09c2\u09b2 \u09ac\u09bf\u09b7\u09af\u09bc\u09ac\u09b8\u09cd\u09a4\u09c1 \u0995\u09c0?' (P1 Partial GPU)"
         }
-      ]
+      ],
+      "throughput_ratio_vs_p2": 60.55
     },
     "P2": {
       "policy": "P2",
-      "total_pages": 4,
+      "outcome": {
+        "mode": "per_request_swap",
+        "swaps_per_request": true,
+        "isolated_requests": true,
+        "ingest_swaps": 12,
+        "query_swaps": 2
+      },
+      "total_pages": 12,
       "pages_cpu": 0,
-      "pages_gpu": 4,
+      "pages_gpu": 12,
       "cpu_routing_fraction": 0.0,
       "total_queries": 2,
-      "total_swaps": 3,
-      "total_swap_time_s": 2.7284,
-      "cost_model_predicted_swap_s": 2.8724,
-      "cost_model_error_pct": 5.28,
-      "peak_vram_mb": 2089.0,
-      "total_wall_s": 2.8312,
+      "total_swaps": 14,
+      "total_swap_time_s": 13.3263,
+      "cost_model_predicted_swap_s": 11.2537,
+      "cost_model_error_pct": 15.55,
+      "peak_vram_mb": 347.11,
+      "ingest_wall_s": 11.4806,
+      "query_wall_s": 2.148,
+      "total_wall_s": 13.6286,
+      "ingest_throughput_pages_per_min": 62.71,
       "oom_occurred": false,
       "ingest_details": [
         {
           "status": "success",
           "policy": "P2",
           "routed_device": "GPU",
-          "swap_time_s": 1.4502,
-          "wall_time_s": 1.4504,
+          "swap_time_s": 1.4884,
+          "wall_time_s": 1.4888,
           "result": {
             "status": "parsed_gpu"
           }
@@ -186,8 +387,8 @@
           "status": "success",
           "policy": "P2",
           "routed_device": "GPU",
-          "swap_time_s": 0.0,
-          "wall_time_s": 0.0,
+          "swap_time_s": 0.8847,
+          "wall_time_s": 0.8851,
           "result": {
             "status": "parsed_gpu"
           }
@@ -196,8 +397,8 @@
           "status": "success",
           "policy": "P2",
           "routed_device": "GPU",
-          "swap_time_s": 0.0,
-          "wall_time_s": 0.0,
+          "swap_time_s": 0.8847,
+          "wall_time_s": 0.8849,
           "result": {
             "status": "parsed_gpu"
           }
@@ -206,8 +407,88 @@
           "status": "success",
           "policy": "P2",
           "routed_device": "GPU",
-          "swap_time_s": 0.0,
-          "wall_time_s": 0.0,
+          "swap_time_s": 0.8831,
+          "wall_time_s": 0.8834,
+          "result": {
+            "status": "parsed_gpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P2",
+          "routed_device": "GPU",
+          "swap_time_s": 0.8842,
+          "wall_time_s": 0.8845,
+          "result": {
+            "status": "parsed_gpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P2",
+          "routed_device": "GPU",
+          "swap_time_s": 0.8829,
+          "wall_time_s": 0.8832,
+          "result": {
+            "status": "parsed_gpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P2",
+          "routed_device": "GPU",
+          "swap_time_s": 0.8816,
+          "wall_time_s": 0.882,
+          "result": {
+            "status": "parsed_gpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P2",
+          "routed_device": "GPU",
+          "swap_time_s": 0.8841,
+          "wall_time_s": 0.8844,
+          "result": {
+            "status": "parsed_gpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P2",
+          "routed_device": "GPU",
+          "swap_time_s": 0.8969,
+          "wall_time_s": 0.8972,
+          "result": {
+            "status": "parsed_gpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P2",
+          "routed_device": "GPU",
+          "swap_time_s": 0.8833,
+          "wall_time_s": 0.8838,
+          "result": {
+            "status": "parsed_gpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P2",
+          "routed_device": "GPU",
+          "swap_time_s": 0.8821,
+          "wall_time_s": 0.8825,
+          "result": {
+            "status": "parsed_gpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P2",
+          "routed_device": "GPU",
+          "swap_time_s": 0.8829,
+          "wall_time_s": 0.8833,
           "result": {
             "status": "parsed_gpu"
           }
@@ -218,115 +499,52 @@
           "status": "success",
           "policy": "P2",
           "routed_device": "GPU",
-          "swap_time_s": 1.2782,
-          "wall_time_s": 1.2786,
+          "swap_time_s": 1.2738,
+          "wall_time_s": 1.2742,
           "answer": "Answer to '\u09ac\u09be\u0982\u09b2\u09be\u09a6\u09c7\u09b6\u09c7\u09b0 \u09b0\u09be\u099c\u09a7\u09be\u09a8\u09c0 \u0995\u09c0?' (GPU)"
         },
         {
           "status": "success",
           "policy": "P2",
           "routed_device": "GPU",
-          "swap_time_s": 0.0,
-          "wall_time_s": 0.0,
+          "swap_time_s": 0.8335,
+          "wall_time_s": 0.834,
           "answer": "Answer to '\u09aa\u09cd\u09b0\u09b6\u09be\u09b8\u09a8\u09bf\u0995 \u09b8\u09be\u09b0\u09cd\u0995\u09c1\u09b2\u09be\u09b0 \u098f\u09b0 \u09ae\u09c2\u09b2 \u09ac\u09bf\u09b7\u09af\u09bc\u09ac\u09b8\u09cd\u09a4\u09c1 \u0995\u09c0?' (GPU)"
         }
-      ]
+      ],
+      "throughput_ratio_vs_p2": 1.0
     },
     "P3": {
       "policy": "P3",
-      "total_pages": 4,
+      "outcome": {
+        "mode": "batched_swap",
+        "batching_applied": true,
+        "batch_size": 12,
+        "phase_swaps": 2,
+        "ingest_swaps": 1,
+        "query_swaps": 1
+      },
+      "total_pages": 12,
       "pages_cpu": 0,
-      "pages_gpu": 4,
+      "pages_gpu": 12,
       "cpu_routing_fraction": 0.0,
       "total_queries": 2,
-      "total_swaps": 3,
-      "total_swap_time_s": 2.7255,
-      "cost_model_predicted_swap_s": 2.8724,
-      "cost_model_error_pct": 5.39,
+      "total_swaps": 2,
+      "total_swap_time_s": 2.7249,
+      "cost_model_predicted_swap_s": 2.0155,
+      "cost_model_error_pct": 26.04,
       "peak_vram_mb": 2089.0,
-      "total_wall_s": 2.8345,
+      "ingest_wall_s": 1.6451,
+      "query_wall_s": 1.3036,
+      "total_wall_s": 2.9487,
+      "ingest_throughput_pages_per_min": 437.66,
       "oom_occurred": false,
       "ingest_details": [
         {
           "status": "success",
           "policy": "P3",
           "routed_device": "GPU",
-          "swap_time_s": 1.4507,
-          "wall_time_s": 1.4511,
-          "result": {
-            "status": "parsed_gpu"
-          }
-        },
-        {
-          "status": "success",
-          "policy": "P3",
-          "routed_device": "GPU",
-          "swap_time_s": 0.0,
-          "wall_time_s": 0.0,
-          "result": {
-            "status": "parsed_gpu"
-          }
-        },
-        {
-          "status": "success",
-          "policy": "P3",
-          "routed_device": "GPU",
-          "swap_time_s": 0.0,
-          "wall_time_s": 0.0,
-          "result": {
-            "status": "parsed_gpu"
-          }
-        },
-        {
-          "status": "success",
-          "policy": "P3",
-          "routed_device": "GPU",
-          "swap_time_s": 0.0,
-          "wall_time_s": 0.0,
-          "result": {
-            "status": "parsed_gpu"
-          }
-        }
-      ],
-      "query_details": [
-        {
-          "status": "success",
-          "policy": "P3",
-          "routed_device": "GPU",
-          "swap_time_s": 1.2748,
-          "wall_time_s": 1.2752,
-          "answer": "Answer to '\u09ac\u09be\u0982\u09b2\u09be\u09a6\u09c7\u09b6\u09c7\u09b0 \u09b0\u09be\u099c\u09a7\u09be\u09a8\u09c0 \u0995\u09c0?' (GPU)"
-        },
-        {
-          "status": "success",
-          "policy": "P3",
-          "routed_device": "GPU",
-          "swap_time_s": 0.0,
-          "wall_time_s": 0.0,
-          "answer": "Answer to '\u09aa\u09cd\u09b0\u09b6\u09be\u09b8\u09a8\u09bf\u0995 \u09b8\u09be\u09b0\u09cd\u0995\u09c1\u09b2\u09be\u09b0 \u098f\u09b0 \u09ae\u09c2\u09b2 \u09ac\u09bf\u09b7\u09af\u09bc\u09ac\u09b8\u09cd\u09a4\u09c1 \u0995\u09c0?' (GPU)"
-        }
-      ]
-    },
-    "P4": {
-      "policy": "P4",
-      "total_pages": 4,
-      "pages_cpu": 0,
-      "pages_gpu": 4,
-      "cpu_routing_fraction": 0.0,
-      "total_queries": 2,
-      "total_swaps": 3,
-      "total_swap_time_s": 2.7239,
-      "cost_model_predicted_swap_s": 2.8724,
-      "cost_model_error_pct": 5.45,
-      "peak_vram_mb": 2089.0,
-      "total_wall_s": 2.8225,
-      "oom_occurred": false,
-      "ingest_details": [
-        {
-          "status": "success",
-          "policy": "P4",
-          "routed_device": "GPU",
-          "swap_time_s": 1.4505,
+          "swap_time_s": 1.4506,
           "wall_time_s": 1.4508,
           "result": {
             "status": "parsed_gpu"
@@ -334,7 +552,7 @@
         },
         {
           "status": "success",
-          "policy": "P4",
+          "policy": "P3",
           "routed_device": "GPU",
           "swap_time_s": 0.0,
           "wall_time_s": 0.0,
@@ -344,7 +562,7 @@
         },
         {
           "status": "success",
-          "policy": "P4",
+          "policy": "P3",
           "routed_device": "GPU",
           "swap_time_s": 0.0,
           "wall_time_s": 0.0,
@@ -354,7 +572,87 @@
         },
         {
           "status": "success",
-          "policy": "P4",
+          "policy": "P3",
+          "routed_device": "GPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_gpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P3",
+          "routed_device": "GPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_gpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P3",
+          "routed_device": "GPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_gpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P3",
+          "routed_device": "GPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_gpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P3",
+          "routed_device": "GPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_gpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P3",
+          "routed_device": "GPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_gpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P3",
+          "routed_device": "GPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_gpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P3",
+          "routed_device": "GPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "result": {
+            "status": "parsed_gpu"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P3",
           "routed_device": "GPU",
           "swap_time_s": 0.0,
           "wall_time_s": 0.0,
@@ -366,43 +664,223 @@
       "query_details": [
         {
           "status": "success",
+          "policy": "P3",
+          "routed_device": "GPU",
+          "swap_time_s": 1.2743,
+          "wall_time_s": 1.2746,
+          "answer": "Answer to '\u09ac\u09be\u0982\u09b2\u09be\u09a6\u09c7\u09b6\u09c7\u09b0 \u09b0\u09be\u099c\u09a7\u09be\u09a8\u09c0 \u0995\u09c0?' (GPU)"
+        },
+        {
+          "status": "success",
+          "policy": "P3",
+          "routed_device": "GPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0,
+          "answer": "Answer to '\u09aa\u09cd\u09b0\u09b6\u09be\u09b8\u09a8\u09bf\u0995 \u09b8\u09be\u09b0\u09cd\u0995\u09c1\u09b2\u09be\u09b0 \u098f\u09b0 \u09ae\u09c2\u09b2 \u09ac\u09bf\u09b7\u09af\u09bc\u09ac\u09b8\u09cd\u09a4\u09c1 \u0995\u09c0?' (GPU)"
+        }
+      ],
+      "throughput_ratio_vs_p2": 6.98
+    },
+    "P4": {
+      "policy": "P4",
+      "outcome": {
+        "mode": "co_residency_guarded",
+        "co_residency_attempted": true,
+        "co_residency_admitted": false,
+        "downgrade_reason": "insufficient_headroom (combined footprint 4444.71 MB > 4096.00 MB)",
+        "fallback_policy": "P2_per_request_swap",
+        "fallback_swaps": 14
+      },
+      "total_pages": 12,
+      "pages_cpu": 0,
+      "pages_gpu": 12,
+      "cpu_routing_fraction": 0.0,
+      "total_queries": 2,
+      "total_swaps": 14,
+      "total_swap_time_s": 13.3031,
+      "cost_model_predicted_swap_s": 11.2537,
+      "cost_model_error_pct": 15.41,
+      "peak_vram_mb": 346.61,
+      "ingest_wall_s": 11.4437,
+      "query_wall_s": 2.1323,
+      "total_wall_s": 13.576,
+      "ingest_throughput_pages_per_min": 62.92,
+      "oom_occurred": false,
+      "ingest_details": [
+        {
+          "status": "success",
           "policy": "P4",
           "routed_device": "GPU",
-          "swap_time_s": 1.2734,
-          "wall_time_s": 1.274,
+          "swap_time_s": 1.4841,
+          "wall_time_s": 1.485,
+          "result": {
+            "status": "parsed_gpu_downgraded"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P4",
+          "routed_device": "GPU",
+          "swap_time_s": 0.8826,
+          "wall_time_s": 0.883,
+          "result": {
+            "status": "parsed_gpu_downgraded"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P4",
+          "routed_device": "GPU",
+          "swap_time_s": 0.8833,
+          "wall_time_s": 0.8837,
+          "result": {
+            "status": "parsed_gpu_downgraded"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P4",
+          "routed_device": "GPU",
+          "swap_time_s": 0.885,
+          "wall_time_s": 0.8854,
+          "result": {
+            "status": "parsed_gpu_downgraded"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P4",
+          "routed_device": "GPU",
+          "swap_time_s": 0.8817,
+          "wall_time_s": 0.8821,
+          "result": {
+            "status": "parsed_gpu_downgraded"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P4",
+          "routed_device": "GPU",
+          "swap_time_s": 0.8839,
+          "wall_time_s": 0.8843,
+          "result": {
+            "status": "parsed_gpu_downgraded"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P4",
+          "routed_device": "GPU",
+          "swap_time_s": 0.8828,
+          "wall_time_s": 0.8834,
+          "result": {
+            "status": "parsed_gpu_downgraded"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P4",
+          "routed_device": "GPU",
+          "swap_time_s": 0.8829,
+          "wall_time_s": 0.8834,
+          "result": {
+            "status": "parsed_gpu_downgraded"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P4",
+          "routed_device": "GPU",
+          "swap_time_s": 0.8834,
+          "wall_time_s": 0.8839,
+          "result": {
+            "status": "parsed_gpu_downgraded"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P4",
+          "routed_device": "GPU",
+          "swap_time_s": 0.8832,
+          "wall_time_s": 0.8838,
+          "result": {
+            "status": "parsed_gpu_downgraded"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P4",
+          "routed_device": "GPU",
+          "swap_time_s": 0.8833,
+          "wall_time_s": 0.8838,
+          "result": {
+            "status": "parsed_gpu_downgraded"
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P4",
+          "routed_device": "GPU",
+          "swap_time_s": 0.883,
+          "wall_time_s": 0.8837,
+          "result": {
+            "status": "parsed_gpu_downgraded"
+          }
+        }
+      ],
+      "query_details": [
+        {
+          "status": "success",
+          "policy": "P4",
+          "routed_device": "GPU",
+          "swap_time_s": 1.2712,
+          "wall_time_s": 1.2716,
           "answer": "Answer to '\u09ac\u09be\u0982\u09b2\u09be\u09a6\u09c7\u09b6\u09c7\u09b0 \u09b0\u09be\u099c\u09a7\u09be\u09a8\u09c0 \u0995\u09c0?' (GPU)"
         },
         {
           "status": "success",
           "policy": "P4",
           "routed_device": "GPU",
-          "swap_time_s": 0.0,
-          "wall_time_s": 0.0,
+          "swap_time_s": 0.8327,
+          "wall_time_s": 0.8333,
           "answer": "Answer to '\u09aa\u09cd\u09b0\u09b6\u09be\u09b8\u09a8\u09bf\u0995 \u09b8\u09be\u09b0\u09cd\u0995\u09c1\u09b2\u09be\u09b0 \u098f\u09b0 \u09ae\u09c2\u09b2 \u09ac\u09bf\u09b7\u09af\u09bc\u09ac\u09b8\u09cd\u09a4\u09c1 \u0995\u09c0?' (GPU)"
         }
-      ]
+      ],
+      "throughput_ratio_vs_p2": 1.0
     },
     "P5": {
       "policy": "P5",
-      "total_pages": 4,
-      "pages_cpu": 3,
-      "pages_gpu": 1,
+      "outcome": {
+        "mode": "adaptive_gating",
+        "gating_used": true,
+        "routing_cpu_pct": 75.0,
+        "routing_gpu_pct": 25.0,
+        "swaps_avoided_on_cpu": 9,
+        "ingest_swaps": 1,
+        "query_swaps": 1
+      },
+      "total_pages": 12,
+      "pages_cpu": 9,
+      "pages_gpu": 3,
       "cpu_routing_fraction": 0.75,
       "total_queries": 2,
-      "total_swaps": 3,
-      "total_swap_time_s": 2.7249,
-      "cost_model_predicted_swap_s": 2.8724,
-      "cost_model_error_pct": 5.41,
+      "total_swaps": 2,
+      "total_swap_time_s": 2.7236,
+      "cost_model_predicted_swap_s": 2.0155,
+      "cost_model_error_pct": 26.0,
       "peak_vram_mb": 2089.0,
-      "total_wall_s": 2.8957,
+      "ingest_wall_s": 1.8267,
+      "query_wall_s": 1.3115,
+      "total_wall_s": 3.1382,
+      "ingest_throughput_pages_per_min": 394.15,
       "oom_occurred": false,
       "ingest_details": [
         {
           "status": "success",
           "policy": "P5",
           "routed_device": "GPU",
-          "swap_time_s": 1.4502,
-          "wall_time_s": 1.4653,
+          "swap_time_s": 1.4504,
+          "wall_time_s": 1.4649,
           "result": {
             "status": "parsed_gpu_gated"
           },
@@ -414,11 +892,59 @@
               "h_lines": 9,
               "v_lines": 8,
               "table_score": 0.375,
+              "whitespace_ratio": 0.9604,
+              "pixel_variance": 0.013
+            },
+            "reason": "Table grid detected (h_lines=9, v_lines=8, table_score=0.375); routed to GPU VLM",
+            "classifier_latency_ms": 14.31
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P5",
+          "routed_device": "GPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0096,
+          "result": {
+            "status": "parsed_gpu_gated"
+          },
+          "gating_decision": {
+            "target": "gpu_vlm",
+            "confidence": 0.99,
+            "features": {
+              "char_count": 98,
+              "h_lines": 9,
+              "v_lines": 8,
+              "table_score": 0.375,
               "whitespace_ratio": 0.9602,
               "pixel_variance": 0.013
             },
             "reason": "Table grid detected (h_lines=9, v_lines=8, table_score=0.375); routed to GPU VLM",
-            "classifier_latency_ms": 14.94
+            "classifier_latency_ms": 9.56
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P5",
+          "routed_device": "GPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0082,
+          "result": {
+            "status": "parsed_gpu_gated"
+          },
+          "gating_decision": {
+            "target": "gpu_vlm",
+            "confidence": 0.99,
+            "features": {
+              "char_count": 105,
+              "h_lines": 9,
+              "v_lines": 8,
+              "table_score": 0.375,
+              "whitespace_ratio": 0.9599,
+              "pixel_variance": 0.013
+            },
+            "reason": "Table grid detected (h_lines=9, v_lines=8, table_score=0.375); routed to GPU VLM",
+            "classifier_latency_ms": 8.16
           }
         },
         {
@@ -426,7 +952,7 @@
           "policy": "P5",
           "routed_device": "CPU",
           "swap_time_s": 0.0,
-          "wall_time_s": 0.0113,
+          "wall_time_s": 0.0103,
           "result": {
             "status": "parsed_cpu_gated"
           },
@@ -442,7 +968,7 @@
               "pixel_variance": 0.0088
             },
             "reason": "High text density (1023 chars) with low table complexity; routed to CPU OCR",
-            "classifier_latency_ms": 11.23
+            "classifier_latency_ms": 10.22
           }
         },
         {
@@ -450,7 +976,7 @@
           "policy": "P5",
           "routed_device": "CPU",
           "swap_time_s": 0.0,
-          "wall_time_s": 0.0098,
+          "wall_time_s": 0.0088,
           "result": {
             "status": "parsed_cpu_gated"
           },
@@ -466,7 +992,7 @@
               "pixel_variance": 0.0066
             },
             "reason": "High text density (498 chars) with low table complexity; routed to CPU OCR",
-            "classifier_latency_ms": 9.77
+            "classifier_latency_ms": 8.8
           }
         },
         {
@@ -474,7 +1000,7 @@
           "policy": "P5",
           "routed_device": "CPU",
           "swap_time_s": 0.0,
-          "wall_time_s": 0.0105,
+          "wall_time_s": 0.01,
           "result": {
             "status": "parsed_cpu_gated"
           },
@@ -490,7 +1016,151 @@
               "pixel_variance": 0.0066
             },
             "reason": "High text density (498 chars) with low table complexity; routed to CPU OCR",
-            "classifier_latency_ms": 10.42
+            "classifier_latency_ms": 10.01
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P5",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0089,
+          "result": {
+            "status": "parsed_cpu_gated"
+          },
+          "gating_decision": {
+            "target": "cpu_ocr",
+            "confidence": 0.98,
+            "features": {
+              "char_count": 498,
+              "h_lines": 0,
+              "v_lines": 0,
+              "table_score": 0.0,
+              "whitespace_ratio": 0.9544,
+              "pixel_variance": 0.0066
+            },
+            "reason": "High text density (498 chars) with low table complexity; routed to CPU OCR",
+            "classifier_latency_ms": 8.85
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P5",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0092,
+          "result": {
+            "status": "parsed_cpu_gated"
+          },
+          "gating_decision": {
+            "target": "cpu_ocr",
+            "confidence": 0.98,
+            "features": {
+              "char_count": 498,
+              "h_lines": 0,
+              "v_lines": 0,
+              "table_score": 0.0,
+              "whitespace_ratio": 0.9545,
+              "pixel_variance": 0.0066
+            },
+            "reason": "High text density (498 chars) with low table complexity; routed to CPU OCR",
+            "classifier_latency_ms": 9.15
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P5",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0088,
+          "result": {
+            "status": "parsed_cpu_gated"
+          },
+          "gating_decision": {
+            "target": "cpu_ocr",
+            "confidence": 0.98,
+            "features": {
+              "char_count": 498,
+              "h_lines": 0,
+              "v_lines": 0,
+              "table_score": 0.0,
+              "whitespace_ratio": 0.9544,
+              "pixel_variance": 0.0066
+            },
+            "reason": "High text density (498 chars) with low table complexity; routed to CPU OCR",
+            "classifier_latency_ms": 8.8
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P5",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.009,
+          "result": {
+            "status": "parsed_cpu_gated"
+          },
+          "gating_decision": {
+            "target": "cpu_ocr",
+            "confidence": 0.98,
+            "features": {
+              "char_count": 498,
+              "h_lines": 0,
+              "v_lines": 0,
+              "table_score": 0.0,
+              "whitespace_ratio": 0.9544,
+              "pixel_variance": 0.0066
+            },
+            "reason": "High text density (498 chars) with low table complexity; routed to CPU OCR",
+            "classifier_latency_ms": 8.96
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P5",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0086,
+          "result": {
+            "status": "parsed_cpu_gated"
+          },
+          "gating_decision": {
+            "target": "cpu_ocr",
+            "confidence": 0.98,
+            "features": {
+              "char_count": 498,
+              "h_lines": 0,
+              "v_lines": 0,
+              "table_score": 0.0,
+              "whitespace_ratio": 0.9546,
+              "pixel_variance": 0.0066
+            },
+            "reason": "High text density (498 chars) with low table complexity; routed to CPU OCR",
+            "classifier_latency_ms": 8.53
+          }
+        },
+        {
+          "status": "success",
+          "policy": "P5",
+          "routed_device": "CPU",
+          "swap_time_s": 0.0,
+          "wall_time_s": 0.0086,
+          "result": {
+            "status": "parsed_cpu_gated"
+          },
+          "gating_decision": {
+            "target": "cpu_ocr",
+            "confidence": 0.98,
+            "features": {
+              "char_count": 498,
+              "h_lines": 0,
+              "v_lines": 0,
+              "table_score": 0.0,
+              "whitespace_ratio": 0.9544,
+              "pixel_variance": 0.0066
+            },
+            "reason": "High text density (498 chars) with low table complexity; routed to CPU OCR",
+            "classifier_latency_ms": 8.59
           }
         }
       ],
@@ -499,8 +1169,8 @@
           "status": "success",
           "policy": "P5",
           "routed_device": "GPU",
-          "swap_time_s": 1.2747,
-          "wall_time_s": 1.2752,
+          "swap_time_s": 1.2731,
+          "wall_time_s": 1.2736,
           "answer": "Answer to '\u09ac\u09be\u0982\u09b2\u09be\u09a6\u09c7\u09b6\u09c7\u09b0 \u09b0\u09be\u099c\u09a7\u09be\u09a8\u09c0 \u0995\u09c0?' (GPU)"
         },
         {
@@ -511,7 +1181,8 @@
           "wall_time_s": 0.0,
           "answer": "Answer to '\u09aa\u09cd\u09b0\u09b6\u09be\u09b8\u09a8\u09bf\u0995 \u09b8\u09be\u09b0\u09cd\u0995\u09c1\u09b2\u09be\u09b0 \u098f\u09b0 \u09ae\u09c2\u09b2 \u09ac\u09bf\u09b7\u09af\u09bc\u09ac\u09b8\u09cd\u09a4\u09c1 \u0995\u09c0?' (GPU)"
         }
-      ]
+      ],
+      "throughput_ratio_vs_p2": 6.29
     }
   }
 }

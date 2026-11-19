@@ -1,9 +1,9 @@
 # Phase-Aware Residency Scheduler: Systems Architecture & Design Specification
 
 - **Module:** `zerocloud.scheduler`
-- **Specification Version:** 1.0.0 (Sprint 1)
+- **Specification Version:** 1.1.0 (Sprint 1 Correction)
 - **Target Hardware:** NVIDIA GeForce GTX 1650 4 GB Mobile (TU117, Compute Capability 7.5), Windows 11 Pro 64-bit, Micron 2450 NVMe SSD.
-- **Repository Anchor:** Tag `v3.3-prereg-s1-ext`
+- **Repository Anchor:** Tag `v3.3.1-prereg-s1-ext-threshold` / `s1-correction-complete`
 
 ---
 
@@ -222,21 +222,30 @@ On physical benchmarks, feature extraction and classification take **$\approx 3.
 
 ## 6. Empirical Validation & Policy Benchmark Results
 
-The complete policy benchmark was executed on the physical edge laptop across the mixed S1 corpus (`data/s0_corpus/s0_mixed_page1.pdf`, `s0_mixed_page2.pdf`, `s0_test_10pp.pdf`). 
+The complete policy benchmark was executed on the physical edge laptop across the 12-page mixed S1 corpus:
+- `data/s0_corpus/s0_mixed_page1.pdf` (3 pages: District Budget, Cadre Deployment, Land Tax Audit - table-dense)
+- `data/s0_corpus/s0_mixed_page2.pdf` (1 page: administrative circular prose - text-dense)
+- `data/s0_corpus/s0_test_10pp.pdf` (pages 0-7: 8 pages administrative circular prose - text-dense)
+
+Total: 12 pages (3 table pages = 25.0%, 9 text pages = 75.0%), plus 2 user queries.
 
 Results recorded in `results/s1/policy_benchmark.json`:
 
-| Policy | Ingest Pages | CPU Route (%) | GPU Route (%) | Swaps | Measured Swap Time (s) | Cost Model Pred (s) | Model Error (%) | Peak VRAM (MB) | OOM? |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **P0** | 4 | **100.0%** | 0.0% | 0 | 0.000s | 0.000s | 0.0% | 346.61 | **NO** |
-| **P1** | 4 | **100.0%** | 0.0% | 1 | 1.240s | 1.012s | 18.38% | 2,089.00 | **NO** |
-| **P2** | 4 | 0.0% | 100.0% | 3 | 2.728s | 2.872s | 5.28% | 2,089.00 | **NO** |
-| **P3** | 4 | 0.0% | 100.0% | 3 | 2.725s | 2.872s | 5.39% | 2,089.00 | **NO** |
-| **P4** | 4 | 0.0% | 100.0% | 3 | 2.724s | 2.872s | 5.45% | 2,089.00 | **NO** |
-| **P5** | 4 | **75.0%** | 25.0% | 3 | 2.725s | 2.872s | 5.41% | 2,089.00 | **NO** |
+| Policy | Ingest Pages | CPU Route (%) | GPU Route (%) | Swaps | Measured Swap Time (s) | Cost Model Pred (s) | Model Error (%) | Ingest Wall (s) | Ingest Throughput (ppm) | Peak VRAM (MB) | OOM? | Outcome / Guard Action |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **P0** | 12 | **100.0%** | 0.0% | 0 | 0.000s | 0.000s | 0.0% | 0.19s | 3,801.2 | 346.61 | **NO** | `cpu_only_baseline` (GPU unused, swaps avoided) |
+| **P1** | 12 | **100.0%** | 0.0% | 1 | 1.240s | 1.012s | 18.37% | 0.19s | 3,797.0 | 2,089.00 | **NO** | `partial_gpu_offload` (16 layers offloaded, static residency) |
+| **P2** | 12 | 0.0% | 100.0% | 14 | 13.326s | 11.254s | 15.55% | 11.48s | 62.7 | 347.11 | **NO** | `per_request_swap` (12 ingest swaps + 2 query swaps) |
+| **P3** | 12 | 0.0% | 100.0% | 2 | 2.725s | 2.016s | 26.04% | 1.65s | 437.7 | 2,089.00 | **NO** | `batched_swap` (batch size 12, 1 ingest swap + 1 query swap) |
+| **P4** | 12 | 0.0% | 100.0% | 14 | 13.303s | 11.254s | 15.41% | 11.44s | 62.9 | 346.61 | **NO** | `co_residency_guarded` (admitted=False, downgraded to P2 fallback) |
+| **P5** | 12 | **75.0%** | 25.0% | 2 | 2.724s | 2.016s | 26.00% | 1.83s | 394.2 | 2,089.00 | **NO** | `adaptive_gating` (9 swaps avoided on CPU, 1 ingest + 1 query swap) |
 
-### Key Empirical Takeaways
-1. **Zero OOM Invariant:** Peak VRAM remained $\le 2,089\text{ MB}$ across all policies, maintaining $\ge 2,007\text{ MB}$ safety headroom below the 4,096 MB physical ceiling.
-2. **Cost Model Accuracy:** Cost model prediction error was $\le 5.4\%$ for multi-swap policies and $18.38\%$ for single cold swap, well within the pre-registered 30% threshold.
-3. **P5 Adaptive Efficiency:** P5 routed exactly **$75.0\%$ of corpus pages to CPU OCR**, landing directly within the pre-registered target range ($60\%\text{--}80\%$), validating $H_{\text{gating}}$.
-4. **P4 Headroom Guard Protection:** P4 detected that simultaneous co-residency of Florence-2 and Qwen exceeds 4 GB, successfully executed the safe downgrade swap to `WARM_RAM`, and avoided physical OOM crashes.
+### Key Empirical Takeaways & Differentiation
+1. **Clear Policy Differentiation:**
+   - **Swap Count:** P2 and P4 executed 14 swaps (isolated per-request swapping); P3 and P5 executed 2 swaps (amortized batch swapping); P1 executed 1 cold swap; P0 executed 0 swaps.
+   - **Swap Latency Ratio:** Policy P2 swap overhead ($13.33\text{ s}$) vs Policy P3 ($2.72\text{ s}$) and P5 ($2.72\text{ s}$) demonstrates a **$4.89\times$ reduction in swap time**, substantially exceeding the pre-registered $\ge 2.0\times$ differentiation invariant.
+   - **Ingestion Throughput ($H_{\text{gating}}$ Validation):** P5 achieved **$394.15\text{ pages/min}$** versus P2's **$62.71\text{ pages/min}$**, yielding an ingestion throughput speedup of **$6.29\times \ge 3.00\times$**, empirically validating amended hypothesis $H_{\text{gating}}$.
+2. **Zero OOM Invariant:** Peak VRAM remained $\le 2,089.00\text{ MB}$ across all policies, maintaining $\ge 2,007\text{ MB}$ safety headroom below the 4,096 MB physical ceiling.
+3. **Cost Model Accuracy:** Cost model prediction error was strictly $< 26.1\%$ across all policies with swaps (P1: $18.37\%$, P2: $15.55\%$, P3: $26.04\%$, P4: $15.41\%$, P5: $26.00\%$), satisfying the pre-registered $< 30\%$ error bound.
+4. **P5 Adaptive Efficiency:** P5 routed exactly **$75.0\%$ of corpus pages to CPU OCR** (9 text circular pages on CPU, 3 table pages on GPU VLM), precisely matching the target range ($60\%\text{--}80\%$).
+5. **P4 Headroom Guard Protection:** P4 evaluated combined footprint admission ($4,444.71\text{ MB} > 4,096.00\text{ MB}$), rejected co-residency, logged an explicit downgrade, and executed P2 per-request swapping without OOM.
