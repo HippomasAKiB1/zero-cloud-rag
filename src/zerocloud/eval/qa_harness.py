@@ -13,6 +13,7 @@ import math
 import re
 import string
 import unicodedata
+from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 
@@ -164,15 +165,55 @@ class BM25Retriever:
         return ranked[:top_k]
 
 
+def make_qwen_generator(
+    model_path: str = "models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    n_ctx: int = 8192,
+) -> Callable[[str, str], str]:
+    """Constructs a Qwen2.5-1.5B extractive generation function via llama_cpp."""
+    try:
+        import torch  # noqa: F401  # Ensure CUDA runtime DLLs in torch/lib are loaded in process
+    except ImportError:
+        pass
+    from llama_cpp import Llama
+
+    llm = Llama(
+        model_path=model_path,
+        n_ctx=n_ctx,
+        n_gpu_layers=-1,
+        verbose=False,
+    )
+
+    def qwen_generate(query: str, context: str) -> str:
+        safe_ctx = context[:3500] if len(context) > 3500 else context
+        prompt = (
+            f"<|im_start|>system\n"
+            f"You are an extractive reading comprehension model. Extract ONLY the exact answer phrase from the context that answers the question. Do not include full sentences, filler words, or punctuation. Answer in Bengali.<|im_end|>\n"
+            f"<|im_start|>user\n"
+            f"Context:\n{safe_ctx}\n\n"
+            f"Question: {query}\nAnswer:<|im_end|>\n"
+            f"<|im_start|>assistant\n"
+        )
+        res = llm(prompt, max_tokens=24, temperature=0.0, stop=["<|im_end|>", "\n", "Question:"])
+        return res["choices"][0]["text"].strip()
+
+    return qwen_generate
+
+
 class FixedQAPipeline:
     """Parser-agnostic fixed QA pipeline for fair A/B testing."""
 
     def __init__(
         self,
         generator_fn: Optional[Callable[[str, str], str]] = None,
-        top_k: int = 3,
+        model_path: Optional[str] = "models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        top_k: int = 2,
     ):
-        self.generator_fn = generator_fn or self._default_mock_generator
+        if generator_fn is not None:
+            self.generator_fn = generator_fn
+        elif model_path and Path(model_path).exists():
+            self.generator_fn = make_qwen_generator(model_path)
+        else:
+            self.generator_fn = self._default_mock_generator
         self.top_k = top_k
 
     def _default_mock_generator(self, query: str, context: str) -> str:

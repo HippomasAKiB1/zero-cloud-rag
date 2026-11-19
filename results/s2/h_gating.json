@@ -34,8 +34,17 @@
   "hypothesis_h_gating": {
     "measured_speedup_r_ingest": 7.311,
     "preregistered_threshold": 2.0,
-    "hypothesis_status": "CONFIRMED",
+    "hypothesis_status": "Throughput CONFIRMED (7.311x); QA parity FAILED (-16.67 points dEM)",
     "swap_reduction_pct": 91.67,
     "interpretation": "P5 achieves 7.31x ingestion speedup over un-gated P2 (threshold: 2.0x). Routing 9/12 (75%) pages to CPU Tesseract eliminated 11 costly model swaps (91.7% swap reduction) with zero GPU VRAM footprint during text ingestion."
+  },
+  "qa_parity": {
+    "evaluation_queries_count": 12,
+    "em_p2": 33.33,
+    "em_p5": 16.67,
+    "delta_em": -16.67,
+    "preregistered_parity_budget": 1.0,
+    "parity_status": "FAILED",
+    "interpretation": "P5 incurs a 16.67-point drop in QA Exact Match compared to P2 on text-routed pages, failing the <=1.0 point parity budget. This demonstrates the empirical Pareto tradeoff between ingestion latency and QA accuracy."
   }
 }

@@ -121,11 +121,11 @@ def bootstrap_queries() -> List[Dict[str, Any]]:
         # pick a random row
         row = rng.choice(rows)
         khatian_no = row[0]
-        owner = row[1]
-        hissya = row[2]
-        dag_no = row[4]
-        land_class = row[5]
-        rent = row[7]
+        dag_no = row[1]
+        owner = row[2]
+        hissya = row[3]
+        land_class = row[4]
+        rent = row[5]
 
         # alternate query type
         if q_counter % 2 == 0:
@@ -133,7 +133,7 @@ def bootstrap_queries() -> List[Dict[str, Any]]:
             ref_ans = hissya
             q_type = "khatian_fraction_extraction"
         else:
-            q_text = f"খতিয়ান {khatian_no} এ {owner} এর জমির শ্রেণী ও বার্ষিক খাজনা কত?"
+            q_text = f"খতিয়ান {khatian_no} (দাগ {dag_no}) এ {owner} এর জমির শ্রেণী ও বার্ষিক খাজনা কত?"
             ref_ans = f"{land_class}, {rent}"
             q_type = "khatian_attribute_extraction"
 

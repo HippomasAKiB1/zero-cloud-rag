@@ -105,3 +105,35 @@ def test_evaluate_document_structure():
     assert result["ned"] == 1.0
     assert result["teds"] == 1.0
     assert result["heading_f1"] == 1.0
+
+
+def test_parse_flat_text_to_pseudo_tree():
+    from zerocloud.eval.parser import parse_flat_text_to_pseudo_tree
+
+    # Multi-token lines become table rows with cell tokens
+    text = "নাম রোল বিভাগ\nকরিম ০১ বিজ্ঞান\nএকাকী\n"
+    tree = parse_flat_text_to_pseudo_tree(text)
+    assert tree is not None
+    assert tree.tag == "table"
+    assert len(tree.children) == 2  # "একাকী" is single-token and skipped
+    assert len(tree.children[0].children) == 3
+    assert tree.children[0].children[0].text == "নাম"
+    assert tree.children[1].children[1].text == "০১"
+
+    # Single-token lines only
+    assert parse_flat_text_to_pseudo_tree("শব্দ১\nশব্দ২\n") is None
+    # Empty
+    assert parse_flat_text_to_pseudo_tree("") is None
+
+
+def test_teds_flat_text_pseudo_tree_reconstruction():
+    ref_tab = (
+        "<table>"
+        "  <tr><th>নাম</th><th>বিভাগ</th></tr>"
+        "  <tr><td>করিম</td><td>বিজ্ঞান</td></tr>"
+        "</table>"
+    )
+    flat_ocr = "নাম বিভাগ\nকরিম বিজ্ঞান\n"
+    # Reconstructed pseudo-tree matches the structure and text
+    teds = compute_teds(ref_tab, flat_ocr)
+    assert teds > 0.50
