@@ -29,7 +29,7 @@ jobs:
       - name: Install zerocloud and Test Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[s0]"
+          pip install -e ".[s0,scheduler]"
 
       - name: Run Ruff Linter
         run: |
@@ -45,4 +45,4 @@ jobs:
 
       - name: Run Unit Tests
         run: |
-          pytest tests/ -v
+          pytest tests/ -v -k "not gpu and not requires_gpu"

@@ -2,11 +2,11 @@
 
 from zerocloud.bench.harness import Sampler
 from zerocloud.bench.protocols import (
-    SAMPLING_INTERVAL_SEC,
-    COOLDOWN_SECONDS,
     ABORT_TEMPERATURE_C,
+    COOLDOWN_SECONDS,
     DWM_SAMPLE_SECONDS,
     MAX_ACCEPTABLE_COV_PCT,
+    SAMPLING_INTERVAL_SEC,
 )
 
 __all__ = [
