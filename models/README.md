@@ -12,8 +12,8 @@ This repository adheres to strict pre-registration discipline under ACM TALLIP. 
 - **Target Local Path:** `models/qwen2.5-1.5b-instruct-q4_k_m.gguf`
 - **Quantization Format:** `Q4_K_M` (4-bit medium k-quant, 32-layer block count)
 - **Reported Parameter Count:** 1.54B parameters
-- **Expected File Size:** ~1,048,576,000 bytes (0.98 GB)
-- **SHA-256 Hash:** `86b6250e7b411ffc117d9834ea5d71a815a5105b63aa6e18be177b6058e57467` `[USER CONFIRM upon download]`
+- **Expected File Size:** 1,117,320,736 bytes (1.04 GB / 1065.56 MB)
+- **SHA-256 Hash:** `6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e`
 - **Upstream License:** Apache 2.0 / Qwen Community License
 
 ### CLI Acquisition Command
