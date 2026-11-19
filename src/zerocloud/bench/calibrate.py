@@ -290,6 +290,10 @@ def run_generator_scenario(
     )
 
   try:
+    try:
+      import torch  # Ensure CUDA runtime DLLs in torch/lib are loaded in process
+    except ImportError:
+      pass
     from llama_cpp import Llama
   except ImportError as e:
     raise RuntimeError(
