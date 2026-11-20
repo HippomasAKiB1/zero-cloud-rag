@@ -29,6 +29,7 @@ data/s0_corpus/bafco_raw/
 !data/s0_corpus/README.md
 data/s2_corpus/tesseract_cache/
 data/s2_corpus/qwen_qa_eval.json
+data/s3_cache/
 
 # Benchmark Raw Telemetry Logs
 results/s0/raw/

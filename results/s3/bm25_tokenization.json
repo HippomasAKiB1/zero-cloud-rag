@@ -1,0 +1,2985 @@
+{
+  "status": "Complete",
+  "benchmark_corpus_size": 75,
+  "benchmark_queries_count": 100,
+  "comparison": {
+    "condition_a1_naive": {
+      "ndcg_at_10": 0.4016,
+      "recall_at_5": 0.46,
+      "recall_at_10": 0.52,
+      "mrr": 0.3642
+    },
+    "condition_a2_bangla_aware": {
+      "ndcg_at_10": 0.4013,
+      "recall_at_5": 0.46,
+      "recall_at_10": 0.52,
+      "mrr": 0.3637
+    },
+    "delta_points": {
+      "delta_ndcg_at_10_points": -0.03,
+      "delta_recall_at_5_points": 0.0,
+      "delta_recall_at_10_points": 0.0,
+      "delta_mrr_points": -0.05
+    },
+    "decision": "RETAIN_A1_NAIVE_SIMPLER",
+    "interpretation": "Bangla-aware tokenization yields nDCG@10=0.4013 vs naive nDCG@10=0.4016 (Δ=-0.03 points). Decision rule: RETAIN_A1_NAIVE_SIMPLER."
+  },
+  "by_query_type_comparison": {
+    "bangla": {
+      "count": 20,
+      "a1_ndcg_at_10": 0.25,
+      "a2_ndcg_at_10": 0.25,
+      "delta_ndcg_points": 0.0,
+      "a1_recall_at_10": 0.25,
+      "a2_recall_at_10": 0.25
+    },
+    "code_mixed": {
+      "count": 20,
+      "a1_ndcg_at_10": 0.3277,
+      "a2_ndcg_at_10": 0.3277,
+      "delta_ndcg_points": 0.0,
+      "a1_recall_at_10": 0.5,
+      "a2_recall_at_10": 0.5
+    },
+    "english_structured": {
+      "count": 10,
+      "a1_ndcg_at_10": 0.2333,
+      "a2_ndcg_at_10": 0.2333,
+      "delta_ndcg_points": 0.0,
+      "a1_recall_at_10": 0.3,
+      "a2_recall_at_10": 0.3
+    },
+    "narrative": {
+      "count": 10,
+      "a1_ndcg_at_10": 0.0743,
+      "a2_ndcg_at_10": 0.0743,
+      "delta_ndcg_points": 0.0,
+      "a1_recall_at_10": 0.2,
+      "a2_recall_at_10": 0.2
+    },
+    "table": {
+      "count": 40,
+      "a1_ndcg_at_10": 0.6383,
+      "a2_ndcg_at_10": 0.6374,
+      "delta_ndcg_points": -0.09,
+      "a1_recall_at_10": 0.8,
+      "a2_recall_at_10": 0.8
+    }
+  },
+  "condition_a1_results": {
+    "condition": "Condition A1 (Naive Whitespace)",
+    "overall": {
+      "ndcg_at_10": 0.4016,
+      "recall_at_5": 0.46,
+      "recall_at_10": 0.52,
+      "mrr": 0.3642
+    },
+    "by_query_type": {
+      "bangla": {
+        "count": 20,
+        "metrics": {
+          "ndcg_at_10": 0.25,
+          "recall_at_5": 0.25,
+          "recall_at_10": 0.25,
+          "mrr": 0.25
+        }
+      },
+      "code_mixed": {
+        "count": 20,
+        "metrics": {
+          "ndcg_at_10": 0.3277,
+          "recall_at_5": 0.4,
+          "recall_at_10": 0.5,
+          "mrr": 0.2751
+        }
+      },
+      "english_structured": {
+        "count": 10,
+        "metrics": {
+          "ndcg_at_10": 0.2333,
+          "recall_at_5": 0.2,
+          "recall_at_10": 0.3,
+          "mrr": 0.2143
+        }
+      },
+      "narrative": {
+        "count": 10,
+        "metrics": {
+          "ndcg_at_10": 0.0743,
+          "recall_at_5": 0.1,
+          "recall_at_10": 0.2,
+          "mrr": 0.0367
+        }
+      },
+      "table": {
+        "count": 40,
+        "metrics": {
+          "ndcg_at_10": 0.6383,
+          "recall_at_5": 0.75,
+          "recall_at_10": 0.8,
+          "mrr": 0.5852
+        }
+      }
+    },
+    "per_query_results": [
+      {
+        "query_id": "q_track1_001",
+        "query_type": "table",
+        "target_doc_id": "1918",
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "top_retrieved": [
+          "2123",
+          "1918",
+          "1944"
+        ]
+      },
+      {
+        "query_id": "q_track1_002",
+        "query_type": "table",
+        "target_doc_id": "1347",
+        "ndcg_at_10": 0.3333,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.1429,
+        "top_retrieved": [
+          "2123",
+          "1944",
+          "1823"
+        ]
+      },
+      {
+        "query_id": "q_track1_003",
+        "query_type": "table",
+        "target_doc_id": "1361",
+        "ndcg_at_10": 0.4307,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.25,
+        "top_retrieved": [
+          "2123",
+          "1354",
+          "1537"
+        ]
+      },
+      {
+        "query_id": "q_track1_004",
+        "query_type": "table",
+        "target_doc_id": "2242",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "2242",
+          "2123",
+          "2035"
+        ]
+      },
+      {
+        "query_id": "q_track1_005",
+        "query_type": "table",
+        "target_doc_id": "1793",
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "top_retrieved": [
+          "2123",
+          "1793",
+          "1944"
+        ]
+      },
+      {
+        "query_id": "q_track1_006",
+        "query_type": "table",
+        "target_doc_id": "1626",
+        "ndcg_at_10": 0.5,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.3333,
+        "top_retrieved": [
+          "2123",
+          "1451",
+          "1626"
+        ]
+      },
+      {
+        "query_id": "q_track1_007",
+        "query_type": "table",
+        "target_doc_id": "1880",
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "top_retrieved": [
+          "2123",
+          "1880",
+          "1823"
+        ]
+      },
+      {
+        "query_id": "q_track1_008",
+        "query_type": "table",
+        "target_doc_id": "1451",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "1451",
+          "2123",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_009",
+        "query_type": "table",
+        "target_doc_id": "1850",
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "top_retrieved": [
+          "2123",
+          "1850",
+          "1944"
+        ]
+      },
+      {
+        "query_id": "q_track1_010",
+        "query_type": "table",
+        "target_doc_id": "1537",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2035"
+        ]
+      },
+      {
+        "query_id": "q_track1_011",
+        "query_type": "table",
+        "target_doc_id": "1922",
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "top_retrieved": [
+          "2123",
+          "1922",
+          "1823"
+        ]
+      },
+      {
+        "query_id": "q_track1_012",
+        "query_type": "table",
+        "target_doc_id": "1905",
+        "ndcg_at_10": 0.2891,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.1,
+        "top_retrieved": [
+          "2123",
+          "2056",
+          "1944"
+        ]
+      },
+      {
+        "query_id": "q_track1_013",
+        "query_type": "table",
+        "target_doc_id": "1424",
+        "ndcg_at_10": 0.5,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.3333,
+        "top_retrieved": [
+          "2123",
+          "1823",
+          "1424"
+        ]
+      },
+      {
+        "query_id": "q_track1_014",
+        "query_type": "table",
+        "target_doc_id": "1466",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "1466",
+          "2123",
+          "1987"
+        ]
+      },
+      {
+        "query_id": "q_track1_015",
+        "query_type": "table",
+        "target_doc_id": "1944",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2035"
+        ]
+      },
+      {
+        "query_id": "q_track1_016",
+        "query_type": "table",
+        "target_doc_id": "1801",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "1801",
+          "2123",
+          "1944"
+        ]
+      },
+      {
+        "query_id": "q_track1_017",
+        "query_type": "table",
+        "target_doc_id": "1354",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "1354",
+          "2123",
+          "1858"
+        ]
+      },
+      {
+        "query_id": "q_track1_018",
+        "query_type": "table",
+        "target_doc_id": "1254",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1944",
+          "1823"
+        ]
+      },
+      {
+        "query_id": "q_track1_019",
+        "query_type": "table",
+        "target_doc_id": "1858",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2035"
+        ]
+      },
+      {
+        "query_id": "q_track1_020",
+        "query_type": "table",
+        "target_doc_id": "1474",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1944",
+          "1823"
+        ]
+      },
+      {
+        "query_id": "q_track1_021",
+        "query_type": "table",
+        "target_doc_id": "1823",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2035"
+        ]
+      },
+      {
+        "query_id": "q_track1_022",
+        "query_type": "table",
+        "target_doc_id": "1693",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "1693",
+          "2123",
+          "1944"
+        ]
+      },
+      {
+        "query_id": "q_track1_023",
+        "query_type": "table",
+        "target_doc_id": "1541",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "1541",
+          "2123",
+          "1801"
+        ]
+      },
+      {
+        "query_id": "q_track1_024",
+        "query_type": "table",
+        "target_doc_id": "1937",
+        "ndcg_at_10": 0.4307,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.25,
+        "top_retrieved": [
+          "2123",
+          "1944",
+          "1823"
+        ]
+      },
+      {
+        "query_id": "q_track1_025",
+        "query_type": "table",
+        "target_doc_id": "1816",
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "top_retrieved": [
+          "2123",
+          "1816",
+          "1858"
+        ]
+      },
+      {
+        "query_id": "q_track1_026",
+        "query_type": "table",
+        "target_doc_id": "1956",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1354",
+          "1858"
+        ]
+      },
+      {
+        "query_id": "q_track1_027",
+        "query_type": "table",
+        "target_doc_id": "1257",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "1257",
+          "2123",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_028",
+        "query_type": "table",
+        "target_doc_id": "2234",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1944",
+          "1354"
+        ]
+      },
+      {
+        "query_id": "q_track1_029",
+        "query_type": "table",
+        "target_doc_id": "1987",
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "top_retrieved": [
+          "2123",
+          "1987",
+          "1466"
+        ]
+      },
+      {
+        "query_id": "q_track1_030",
+        "query_type": "table",
+        "target_doc_id": "1913",
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "top_retrieved": [
+          "2123",
+          "1913",
+          "1944"
+        ]
+      },
+      {
+        "query_id": "q_track1_031",
+        "query_type": "narrative",
+        "target_doc_id": "2035",
+        "ndcg_at_10": 0.3869,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.2,
+        "top_retrieved": [
+          "2123",
+          "1485",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_032",
+        "query_type": "narrative",
+        "target_doc_id": "1511",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1485",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_033",
+        "query_type": "narrative",
+        "target_doc_id": "1271",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1485",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_034",
+        "query_type": "narrative",
+        "target_doc_id": "1406",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1485",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_035",
+        "query_type": "narrative",
+        "target_doc_id": "2072",
+        "ndcg_at_10": 0.3562,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.1667,
+        "top_retrieved": [
+          "2123",
+          "1485",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_036",
+        "query_type": "narrative",
+        "target_doc_id": "1350",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1485",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_037",
+        "query_type": "narrative",
+        "target_doc_id": "1849",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1485",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_038",
+        "query_type": "narrative",
+        "target_doc_id": "1351",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1485",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_039",
+        "query_type": "narrative",
+        "target_doc_id": "2066",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1485",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_040",
+        "query_type": "narrative",
+        "target_doc_id": "1737",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1485",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_041",
+        "query_type": "table",
+        "target_doc_id": "khatian_synthetic_01",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_01",
+          "khatian_synthetic_04",
+          "khatian_synthetic_10"
+        ]
+      },
+      {
+        "query_id": "q_track1_042",
+        "query_type": "table",
+        "target_doc_id": "khatian_synthetic_02",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_02",
+          "khatian_synthetic_05",
+          "khatian_synthetic_10"
+        ]
+      },
+      {
+        "query_id": "q_track1_043",
+        "query_type": "table",
+        "target_doc_id": "khatian_synthetic_03",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_03",
+          "khatian_synthetic_10",
+          "khatian_synthetic_07"
+        ]
+      },
+      {
+        "query_id": "q_track1_044",
+        "query_type": "table",
+        "target_doc_id": "khatian_synthetic_04",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_04",
+          "khatian_synthetic_01",
+          "khatian_synthetic_10"
+        ]
+      },
+      {
+        "query_id": "q_track1_045",
+        "query_type": "table",
+        "target_doc_id": "khatian_synthetic_05",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_05",
+          "khatian_synthetic_07",
+          "khatian_synthetic_03"
+        ]
+      },
+      {
+        "query_id": "q_track1_046",
+        "query_type": "table",
+        "target_doc_id": "khatian_synthetic_06",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_06",
+          "khatian_synthetic_03",
+          "khatian_synthetic_10"
+        ]
+      },
+      {
+        "query_id": "q_track1_047",
+        "query_type": "table",
+        "target_doc_id": "khatian_synthetic_07",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_07",
+          "khatian_synthetic_06",
+          "khatian_synthetic_03"
+        ]
+      },
+      {
+        "query_id": "q_track1_048",
+        "query_type": "table",
+        "target_doc_id": "khatian_synthetic_08",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_08",
+          "khatian_synthetic_11",
+          "khatian_synthetic_15"
+        ]
+      },
+      {
+        "query_id": "q_track1_049",
+        "query_type": "table",
+        "target_doc_id": "khatian_synthetic_09",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_09",
+          "khatian_synthetic_06",
+          "khatian_synthetic_10"
+        ]
+      },
+      {
+        "query_id": "q_track1_050",
+        "query_type": "table",
+        "target_doc_id": "khatian_synthetic_10",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_10",
+          "khatian_synthetic_04",
+          "khatian_synthetic_01"
+        ]
+      },
+      {
+        "query_id": "q_track1_051",
+        "query_type": "bangla",
+        "target_doc_id": "1272",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_052",
+        "query_type": "bangla",
+        "target_doc_id": "1393",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_053",
+        "query_type": "bangla",
+        "target_doc_id": "1459",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_054",
+        "query_type": "bangla",
+        "target_doc_id": "1270",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_055",
+        "query_type": "bangla",
+        "target_doc_id": "1635",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_056",
+        "query_type": "bangla",
+        "target_doc_id": "1358",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_057",
+        "query_type": "bangla",
+        "target_doc_id": "1617",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_058",
+        "query_type": "bangla",
+        "target_doc_id": "1483",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_059",
+        "query_type": "bangla",
+        "target_doc_id": "2123",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_060",
+        "query_type": "bangla",
+        "target_doc_id": "1517",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_061",
+        "query_type": "bangla",
+        "target_doc_id": "1922",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2072"
+        ]
+      },
+      {
+        "query_id": "q_track1_062",
+        "query_type": "bangla",
+        "target_doc_id": "1905",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2072"
+        ]
+      },
+      {
+        "query_id": "q_track1_063",
+        "query_type": "bangla",
+        "target_doc_id": "1424",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2072"
+        ]
+      },
+      {
+        "query_id": "q_track1_064",
+        "query_type": "bangla",
+        "target_doc_id": "1466",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2072"
+        ]
+      },
+      {
+        "query_id": "q_track1_065",
+        "query_type": "bangla",
+        "target_doc_id": "1944",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2072"
+        ]
+      },
+      {
+        "query_id": "q_track1_066",
+        "query_type": "bangla",
+        "target_doc_id": "1801",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2072"
+        ]
+      },
+      {
+        "query_id": "q_track1_067",
+        "query_type": "bangla",
+        "target_doc_id": "khatian_synthetic_11",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_11",
+          "khatian_synthetic_04",
+          "khatian_synthetic_05"
+        ]
+      },
+      {
+        "query_id": "q_track1_068",
+        "query_type": "bangla",
+        "target_doc_id": "khatian_synthetic_12",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_12",
+          "khatian_synthetic_06",
+          "khatian_synthetic_03"
+        ]
+      },
+      {
+        "query_id": "q_track1_069",
+        "query_type": "bangla",
+        "target_doc_id": "khatian_synthetic_13",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_13",
+          "khatian_synthetic_10",
+          "khatian_synthetic_07"
+        ]
+      },
+      {
+        "query_id": "q_track1_070",
+        "query_type": "bangla",
+        "target_doc_id": "khatian_synthetic_14",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_14",
+          "khatian_synthetic_07",
+          "khatian_synthetic_03"
+        ]
+      },
+      {
+        "query_id": "q_track1_071",
+        "query_type": "code_mixed",
+        "target_doc_id": "1354",
+        "ndcg_at_10": 0.5,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.3333,
+        "top_retrieved": [
+          "2123",
+          "1451",
+          "1354"
+        ]
+      },
+      {
+        "query_id": "q_track1_072",
+        "query_type": "code_mixed",
+        "target_doc_id": "1254",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1868",
+          "1801"
+        ]
+      },
+      {
+        "query_id": "q_track1_073",
+        "query_type": "code_mixed",
+        "target_doc_id": "1858",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "1451",
+          "2123",
+          "1271"
+        ]
+      },
+      {
+        "query_id": "q_track1_074",
+        "query_type": "code_mixed",
+        "target_doc_id": "1474",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1868",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_075",
+        "query_type": "code_mixed",
+        "target_doc_id": "1823",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "1868",
+          "1483",
+          "1801"
+        ]
+      },
+      {
+        "query_id": "q_track1_076",
+        "query_type": "code_mixed",
+        "target_doc_id": "1693",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "2035",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_077",
+        "query_type": "code_mixed",
+        "target_doc_id": "1541",
+        "ndcg_at_10": 0.3333,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.1429,
+        "top_retrieved": [
+          "2123",
+          "1451",
+          "1868"
+        ]
+      },
+      {
+        "query_id": "q_track1_078",
+        "query_type": "code_mixed",
+        "target_doc_id": "1937",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1868",
+          "1801"
+        ]
+      },
+      {
+        "query_id": "q_track1_079",
+        "query_type": "code_mixed",
+        "target_doc_id": "1816",
+        "ndcg_at_10": 0.3869,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.2,
+        "top_retrieved": [
+          "1451",
+          "2123",
+          "1271"
+        ]
+      },
+      {
+        "query_id": "q_track1_080",
+        "query_type": "code_mixed",
+        "target_doc_id": "1956",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1868",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_081",
+        "query_type": "code_mixed",
+        "target_doc_id": "1296",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1868",
+          "1451"
+        ]
+      },
+      {
+        "query_id": "q_track1_082",
+        "query_type": "code_mixed",
+        "target_doc_id": "1600",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1868",
+          "1451"
+        ]
+      },
+      {
+        "query_id": "q_track1_083",
+        "query_type": "code_mixed",
+        "target_doc_id": "1868",
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "top_retrieved": [
+          "2123",
+          "1868",
+          "1451"
+        ]
+      },
+      {
+        "query_id": "q_track1_084",
+        "query_type": "code_mixed",
+        "target_doc_id": "1851",
+        "ndcg_at_10": 0.3155,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.125,
+        "top_retrieved": [
+          "2123",
+          "1868",
+          "1451"
+        ]
+      },
+      {
+        "query_id": "q_track1_085",
+        "query_type": "code_mixed",
+        "target_doc_id": "1697",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1868",
+          "1451"
+        ]
+      },
+      {
+        "query_id": "q_track1_086",
+        "query_type": "code_mixed",
+        "target_doc_id": "1821",
+        "ndcg_at_10": 0.3869,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.2,
+        "top_retrieved": [
+          "2123",
+          "1868",
+          "1451"
+        ]
+      },
+      {
+        "query_id": "q_track1_087",
+        "query_type": "code_mixed",
+        "target_doc_id": "khatian_synthetic_01",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_01",
+          "khatian_synthetic_02",
+          "1987"
+        ]
+      },
+      {
+        "query_id": "q_track1_088",
+        "query_type": "code_mixed",
+        "target_doc_id": "khatian_synthetic_02",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_02",
+          "1922",
+          "1987"
+        ]
+      },
+      {
+        "query_id": "q_track1_089",
+        "query_type": "code_mixed",
+        "target_doc_id": "khatian_synthetic_03",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_03",
+          "khatian_synthetic_02",
+          "1987"
+        ]
+      },
+      {
+        "query_id": "q_track1_090",
+        "query_type": "code_mixed",
+        "target_doc_id": "khatian_synthetic_04",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_04",
+          "khatian_synthetic_02",
+          "1987"
+        ]
+      },
+      {
+        "query_id": "q_track1_091",
+        "query_type": "english_structured",
+        "target_doc_id": "1956",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "1918",
+          "1905",
+          "1868"
+        ]
+      },
+      {
+        "query_id": "q_track1_092",
+        "query_type": "english_structured",
+        "target_doc_id": "1257",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "1918",
+          "1905",
+          "1868"
+        ]
+      },
+      {
+        "query_id": "q_track1_093",
+        "query_type": "english_structured",
+        "target_doc_id": "2234",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "1918",
+          "1905",
+          "1868"
+        ]
+      },
+      {
+        "query_id": "q_track1_094",
+        "query_type": "english_structured",
+        "target_doc_id": "1987",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "1918",
+          "1905",
+          "1868"
+        ]
+      },
+      {
+        "query_id": "q_track1_095",
+        "query_type": "english_structured",
+        "target_doc_id": "1913",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "1918",
+          "1905",
+          "1868"
+        ]
+      },
+      {
+        "query_id": "q_track1_096",
+        "query_type": "english_structured",
+        "target_doc_id": "1485",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "1918",
+          "1905",
+          "1868"
+        ]
+      },
+      {
+        "query_id": "q_track1_097",
+        "query_type": "english_structured",
+        "target_doc_id": "2063",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "1918",
+          "1905",
+          "1868"
+        ]
+      },
+      {
+        "query_id": "q_track1_098",
+        "query_type": "english_structured",
+        "target_doc_id": "2056",
+        "ndcg_at_10": 0.3333,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.1429,
+        "top_retrieved": [
+          "1918",
+          "1905",
+          "1868"
+        ]
+      },
+      {
+        "query_id": "q_track1_099",
+        "query_type": "english_structured",
+        "target_doc_id": "khatian_synthetic_05",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_05",
+          "khatian_synthetic_01",
+          "khatian_synthetic_10"
+        ]
+      },
+      {
+        "query_id": "q_track1_100",
+        "query_type": "english_structured",
+        "target_doc_id": "khatian_synthetic_06",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_06",
+          "khatian_synthetic_01",
+          "khatian_synthetic_10"
+        ]
+      }
+    ]
+  },
+  "condition_a2_results": {
+    "condition": "Condition A2 (Bangla-Aware NFC/ZWJ/ZWNJ)",
+    "overall": {
+      "ndcg_at_10": 0.4013,
+      "recall_at_5": 0.46,
+      "recall_at_10": 0.52,
+      "mrr": 0.3637
+    },
+    "by_query_type": {
+      "bangla": {
+        "count": 20,
+        "metrics": {
+          "ndcg_at_10": 0.25,
+          "recall_at_5": 0.25,
+          "recall_at_10": 0.25,
+          "mrr": 0.25
+        }
+      },
+      "code_mixed": {
+        "count": 20,
+        "metrics": {
+          "ndcg_at_10": 0.3277,
+          "recall_at_5": 0.4,
+          "recall_at_10": 0.5,
+          "mrr": 0.2751
+        }
+      },
+      "english_structured": {
+        "count": 10,
+        "metrics": {
+          "ndcg_at_10": 0.2333,
+          "recall_at_5": 0.2,
+          "recall_at_10": 0.3,
+          "mrr": 0.2143
+        }
+      },
+      "narrative": {
+        "count": 10,
+        "metrics": {
+          "ndcg_at_10": 0.0743,
+          "recall_at_5": 0.1,
+          "recall_at_10": 0.2,
+          "mrr": 0.0367
+        }
+      },
+      "table": {
+        "count": 40,
+        "metrics": {
+          "ndcg_at_10": 0.6374,
+          "recall_at_5": 0.75,
+          "recall_at_10": 0.8,
+          "mrr": 0.584
+        }
+      }
+    },
+    "per_query_results": [
+      {
+        "query_id": "q_track1_001",
+        "query_type": "table",
+        "target_doc_id": "1918",
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "top_retrieved": [
+          "2123",
+          "1918",
+          "1944"
+        ]
+      },
+      {
+        "query_id": "q_track1_002",
+        "query_type": "table",
+        "target_doc_id": "1347",
+        "ndcg_at_10": 0.3562,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.1667,
+        "top_retrieved": [
+          "2123",
+          "1944",
+          "1823"
+        ]
+      },
+      {
+        "query_id": "q_track1_003",
+        "query_type": "table",
+        "target_doc_id": "1361",
+        "ndcg_at_10": 0.5,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.3333,
+        "top_retrieved": [
+          "2123",
+          "1537",
+          "1361"
+        ]
+      },
+      {
+        "query_id": "q_track1_004",
+        "query_type": "table",
+        "target_doc_id": "2242",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "2242",
+          "2123",
+          "2035"
+        ]
+      },
+      {
+        "query_id": "q_track1_005",
+        "query_type": "table",
+        "target_doc_id": "1793",
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "top_retrieved": [
+          "2123",
+          "1793",
+          "1944"
+        ]
+      },
+      {
+        "query_id": "q_track1_006",
+        "query_type": "table",
+        "target_doc_id": "1626",
+        "ndcg_at_10": 0.4307,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.25,
+        "top_retrieved": [
+          "2123",
+          "1635",
+          "1451"
+        ]
+      },
+      {
+        "query_id": "q_track1_007",
+        "query_type": "table",
+        "target_doc_id": "1880",
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "top_retrieved": [
+          "2123",
+          "1880",
+          "1823"
+        ]
+      },
+      {
+        "query_id": "q_track1_008",
+        "query_type": "table",
+        "target_doc_id": "1451",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "1451",
+          "2123",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_009",
+        "query_type": "table",
+        "target_doc_id": "1850",
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "top_retrieved": [
+          "2123",
+          "1850",
+          "1944"
+        ]
+      },
+      {
+        "query_id": "q_track1_010",
+        "query_type": "table",
+        "target_doc_id": "1537",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2035"
+        ]
+      },
+      {
+        "query_id": "q_track1_011",
+        "query_type": "table",
+        "target_doc_id": "1922",
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "top_retrieved": [
+          "2123",
+          "1922",
+          "1823"
+        ]
+      },
+      {
+        "query_id": "q_track1_012",
+        "query_type": "table",
+        "target_doc_id": "1905",
+        "ndcg_at_10": 0.301,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.1111,
+        "top_retrieved": [
+          "2123",
+          "1944",
+          "1823"
+        ]
+      },
+      {
+        "query_id": "q_track1_013",
+        "query_type": "table",
+        "target_doc_id": "1424",
+        "ndcg_at_10": 0.4307,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.25,
+        "top_retrieved": [
+          "2123",
+          "1823",
+          "1835"
+        ]
+      },
+      {
+        "query_id": "q_track1_014",
+        "query_type": "table",
+        "target_doc_id": "1466",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "1466",
+          "2123",
+          "1987"
+        ]
+      },
+      {
+        "query_id": "q_track1_015",
+        "query_type": "table",
+        "target_doc_id": "1944",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2035"
+        ]
+      },
+      {
+        "query_id": "q_track1_016",
+        "query_type": "table",
+        "target_doc_id": "1801",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "1801",
+          "2123",
+          "1944"
+        ]
+      },
+      {
+        "query_id": "q_track1_017",
+        "query_type": "table",
+        "target_doc_id": "1354",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "1354",
+          "2123",
+          "1858"
+        ]
+      },
+      {
+        "query_id": "q_track1_018",
+        "query_type": "table",
+        "target_doc_id": "1254",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1944",
+          "1823"
+        ]
+      },
+      {
+        "query_id": "q_track1_019",
+        "query_type": "table",
+        "target_doc_id": "1858",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2035"
+        ]
+      },
+      {
+        "query_id": "q_track1_020",
+        "query_type": "table",
+        "target_doc_id": "1474",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1944",
+          "1823"
+        ]
+      },
+      {
+        "query_id": "q_track1_021",
+        "query_type": "table",
+        "target_doc_id": "1823",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2035"
+        ]
+      },
+      {
+        "query_id": "q_track1_022",
+        "query_type": "table",
+        "target_doc_id": "1693",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "1693",
+          "2123",
+          "1944"
+        ]
+      },
+      {
+        "query_id": "q_track1_023",
+        "query_type": "table",
+        "target_doc_id": "1541",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "1541",
+          "2123",
+          "1801"
+        ]
+      },
+      {
+        "query_id": "q_track1_024",
+        "query_type": "table",
+        "target_doc_id": "1937",
+        "ndcg_at_10": 0.4307,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.25,
+        "top_retrieved": [
+          "2123",
+          "1944",
+          "1823"
+        ]
+      },
+      {
+        "query_id": "q_track1_025",
+        "query_type": "table",
+        "target_doc_id": "1816",
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "top_retrieved": [
+          "2123",
+          "1816",
+          "1858"
+        ]
+      },
+      {
+        "query_id": "q_track1_026",
+        "query_type": "table",
+        "target_doc_id": "1956",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1354",
+          "1858"
+        ]
+      },
+      {
+        "query_id": "q_track1_027",
+        "query_type": "table",
+        "target_doc_id": "1257",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "1257",
+          "2123",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_028",
+        "query_type": "table",
+        "target_doc_id": "2234",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1944",
+          "1537"
+        ]
+      },
+      {
+        "query_id": "q_track1_029",
+        "query_type": "table",
+        "target_doc_id": "1987",
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "top_retrieved": [
+          "2123",
+          "1987",
+          "1466"
+        ]
+      },
+      {
+        "query_id": "q_track1_030",
+        "query_type": "table",
+        "target_doc_id": "1913",
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "top_retrieved": [
+          "2123",
+          "1913",
+          "1944"
+        ]
+      },
+      {
+        "query_id": "q_track1_031",
+        "query_type": "narrative",
+        "target_doc_id": "2035",
+        "ndcg_at_10": 0.3869,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.2,
+        "top_retrieved": [
+          "2123",
+          "1485",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_032",
+        "query_type": "narrative",
+        "target_doc_id": "1511",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1485",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_033",
+        "query_type": "narrative",
+        "target_doc_id": "1271",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1485",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_034",
+        "query_type": "narrative",
+        "target_doc_id": "1406",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1485",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_035",
+        "query_type": "narrative",
+        "target_doc_id": "2072",
+        "ndcg_at_10": 0.3562,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.1667,
+        "top_retrieved": [
+          "2123",
+          "1485",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_036",
+        "query_type": "narrative",
+        "target_doc_id": "1350",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1485",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_037",
+        "query_type": "narrative",
+        "target_doc_id": "1849",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1485",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_038",
+        "query_type": "narrative",
+        "target_doc_id": "1351",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1485",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_039",
+        "query_type": "narrative",
+        "target_doc_id": "2066",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1485",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_040",
+        "query_type": "narrative",
+        "target_doc_id": "1737",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1485",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_041",
+        "query_type": "table",
+        "target_doc_id": "khatian_synthetic_01",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_01",
+          "khatian_synthetic_04",
+          "khatian_synthetic_10"
+        ]
+      },
+      {
+        "query_id": "q_track1_042",
+        "query_type": "table",
+        "target_doc_id": "khatian_synthetic_02",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_02",
+          "khatian_synthetic_05",
+          "khatian_synthetic_10"
+        ]
+      },
+      {
+        "query_id": "q_track1_043",
+        "query_type": "table",
+        "target_doc_id": "khatian_synthetic_03",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_03",
+          "khatian_synthetic_10",
+          "khatian_synthetic_07"
+        ]
+      },
+      {
+        "query_id": "q_track1_044",
+        "query_type": "table",
+        "target_doc_id": "khatian_synthetic_04",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_04",
+          "khatian_synthetic_01",
+          "khatian_synthetic_10"
+        ]
+      },
+      {
+        "query_id": "q_track1_045",
+        "query_type": "table",
+        "target_doc_id": "khatian_synthetic_05",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_05",
+          "khatian_synthetic_07",
+          "khatian_synthetic_03"
+        ]
+      },
+      {
+        "query_id": "q_track1_046",
+        "query_type": "table",
+        "target_doc_id": "khatian_synthetic_06",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_06",
+          "khatian_synthetic_03",
+          "khatian_synthetic_10"
+        ]
+      },
+      {
+        "query_id": "q_track1_047",
+        "query_type": "table",
+        "target_doc_id": "khatian_synthetic_07",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_07",
+          "khatian_synthetic_06",
+          "khatian_synthetic_03"
+        ]
+      },
+      {
+        "query_id": "q_track1_048",
+        "query_type": "table",
+        "target_doc_id": "khatian_synthetic_08",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_08",
+          "khatian_synthetic_11",
+          "khatian_synthetic_15"
+        ]
+      },
+      {
+        "query_id": "q_track1_049",
+        "query_type": "table",
+        "target_doc_id": "khatian_synthetic_09",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_09",
+          "khatian_synthetic_06",
+          "khatian_synthetic_10"
+        ]
+      },
+      {
+        "query_id": "q_track1_050",
+        "query_type": "table",
+        "target_doc_id": "khatian_synthetic_10",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_10",
+          "khatian_synthetic_04",
+          "khatian_synthetic_01"
+        ]
+      },
+      {
+        "query_id": "q_track1_051",
+        "query_type": "bangla",
+        "target_doc_id": "1272",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_052",
+        "query_type": "bangla",
+        "target_doc_id": "1393",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_053",
+        "query_type": "bangla",
+        "target_doc_id": "1459",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_054",
+        "query_type": "bangla",
+        "target_doc_id": "1270",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_055",
+        "query_type": "bangla",
+        "target_doc_id": "1635",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_056",
+        "query_type": "bangla",
+        "target_doc_id": "1358",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_057",
+        "query_type": "bangla",
+        "target_doc_id": "1617",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_058",
+        "query_type": "bangla",
+        "target_doc_id": "1483",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_059",
+        "query_type": "bangla",
+        "target_doc_id": "2123",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_060",
+        "query_type": "bangla",
+        "target_doc_id": "1517",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_061",
+        "query_type": "bangla",
+        "target_doc_id": "1922",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "1296"
+        ]
+      },
+      {
+        "query_id": "q_track1_062",
+        "query_type": "bangla",
+        "target_doc_id": "1905",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "1296"
+        ]
+      },
+      {
+        "query_id": "q_track1_063",
+        "query_type": "bangla",
+        "target_doc_id": "1424",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "1296"
+        ]
+      },
+      {
+        "query_id": "q_track1_064",
+        "query_type": "bangla",
+        "target_doc_id": "1466",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "1296"
+        ]
+      },
+      {
+        "query_id": "q_track1_065",
+        "query_type": "bangla",
+        "target_doc_id": "1944",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "1296"
+        ]
+      },
+      {
+        "query_id": "q_track1_066",
+        "query_type": "bangla",
+        "target_doc_id": "1801",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1851",
+          "1296"
+        ]
+      },
+      {
+        "query_id": "q_track1_067",
+        "query_type": "bangla",
+        "target_doc_id": "khatian_synthetic_11",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_11",
+          "khatian_synthetic_04",
+          "khatian_synthetic_05"
+        ]
+      },
+      {
+        "query_id": "q_track1_068",
+        "query_type": "bangla",
+        "target_doc_id": "khatian_synthetic_12",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_12",
+          "khatian_synthetic_06",
+          "khatian_synthetic_03"
+        ]
+      },
+      {
+        "query_id": "q_track1_069",
+        "query_type": "bangla",
+        "target_doc_id": "khatian_synthetic_13",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_13",
+          "khatian_synthetic_10",
+          "khatian_synthetic_07"
+        ]
+      },
+      {
+        "query_id": "q_track1_070",
+        "query_type": "bangla",
+        "target_doc_id": "khatian_synthetic_14",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_14",
+          "khatian_synthetic_07",
+          "khatian_synthetic_03"
+        ]
+      },
+      {
+        "query_id": "q_track1_071",
+        "query_type": "code_mixed",
+        "target_doc_id": "1354",
+        "ndcg_at_10": 0.5,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.3333,
+        "top_retrieved": [
+          "2123",
+          "1451",
+          "1354"
+        ]
+      },
+      {
+        "query_id": "q_track1_072",
+        "query_type": "code_mixed",
+        "target_doc_id": "1254",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1868",
+          "1801"
+        ]
+      },
+      {
+        "query_id": "q_track1_073",
+        "query_type": "code_mixed",
+        "target_doc_id": "1858",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "1451",
+          "2123",
+          "1271"
+        ]
+      },
+      {
+        "query_id": "q_track1_074",
+        "query_type": "code_mixed",
+        "target_doc_id": "1474",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1868",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_075",
+        "query_type": "code_mixed",
+        "target_doc_id": "1823",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "1868",
+          "1483",
+          "1801"
+        ]
+      },
+      {
+        "query_id": "q_track1_076",
+        "query_type": "code_mixed",
+        "target_doc_id": "1693",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "2035",
+          "1851"
+        ]
+      },
+      {
+        "query_id": "q_track1_077",
+        "query_type": "code_mixed",
+        "target_doc_id": "1541",
+        "ndcg_at_10": 0.3333,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.1429,
+        "top_retrieved": [
+          "2123",
+          "1451",
+          "1868"
+        ]
+      },
+      {
+        "query_id": "q_track1_078",
+        "query_type": "code_mixed",
+        "target_doc_id": "1937",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1868",
+          "1801"
+        ]
+      },
+      {
+        "query_id": "q_track1_079",
+        "query_type": "code_mixed",
+        "target_doc_id": "1816",
+        "ndcg_at_10": 0.3869,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.2,
+        "top_retrieved": [
+          "1451",
+          "2123",
+          "1271"
+        ]
+      },
+      {
+        "query_id": "q_track1_080",
+        "query_type": "code_mixed",
+        "target_doc_id": "1956",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1868",
+          "2056"
+        ]
+      },
+      {
+        "query_id": "q_track1_081",
+        "query_type": "code_mixed",
+        "target_doc_id": "1296",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1868",
+          "1451"
+        ]
+      },
+      {
+        "query_id": "q_track1_082",
+        "query_type": "code_mixed",
+        "target_doc_id": "1600",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1868",
+          "1451"
+        ]
+      },
+      {
+        "query_id": "q_track1_083",
+        "query_type": "code_mixed",
+        "target_doc_id": "1868",
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5,
+        "top_retrieved": [
+          "2123",
+          "1868",
+          "1451"
+        ]
+      },
+      {
+        "query_id": "q_track1_084",
+        "query_type": "code_mixed",
+        "target_doc_id": "1851",
+        "ndcg_at_10": 0.3155,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.125,
+        "top_retrieved": [
+          "2123",
+          "1868",
+          "1451"
+        ]
+      },
+      {
+        "query_id": "q_track1_085",
+        "query_type": "code_mixed",
+        "target_doc_id": "1697",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "2123",
+          "1868",
+          "1451"
+        ]
+      },
+      {
+        "query_id": "q_track1_086",
+        "query_type": "code_mixed",
+        "target_doc_id": "1821",
+        "ndcg_at_10": 0.3869,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.2,
+        "top_retrieved": [
+          "2123",
+          "1868",
+          "1451"
+        ]
+      },
+      {
+        "query_id": "q_track1_087",
+        "query_type": "code_mixed",
+        "target_doc_id": "khatian_synthetic_01",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_01",
+          "khatian_synthetic_02",
+          "1987"
+        ]
+      },
+      {
+        "query_id": "q_track1_088",
+        "query_type": "code_mixed",
+        "target_doc_id": "khatian_synthetic_02",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_02",
+          "1922",
+          "1987"
+        ]
+      },
+      {
+        "query_id": "q_track1_089",
+        "query_type": "code_mixed",
+        "target_doc_id": "khatian_synthetic_03",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_03",
+          "khatian_synthetic_02",
+          "1987"
+        ]
+      },
+      {
+        "query_id": "q_track1_090",
+        "query_type": "code_mixed",
+        "target_doc_id": "khatian_synthetic_04",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_04",
+          "khatian_synthetic_02",
+          "1987"
+        ]
+      },
+      {
+        "query_id": "q_track1_091",
+        "query_type": "english_structured",
+        "target_doc_id": "1956",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "1918",
+          "1905",
+          "1868"
+        ]
+      },
+      {
+        "query_id": "q_track1_092",
+        "query_type": "english_structured",
+        "target_doc_id": "1257",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "1918",
+          "1905",
+          "1868"
+        ]
+      },
+      {
+        "query_id": "q_track1_093",
+        "query_type": "english_structured",
+        "target_doc_id": "2234",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "1918",
+          "1905",
+          "1868"
+        ]
+      },
+      {
+        "query_id": "q_track1_094",
+        "query_type": "english_structured",
+        "target_doc_id": "1987",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "1918",
+          "1905",
+          "1868"
+        ]
+      },
+      {
+        "query_id": "q_track1_095",
+        "query_type": "english_structured",
+        "target_doc_id": "1913",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "1918",
+          "1905",
+          "1868"
+        ]
+      },
+      {
+        "query_id": "q_track1_096",
+        "query_type": "english_structured",
+        "target_doc_id": "1485",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "1918",
+          "1905",
+          "1868"
+        ]
+      },
+      {
+        "query_id": "q_track1_097",
+        "query_type": "english_structured",
+        "target_doc_id": "2063",
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0,
+        "top_retrieved": [
+          "1918",
+          "1905",
+          "1868"
+        ]
+      },
+      {
+        "query_id": "q_track1_098",
+        "query_type": "english_structured",
+        "target_doc_id": "2056",
+        "ndcg_at_10": 0.3333,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.1429,
+        "top_retrieved": [
+          "1918",
+          "1905",
+          "1868"
+        ]
+      },
+      {
+        "query_id": "q_track1_099",
+        "query_type": "english_structured",
+        "target_doc_id": "khatian_synthetic_05",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_05",
+          "khatian_synthetic_01",
+          "khatian_synthetic_10"
+        ]
+      },
+      {
+        "query_id": "q_track1_100",
+        "query_type": "english_structured",
+        "target_doc_id": "khatian_synthetic_06",
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0,
+        "top_retrieved": [
+          "khatian_synthetic_06",
+          "khatian_synthetic_01",
+          "khatian_synthetic_10"
+        ]
+      }
+    ]
+  }
+}

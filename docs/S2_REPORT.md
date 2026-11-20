@@ -92,8 +92,8 @@ pred = res["choices"][0]["text"].strip()
 ### 3.3 Diagnostic Findings:
 1. **Condition A Non-Zero Ground Truth:**
    Condition A does not produce 0.00% Exact Match; Qwen correctly extracts exact fields on 9 of 40 BaFCo queries where flat OCR happens to preserve the phrase intact. Condition B retains a decisive $+12.50\%$ Exact Match and $+27.06\%$ Semantic F1 advantage over Condition A, satisfying the frozen gate ($\ge +3.0\%$).
-2. **Khatian Bootstrap Correction:**
-   Initial bootstrap code mapped queries with an off-by-one column index (asking for hissya while comparing against owner ID). Fixing column mapping in `scripts/bootstrap_s2_queries.py` and regenerating `data/s2_queries/synthetic.jsonl` produced $\text{EM}_B = 10.00\%$ and $\text{F1}_B = 30.98\%$ on base-16 Ana-Ganda fractional queries.
+2. **Khatian Bootstrap Correction & Sample Size Caveat:**
+   Initial bootstrap code mapped queries with an off-by-one column index (asking for hissya while comparing against owner ID). Fixing column mapping in `scripts/bootstrap_s2_queries.py` and regenerating `data/s2_queries/synthetic.jsonl` produced $\text{EM}_B = 10.00\%$ and $\text{F1}_B = 30.98\%$ on base-16 Ana-Ganda fractional queries. Khatian ΔQA is based on 10 synthetic queries with 1 correct answer in Condition B and 0 in Condition A. Directionally supportive of C3 but small-sample; final significance deferred to Track-2 in S6.
 3. **Three-Query Structural Diagnostic:**
    Detailed breakdown of Forms 1347, 1880, and 1451 is documented in [delta_qa_diagnostic.md](file:///e:/AIUB/Research/zero-cloud-rag/data/s2_corpus/delta_qa_diagnostic.md).
 
@@ -111,6 +111,7 @@ pred = res["choices"][0]["text"].strip()
 | **Policy P5 (Adaptive Routing)** | **10.53 ppm** | **1 swap** | 2,973.08 MB (0 MB on text) | 16.67% | **-16.67 points EM** / **+7.31× speedup** |
 
 ### S1 Mock Benchmark vs. S2 Physical Real-Inference Measurement:
+The S1 6.29× swap-time ratio was mock-compute; the S2 7.31× is real inference.
 - **S1 Policy Benchmark (`policy_benchmark.json`):** Parameterized mock model loading with measured $1.24\text{ s}$ swap latency and near-zero compute time. It verified swap-count arithmetic differentiation ($6.29\times$ speedup ratio), but did not evaluate downstream inference quality or VLM compute times.
 - **S2 Physical Benchmark (`h_gating.json`):** Ran real Florence-2 inference ($35.12\text{ s}$ GPU compute vs $1.74\text{ s}$ CPU Tesseract compute) with real $6.02\text{ s}$ FP16 PyTorch model transfers over PCIe. It revealed both the massive $7.31\times$ ingestion speedup and the empirical $16.67\text{ point}$ QA accuracy tradeoff on text-routed pages.
 
@@ -206,6 +207,7 @@ $$H_{\text{gating}}: R_{\text{ingest}} = \frac{\text{Throughput}_{\text{P5}}}{\t
 6. **Minor M3 & Diagnostic Reference:**
    - Khatian bootstrap bug corrected in `scripts/bootstrap_s2_queries.py`.
    - Full 3-query diagnostic and failure mode analysis documented in [delta_qa_diagnostic.md](file:///e:/AIUB/Research/zero-cloud-rag/data/s2_corpus/delta_qa_diagnostic.md).
+   - Caveat: Khatian ΔQA is based on 10 synthetic queries with 1 correct answer in Condition B and 0 in Condition A. Directionally supportive of C3 but small-sample; final significance deferred to Track-2 in S6.
 
 ---
 
@@ -221,6 +223,6 @@ f016bc7  s1-complete
 e253941  s1-correction-complete
 d3357b6  v3.4-prereg-s2-corpus
 454c682  s2-complete
-(pending tag) v3.4.1-prereg-s2-metric-clarification
-(pending tag) s2-correction-complete
+3c6276c  v3.4.1-prereg-s2-metric-clarification
+d947c28  s2-correction-complete
 ```
