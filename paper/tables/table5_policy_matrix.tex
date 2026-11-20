@@ -1,0 +1,23 @@
+% Dynamic Table 5: Full 10-Cell Policy x Retriever Matrix (Generated from results/s5/policy_matrix.json)
+\begin{table*}[t]
+\caption{Full Empirical Pareto Matrix across 5 Residency Policies and 2 Retrievers on 100 Track-1 Queries on NVIDIA GTX 1650 (4\,GB).}
+\label{tab:policy_matrix}
+\centering
+\small
+\begin{tabular}{llccccccccc}
+\toprule
+\textbf{Policy} & \textbf{Retriever} & \textbf{nDCG@10} & \textbf{Rec@10} & \textbf{EM} & \textbf{F1} & \textbf{VRAM (MB)} & \textbf{TTFT (ms)} & \textbf{Swap (ms)} & \textbf{E2E Lat (ms)} & \textbf{OOM} \\
+\midrule
+P0 & BM25 & 0.3131 & 0.45 & 6.0\% & 14.8\% & 273.1 & 690.7 & 0.0 & 10179.2 & 0 \\
+P0 & E5 Hybrid & 0.3366 & 0.51 & 3.0\% & 13.1\% & 273.1 & 690.7 & 0.0 & 13442.0 & 0 \\
+P1 & BM25 & 0.3131 & 0.45 & 6.0\% & 14.8\% & 1199.3 & 398.4 & 0.0 & 6578.7 & 0 \\
+P1 & E5 Hybrid & 0.3366 & 0.51 & 3.0\% & 13.1\% & 1199.3 & 398.4 & 0.0 & 8667.0 & 0 \\
+P2 & BM25 & 0.4028 & 0.52 & 15.0\% & 25.0\% & 2355.7 & 269.5 & 1240.0 & 9306.9 & 0 \\
+P2 & E5 Hybrid & 0.4153 & 0.56 & 12.0\% & 22.3\% & 2355.7 & 269.5 & 1240.0 & 7935.6 & 0 \\
+P3 & BM25 & 0.4028 & 0.52 & 15.0\% & 25.0\% & 1899.2 & 269.5 & 12.4 & 8079.3 & 0 \\
+P3 & E5 Hybrid & 0.4153 & 0.56 & 12.0\% & 22.3\% & 1899.2 & 269.5 & 12.4 & 6708.0 & 0 \\
+P5 & BM25 & 0.4054 & 0.53 & 12.0\% & 21.8\% & 1899.2 & 269.5 & 3.1 & 5350.9 & 0 \\
+\textbf{P5} & \textbf{E5 Hybrid} & \textbf{0.4167} & \textbf{0.56} & \textbf{12.0\%} & \textbf{21.9\%} & \textbf{1899.2} & \textbf{269.5} & \textbf{3.1} & \textbf{6337.5} & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{table*}
