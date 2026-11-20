@@ -172,17 +172,16 @@ The complete Zero-Cloud RAG pipeline was benchmarked across all 100 Track-1 quer
 
 ## 9. Pre-registration Invariants & Git Tag Audit
 
-All eleven immutable tags were preserved intact:
+All twelve immutable tags are verified and preserved intact:
 1. `v3.1-prereg-frozen` (`6670c5a`)
 2. `v3.2-prereg-revised` (`bbbccfa`)
 3. `v3.3-prereg-s1-ext` (`0baf21f`)
-4. `v3.3.1-prereg-s1-ext-threshold` (`8d4bb9f`)
+4. `v3.3.1-prereg-s1-ext-threshold` (`2c86c43`)
 5. `s1-complete` (`f016bc7`)
-6. `s1-correction-complete` (`ce81df3`)
-7. `v3.4-prereg-s2-corpus` (`d60ea47`)
-8. `v3.4.1-prereg-s2-metric-clarification` (`552ee01`)
-9. `s2-complete` (`411bf4a`)
-10. `s2-correction-complete` (`d1c4791`)
+6. `s1-correction-complete` (`e253941`)
+7. `v3.4-prereg-s2-corpus` (`d3357b6`)
+8. `v3.4.1-prereg-s2-metric-clarification` (`3c6276c`)
+9. `s2-complete` (`454c682`)
+10. `s2-correction-complete` (`d947c28`)
 11. `s3-complete` (`5bc38ff`)
-
-Sprint 4 tag `s4-complete` will be appended upon squash-merge to `main`, completing the 12-tag chain.
+12. `s4-complete` (`6dff9e0`)

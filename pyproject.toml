@@ -55,6 +55,9 @@ generator = [
     "llama-cpp-python>=0.2.90", # Local GGUF inference runtime [USER CONFIRM]
 ]
 
+[project.scripts]
+zerocloud = "zerocloud.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

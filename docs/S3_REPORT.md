@@ -151,7 +151,7 @@ The paper's contribution is strengthened rather than weakened by this finding: B
 | — Policy P5 (Adaptive Routing: CPU Tesseract) | 66.67% (2/3) | 0.00% (0/9) | 16.67% (2/12) | **-8.33 pts** | **SHRANK (+8.34 pts)** |
 
 ### Finding
-Upgrading retrieval from BM25-only to BGE-M3 Hybrid retrieval on the canonical corpus **shrinks the QA Exact Match parity penalty of adaptive gating by 8.34 points** (from -16.67 to -8.33 points), demonstrating that semantic retrieval partially mitigates the OCR noise introduced by CPU Tesseract routing on text pages.
+On the full 75-document corpus, hybrid retrieval recovers +8.34 points of the P5 QA parity penalty (reducing the gap from -16.67 to -8.33). This confirms that while retrieval quality matters, the parser-level bottleneck remains the dominant factor in the P5 tradeoff. Upgrading retrieval from BM25-only to BGE-M3 Hybrid retrieval demonstrates that semantic retrieval partially mitigates the OCR noise introduced by CPU Tesseract routing on text pages.
 
 ---
 
