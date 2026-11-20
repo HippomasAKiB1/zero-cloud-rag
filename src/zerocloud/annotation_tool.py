@@ -170,14 +170,24 @@ class AnnotationManager:
         return True
 
     def get_progress(self) -> Dict[str, Any]:
-        """Returns annotation progress statistics."""
+        """Returns annotation progress statistics distinguishing AI prefill and human adjudication."""
         total = len(self.queries)
-        completed = len(self.annotations)
-        pct = (completed / total * 100.0) if total > 0 else 0.0
+        human_completed = sum(
+            1
+            for ann in self.annotations.values()
+            if ann.get("annotator_id") and ann.get("annotator_id") != "AI_Prefill_v1"
+        )
+        prefilled = sum(
+            1
+            for ann in self.annotations.values()
+            if ann.get("annotator_id") == "AI_Prefill_v1"
+        )
+        pct = (human_completed / total * 100.0) if total > 0 else 0.0
         return {
             "total": total,
-            "completed": completed,
-            "remaining": max(0, total - completed),
+            "completed": human_completed,
+            "prefilled": prefilled,
+            "remaining": max(0, total - human_completed),
             "percentage": round(pct, 1),
         }
 
@@ -214,7 +224,7 @@ def build_annotation_app(
                 scale=4,
             )
             next_btn = gr.Button("পরবর্তী (Next) ▶", scale=1)
-            next_unannotated_btn = gr.Button("পরবর্তী অনিরীক্ষিত (Next Unannotated) ⏩", scale=2)
+            next_unannotated_btn = gr.Button("পরবর্তী অপরীক্ষিত (Next Pending Review) ⏩", scale=2)
 
         with gr.Row():
             # Left: Query & Retrieved Context
@@ -276,8 +286,8 @@ def build_annotation_app(
                 placeholder="যেমন: সারণী ১, সারি ২, কলাম 'পদের নাম'",
             )
             annotator_input = gr.Textbox(
-                label="অ্যানোটেটর আইডি (Annotator ID)",
-                value="annotator_01",
+                label="অ্যাডজুডিকেটর আইডি (Adjudicator ID)",
+                value="Human_Adjudicator",
             )
 
         save_btn = gr.Button("সংরক্ষণ ও পরবর্তী (Save Annotation & Next) 💾", variant="primary")
@@ -289,9 +299,9 @@ def build_annotation_app(
             q = manager.get_query(idx)
             prog = manager.get_progress()
             prog_text = (
-                f"**অ্যানোটেশন অগ্রগতি:** মোট: `{prog['total']}` | "
-                f"সম্পন্ন: `{prog['completed']}` (`{prog['percentage']}%`) | "
-                f"অবশিষ্ট: `{prog['remaining']}`"
+                f"**অ্যাডজুডিকেশন অগ্রগতি (Adjudication Progress):** মোট: `{prog['total']}` | "
+                f"মানব-অনুমোদিত (Adjudicated): `{prog['completed']}` (`{prog['percentage']}%`) | "
+                f"AI-প্রিফিল্ড (Pending Review): `{prog['prefilled']}` | অবশিষ্ট: `{prog['remaining']}`"
             )
 
             if not q:
@@ -309,6 +319,7 @@ def build_annotation_app(
                     "",
                     "",
                     "",
+                    "Human_Adjudicator",
                     "",
                     idx,
                 )
@@ -330,20 +341,38 @@ def build_annotation_app(
             # Image
             img_path = manager.find_doc_image(did, fname)
 
-            # Check existing annotation
+            # Check existing annotation or query defaults
             existing = manager.annotations.get(qid, {})
-            rel_val = existing.get("relevance_grade", 2)
-            sup_val = existing.get("support_level", "Supported")
-            can_ans = existing.get("reference_answer_bn") or existing.get("reference_answer", "")
-            alt_ans = ", ".join(existing.get("alternative_answers_bn", []))
-            coords = str(existing.get("evidence_location", ""))
-            annotator = existing.get("annotator_id", "annotator_01")
+            rel_val = existing.get("relevance_grade")
+            if rel_val is None:
+                rel_val = q.get("relevance_grade") if q.get("relevance_grade") is not None else 2
 
-            status_msg = (
-                f"✅ *এই কুয়েরিটি ইতিমধ্যে সংরক্ষিত হয়েছে।* (অ্যানোটেটর: `{annotator}`)"
-                if qid in manager.annotations
-                else "📝 *এখনো অ্যানোটেশন করা হয়নি।*"
+            sup_val = existing.get("support_level") or q.get("support_level") or "Supported"
+            can_ans = (
+                existing.get("reference_answer_bn")
+                or existing.get("reference_answer")
+                or q.get("reference_answer_bn")
+                or q.get("reference_answer")
+                or ""
             )
+            alt_raw = existing.get("alternative_answers_bn") or q.get("alternative_answers_bn") or []
+            if isinstance(alt_raw, list):
+                alt_ans = ", ".join(str(a) for a in alt_raw)
+            else:
+                alt_ans = str(alt_raw)
+
+            coords = str(existing.get("evidence_location") or q.get("evidence_location") or f"নথি {did}")
+
+            existing_ann_id = existing.get("annotator_id")
+            if existing_ann_id and existing_ann_id != "AI_Prefill_v1":
+                annotator = existing_ann_id
+                status_msg = f"✅ **মানব-অনুমোদিত (Human-Adjudicated):** Adjudicator `{existing_ann_id}` দ্বারা নিশ্চিত করা হয়েছে।"
+            elif existing_ann_id == "AI_Prefill_v1" or can_ans:
+                annotator = "Human_Adjudicator"
+                status_msg = "🤖 **AI-প্রিফিল্ড (Pending Human Adjudication):** নথির সাথে AI এর প্রস্তাবিত উত্তর মিলিয়ে দেখুন। একমত হলে সরাসরি **'সংরক্ষণ ও পরবর্তী (Save & Next)'** চাপুন, প্রয়োজনে সংশোধন করুন।"
+            else:
+                annotator = "Human_Adjudicator"
+                status_msg = "📝 **নতুন কুয়েরি:** এখনো অ্যানোটেশন বা প্রিফিল করা হয়নি।"
 
             return (
                 prog_text,
@@ -359,6 +388,7 @@ def build_annotation_app(
                 can_ans,
                 alt_ans,
                 coords,
+                annotator,
                 status_msg,
                 idx,
             )
@@ -391,16 +421,20 @@ def build_annotation_app(
                 "alternative_answers_bn": alt_list,
                 "relevance_grade": int(rel),
                 "support_level": sup,
-                "question_type": q.get("question_type", "tabular_cell_extraction"),
+                "question_type": q.get("question_type", "factoid"),
+                "tier": q.get("tier", "Tier 1 (Easy)"),
+                "language": q.get("language", "Bangla"),
                 "evidence_location": coords.strip(),
-                "annotator_id": annotator.strip(),
-                "verification_status": "verified",
+                "annotator_id": annotator.strip() if annotator.strip() else "Human_Adjudicator",
+                "adjudication_status": "human_adjudicated",
+                "verification_status": "adjudicated",
+                "is_annotated": True,
             }
 
             manager.save_annotation(record)
 
             next_idx = min(len(manager.queries) - 1, idx + 1)
-            return f"✅ কুয়েরি `{qid}` সফলভাবে সংরক্ষিত হয়েছে!", next_idx
+            return f"✅ কুয়েরি `{qid}` সফলভাবে মানব-অনুমোদিত ও সংরক্ষিত হয়েছে!", next_idx
 
         def on_prev(idx: int):
             new_idx = max(0, idx - 1)
@@ -415,7 +449,8 @@ def build_annotation_app(
                 check_i = (idx + 1 + i) % len(manager.queries)
                 q = manager.queries[check_i]
                 qid = q.get("query_id")
-                if qid not in manager.annotations:
+                ann = manager.annotations.get(qid)
+                if not ann or ann.get("annotator_id") == "AI_Prefill_v1":
                     return check_i
             return idx
 
@@ -437,6 +472,7 @@ def build_annotation_app(
                 ref_answer_input,
                 alt_answers_input,
                 evidence_coords_input,
+                annotator_input,
                 save_status,
                 current_idx_state,
             ],
@@ -459,6 +495,7 @@ def build_annotation_app(
                 ref_answer_input,
                 alt_answers_input,
                 evidence_coords_input,
+                annotator_input,
                 save_status,
                 current_idx_state,
             ],

@@ -74,3 +74,49 @@ def test_build_annotation_app_headless(tmp_path):
     app = build_annotation_app(queries_file=queries_file, output_file=output_file)
     assert isinstance(app, gr.Blocks)
     assert app.title == "Zero-Cloud Track-2 Annotation Workbench"
+
+
+def test_human_adjudicated_prefill_workflow(tmp_path):
+    queries_file = tmp_path / "queries.jsonl"
+    output_file = tmp_path / "annotated.jsonl"
+
+    mock_queries = [
+        {"query_id": "q_001", "query_bn": "প্রশ্ন ১", "doc_id": "doc1"},
+        {"query_id": "q_002", "query_bn": "প্রশ্ন ২", "doc_id": "doc2"},
+    ]
+    with open(queries_file, "w", encoding="utf-8") as f:
+        for q in mock_queries:
+            f.write(json.dumps(q, ensure_ascii=False) + "\n")
+
+    # Simulate AI Prefill
+    prefill_record = {
+        "query_id": "q_001",
+        "track": "Track 2 (Human Target Benchmark)",
+        "doc_id": "doc1",
+        "reference_answer_bn": "সহকারী প্রকৌশলী",
+        "alternative_answers_bn": ["সহকারী প্রকৌশলী (সিভিল)"],
+        "relevance_grade": 2,
+        "support_level": "Supported",
+        "annotator_id": "AI_Prefill_v1",
+        "is_annotated": True,
+    }
+    with open(output_file, "w", encoding="utf-8") as f:
+        f.write(json.dumps(prefill_record, ensure_ascii=False) + "\n")
+
+    manager = AnnotationManager(queries_file=queries_file, output_file=output_file)
+    prog = manager.get_progress()
+    assert prog["total"] == 2
+    assert prog["prefilled"] == 1
+    assert prog["completed"] == 0
+    assert prog["remaining"] == 2
+
+    # Human adjudicates q_001
+    adjudicated_record = dict(prefill_record)
+    adjudicated_record["annotator_id"] = "Human_Adjudicator"
+    adjudicated_record["adjudication_status"] = "human_adjudicated"
+    manager.save_annotation(adjudicated_record)
+
+    prog_after = manager.get_progress()
+    assert prog_after["completed"] == 1
+    assert prog_after["prefilled"] == 0
+    assert prog_after["remaining"] == 1
