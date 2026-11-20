@@ -1,0 +1,3994 @@
+{
+  "status": "success",
+  "description": "Sprint 4 End-to-End Evaluation of Zero-Cloud RAG (Contribution C5)",
+  "total_queries": 100,
+  "frozen_parameters": {
+    "residency_policy": "P5",
+    "retriever": "multilingual-e5-base",
+    "fusion": "weighted_linear_alpha_0.5",
+    "generator": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+    "verifier": "Option B (multilingual-MiniLMv2-L6-mnli-xnli on CPU)",
+    "tau_refuse": 0.58,
+    "strict_abstention": true
+  },
+  "overall_metrics": {
+    "retrieval": {
+      "ndcg_at_10": 0.4153,
+      "recall_at_5": 0.46,
+      "recall_at_10": 0.56,
+      "mrr": 0.3708
+    },
+    "generation": {
+      "exact_match_pct": 12.0,
+      "semantic_f1_pct": 22.34
+    },
+    "faithfulness": {
+      "citation_precision": 0.37,
+      "citation_recall": 1.0,
+      "unsupported_claim_rate": 0.33
+    },
+    "safety_and_abstention": {
+      "abstained_queries_count": 33,
+      "abstention_rate_pct": 33.0,
+      "gate_4_precision_constraint_met": true
+    },
+    "systems_and_efficiency": {
+      "peak_vram_mb": 1899.2,
+      "vram_headroom_mb": 2196.8,
+      "mean_generation_latency_ms": 6592.3,
+      "mean_verification_latency_ms": 103.28,
+      "mean_total_latency_ms": 6695.58,
+      "total_pipeline_time_s": 675.92,
+      "oom_count": 0
+    }
+  },
+  "by_query_type": {
+    "bangla": {
+      "count": 20,
+      "ndcg_at_10": 0.3395,
+      "em": 5.0,
+      "f1": 17.34,
+      "citation_precision": 0.25,
+      "unsupported_claim_rate": 0.55,
+      "abstention_rate": 0.55
+    },
+    "code_mixed": {
+      "count": 20,
+      "ndcg_at_10": 0.3431,
+      "em": 5.0,
+      "f1": 18.46,
+      "citation_precision": 0.25,
+      "unsupported_claim_rate": 0.4,
+      "abstention_rate": 0.4
+    },
+    "english_structured": {
+      "count": 10,
+      "ndcg_at_10": 0.2333,
+      "em": 20.0,
+      "f1": 20.0,
+      "citation_precision": 0.2,
+      "unsupported_claim_rate": 0.1,
+      "abstention_rate": 0.1
+    },
+    "narrative": {
+      "count": 10,
+      "ndcg_at_10": 0.0387,
+      "em": 0.0,
+      "f1": 5.0,
+      "citation_precision": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "abstention_rate": 0.0
+    },
+    "table": {
+      "count": 40,
+      "ndcg_at_10": 0.6289,
+      "em": 20.0,
+      "f1": 31.69,
+      "citation_precision": 0.625,
+      "unsupported_claim_rate": 0.325,
+      "abstention_rate": 0.325
+    }
+  },
+  "queries": [
+    {
+      "query_id": "q_track1_001",
+      "doc_id": "1918",
+      "query_type": "table",
+      "query": "ফরম 1918 এর সারণীতে 'পদের নাম' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "পদের নাম",
+      "raw_answer": "নমুনা মান (কলাম ১)",
+      "final_answer": "নমুনা মান (কলাম ১) [1944]।",
+      "clean_answer": "নমুনা মান (কলাম ১)",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "1944",
+          "2123"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9359,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 8661.33,
+        "verification_ms": 122.97,
+        "total_ms": 8784.3
+      }
+    },
+    {
+      "query_id": "q_track1_002",
+      "doc_id": "1347",
+      "query_type": "table",
+      "query": "ফরম 1347 এর সারণীতে 'পরীক্ষার নাম' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "পরীক্ষার নাম",
+      "raw_answer": "পরীক্ষার নাম",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.4987,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 7936.32,
+        "verification_ms": 93.78,
+        "total_ms": 8030.11
+      }
+    },
+    {
+      "query_id": "q_track1_003",
+      "doc_id": "1361",
+      "query_type": "table",
+      "query": "ফরম 1361 এর সারণীতে '[বিভাগ e' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "[বিভাগ e",
+      "raw_answer": "বিভাগ e",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1944"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.3333,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.1429
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.3961,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 5627.64,
+        "verification_ms": 94.74,
+        "total_ms": 5722.38
+      }
+    },
+    {
+      "query_id": "q_track1_004",
+      "doc_id": "2242",
+      "query_type": "table",
+      "query": "ফরম 2242 এর সারণীতে 'বয়লারের বর্ণনা ও বয়স ¢' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "বয়লারের বর্ণনা ও বয়স ¢",
+      "raw_answer": "বয়লারের বর্ণনা ও বয়স",
+      "final_answer": "বয়লারের বর্ণনা ও বয়স [2242]।",
+      "clean_answer": "বয়লারের বর্ণনা ও বয়স",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2242",
+          "2123"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 88.89
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9527,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 8884.87,
+        "verification_ms": 105.11,
+        "total_ms": 8989.98
+      }
+    },
+    {
+      "query_id": "q_track1_005",
+      "doc_id": "1793",
+      "query_type": "table",
+      "query": "ফরম 1793 এর সারণীতে 'FRAT' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "FRAT",
+      "raw_answer": "চাহিদার পরিমাণ",
+      "final_answer": "চাহিদার পরিমাণ [1793]।",
+      "clean_answer": "চাহিদার পরিমাণ",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1793"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": true,
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9731,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 8330.74,
+        "verification_ms": 122.31,
+        "total_ms": 8453.05
+      }
+    },
+    {
+      "query_id": "q_track1_006",
+      "doc_id": "1626",
+      "query_type": "table",
+      "query": "ফরম 1626 এর সারণীতে 'নাম ও পিতা/স্বামীর নাম' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "নাম ও পিতা/স্বামীর নাম",
+      "raw_answer": "নামঃ",
+      "final_answer": "নামঃ [2123]।",
+      "clean_answer": "নামঃ",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "2072"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.7863,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 6914.55,
+        "verification_ms": 92.93,
+        "total_ms": 7007.47
+      }
+    },
+    {
+      "query_id": "q_track1_007",
+      "doc_id": "1880",
+      "query_type": "table",
+      "query": "ফরম 1880 এর সারণীতে 'মৌবাইল/টেলিফোন নম্বর' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "মৌবাইল/টেলিফোন নম্বর",
+      "raw_answer": "মৌবাইল/টেলিফোন নম্বর",
+      "final_answer": "মৌবাইল/টেলিফোন নম্বর [1880]।",
+      "clean_answer": "মৌবাইল/টেলিফোন নম্বর",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1880"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": true,
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5
+      },
+      "qa": {
+        "em": 100.0,
+        "f1": 100.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9923,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 7450.56,
+        "verification_ms": 112.03,
+        "total_ms": 7562.59
+      }
+    },
+    {
+      "query_id": "q_track1_008",
+      "doc_id": "1451",
+      "query_type": "table",
+      "query": "ফরম 1451 এর সারণীতে 'তালিকাভুক্তির শ্রেণি' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "তালিকাভুক্তির শ্রেণি",
+      "raw_answer": "তালিকাভুক্তির শ্রেণি",
+      "final_answer": "তালিকাভুক্তির শ্রেণি [1451]।",
+      "clean_answer": "তালিকাভুক্তির শ্রেণি",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "1451",
+          "2123"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 100.0,
+        "f1": 100.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9816,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 8556.97,
+        "verification_ms": 94.41,
+        "total_ms": 8651.38
+      }
+    },
+    {
+      "query_id": "q_track1_009",
+      "doc_id": "1850",
+      "query_type": "table",
+      "query": "ফরম 1850 এর সারণীতে 'প্রশিক্ষণের সময়' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "প্রশিক্ষণের সময়",
+      "raw_answer": "প্রশিক্ষণের বিবরণ",
+      "final_answer": "প্রশিক্ষণের বিবরণ [1850]।",
+      "clean_answer": "প্রশিক্ষণের বিবরণ",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1850"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": true,
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 50.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9902,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 14956.43,
+        "verification_ms": 122.09,
+        "total_ms": 15078.53
+      }
+    },
+    {
+      "query_id": "q_track1_010",
+      "doc_id": "1537",
+      "query_type": "table",
+      "query": "ফরম 1537 এর শীর্ষ সারণী বা ফর্মের শিরোনাম কী?",
+      "reference_answer": "পরমাণু = ৫ ২৯ রি ী SI পরমার বের সির / অহ BS - চি রি , ৮৮৭ ০০০৪ *",
+      "raw_answer": "মৎস্য ও মৎস্যপণ্য আমদানিক",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "2072"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.2939,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 7406.3,
+        "verification_ms": 92.7,
+        "total_ms": 7499.0
+      }
+    },
+    {
+      "query_id": "q_track1_011",
+      "doc_id": "1922",
+      "query_type": "table",
+      "query": "ফরম 1922 এর সারণীতে 'বকেয়া ভাতা' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "বকেয়া ভাতা",
+      "raw_answer": "বকেয়া ভাতা",
+      "final_answer": "বকেয়া ভাতা [1922]।",
+      "clean_answer": "বকেয়া ভাতা",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "1922",
+          "2123"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 100.0,
+        "f1": 100.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9741,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 12166.79,
+        "verification_ms": 96.8,
+        "total_ms": 12263.6
+      }
+    },
+    {
+      "query_id": "q_track1_012",
+      "doc_id": "1905",
+      "query_type": "table",
+      "query": "ফরম 1905 এর সারণীতে 'বোর্ড/বিশ্ববিদ্যালয়' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "বোর্ড/বিশ্ববিদ্যালয়",
+      "raw_answer": "বিশ্ববিদ্যালয়",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1944"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.5,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.3333
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.2846,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 8392.41,
+        "verification_ms": 90.54,
+        "total_ms": 8482.96
+      }
+    },
+    {
+      "query_id": "q_track1_013",
+      "doc_id": "1424",
+      "query_type": "table",
+      "query": "ফরম 1424 এর সারণীতে '| পর্যন্ত পর্যন্ত' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "| পর্যন্ত পর্যন্ত",
+      "raw_answer": "পর্যন্ত পর্যন্ত",
+      "final_answer": "পর্যন্ত পর্যন্ত [2123]।",
+      "clean_answer": "পর্যন্ত পর্যন্ত",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1823"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.4307,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.25
+      },
+      "qa": {
+        "em": 100.0,
+        "f1": 100.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.7834,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 7763.93,
+        "verification_ms": 95.96,
+        "total_ms": 7859.89
+      }
+    },
+    {
+      "query_id": "q_track1_014",
+      "doc_id": "1466",
+      "query_type": "table",
+      "query": "ফরম 1466 এর সারণীতে 'বিক্রয়/হস্তান্তরকৃত সম্পদ/সম্পন্তির বিবরণ ও মূল্য ৮' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "বিক্রয়/হস্তান্তরকৃত সম্পদ/সম্পন্তির বিবরণ ও মূল্য ৮",
+      "raw_answer": "বিক্রয়/হস্তান্তরকৃত স",
+      "final_answer": "বিক্রয়/হস্তান্তরকৃত স [1466]।",
+      "clean_answer": "বিক্রয়/হস্তান্তরকৃত স",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "1466",
+          "2123"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 25.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9782,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 8904.44,
+        "verification_ms": 100.86,
+        "total_ms": 9005.3
+      }
+    },
+    {
+      "query_id": "q_track1_015",
+      "doc_id": "1944",
+      "query_type": "table",
+      "query": "ফরম 1944 এর শীর্ষ সারণী বা ফর্মের শিরোনাম কী?",
+      "reference_answer": "বার্ষিক/আংশিক গোপনীয় অনুবেদন",
+      "raw_answer": "ফরম-৩",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.4307,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.25
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.3355,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 7693.84,
+        "verification_ms": 102.86,
+        "total_ms": 7796.7
+      }
+    },
+    {
+      "query_id": "q_track1_016",
+      "doc_id": "1801",
+      "query_type": "table",
+      "query": "ফরম 1801 এর সারণীতে 'মঞ্জ্ররীকৃত অগ্রমের পরিমাণ' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "মঞ্জ্ররীকৃত অগ্রমের পরিমাণ",
+      "raw_answer": "নমুনা মান (মঞ্জ্ররীকৃ",
+      "final_answer": "নমুনা মান (মঞ্জ্ররীকৃ [1801]।",
+      "clean_answer": "নমুনা মান (মঞ্জ্ররীকৃ",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "1801",
+          "2123"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.951,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 12458.95,
+        "verification_ms": 104.53,
+        "total_ms": 12563.48
+      }
+    },
+    {
+      "query_id": "q_track1_017",
+      "doc_id": "1354",
+      "query_type": "table",
+      "query": "ফরম 1354 এর সারণীতে 'বিবেচ্য বিষয়' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "বিবেচ্য বিষয়",
+      "raw_answer": "বিবেচ্য বিষয়",
+      "final_answer": "বিবেচ্য বিষয় [1354]।",
+      "clean_answer": "বিবেচ্য বিষয়",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1354"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": true,
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5
+      },
+      "qa": {
+        "em": 100.0,
+        "f1": 100.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9193,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 7337.73,
+        "verification_ms": 95.39,
+        "total_ms": 7433.12
+      }
+    },
+    {
+      "query_id": "q_track1_018",
+      "doc_id": "1254",
+      "query_type": "table",
+      "query": "ফরম 1254 এর সারণীতে 'নাম' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "নাম",
+      "raw_answer": "নাম: বাংলা (স্পষ্টাক্ষরে):",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1944"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.007,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 6148.97,
+        "verification_ms": 96.66,
+        "total_ms": 6245.63
+      }
+    },
+    {
+      "query_id": "q_track1_019",
+      "doc_id": "1858",
+      "query_type": "table",
+      "query": "ফরম 1858 এর শীর্ষ সারণী বা ফর্মের শিরোনাম কী?",
+      "reference_answer": "পরিচালক (অর্থ ও হিসাব) ও সদস্য সচিব, সমাজ কল্যান তহবিল ব্যবহার সংক্রান্ত কমিটি বিসিএসআইআর, ঢাকা ।",
+      "raw_answer": "মৎস্য ও মৎস্যপণ্য আমদানিক",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "2072"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.2939,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 7434.99,
+        "verification_ms": 96.63,
+        "total_ms": 7531.62
+      }
+    },
+    {
+      "query_id": "q_track1_020",
+      "doc_id": "1474",
+      "query_type": "table",
+      "query": "ফরম 1474 এর সারণীতে 'পরীক্ষার নাম' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "পরীক্ষার নাম",
+      "raw_answer": "পরীক্ষার নাম",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.4987,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 5648.39,
+        "verification_ms": 100.08,
+        "total_ms": 5748.47
+      }
+    },
+    {
+      "query_id": "q_track1_021",
+      "doc_id": "1823",
+      "query_type": "table",
+      "query": "ফরম 1823 এর শীর্ষ সারণী বা ফর্মের শিরোনাম কী?",
+      "reference_answer": "গোপনীয় বাংলাদেশ ফরম নং ২৯০-খ গোপনীয় অনুবেদন ফর্ম (২০২৩ পর্যন্ত সংশোধিত) গে Ve (১৩তম-১৬তম গ্রেড) ৯০ তু * te * * সবক গণপ্রজাতন্ত্রী বাংলাদেশ সরকার",
+      "raw_answer": "ফরম-৩",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.3355,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 427.15,
+        "verification_ms": 92.68,
+        "total_ms": 519.82
+      }
+    },
+    {
+      "query_id": "q_track1_022",
+      "doc_id": "1693",
+      "query_type": "table",
+      "query": "ফরম 1693 এর সারণীতে 'প্রতি বর্গফুটের ভাড়া' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "প্রতি বর্গফুটের ভাড়া",
+      "raw_answer": "০১ মাসের ভাড়া",
+      "final_answer": "০১ মাসের ভাড়া [1693]।",
+      "clean_answer": "০১ মাসের ভাড়া",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "1693",
+          "2123"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 33.33
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9807,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 12579.38,
+        "verification_ms": 101.25,
+        "total_ms": 12680.62
+      }
+    },
+    {
+      "query_id": "q_track1_023",
+      "doc_id": "1541",
+      "query_type": "table",
+      "query": "ফরম 1541 এর সারণীতে 'a ats খণের পরিমাণ' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "a ats খণের পরিমাণ",
+      "raw_answer": "a ats খণের পরিমাণ",
+      "final_answer": "a ats খণের পরিমাণ [1541]।",
+      "clean_answer": "a ats খণের পরিমাণ",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "1541",
+          "2123"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 100.0,
+        "f1": 100.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.982,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 13082.91,
+        "verification_ms": 115.44,
+        "total_ms": 13198.35
+      }
+    },
+    {
+      "query_id": "q_track1_024",
+      "doc_id": "1937",
+      "query_type": "table",
+      "query": "ফরম 1937 এর সারণীতে 'CMT' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "CMT",
+      "raw_answer": "প্রকৌশল বিভাগ, বিসিএসআই",
+      "final_answer": "প্রকৌশল বিভাগ, বিসিএসআই [1937]।",
+      "clean_answer": "প্রকৌশল বিভাগ, বিসিএসআই",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1937"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": true,
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9871,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 7057.29,
+        "verification_ms": 105.44,
+        "total_ms": 7162.72
+      }
+    },
+    {
+      "query_id": "q_track1_025",
+      "doc_id": "1816",
+      "query_type": "table",
+      "query": "ফরম 1816 এর সারণীতে 'প্রাপ্ত অনুদান (টাকা)' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "প্রাপ্ত অনুদান (টাকা)",
+      "raw_answer": "নমুনা মান (কলাম ৩)",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "1816",
+          "1858"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.3045,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 13300.06,
+        "verification_ms": 101.95,
+        "total_ms": 13402.01
+      }
+    },
+    {
+      "query_id": "q_track1_026",
+      "doc_id": "1956",
+      "query_type": "table",
+      "query": "ফরম 1956 এর সারণীতে 'বিষয়' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "বিষয়",
+      "raw_answer": "বিষয়",
+      "final_answer": "বিষয় [2123]।",
+      "clean_answer": "বিষয়",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1944"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 100.0,
+        "f1": 100.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9156,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 8170.79,
+        "verification_ms": 91.42,
+        "total_ms": 8262.21
+      }
+    },
+    {
+      "query_id": "q_track1_027",
+      "doc_id": "1257",
+      "query_type": "table",
+      "query": "ফরম 1257 এর সারণীতে 'পরীক্ষা অনুষ্ঠিত হওয়ার বছর' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "পরীক্ষা অনুষ্ঠিত হওয়ার বছর",
+      "raw_answer": "পরীক্ষা অনুষ্ঠিত হওয়",
+      "final_answer": "পরীক্ষা অনুষ্ঠিত হওয় [1257]।",
+      "clean_answer": "পরীক্ষা অনুষ্ঠিত হওয়",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1257"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": true,
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 57.14
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9926,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 9146.67,
+        "verification_ms": 89.26,
+        "total_ms": 9235.93
+      }
+    },
+    {
+      "query_id": "q_track1_028",
+      "doc_id": "2234",
+      "query_type": "table",
+      "query": "ফরম 2234 এর সারণীতে 'ঠিকানা]' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "ঠিকানা]",
+      "raw_answer": "ঠিকানা",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.2891,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.1
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.4801,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 5468.57,
+        "verification_ms": 96.66,
+        "total_ms": 5565.23
+      }
+    },
+    {
+      "query_id": "q_track1_029",
+      "doc_id": "1987",
+      "query_type": "table",
+      "query": "ফরম 1987 এর সারণীতে 'ইস্যু মূল্য' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "ইস্যু মূল্য",
+      "raw_answer": "ইস্যু মূল্য সঞ্চয়পত",
+      "final_answer": "ইস্যু মূল্য সঞ্চয়পত [1987]।",
+      "clean_answer": "ইস্যু মূল্য সঞ্চয়পত",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "1987",
+          "2123"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 80.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9003,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 13146.54,
+        "verification_ms": 96.6,
+        "total_ms": 13243.14
+      }
+    },
+    {
+      "query_id": "q_track1_030",
+      "doc_id": "1913",
+      "query_type": "table",
+      "query": "ফরম 1913 এর সারণীতে 'রেট' কলাম বা ক্ষেত্রটি কী অন্তর্ভুক্ত আছে?",
+      "reference_answer": "রেট",
+      "raw_answer": "রেট",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1944"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.3869,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.2
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.3652,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 8083.38,
+        "verification_ms": 93.41,
+        "total_ms": 8176.78
+      }
+    },
+    {
+      "query_id": "q_track1_031",
+      "doc_id": "2035",
+      "query_type": "narrative",
+      "query": "ফরম 2035 এর প্রশাসনিক শিরোনাম বা মূল বিষয়বস্তু কী?",
+      "reference_answer": "খ ফরম [সিএনজি বিধিমালা ২০০৪ এর বিধি ৫৪) দ্রষ্টব্য]",
+      "raw_answer": "অভিযোগ দাখিলের ফরম",
+      "final_answer": "অভিযোগ দাখিলের ফরম [2123]।",
+      "clean_answer": "অভিযোগ দাখিলের ফরম",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1485"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 16.67
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9122,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 5048.52,
+        "verification_ms": 92.01,
+        "total_ms": 5140.53
+      }
+    },
+    {
+      "query_id": "q_track1_032",
+      "doc_id": "1511",
+      "query_type": "narrative",
+      "query": "ফরম 1511 এর প্রশাসনিক শিরোনাম বা মূল বিষয়বস্তু কী?",
+      "reference_answer": "৬০০৬ বাংলাদেশ গেজেট, অতিরিক্ত, মে ৩০, ২০০৭ তফসিল-২ “ফরম-১” [বিধি ৪ (১) দ্রষ্টব্য]",
+      "raw_answer": "অভিযোগ নং ----------- ইউফদিচক্সরভ",
+      "final_answer": "অভিযোগ নং ----------- ইউফদিচক্সরভ [1485]।",
+      "clean_answer": "অভিযোগ নং ----------- ইউফদিচক্সরভ",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "1485",
+          "2072"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9768,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 11433.35,
+        "verification_ms": 91.86,
+        "total_ms": 11525.21
+      }
+    },
+    {
+      "query_id": "q_track1_033",
+      "doc_id": "1271",
+      "query_type": "narrative",
+      "query": "ফরম 1271 এর প্রশাসনিক শিরোনাম বা মূল বিষয়বস্তু কী?",
+      "reference_answer": "আবেদন ফরম",
+      "raw_answer": "অভিযোগ নং ----------- ইউফদিচক্সরভ",
+      "final_answer": "অভিযোগ নং ----------- ইউফদিচক্সরভ [1485]।",
+      "clean_answer": "অভিযোগ নং ----------- ইউফদিচক্সরভ",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "1485",
+          "2123"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9768,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 4008.59,
+        "verification_ms": 88.46,
+        "total_ms": 4097.05
+      }
+    },
+    {
+      "query_id": "q_track1_034",
+      "doc_id": "1406",
+      "query_type": "narrative",
+      "query": "ফরম 1406 এর প্রশাসনিক শিরোনাম বা মূল বিষয়বস্তু কী?",
+      "reference_answer": "লীজ নবায়ন ফরম",
+      "raw_answer": "অভিযোগ দায়েরের ফরম",
+      "final_answer": "অভিযোগ দায়েরের ফরম [2123]।",
+      "clean_answer": "অভিযোগ দায়েরের ফরম",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1485"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 33.33
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9145,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 7599.89,
+        "verification_ms": 88.55,
+        "total_ms": 7688.43
+      }
+    },
+    {
+      "query_id": "q_track1_035",
+      "doc_id": "2072",
+      "query_type": "narrative",
+      "query": "ফরম 2072 এর প্রশাসনিক শিরোনাম বা মূল বিষয়বস্তু কী?",
+      "reference_answer": "মৎস্য ও way আমদানিকারক হিসেবে নিবন্ধনের জন্য আবেদন ফরম",
+      "raw_answer": "অভিযোগ দাখিলের তারিখ",
+      "final_answer": "অভিযোগ দাখিলের তারিখ [2123]।",
+      "clean_answer": "অভিযোগ দাখিলের তারিখ",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1485"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.3869,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.2
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.69,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 852.18,
+        "verification_ms": 93.71,
+        "total_ms": 945.88
+      }
+    },
+    {
+      "query_id": "q_track1_036",
+      "doc_id": "1350",
+      "query_type": "narrative",
+      "query": "ফরম 1350 এর প্রশাসনিক শিরোনাম বা মূল বিষয়বস্তু কী?",
+      "reference_answer": "বিষয়: অবসরোত্তর ছুটি পিআরএল) ও সকল পাওনা অর্থ মঞ্জুরের জন্য আবেদন।",
+      "raw_answer": "অভিযোগ দাখিলের তারিখ",
+      "final_answer": "অভিযোগ দাখিলের তারিখ [2123]।",
+      "clean_answer": "অভিযোগ দাখিলের তারিখ",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1485"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.69,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 851.86,
+        "verification_ms": 97.06,
+        "total_ms": 948.92
+      }
+    },
+    {
+      "query_id": "q_track1_037",
+      "doc_id": "1849",
+      "query_type": "narrative",
+      "query": "ফরম 1849 এর প্রশাসনিক শিরোনাম বা মূল বিষয়বস্তু কী?",
+      "reference_answer": "বাংলাদেশ বিজ্ঞান ও শিল্প গবেষণা পরিষদ ড. কুদরাত-এ-খুদা সড়ক, ধানমন্ডি, ঢাকা-১২০৫|",
+      "raw_answer": "অভিযোগ দাখিলের তারিখ",
+      "final_answer": "অভিযোগ দাখিলের তারিখ [2123]।",
+      "clean_answer": "অভিযোগ দাখিলের তারিখ",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1485"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.69,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 852.86,
+        "verification_ms": 91.72,
+        "total_ms": 944.57
+      }
+    },
+    {
+      "query_id": "q_track1_038",
+      "doc_id": "1351",
+      "query_type": "narrative",
+      "query": "ফরম 1351 এর প্রশাসনিক শিরোনাম বা মূল বিষয়বস্তু কী?",
+      "reference_answer": "বিষয়: শ্রান্তি বিনোদন ছুটি ও ভাতা মগ্ুরের আবেদন।",
+      "raw_answer": "অভিযোগ দাখিলের তারিখ",
+      "final_answer": "অভিযোগ দাখিলের তারিখ [1485]।",
+      "clean_answer": "অভিযোগ দাখিলের তারিখ",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "1485",
+          "2123"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9069,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 7603.57,
+        "verification_ms": 88.04,
+        "total_ms": 7691.61
+      }
+    },
+    {
+      "query_id": "q_track1_039",
+      "doc_id": "2066",
+      "query_type": "narrative",
+      "query": "ফরম 2066 এর প্রশাসনিক শিরোনাম বা মূল বিষয়বস্তু কী?",
+      "reference_answer": "৩৫৮৮ বাংলাদেশ গেজেট, অতিরিক্ত, ফেব্রুয়ারি ৫, ২০২২ ফরম-২/৯ [বিধি ৫৫১) দ্রষ্টব্য]",
+      "raw_answer": "অভিযোগ দাখিলের তারিখ",
+      "final_answer": "অভিযোগ দাখিলের তারিখ [2123]।",
+      "clean_answer": "অভিযোগ দাখিলের তারিখ",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1485"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.69,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 7609.4,
+        "verification_ms": 95.73,
+        "total_ms": 7705.13
+      }
+    },
+    {
+      "query_id": "q_track1_040",
+      "doc_id": "1737",
+      "query_type": "narrative",
+      "query": "ফরম 1737 এর প্রশাসনিক শিরোনাম বা মূল বিষয়বস্তু কী?",
+      "reference_answer": "নমুনা স্বাক্ষর কার্ড",
+      "raw_answer": "অভিযোগ দাখিলের তারিখ",
+      "final_answer": "অভিযোগ দাখিলের তারিখ [2123]।",
+      "clean_answer": "অভিযোগ দাখিলের তারিখ",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1485"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.69,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 862.36,
+        "verification_ms": 93.94,
+        "total_ms": 956.3
+      }
+    },
+    {
+      "query_id": "q_track1_041",
+      "doc_id": "khatian_synthetic_01",
+      "query_type": "table",
+      "query": "খতিয়ান 302 (দাগ 1843) এ OWNER_01_04 এর জমির শ্রেণী ও বার্ষিক খাজনা কত?",
+      "reference_answer": "বাগান, 24 টাকা 50 পয়সা",
+      "raw_answer": "পাগল",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "khatian_synthetic_01",
+          "khatian_synthetic_10"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.402,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 5766.43,
+        "verification_ms": 108.28,
+        "total_ms": 5874.71
+      }
+    },
+    {
+      "query_id": "q_track1_042",
+      "doc_id": "khatian_synthetic_02",
+      "query_type": "table",
+      "query": "খতিয়ান 831 (দাগ 2582) এ OWNER_02_05 এর জমির হিস্যা বা অংশ কত?",
+      "reference_answer": "১ আনা ৫ গণ্ডা ২ কড়া ১ ক্রান্তি",
+      "raw_answer": "হিস্যা",
+      "final_answer": "হিস্যা [khatian_synthetic_02]।",
+      "clean_answer": "হিস্যা",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "khatian_synthetic_02",
+          "khatian_synthetic_07"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.8858,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 5538.8,
+        "verification_ms": 103.67,
+        "total_ms": 5642.47
+      }
+    },
+    {
+      "query_id": "q_track1_043",
+      "doc_id": "khatian_synthetic_03",
+      "query_type": "table",
+      "query": "খতিয়ান 606 (দাগ 1833) এ OWNER_03_03 এর জমির শ্রেণী ও বার্ষিক খাজনা কত?",
+      "reference_answer": "ধানী জমি, 21 টাকা 25 পয়সা",
+      "raw_answer": "ধানী জমি",
+      "final_answer": "ধানী জমি [khatian_synthetic_03]।",
+      "clean_answer": "ধানী জমি",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "khatian_synthetic_03",
+          "khatian_synthetic_07"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 50.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9676,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 5615.5,
+        "verification_ms": 112.88,
+        "total_ms": 5728.38
+      }
+    },
+    {
+      "query_id": "q_track1_044",
+      "doc_id": "khatian_synthetic_04",
+      "query_type": "table",
+      "query": "খতিয়ান 631 (দাগ 3103) এ OWNER_04_01 এর জমির হিস্যা বা অংশ কত?",
+      "reference_answer": "৫ আনা ৪ গণ্ডা",
+      "raw_answer": "৫ আনা ৪ গণ্ডা",
+      "final_answer": "৫ আনা ৪ গণ্ডা [khatian_synthetic_04]।",
+      "clean_answer": "৫ আনা ৪ গণ্ডা",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "khatian_synthetic_04",
+          "khatian_synthetic_01"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 100.0,
+        "f1": 100.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.977,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 6060.49,
+        "verification_ms": 107.06,
+        "total_ms": 6167.56
+      }
+    },
+    {
+      "query_id": "q_track1_045",
+      "doc_id": "khatian_synthetic_05",
+      "query_type": "table",
+      "query": "খতিয়ান 732 (দাগ 1658) এ OWNER_05_07 এর জমির শ্রেণী ও বার্ষিক খাজনা কত?",
+      "reference_answer": "ধানী জমি, 22 টাকা 25 পয়সা",
+      "raw_answer": "পুকুর",
+      "final_answer": "পুকুর [khatian_synthetic_05]।",
+      "clean_answer": "পুকুর",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "khatian_synthetic_05",
+          "khatian_synthetic_07"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.915,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 5742.09,
+        "verification_ms": 112.96,
+        "total_ms": 5855.04
+      }
+    },
+    {
+      "query_id": "q_track1_046",
+      "doc_id": "khatian_synthetic_06",
+      "query_type": "table",
+      "query": "খতিয়ান 219 (দাগ 3335) এ OWNER_06_03 এর জমির হিস্যা বা অংশ কত?",
+      "reference_answer": "১ আনা ১২ গণ্ডা ৩ কড়া",
+      "raw_answer": "১ আনা ১২ গণ্ডা ৩ কড়",
+      "final_answer": "১ আনা ১২ গণ্ডা ৩ কড় [khatian_synthetic_06]।",
+      "clean_answer": "১ আনা ১২ গণ্ডা ৩ কড়",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "khatian_synthetic_06",
+          "khatian_synthetic_03"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 83.33
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9784,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 6732.35,
+        "verification_ms": 107.6,
+        "total_ms": 6839.95
+      }
+    },
+    {
+      "query_id": "q_track1_047",
+      "doc_id": "khatian_synthetic_07",
+      "query_type": "table",
+      "query": "খতিয়ান 411 (দাগ 3226) এ OWNER_07_06 এর জমির শ্রেণী ও বার্ষিক খাজনা কত?",
+      "reference_answer": "চালা, 14 টাকা 25 পয়সা",
+      "raw_answer": "নাল",
+      "final_answer": "নাল [khatian_synthetic_07]।",
+      "clean_answer": "নাল",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "khatian_synthetic_07",
+          "khatian_synthetic_13"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.7063,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 5461.45,
+        "verification_ms": 101.36,
+        "total_ms": 5562.81
+      }
+    },
+    {
+      "query_id": "q_track1_048",
+      "doc_id": "khatian_synthetic_08",
+      "query_type": "table",
+      "query": "খতিয়ান 795 (দাগ 2343) এ OWNER_08_07 এর জমির হিস্যা বা অংশ কত?",
+      "reference_answer": "৩ আনা ২ গণ্ডা ১ কড়া",
+      "raw_answer": "হিস্যা",
+      "final_answer": "হিস্যা [khatian_synthetic_08]।",
+      "clean_answer": "হিস্যা",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "khatian_synthetic_08",
+          "khatian_synthetic_07"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.8858,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 5982.18,
+        "verification_ms": 107.51,
+        "total_ms": 6089.69
+      }
+    },
+    {
+      "query_id": "q_track1_049",
+      "doc_id": "khatian_synthetic_09",
+      "query_type": "table",
+      "query": "খতিয়ান 855 (দাগ 2171) এ OWNER_09_06 এর জমির শ্রেণী ও বার্ষিক খাজনা কত?",
+      "reference_answer": "বাগান, 30 টাকা 75 পয়সা",
+      "raw_answer": "ধানী জমি",
+      "final_answer": "ধানী জমি [khatian_synthetic_09]।",
+      "clean_answer": "ধানী জমি",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "khatian_synthetic_09",
+          "khatian_synthetic_07"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9729,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 6075.76,
+        "verification_ms": 111.73,
+        "total_ms": 6187.49
+      }
+    },
+    {
+      "query_id": "q_track1_050",
+      "doc_id": "khatian_synthetic_10",
+      "query_type": "table",
+      "query": "খতিয়ান 823 (দাগ 3632) এ OWNER_10_03 এর জমির হিস্যা বা অংশ কত?",
+      "reference_answer": "৮ আনা ০ গণ্ডা",
+      "raw_answer": "বাড়ি",
+      "final_answer": "বাড়ি [khatian_synthetic_10]।",
+      "clean_answer": "বাড়ি",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "khatian_synthetic_10",
+          "khatian_synthetic_01"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.7985,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 5692.42,
+        "verification_ms": 99.36,
+        "total_ms": 5791.79
+      }
+    },
+    {
+      "query_id": "q_track1_051",
+      "doc_id": "1272",
+      "query_type": "bangla",
+      "query": "ফরম 1272 এর অফিসিয়াল শিরোনাম বা আদেশ সংক্রান্ত বিবরণটি কী?",
+      "reference_answer": "ফরম-২ গণপ্রজাতন্ত্রী বাংলাদেশ সরকার সমাজসেবা অধিদফতর সমাজকল্যাণ মন্ত্রণালয়",
+      "raw_answer": "ফরম-৩",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.3355,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 7766.3,
+        "verification_ms": 101.99,
+        "total_ms": 7868.29
+      }
+    },
+    {
+      "query_id": "q_track1_052",
+      "doc_id": "1393",
+      "query_type": "bangla",
+      "query": "ফরম 1393 এর অফিসিয়াল শিরোনাম বা আদেশ সংক্রান্ত বিবরণটি কী?",
+      "reference_answer": "www.nha.gov.bd",
+      "raw_answer": "অভিযোগকারীর নাম ও ঠিকান",
+      "final_answer": "অভিযোগকারীর নাম ও ঠিকান [2123]।",
+      "clean_answer": "অভিযোগকারীর নাম ও ঠিকান",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1485"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.3155,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.125
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.584,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 5206.62,
+        "verification_ms": 90.68,
+        "total_ms": 5297.3
+      }
+    },
+    {
+      "query_id": "q_track1_053",
+      "doc_id": "1459",
+      "query_type": "bangla",
+      "query": "ফরম 1459 এর অফিসিয়াল শিরোনাম বা আদেশ সংক্রান্ত বিবরণটি কী?",
+      "reference_answer": "fio cS Seas লী সওজ কা ‘ শক . ক ৮ ৬ ese oe * ny ৬৬৯৬ ৯৬৯৬৩৬৯৬৯৬৬ sea y ৯ রি হই-তহস্প ও Galati 99 7pourashavaW@damall.com ইহ UBT লব - ০২১২১ ২২৪ -৬০৩৬০৬০, ও১ছ৭ ভি ৯২২০ ৩৬০৭৩ ৩৬১ WHIW HE ৩১২৯ ১ ৯২৪২ TWO",
+      "raw_answer": "অভিযোগকারীর নাম ও ঠিকান",
+      "final_answer": "অভিযোগকারীর নাম ও ঠিকান [2123]।",
+      "clean_answer": "অভিযোগকারীর নাম ও ঠিকান",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1485"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 4.44
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.584,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 957.69,
+        "verification_ms": 96.68,
+        "total_ms": 1054.37
+      }
+    },
+    {
+      "query_id": "q_track1_054",
+      "doc_id": "1270",
+      "query_type": "bangla",
+      "query": "ফরম 1270 এর অফিসিয়াল শিরোনাম বা আদেশ সংক্রান্ত বিবরণটি কী?",
+      "reference_answer": "ফর্ম-“কক' [বিধি ৪(৪)) দ্রষ্টব্য]",
+      "raw_answer": "ফরম-৩",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.301,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.1111
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.3355,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 5224.24,
+        "verification_ms": 95.73,
+        "total_ms": 5319.97
+      }
+    },
+    {
+      "query_id": "q_track1_055",
+      "doc_id": "1635",
+      "query_type": "bangla",
+      "query": "ফরম 1635 এর অফিসিয়াল শিরোনাম বা আদেশ সংক্রান্ত বিবরণটি কী?",
+      "reference_answer": "ফরম 1635 এর প্রশাসনিক বিবরণী",
+      "raw_answer": "ফরম-৩(ক)",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.079,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 523.9,
+        "verification_ms": 94.86,
+        "total_ms": 618.76
+      }
+    },
+    {
+      "query_id": "q_track1_056",
+      "doc_id": "1358",
+      "query_type": "bangla",
+      "query": "ফরম 1358 এর অফিসিয়াল শিরোনাম বা আদেশ সংক্রান্ত বিবরণটি কী?",
+      "reference_answer": "সাধারণ ভবিষ্য তহবিল হইতে অগ্রিম গ্রহণের জন্য আবেদনের ফরম",
+      "raw_answer": "ফরম-৩(ক)",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.079,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 523.8,
+        "verification_ms": 92.95,
+        "total_ms": 616.75
+      }
+    },
+    {
+      "query_id": "q_track1_057",
+      "doc_id": "1617",
+      "query_type": "bangla",
+      "query": "ফরম 1617 এর অফিসিয়াল শিরোনাম বা আদেশ সংক্রান্ত বিবরণটি কী?",
+      "reference_answer": "ৰ কর্ণফুলী গ্যাস ডিস্ট্রিবিউশন কোম্পানী লিমিটেড wd $) cars| «|S ফর্ম see / ate / শিপ",
+      "raw_answer": "উপপরিচালক",
+      "final_answer": "উপপরিচালক [2072]।",
+      "clean_answer": "উপপরিচালক",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2072",
+          "2123"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9093,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 9519.26,
+        "verification_ms": 91.57,
+        "total_ms": 9610.83
+      }
+    },
+    {
+      "query_id": "q_track1_058",
+      "doc_id": "1483",
+      "query_type": "bangla",
+      "query": "ফরম 1483 এর অফিসিয়াল শিরোনাম বা আদেশ সংক্রান্ত বিবরণটি কী?",
+      "reference_answer": "বিভিন্ন উৎস হতে আদায়কত টাকা প্রধান কার্যালয়ে প্রেরণ বিবরণীঃ",
+      "raw_answer": "ফরম-৩(ক)",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.079,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 7857.03,
+        "verification_ms": 98.21,
+        "total_ms": 7955.24
+      }
+    },
+    {
+      "query_id": "q_track1_059",
+      "doc_id": "2123",
+      "query_type": "bangla",
+      "query": "ফরম 2123 এর অফিসিয়াল শিরোনাম বা আদেশ সংক্রান্ত বিবরণটি কী?",
+      "reference_answer": "সিএনজি রিফুয়েলিং স্টেশণ মেয়াদান্তে নিরাপত্তা যাচাই এবং পরীক্ষন ছক",
+      "raw_answer": "সিএনজি রিফুয়েলিং স্টে",
+      "final_answer": "সিএনজি রিফুয়েলিং স্টে [2123]।",
+      "clean_answer": "সিএনজি রিফুয়েলিং স্টে",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 33.33
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9738,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 942.52,
+        "verification_ms": 100.55,
+        "total_ms": 1043.07
+      }
+    },
+    {
+      "query_id": "q_track1_060",
+      "doc_id": "1517",
+      "query_type": "bangla",
+      "query": "ফরম 1517 এর অফিসিয়াল শিরোনাম বা আদেশ সংক্রান্ত বিবরণটি কী?",
+      "reference_answer": "© | বাংলাদেশ কৃষি গবেষণা কাউন্সিল ১৮ @} নতুন বিমানবন্দর সড়ক, ফার্মগেট, ঢাকা-১২১৫",
+      "raw_answer": "উপপরিচালক",
+      "final_answer": "উপপরিচালক [2072]।",
+      "clean_answer": "উপপরিচালক",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2072",
+          "2123"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9093,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 9526.52,
+        "verification_ms": 105.65,
+        "total_ms": 9632.17
+      }
+    },
+    {
+      "query_id": "q_track1_061",
+      "doc_id": "1922",
+      "query_type": "bangla",
+      "query": "ফরম 1922 এর সারণীর দ্বিতীয় বা পরবর্তী গুরুত্বপূর্ণ কলামের নাম কী?",
+      "reference_answer": "প্রাপ্য ভাতাদি",
+      "raw_answer": "ধারা ৩ এবং বিধি ৪(১)",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.3869,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.2
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.0309,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 8347.62,
+        "verification_ms": 93.99,
+        "total_ms": 8441.61
+      }
+    },
+    {
+      "query_id": "q_track1_062",
+      "doc_id": "1905",
+      "query_type": "bangla",
+      "query": "ফরম 1905 এর সারণীর দ্বিতীয় বা পরবর্তী গুরুত্বপূর্ণ কলামের নাম কী?",
+      "reference_answer": "বিভাগ/শ্রেনি",
+      "raw_answer": "ধারা ৩ এবং বিধি ৪(১)",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.0309,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 1068.22,
+        "verification_ms": 98.11,
+        "total_ms": 1166.32
+      }
+    },
+    {
+      "query_id": "q_track1_063",
+      "doc_id": "1424",
+      "query_type": "bangla",
+      "query": "ফরম 1424 এর সারণীর দ্বিতীয় বা পরবর্তী গুরুত্বপূর্ণ কলামের নাম কী?",
+      "reference_answer": "mre",
+      "raw_answer": "ধারা ৩ এবং বিধি ৪(১)",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.0309,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 1065.39,
+        "verification_ms": 96.7,
+        "total_ms": 1162.09
+      }
+    },
+    {
+      "query_id": "q_track1_064",
+      "doc_id": "1466",
+      "query_type": "bangla",
+      "query": "ফরম 1466 এর সারণীর দ্বিতীয় বা পরবর্তী গুরুত্বপূর্ণ কলামের নাম কী?",
+      "reference_answer": "২",
+      "raw_answer": "ধারা ৩ এবং বিধি ৪(১)",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.0309,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 1073.11,
+        "verification_ms": 96.97,
+        "total_ms": 1170.08
+      }
+    },
+    {
+      "query_id": "q_track1_065",
+      "doc_id": "1944",
+      "query_type": "bangla",
+      "query": "ফরম 1944 এর সারণীর দ্বিতীয় বা পরবর্তী গুরুত্বপূর্ণ কলামের নাম কী?",
+      "reference_answer": "বিবরণ",
+      "raw_answer": "ধারা ৩ এবং বিধি ৪(১)",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.4307,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.25
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.0309,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 1066.46,
+        "verification_ms": 97.75,
+        "total_ms": 1164.21
+      }
+    },
+    {
+      "query_id": "q_track1_066",
+      "doc_id": "1801",
+      "query_type": "bangla",
+      "query": "ফরম 1801 এর সারণীর দ্বিতীয় বা পরবর্তী গুরুত্বপূর্ণ কলামের নাম কী?",
+      "reference_answer": "সংখ্যা",
+      "raw_answer": "ধারা ৩ এবং বিধি ৪(১)",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.3562,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.1667
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.0309,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 1066.99,
+        "verification_ms": 98.01,
+        "total_ms": 1165.0
+      }
+    },
+    {
+      "query_id": "q_track1_067",
+      "doc_id": "khatian_synthetic_11",
+      "query_type": "bangla",
+      "query": "খতিয়ান 456 (দাগ 3040) এ ভূমির মালিক OWNER_11_01 এর চূড়ান্ত হিস্যা কত?",
+      "reference_answer": "৪ আনা ০ গণ্ডা",
+      "raw_answer": "৬ আনা ৮ গণ্ডা ২ কড়া",
+      "final_answer": "৬ আনা ৮ গণ্ডা ২ কড়া [khatian_synthetic_11]।",
+      "clean_answer": "৬ আনা ৮ গণ্ডা ২ কড়া",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "khatian_synthetic_11",
+          "khatian_synthetic_15"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 40.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9735,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 7004.43,
+        "verification_ms": 117.83,
+        "total_ms": 7122.27
+      }
+    },
+    {
+      "query_id": "q_track1_068",
+      "doc_id": "khatian_synthetic_12",
+      "query_type": "bangla",
+      "query": "খতিয়ান 224 (দাগ 2804) এ ভূমির মালিক OWNER_12_01 এর চূড়ান্ত হিস্যা কত?",
+      "reference_answer": "২ আনা ৫ গণ্ডা ০ কড়া ১ ক্রান্তি",
+      "raw_answer": "২ আনা ৫ গণ্ডা ০ কড়া",
+      "final_answer": "২ আনা ৫ গণ্ডা ০ কড়া [khatian_synthetic_12]।",
+      "clean_answer": "২ আনা ৫ গণ্ডা ০ কড়া",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "khatian_synthetic_12",
+          "khatian_synthetic_06"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 85.71
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.979,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 7442.51,
+        "verification_ms": 107.41,
+        "total_ms": 7549.92
+      }
+    },
+    {
+      "query_id": "q_track1_069",
+      "doc_id": "khatian_synthetic_13",
+      "query_type": "bangla",
+      "query": "খতিয়ান 440 (দাগ 2359) এ ভূমির মালিক OWNER_13_01 এর চূড়ান্ত হিস্যা কত?",
+      "reference_answer": "৩ আনা ২ গণ্ডা ১ কড়া",
+      "raw_answer": "৩ আনা ২ গণ্ডা ১ কড়া",
+      "final_answer": "৩ আনা ২ গণ্ডা ১ কড়া [khatian_synthetic_13]।",
+      "clean_answer": "৩ আনা ২ গণ্ডা ১ কড়া",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "khatian_synthetic_13",
+          "khatian_synthetic_10"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 100.0,
+        "f1": 100.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9753,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 6053.94,
+        "verification_ms": 214.92,
+        "total_ms": 6268.86
+      }
+    },
+    {
+      "query_id": "q_track1_070",
+      "doc_id": "khatian_synthetic_14",
+      "query_type": "bangla",
+      "query": "খতিয়ান 365 (দাগ 3147) এ ভূমির মালিক OWNER_14_01 এর চূড়ান্ত হিস্যা কত?",
+      "reference_answer": "১ আনা ১২ গণ্ডা ৩ কড়া",
+      "raw_answer": "১ আনা ১২ গণ্ডা ৩ কড়",
+      "final_answer": "১ আনা ১২ গণ্ডা ৩ কড় [khatian_synthetic_14]।",
+      "clean_answer": "১ আনা ১২ গণ্ডা ৩ কড়",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "khatian_synthetic_14",
+          "khatian_synthetic_07"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 83.33
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9665,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 6387.89,
+        "verification_ms": 182.16,
+        "total_ms": 6570.05
+      }
+    },
+    {
+      "query_id": "q_track1_071",
+      "doc_id": "1354",
+      "query_type": "code_mixed",
+      "query": "Form 1354 এর table এ 'বিবেচ্য বিষয়' column এর নাম বা বিবরণ কী?",
+      "reference_answer": "বিবেচ্য বিষয়",
+      "raw_answer": "বিবেচ্য বিষয়",
+      "final_answer": "বিবেচ্য বিষয় [2123]।",
+      "clean_answer": "বিবেচ্য বিষয়",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.3562,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.1667
+      },
+      "qa": {
+        "em": 100.0,
+        "f1": 100.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.8202,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 8097.57,
+        "verification_ms": 162.65,
+        "total_ms": 8260.22
+      }
+    },
+    {
+      "query_id": "q_track1_072",
+      "doc_id": "1254",
+      "query_type": "code_mixed",
+      "query": "Form 1254 এর main header এ উল্লিখিত certificate বা অফিসের নাম কী?",
+      "reference_answer": "এ. ঢাকা মেট্রোপলিটন পুলিশ",
+      "raw_answer": "কর্মরত অফিসে দায়িতৃভার",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1801"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.2791,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 9939.67,
+        "verification_ms": 99.92,
+        "total_ms": 10039.59
+      }
+    },
+    {
+      "query_id": "q_track1_073",
+      "doc_id": "1858",
+      "query_type": "code_mixed",
+      "query": "Form 1858 এর সারণীর 'ক্রমিক নং' column এ কী তথ্য দিতে হবে?",
+      "reference_answer": "ক্রমিক নং",
+      "raw_answer": "নমুনা মান (ক্রমিক নং)",
+      "final_answer": "নমুনা মান (ক্রমিক নং) [2123]।",
+      "clean_answer": "নমুনা মান (ক্রমিক নং)",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1816"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 66.67
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9221,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 11011.0,
+        "verification_ms": 93.86,
+        "total_ms": 11104.87
+      }
+    },
+    {
+      "query_id": "q_track1_074",
+      "doc_id": "1474",
+      "query_type": "code_mixed",
+      "query": "Form 1474 এ আবেদনের শেষ date বা deadline সংক্রান্ত শিরোনাম কী?",
+      "reference_answer": "আবেদনপত্র",
+      "raw_answer": "১০৮৮৮৮৮০০",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1358"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.0082,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 5181.48,
+        "verification_ms": 94.25,
+        "total_ms": 5275.73
+      }
+    },
+    {
+      "query_id": "q_track1_075",
+      "doc_id": "1823",
+      "query_type": "code_mixed",
+      "query": "Form 1823 এর table এ মোট ফি বা amount সংক্রান্ত column কোনটি?",
+      "reference_answer": "গোপনীয় বাংলাদেশ ফরম নং ২৯০-খ গোপনীয় অনুবেদন ফর্ম (২০২৩ পর্যন্ত সংশোধিত) গে Ve (১৩তম-১৬তম গ্রেড) ৯০ তু * te * * সবক গণপ্রজাতন্ত্রী বাংলাদেশ সরকার",
+      "raw_answer": "অতিরিক্ত/অন্যান্য খরচ",
+      "final_answer": "অতিরিক্ত/অন্যান্য খরচ [1801]।",
+      "clean_answer": "অতিরিক্ত/অন্যান্য খরচ",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "1801",
+          "2242"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.6701,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 14487.56,
+        "verification_ms": 107.27,
+        "total_ms": 14594.83
+      }
+    },
+    {
+      "query_id": "q_track1_076",
+      "doc_id": "1693",
+      "query_type": "code_mixed",
+      "query": "Form 1693 এর শেষাংশে applicant এর signature বা স্বাক্ষরের স্থান কী?",
+      "reference_answer": "— wade হরি ee (শুধুমাত্র ডিওএইচএস এর জন্য প্রযোজ্য)",
+      "raw_answer": "ঝ",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "1851",
+          "2072"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.1842,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 11575.51,
+        "verification_ms": 85.42,
+        "total_ms": 11660.93
+      }
+    },
+    {
+      "query_id": "q_track1_077",
+      "doc_id": "1541",
+      "query_type": "code_mixed",
+      "query": "Form 1541 এর table এ '|. লীঙ্রনাম' column এর নাম বা বিবরণ কী?",
+      "reference_answer": "|. লীঙ্রনাম",
+      "raw_answer": "নামঃ",
+      "final_answer": "নামঃ [2072]।",
+      "clean_answer": "নামঃ",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2072",
+          "2035"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.4307,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.25
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.8903,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 9225.81,
+        "verification_ms": 85.72,
+        "total_ms": 9311.53
+      }
+    },
+    {
+      "query_id": "q_track1_078",
+      "doc_id": "1937",
+      "query_type": "code_mixed",
+      "query": "Form 1937 এর main header এ উল্লিখিত certificate বা অফিসের নাম কী?",
+      "reference_answer": "প্রকৌশল বিভাগ, বিসিএসআইআর, পরিষদ সচিবালয়-ঢাকা। বৈদ্যুতিক/সিভিল/প্রাধি২/কার্পেন্ট্র/ক্লিনিং",
+      "raw_answer": "স্থাপনায় প্রকৃতভাবেই গ",
+      "final_answer": "স্থাপনায় প্রকৃতভাবেই গ [2123]।",
+      "clean_answer": "স্থাপনায় প্রকৃতভাবেই গ",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9729,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 8342.66,
+        "verification_ms": 95.55,
+        "total_ms": 8438.21
+      }
+    },
+    {
+      "query_id": "q_track1_079",
+      "doc_id": "1816",
+      "query_type": "code_mixed",
+      "query": "Form 1816 এর সারণীর 'ক্রমিক নং' column এ কী তথ্য দিতে হবে?",
+      "reference_answer": "ক্রমিক নং",
+      "raw_answer": "নমুনা মান (প্রতিষ্ঠানের ন",
+      "final_answer": "নমুনা মান (প্রতিষ্ঠানের ন [1451]।",
+      "clean_answer": "নমুনা মান (প্রতিষ্ঠানের ন",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "1451",
+          "2234"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.4307,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.25
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.924,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 12976.39,
+        "verification_ms": 98.27,
+        "total_ms": 13074.67
+      }
+    },
+    {
+      "query_id": "q_track1_080",
+      "doc_id": "1956",
+      "query_type": "code_mixed",
+      "query": "Form 1956 এ আবেদনের শেষ date বা deadline সংক্রান্ত শিরোনাম কী?",
+      "reference_answer": "আবেদনপত্র",
+      "raw_answer": "1,088,000,080,000",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "1358",
+          "2123"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.301,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.1111
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.1696,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 7611.78,
+        "verification_ms": 93.9,
+        "total_ms": 7705.68
+      }
+    },
+    {
+      "query_id": "q_track1_081",
+      "doc_id": "1296",
+      "query_type": "code_mixed",
+      "query": "Form 1296 এর administrative header এ উল্লিখিত official subject বা বিষয়বস্তু কী?",
+      "reference_answer": "ভর্তি ফরম",
+      "raw_answer": "নিরাপত্তা",
+      "final_answer": "নিরাপত্তা [2123]।",
+      "clean_answer": "নিরাপত্তা",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1485"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9729,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 7302.6,
+        "verification_ms": 92.06,
+        "total_ms": 7394.66
+      }
+    },
+    {
+      "query_id": "q_track1_082",
+      "doc_id": "1600",
+      "query_type": "code_mixed",
+      "query": "Form 1600 এর administrative header এ উল্লিখিত official subject বা বিষয়বস্তু কী?",
+      "reference_answer": "টি গকা দক্ষিণ সিটি কর্পোরেশন",
+      "raw_answer": "ধারা ৩ এবং বিধি ৪(১)",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.0309,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 5765.32,
+        "verification_ms": 97.05,
+        "total_ms": 5862.38
+      }
+    },
+    {
+      "query_id": "q_track1_083",
+      "doc_id": "1868",
+      "query_type": "code_mixed",
+      "query": "Form 1868 এর administrative header এ উল্লিখিত official subject বা বিষয়বস্তু কী?",
+      "reference_answer": "সংস্থাধীন কারখানা!প্রতিষ্ঠান/প্রকল্পে কর্মরত স্থায়ী শ্রমিক-কর্মচারী, শিক্ষক ও কর্মকর্তাদের উচ্চ শিক্ষা গ্রহণ সংক্রান্ত তথ্যাদি। ee ENE SESE INGE OL",
+      "raw_answer": "ধারা ৩ এবং বিধি ৪(১)",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.3562,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.1667
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.0309,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 909.29,
+        "verification_ms": 93.6,
+        "total_ms": 1002.9
+      }
+    },
+    {
+      "query_id": "q_track1_084",
+      "doc_id": "1851",
+      "query_type": "code_mixed",
+      "query": "Form 1851 এর administrative header এ উল্লিখিত official subject বা বিষয়বস্তু কী?",
+      "reference_answer": "বাংলাদেশ গেজেট, অতিরিক্ত, সেপ্টেম্বর ১৫, ২০১৫ ফরম- ৩ [ধারা ৩ এবং বিধি ৪(১) দ্রষ্টব্য]",
+      "raw_answer": "ধারা ৩ এবং বিধি ৪(১)",
+      "final_answer": "ধারা ৩ এবং বিধি ৪(১) [1851]।",
+      "clean_answer": "ধারা ৩ এবং বিধি ৪(১)",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": true,
+        "ndcg_at_10": 0.6309,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.5
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 52.63
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9784,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 903.32,
+        "verification_ms": 82.52,
+        "total_ms": 985.84
+      }
+    },
+    {
+      "query_id": "q_track1_085",
+      "doc_id": "1697",
+      "query_type": "code_mixed",
+      "query": "Form 1697 এর administrative header এ উল্লিখিত official subject বা বিষয়বস্তু কী?",
+      "reference_answer": "ঢাকা দক্ষিণ সিটি কর্পোরেশন ঢাকা |",
+      "raw_answer": "বাংলাদেশ গেজেট",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.052,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 634.02,
+        "verification_ms": 92.0,
+        "total_ms": 726.02
+      }
+    },
+    {
+      "query_id": "q_track1_086",
+      "doc_id": "1821",
+      "query_type": "code_mixed",
+      "query": "Form 1821 এর administrative header এ উল্লিখিত official subject বা বিষয়বস্তু কী?",
+      "reference_answer": "ফরম 1821",
+      "raw_answer": "ধারা ৩ এবং বিধি ৪(১)",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "2123",
+          "1851"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.3562,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.1667
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.0309,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 907.53,
+        "verification_ms": 93.22,
+        "total_ms": 1000.75
+      }
+    },
+    {
+      "query_id": "q_track1_087",
+      "doc_id": "khatian_synthetic_01",
+      "query_type": "code_mixed",
+      "query": "Khatian 300 (dag 3303) এর record এ owner OWNER_01_02 এর মোট rent বা খাজনার amount কত?",
+      "reference_answer": "42 টাকা 25 পয়সা",
+      "raw_answer": "42 টাকা 25 প",
+      "final_answer": "42 টাকা 25 প [khatian_synthetic_01]।",
+      "clean_answer": "42 টাকা 25 প",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "khatian_synthetic_01",
+          "khatian_synthetic_02"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 75.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9432,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 6201.83,
+        "verification_ms": 104.43,
+        "total_ms": 6306.26
+      }
+    },
+    {
+      "query_id": "q_track1_088",
+      "doc_id": "khatian_synthetic_02",
+      "query_type": "code_mixed",
+      "query": "Khatian 828 (dag 4285) এর record এ owner OWNER_02_02 এর মোট rent বা খাজনার amount কত?",
+      "reference_answer": "19 টাকা 75 পয়সা",
+      "raw_answer": "37 টাকা 50 প",
+      "final_answer": "37 টাকা 50 প [khatian_synthetic_02]।",
+      "clean_answer": "37 টাকা 50 প",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "khatian_synthetic_02",
+          "khatian_synthetic_11"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 25.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9409,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 6423.69,
+        "verification_ms": 107.87,
+        "total_ms": 6531.57
+      }
+    },
+    {
+      "query_id": "q_track1_089",
+      "doc_id": "khatian_synthetic_03",
+      "query_type": "code_mixed",
+      "query": "Khatian 605 (dag 1614) এর record এ owner OWNER_03_02 এর মোট rent বা খাজনার amount কত?",
+      "reference_answer": "13 টাকা 50 পয়সা",
+      "raw_answer": "21 টাকা 25 প",
+      "final_answer": "21 টাকা 25 প [khatian_synthetic_03]।",
+      "clean_answer": "21 টাকা 25 প",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "khatian_synthetic_03",
+          "khatian_synthetic_02"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 25.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9546,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 6025.3,
+        "verification_ms": 122.84,
+        "total_ms": 6148.14
+      }
+    },
+    {
+      "query_id": "q_track1_090",
+      "doc_id": "khatian_synthetic_04",
+      "query_type": "code_mixed",
+      "query": "Khatian 632 (dag 2887) এর record এ owner OWNER_04_02 এর মোট rent বা খাজনার amount কত?",
+      "reference_answer": "11 টাকা 25 পয়সা",
+      "raw_answer": "37 টাকা 00 প",
+      "final_answer": "37 টাকা 00 প [khatian_synthetic_04]।",
+      "clean_answer": "37 টাকা 00 প",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "khatian_synthetic_04",
+          "khatian_synthetic_02"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 25.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9483,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 5746.51,
+        "verification_ms": 108.33,
+        "total_ms": 5854.85
+      }
+    },
+    {
+      "query_id": "q_track1_091",
+      "doc_id": "1956",
+      "query_type": "english_structured",
+      "query": "In administrative Form 1956, what is the title of the last column in the main table?",
+      "reference_answer": "গ্রেড/শ্রেণী/বিভাগ",
+      "raw_answer": "প্রকল্পের নাম ও বাস্তবায",
+      "final_answer": "প্রকল্পের নাম ও বাস্তবায [1905]।",
+      "clean_answer": "প্রকল্পের নাম ও বাস্তবায",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "1905",
+          "1868"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.738,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 10321.37,
+        "verification_ms": 129.69,
+        "total_ms": 10451.05
+      }
+    },
+    {
+      "query_id": "q_track1_092",
+      "doc_id": "1257",
+      "query_type": "english_structured",
+      "query": "In administrative Form 1257, what is the title of the last column in the main table?",
+      "reference_answer": "পরীক্ষা অনুষ্ঠিত হওয়ার বছর",
+      "raw_answer": "প্রকল্পের নাম ও বাস্তবায",
+      "final_answer": "প্রকল্পের নাম ও বাস্তবায [1905]।",
+      "clean_answer": "প্রকল্পের নাম ও বাস্তবায",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "1905",
+          "1868"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.738,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 916.66,
+        "verification_ms": 118.87,
+        "total_ms": 1035.53
+      }
+    },
+    {
+      "query_id": "q_track1_093",
+      "doc_id": "2234",
+      "query_type": "english_structured",
+      "query": "In administrative Form 2234, what is the title of the last column in the main table?",
+      "reference_answer": "ঠিকানা]",
+      "raw_answer": "প্রকল্পের নাম ও বাস্তবায",
+      "final_answer": "প্রকল্পের নাম ও বাস্তবায [1905]।",
+      "clean_answer": "প্রকল্পের নাম ও বাস্তবায",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "1905",
+          "1922"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.738,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 7662.02,
+        "verification_ms": 121.99,
+        "total_ms": 7784.02
+      }
+    },
+    {
+      "query_id": "q_track1_094",
+      "doc_id": "1987",
+      "query_type": "english_structured",
+      "query": "In administrative Form 1987, what is the title of the last column in the main table?",
+      "reference_answer": "সঞ্চয়পত্রের কমিক নং",
+      "raw_answer": "নাম ও ঠিকানা i",
+      "final_answer": "নাম ও ঠিকানা i [1905]।",
+      "clean_answer": "নাম ও ঠিকানা i",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "1905",
+          "1918"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9272,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 7311.7,
+        "verification_ms": 117.84,
+        "total_ms": 7429.54
+      }
+    },
+    {
+      "query_id": "q_track1_095",
+      "doc_id": "1913",
+      "query_type": "english_structured",
+      "query": "In administrative Form 1913, what is the title of the last column in the main table?",
+      "reference_answer": "পয়সা",
+      "raw_answer": "প্রকল্পের নাম ও বাস্তবায",
+      "final_answer": "প্রকল্পের নাম ও বাস্তবায [1905]।",
+      "clean_answer": "প্রকল্পের নাম ও বাস্তবায",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "1905",
+          "1922"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.738,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 7655.88,
+        "verification_ms": 123.46,
+        "total_ms": 7779.34
+      }
+    },
+    {
+      "query_id": "q_track1_096",
+      "doc_id": "1485",
+      "query_type": "english_structured",
+      "query": "What is the official title or subject heading of government Form 1485?",
+      "reference_answer": "ফরম ক' অভিযোগ দায়েরের ফরম [তথ্য অধিকার (অভিযোগ দায়ের ও নিষ্পত্তি সংক্রান্ত) প্রবিধানমালার প্রবিধান-৩ (১) দ্রষ্টব্য]",
+      "raw_answer": "গণপ্রজাতন্ত্রী বাংলাদেশ",
+      "final_answer": "গণপ্রজাতন্ত্রী বাংলাদেশ [1944]।",
+      "clean_answer": "গণপ্রজাতন্ত্রী বাংলাদেশ",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "1944",
+          "1868"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9868,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 10038.12,
+        "verification_ms": 98.84,
+        "total_ms": 10136.96
+      }
+    },
+    {
+      "query_id": "q_track1_097",
+      "doc_id": "2063",
+      "query_type": "english_structured",
+      "query": "What is the official title or subject heading of government Form 2063?",
+      "reference_answer": "বাংলাদেশ গেজেট, অতিরিক্ত, ফেব্রুয়ারি ৫, ২০২২ ৩৫৮৩ ফরম-২/৪ [বিধি ৪৫১) দ্রষ্টব্য]",
+      "raw_answer": "বাংলা (স্পষ্টাক্ষরে): বাংল",
+      "final_answer": "তথ্য অপর্যাপ্ত",
+      "clean_answer": "তথ্য অপর্যাপ্ত",
+      "is_abstained": true,
+      "retrieval": {
+        "top_doc_ids": [
+          "1944",
+          "1918"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr": 0.0
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 1.0,
+        "min_entailment_prob": 0.1966,
+        "dropped_unsupported_count": 1
+      },
+      "latency": {
+        "generation_ms": 9595.36,
+        "verification_ms": 100.87,
+        "total_ms": 9696.23
+      }
+    },
+    {
+      "query_id": "q_track1_098",
+      "doc_id": "2056",
+      "query_type": "english_structured",
+      "query": "What is the official title or subject heading of government Form 2056?",
+      "reference_answer": "বাংলাদেশ গেজেট, অতিরিক্ত, RMT ৫, ২০২২ ৩৬০৭ eS ee লি সিন oe IY, ফরম-২/২৩ [বিধি ১৮৫১) দ্রষ্টব্য]",
+      "raw_answer": "নিয়োগ বিজ্ঞপ্তি",
+      "final_answer": "নিয়োগ বিজ্ঞপ্তি [1944]।",
+      "clean_answer": "নিয়োগ বিজ্ঞপ্তি",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "1944",
+          "1918"
+        ],
+        "target_hit_top1": false,
+        "target_hit_top2": false,
+        "ndcg_at_10": 0.3333,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr": 0.1429
+      },
+      "qa": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "faithfulness": {
+        "citation_precision": 0.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.6104,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 744.86,
+        "verification_ms": 95.19,
+        "total_ms": 840.04
+      }
+    },
+    {
+      "query_id": "q_track1_099",
+      "doc_id": "khatian_synthetic_05",
+      "query_type": "english_structured",
+      "query": "In Khatian record 726 (Plot 4020), what is the classified land type for owner OWNER_05_01?",
+      "reference_answer": "চালা",
+      "raw_answer": "চালা",
+      "final_answer": "চালা [khatian_synthetic_05]।",
+      "clean_answer": "চালা",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "khatian_synthetic_05",
+          "khatian_synthetic_01"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 100.0,
+        "f1": 100.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.8268,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 5975.03,
+        "verification_ms": 111.55,
+        "total_ms": 6086.58
+      }
+    },
+    {
+      "query_id": "q_track1_100",
+      "doc_id": "khatian_synthetic_06",
+      "query_type": "english_structured",
+      "query": "In Khatian record 217 (Plot 4242), what is the classified land type for owner OWNER_06_01?",
+      "reference_answer": "পতিত জমি",
+      "raw_answer": "পতিত জমি",
+      "final_answer": "পতিত জমি [khatian_synthetic_06]।",
+      "clean_answer": "পতিত জমি",
+      "is_abstained": false,
+      "retrieval": {
+        "top_doc_ids": [
+          "khatian_synthetic_06",
+          "khatian_synthetic_01"
+        ],
+        "target_hit_top1": true,
+        "target_hit_top2": true,
+        "ndcg_at_10": 1.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr": 1.0
+      },
+      "qa": {
+        "em": 100.0,
+        "f1": 100.0
+      },
+      "faithfulness": {
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "min_entailment_prob": 0.9649,
+        "dropped_unsupported_count": 0
+      },
+      "latency": {
+        "generation_ms": 6586.82,
+        "verification_ms": 115.67,
+        "total_ms": 6702.49
+      }
+    }
+  ]
+}

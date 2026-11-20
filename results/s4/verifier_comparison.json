@@ -1,0 +1,467 @@
+{
+  "status": "Complete",
+  "description": "Empirical comparison of Option A (Self-Judge) vs Option B (CPU NLI) on 20 held-out Track-1 queries",
+  "query_count": 20,
+  "total_evaluated_sentences": 20,
+  "agreement_rate_pct": 55.0,
+  "option_a_self_judge": {
+    "name": "Option A: Qwen2.5-1.5B Self-Judge",
+    "device": "cuda",
+    "mean_latency_ms": 7495.18,
+    "extra_gpu_vram_mb": 0.0,
+    "pros": "Zero additional model loading (uses resident generator); high natural language context comprehension.",
+    "cons": "Subject to self-confirmation bias; competes with generator execution loop."
+  },
+  "option_b_cpu_nli": {
+    "name": "Option B: Multilingual MiniLMv2 NLI Cross-Encoder",
+    "model_id": "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli",
+    "device": "cpu",
+    "mean_latency_ms": 112.32,
+    "extra_gpu_vram_mb": 0.0,
+    "pros": "Decoupled from generator self-bias; exactly 0 MB GPU VRAM; deterministic entailment probabilities.",
+    "cons": "Runs on host CPU; slightly higher inference latency per token on complex Bengali syntax."
+  },
+  "recommendation": "Option B (CPU NLI) recommended for production zero-cloud deployment to prevent generator self-bias and preserve 0 MB GPU VRAM, while Option A serves as generator fallback.",
+  "per_sentence_records": [
+    {
+      "query_id": "q_track1_004",
+      "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+      "cited_ids": [],
+      "option_a": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.0,
+        "latency_ms": 12142.84,
+        "raw_response": "Decision: Unsupported | Score: 0.0"
+      },
+      "option_b": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Supported",
+        "entailment_prob": 0.849,
+        "latency_ms": 504.15,
+        "raw_response": "NLI Softmax Entailment: 0.8490"
+      },
+      "labels_agree": false
+    },
+    {
+      "query_id": "q_track1_005",
+      "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+      "cited_ids": [],
+      "option_a": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.0,
+        "latency_ms": 10950.17,
+        "raw_response": "Decision: Unsupported | Score: 0.0"
+      },
+      "option_b": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.2373,
+        "latency_ms": 154.56,
+        "raw_response": "NLI Softmax Entailment: 0.2373"
+      },
+      "labels_agree": true
+    },
+    {
+      "query_id": "q_track1_006",
+      "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+      "cited_ids": [],
+      "option_a": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.0,
+        "latency_ms": 9002.91,
+        "raw_response": "Decision: Unsupported | Score: 0.0"
+      },
+      "option_b": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.2821,
+        "latency_ms": 148.51,
+        "raw_response": "NLI Softmax Entailment: 0.2821"
+      },
+      "labels_agree": true
+    },
+    {
+      "query_id": "q_track1_007",
+      "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+      "cited_ids": [],
+      "option_a": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.0,
+        "latency_ms": 12918.01,
+        "raw_response": "Decision: Unsupported | Score: 0.0"
+      },
+      "option_b": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Partially Supported",
+        "entailment_prob": 0.558,
+        "latency_ms": 149.51,
+        "raw_response": "NLI Softmax Entailment: 0.5580"
+      },
+      "labels_agree": false
+    },
+    {
+      "query_id": "q_track1_008",
+      "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+      "cited_ids": [],
+      "option_a": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.0,
+        "latency_ms": 7239.14,
+        "raw_response": "Decision: Unsupported | Score: 0.0"
+      },
+      "option_b": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.2991,
+        "latency_ms": 146.25,
+        "raw_response": "NLI Softmax Entailment: 0.2991"
+      },
+      "labels_agree": true
+    },
+    {
+      "query_id": "q_track1_009",
+      "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+      "cited_ids": [],
+      "option_a": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.0,
+        "latency_ms": 14414.26,
+        "raw_response": "Decision: Unsupported | Score: 0.0"
+      },
+      "option_b": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Partially Supported",
+        "entailment_prob": 0.4058,
+        "latency_ms": 120.5,
+        "raw_response": "NLI Softmax Entailment: 0.4058"
+      },
+      "labels_agree": false
+    },
+    {
+      "query_id": "q_track1_010",
+      "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+      "cited_ids": [],
+      "option_a": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.0,
+        "latency_ms": 9274.46,
+        "raw_response": "Decision: Unsupported | Score: 0.0"
+      },
+      "option_b": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.2778,
+        "latency_ms": 78.23,
+        "raw_response": "NLI Softmax Entailment: 0.2778"
+      },
+      "labels_agree": true
+    },
+    {
+      "query_id": "q_track1_011",
+      "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+      "cited_ids": [],
+      "option_a": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.0,
+        "latency_ms": 7751.22,
+        "raw_response": "Decision: Unsupported | Score: 0.0"
+      },
+      "option_b": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Supported",
+        "entailment_prob": 0.6289,
+        "latency_ms": 75.66,
+        "raw_response": "NLI Softmax Entailment: 0.6289"
+      },
+      "labels_agree": false
+    },
+    {
+      "query_id": "q_track1_012",
+      "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+      "cited_ids": [],
+      "option_a": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.0,
+        "latency_ms": 8008.56,
+        "raw_response": "Decision: Unsupported | Score: 0.0"
+      },
+      "option_b": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Partially Supported",
+        "entailment_prob": 0.3251,
+        "latency_ms": 82.68,
+        "raw_response": "NLI Softmax Entailment: 0.3251"
+      },
+      "labels_agree": false
+    },
+    {
+      "query_id": "q_track1_013",
+      "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+      "cited_ids": [],
+      "option_a": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.0,
+        "latency_ms": 5860.63,
+        "raw_response": "Decision: Unsupported | Score: 0.0"
+      },
+      "option_b": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Partially Supported",
+        "entailment_prob": 0.3666,
+        "latency_ms": 78.91,
+        "raw_response": "NLI Softmax Entailment: 0.3666"
+      },
+      "labels_agree": false
+    },
+    {
+      "query_id": "q_track1_051",
+      "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+      "cited_ids": [],
+      "option_a": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.0,
+        "latency_ms": 2907.33,
+        "raw_response": "Decision: Unsupported | Score: 0.0"
+      },
+      "option_b": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.0443,
+        "latency_ms": 65.3,
+        "raw_response": "NLI Softmax Entailment: 0.0443"
+      },
+      "labels_agree": true
+    },
+    {
+      "query_id": "q_track1_052",
+      "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+      "cited_ids": [],
+      "option_a": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.0,
+        "latency_ms": 2714.82,
+        "raw_response": "Decision: Unsupported | Score: 0.0"
+      },
+      "option_b": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.2225,
+        "latency_ms": 61.73,
+        "raw_response": "NLI Softmax Entailment: 0.2225"
+      },
+      "labels_agree": true
+    },
+    {
+      "query_id": "q_track1_053",
+      "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+      "cited_ids": [],
+      "option_a": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.0,
+        "latency_ms": 2724.52,
+        "raw_response": "Decision: Unsupported | Score: 0.0"
+      },
+      "option_b": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.25,
+        "latency_ms": 65.73,
+        "raw_response": "NLI Softmax Entailment: 0.2500"
+      },
+      "labels_agree": true
+    },
+    {
+      "query_id": "q_track1_054",
+      "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+      "cited_ids": [],
+      "option_a": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.0,
+        "latency_ms": 2720.84,
+        "raw_response": "Decision: Unsupported | Score: 0.0"
+      },
+      "option_b": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.2425,
+        "latency_ms": 60.97,
+        "raw_response": "NLI Softmax Entailment: 0.2425"
+      },
+      "labels_agree": true
+    },
+    {
+      "query_id": "q_track1_055",
+      "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+      "cited_ids": [],
+      "option_a": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.0,
+        "latency_ms": 7497.23,
+        "raw_response": "Decision: Unsupported | Score: 0.0"
+      },
+      "option_b": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.2778,
+        "latency_ms": 70.05,
+        "raw_response": "NLI Softmax Entailment: 0.2778"
+      },
+      "labels_agree": true
+    },
+    {
+      "query_id": "q_track1_071",
+      "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+      "cited_ids": [],
+      "option_a": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.0,
+        "latency_ms": 6614.26,
+        "raw_response": "Decision: Unsupported | Score: 0.0"
+      },
+      "option_b": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.2618,
+        "latency_ms": 79.49,
+        "raw_response": "NLI Softmax Entailment: 0.2618"
+      },
+      "labels_agree": true
+    },
+    {
+      "query_id": "q_track1_072",
+      "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+      "cited_ids": [],
+      "option_a": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.0,
+        "latency_ms": 2720.08,
+        "raw_response": "Decision: Unsupported | Score: 0.0"
+      },
+      "option_b": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.2112,
+        "latency_ms": 63.91,
+        "raw_response": "NLI Softmax Entailment: 0.2112"
+      },
+      "labels_agree": true
+    },
+    {
+      "query_id": "q_track1_073",
+      "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+      "cited_ids": [],
+      "option_a": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.0,
+        "latency_ms": 8358.09,
+        "raw_response": "Decision: Unsupported | Score: 0.0"
+      },
+      "option_b": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Partially Supported",
+        "entailment_prob": 0.3707,
+        "latency_ms": 80.64,
+        "raw_response": "NLI Softmax Entailment: 0.3707"
+      },
+      "labels_agree": false
+    },
+    {
+      "query_id": "q_track1_074",
+      "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+      "cited_ids": [],
+      "option_a": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.0,
+        "latency_ms": 8774.13,
+        "raw_response": "Decision: Unsupported | Score: 0.0"
+      },
+      "option_b": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Partially Supported",
+        "entailment_prob": 0.4892,
+        "latency_ms": 80.68,
+        "raw_response": "NLI Softmax Entailment: 0.4892"
+      },
+      "labels_agree": false
+    },
+    {
+      "query_id": "q_track1_075",
+      "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+      "cited_ids": [],
+      "option_a": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Unsupported",
+        "entailment_prob": 0.0,
+        "latency_ms": 7310.05,
+        "raw_response": "Decision: Unsupported | Score: 0.0"
+      },
+      "option_b": {
+        "sentence": "\u09a4\u09a5\u09cd\u09af \u0985\u09aa\u09b0\u09cd\u09af\u09be\u09aa\u09cd\u09a4",
+        "cited_chunk_ids": [],
+        "label": "Supported",
+        "entailment_prob": 0.8103,
+        "latency_ms": 78.97,
+        "raw_response": "NLI Softmax Entailment: 0.8103"
+      },
+      "labels_agree": false
+    }
+  ]
+}

@@ -293,3 +293,57 @@ class FixedQAPipeline:
             "f1": f1_score,
             "retrieved_chunks_count": len(retrieved_texts),
         }
+
+    def evaluate_query_with_citations(
+        self,
+        query: str,
+        reference_answer: str,
+        retrieved_chunks: List[Tuple[str, str]],  # (chunk_id_or_doc_id, chunk_text)
+        verifier: Optional[Any] = None,
+        target_doc_id: Optional[str] = None,
+        tau_refuse: float = 0.50,
+    ) -> Dict[str, Any]:
+        """Evaluates query using citation forcing and verifier-guided suppression."""
+        from zerocloud.eval.citation import process_citation_forced_answer
+
+        combined_context = "\n\n---\n\n".join([c[1] for c in retrieved_chunks])
+        context_dict = {c[0]: c[1] for c in retrieved_chunks}
+
+        raw_pred = self.generator_fn(query, combined_context)
+
+        if verifier is not None:
+            processed = process_citation_forced_answer(
+                raw_pred,
+                verifier=verifier,
+                context_dict=context_dict,
+                target_doc_id=target_doc_id,
+                tau_refuse=tau_refuse,
+            )
+            final_pred = processed["final_answer"]
+            is_abstained = processed["is_abstained"]
+            cit_prec = processed["citation_precision"]
+            cit_rec = processed["citation_recall"]
+            unsupported_rate = processed["unsupported_claim_rate"]
+        else:
+            final_pred = raw_pred
+            is_abstained = "তথ্য অপর্যাপ্ত" in raw_pred
+            cit_prec = 1.0
+            cit_rec = 1.0
+            unsupported_rate = 0.0
+
+        em_score = compute_exact_match(final_pred, reference_answer)
+        f1_score = compute_semantic_f1(final_pred, reference_answer)
+
+        return {
+            "query": query,
+            "reference_answer": reference_answer,
+            "predicted_answer": final_pred,
+            "raw_answer": raw_pred,
+            "em": em_score,
+            "f1": f1_score,
+            "is_abstained": is_abstained,
+            "citation_precision": cit_prec,
+            "citation_recall": cit_rec,
+            "unsupported_claim_rate": unsupported_rate,
+        }
+
