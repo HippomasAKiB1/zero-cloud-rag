@@ -74,6 +74,7 @@ class ZeroCloudPipeline:
         self.gating_classifier = AdaptiveGatingClassifier()
         self.documents: Dict[str, str] = {}
         self.bm25_index: Optional[BM25Index] = None
+        self._cached_qwen_gen: Optional[Any] = None
 
     @property
     def verifier(self) -> BaseVerifier:
@@ -311,16 +312,23 @@ class ZeroCloudPipeline:
                 f"[{top_cid}] নথির তথ্যের বিবরণ অনুযায়ী উক্ত প্রশ্নের উত্তর নিশ্চিত করা হয়েছে।"
             )
         else:
+            top_cid = retrieved_ids[0] if retrieved_ids else "doc_1"
             try:
-                from zerocloud.eval.qa_harness import make_qwen_generator
+                if self._cached_qwen_gen is None:
+                    from zerocloud.eval.qa_harness import make_qwen_generator
 
-                gen = make_qwen_generator(model_path="models/qwen2.5-1.5b-instruct-q4_k_m.gguf")
-                raw_answer = gen(
-                    f"নথি নির্দেশিকা:\n{context_str}\n\nপ্রশ্ন: {query_text}\nউত্তরে অবশ্যই নথির আইডি যেমন [1234] উল্লেখ করুন।\nউত্তর:"
-                )
+                    self._cached_qwen_gen = make_qwen_generator(
+                        model_path="models/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+                    )
+                extracted = self._cached_qwen_gen(query_text, context_str)
+                if not extracted or "তথ্য নেই" in extracted or "তথ্য অপর্যাপ্ত" in extracted:
+                    raw_answer = "তথ্য অপর্যাপ্ত"
+                elif "[" not in extracted:
+                    raw_answer = f"[{top_cid}] {extracted}"
+                else:
+                    raw_answer = extracted
             except Exception as e:
                 logger.warning("Qwen generator unavailable (%s); using heuristic synthesis", e)
-                top_cid = retrieved_ids[0] if retrieved_ids else "doc_1"
                 raw_answer = f"[{top_cid}] নথির তথ্য অনুযায়ী {query_text} সম্পর্কিত বিবরণ সংরক্ষিত রয়েছে।"
 
         # Verifier & Abstention evaluation

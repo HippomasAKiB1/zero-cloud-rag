@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import re
 import time
 from pathlib import Path
 from typing import Any, Dict, List
@@ -119,9 +120,10 @@ def evaluate_policy_on_queries(
             em = 1.0 if is_abstained else 0.0
             f1 = 1.0 if is_abstained else 0.0
         elif ref_ans:
+            clean_ans = re.sub(r"\[\s*[A-Za-z0-9_]+\s*\]", "", ans_text).strip()
             all_refs = [ref_ans] + alt_answers
-            em = max(compute_exact_match(ans_text, r) for r in all_refs)
-            f1 = max(compute_semantic_f1(ans_text, r) for r in all_refs)
+            em = max(compute_exact_match(clean_ans, r) for r in all_refs) / 100.0
+            f1 = max(compute_semantic_f1(clean_ans, r) for r in all_refs) / 100.0
         else:
             # If unannotated, calculate placeholder
             em = 0.0
