@@ -23,18 +23,24 @@ htmlcov/
 models/*
 !models/README.md
 
-# Corpus Document Artifacts
+# Corpus Document Artifacts (Allow JSON/JSONL benchmarks, exclude raw binary scans)
 data/s0_corpus/*.pdf
 data/s0_corpus/bafco_raw/
 !data/s0_corpus/README.md
 data/s2_corpus/tesseract_cache/
+data/s2_corpus/bafco_table/*.jpg
+data/s2_corpus/bafco_text/*.jpg
 data/s2_corpus/qwen_qa_eval.json
 data/s3_cache/
+!data/s6_queries/*.jsonl
 
-# Benchmark Raw Telemetry Logs
+# Benchmark Raw Telemetry Logs & Preserved Result JSONs/JSONLs
 results/s0/raw/
-!results/s0/hardware_fingerprint.json
-!results/s0/s0_calibration_summary.json
+!results/**/*.json
+!results/**/*.jsonl
+
+# Unpublished Manuscript & Pre-Publication Paper Artifacts (Excluded pre-publication)
+paper/
 
 # IDE and OS Artifacts
 .idea/
