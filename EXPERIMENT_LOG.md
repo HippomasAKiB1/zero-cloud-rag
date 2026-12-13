@@ -56,3 +56,10 @@ Every crash, rerun and deviation is logged here with date and reason.
   the synthetic Khatian pages reuse share values across pages, so EM can be hit from a wrong page (e.g. q_track2_145 answered
   exactly from khatian_synthetic_12, gold _05; the verifier passed it at 0.71 because it checks the cited page). On hybrid
   retrieval, em_gold_page = 0 for A, L and B (all 3, 5 and 0 EM hits come from wrong pages). Reported as post hoc.
+- 20:20 Kaggle (a teammate's account, with the user's statement of consent; credentials only via KAGGLE_CONFIG_DIR, never copied):
+  private dataset `teammate-kaggle/zcr-rerun-pages` (75 page images + pages.json) and private kernel `teammate-kaggle/zcr-surya-ocr`
+  (scripts/kaggle/surya_ocr/, Surya 0.17.1, T4 requested). Output goes to results/rerun/kaggle_surya/; condition S is built
+  locally by scripts/rerun/build_surya_corpus.py; S query runs are queued in run_followup.sh stage 1.
+- Failure breakdown (post hoc, e5h runs, answerable Track-2): A BaFCo {retrieval 31, parse 15}, Khatian {parse 23, retrieval 13,
+  generation 26}; L BaFCo {retrieval 29, parse 16, generation 1}, Khatian {parse 33, retrieval 8, generation 21}; B BaFCo
+  {retrieval 21, parse 25}, Khatian {parse 38, retrieval 11, generation 13}. No query fails at the 3,500-character cut.

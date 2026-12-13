@@ -118,7 +118,8 @@ def table_ingestion():
 
 
 QA_ROWS = (("A", "A, flat OCR"), ("L", "L, OCR layout"), ("B", "B, VLM regions"), ("P5", "P5 (= B, all pages routed to GPU)"),
-           ("G", "G, grid-routed (exploratory)"), ("B4k", "B4k, 4{,}096-token cap (post hoc)"), ("O", "O, oracle text"))
+           ("G", "G, grid-routed (exploratory)"), ("B4k", "B4k, 4{,}096-token cap (post hoc)"), ("O", "O, oracle text"),
+           ("S", "S, Surya OCR layout (exploratory)"))
 
 
 def table_qa():

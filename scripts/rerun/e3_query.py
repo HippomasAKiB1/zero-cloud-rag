@@ -52,7 +52,7 @@ def prompt(query: str, context: str) -> str:
 
 
 def load_corpus(cond: str) -> dict:
-    if cond in ("A", "L", "B", "B4k"):
+    if cond in ("A", "L", "B", "B4k", "S"):
         c = {p["page_id"]: (PARSE_DIR / cond / f"{p['page_id']}.md").read_text(encoding="utf-8") for p in pages()}
     elif cond == "G":  # exploratory X1: grid-rule pages -> B, others -> A (routes from x1_grid_routes.py)
         route = json.loads((OUT / "routes_grid.json").read_text(encoding="utf-8"))["route"]
@@ -106,7 +106,7 @@ def clean(ans: str) -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--track", choices=["t1", "t2"], required=True)
-    ap.add_argument("--corpus", choices=["A", "L", "B", "P5", "O", "G", "B4k"], required=True)
+    ap.add_argument("--corpus", choices=["A", "L", "B", "P5", "O", "G", "B4k", "S"], required=True)
     ap.add_argument("--retriever", choices=["e5h", "bm25", "gold"], required=True)
     ap.add_argument("--placement", choices=list(LAYERS), default="RES")
     ap.add_argument("--gen", choices=list(GGUF), default="1.5b")

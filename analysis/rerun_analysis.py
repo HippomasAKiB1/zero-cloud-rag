@@ -206,7 +206,7 @@ def structure():
         return cells + lines
 
     out = {"khatian_teds": {}, "bafco_header_recall": {}, "per_page": []}
-    for c in ("A", "L", "B"):
+    for c in ("A", "L", "B", "B4k", "S"):
         tk = []
         for k in kh:
             md = read(c, k["page_id"])
@@ -238,7 +238,7 @@ def structure():
             out["khatian_teds"][c] = {"n": len(tk), "mean": round(st.mean(tk), 4), "ci": boot_mean_ci(tk)}
         if hr:
             out["bafco_header_recall"][c] = {"n": len(hr), "mean": round(st.mean(hr), 4), "ci": boot_mean_ci(hr)}
-    for a, b in (("A", "B"), ("L", "B"), ("A", "L")):
+    for a, b in (("A", "B"), ("L", "B"), ("A", "L"), ("A", "S"), ("L", "S"), ("B", "B4k")):
         for metric, key in (("khatian_teds", "teds"), ("bafco_header_recall", "header_recall")):
             pa = {p["page_id"]: p[key] for p in out["per_page"] if p["cond"] == a and key in p}
             pb = {p["page_id"]: p[key] for p in out["per_page"] if p["cond"] == b and key in p}
@@ -400,6 +400,7 @@ def exploratory(S):
     E = {}
     # per-partition / per-language breakdowns for the main Track-2 runs
     for name in ("t2_A_e5h_RES_1.5b", "t2_L_e5h_RES_1.5b", "t2_B_e5h_RES_1.5b", "t2_O_e5h_RES_1.5b", "t2_G_e5h_RES_1.5b",
+                 "t2_S_e5h_RES_1.5b", "t2_S_gold_RES_1.5b", "t2_B4k_e5h_RES_1.5b", "t2_B4k_gold_RES_1.5b",
                  "t2_P5_e5h_RES_3b", "t2_A_gold_RES_1.5b", "t2_L_gold_RES_1.5b", "t2_B_gold_RES_1.5b"):
         recs = load(name)
         if not recs:
@@ -413,7 +414,10 @@ def exploratory(S):
     for a, b in [("t2_A_e5h_RES_1.5b", "t2_B_e5h_RES_1.5b"), ("t2_L_e5h_RES_1.5b", "t2_B_e5h_RES_1.5b"),
                  ("t2_A_e5h_RES_1.5b", "t2_G_e5h_RES_1.5b"), ("t2_G_e5h_RES_1.5b", "t2_B_e5h_RES_1.5b"),
                  ("t1_A_e5h_RES_1.5b", "t1_G_e5h_RES_1.5b"), ("t2_A_gold_RES_1.5b", "t2_B_gold_RES_1.5b"),
-                 ("t2_A_bm25_RES_1.5b", "t2_A_e5h_RES_1.5b")]:
+                 ("t2_A_bm25_RES_1.5b", "t2_A_e5h_RES_1.5b"), ("t2_A_e5h_RES_1.5b", "t2_S_e5h_RES_1.5b"),
+                 ("t2_L_e5h_RES_1.5b", "t2_S_e5h_RES_1.5b"), ("t2_A_gold_RES_1.5b", "t2_S_gold_RES_1.5b"),
+                 ("t2_L_gold_RES_1.5b", "t2_S_gold_RES_1.5b"), ("t1_A_e5h_RES_1.5b", "t1_S_e5h_RES_1.5b"),
+                 ("t2_B_e5h_RES_1.5b", "t2_B4k_e5h_RES_1.5b"), ("t2_B_gold_RES_1.5b", "t2_B4k_gold_RES_1.5b")]:
         r = paired(a, b)
         if r:
             E[f"pair__{b}__minus__{a}"] = r
@@ -475,7 +479,7 @@ def exploratory(S):
     if rep:
         E["latency_repeats_lat20"] = rep
     E["gpu_memory_counters"] = counters_rise()
-    for c in ("A", "L", "B", "O", "B4k"):
+    for c in ("A", "L", "B", "O", "B4k", "S"):
         fb = failure_breakdown(c)
         if fb:
             E[f"failure_breakdown__{c}"] = fb
