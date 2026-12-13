@@ -4,7 +4,8 @@ Input: private dataset zcr-rerun-pages (images + pages.json). Output: /kaggle/wo
 import json, subprocess, sys, time, platform
 from pathlib import Path
 
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "surya-ocr==0.17.1"], check=True)
+# transformers pinned: 5.x removed SuryaDecoderConfig.pad_token_id handling (kernel v1 failed on Kaggle default 5.x)
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "surya-ocr==0.17.1", "transformers==4.56.2"], check=True)
 
 import torch  # noqa: E402
 from PIL import Image  # noqa: E402
@@ -13,6 +14,7 @@ IN = next(p for p in Path("/kaggle/input").rglob("pages.json")).parent
 OUT = Path("/kaggle/working")
 env = {"python": platform.python_version(), "torch": torch.__version__, "cuda": torch.version.cuda,
        "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
+       "transformers": subprocess.run([sys.executable, "-c", "import transformers;print(transformers.__version__)"], capture_output=True, text=True).stdout.strip(),
        "surya": subprocess.run([sys.executable, "-m", "pip", "show", "surya-ocr"], capture_output=True, text=True).stdout.split("\n")[1]}
 print(env, flush=True)
 (OUT / "env.json").write_text(json.dumps(env, indent=1))

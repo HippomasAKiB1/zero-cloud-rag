@@ -63,3 +63,5 @@ Every crash, rerun and deviation is logged here with date and reason.
 - Failure breakdown (post hoc, e5h runs, answerable Track-2): A BaFCo {retrieval 31, parse 15}, Khatian {parse 23, retrieval 13,
   generation 26}; L BaFCo {retrieval 29, parse 16, generation 1}, Khatian {parse 33, retrieval 8, generation 21}; B BaFCo
   {retrieval 21, parse 25}, Khatian {parse 38, retrieval 11, generation 13}. No query fails at the 3,500-character cut.
+- Kaggle kernel v1 failed before any page (transformers 5.x on the Kaggle image: `SuryaDecoderConfig` has no `pad_token_id`);
+  v2 pins transformers==4.56.2 (within surya 0.17.1's `>=4.56.1`). Environment: Tesla T4, Python 3.13, torch 2.11.0+cu130.
