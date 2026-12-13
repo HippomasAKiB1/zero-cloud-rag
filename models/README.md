@@ -59,3 +59,13 @@ The following candidates were evaluated on the physical GTX 1650 device and are 
 4. **Tesseract OCR 5.4.0 (CPU Baseline)**:
    - *Status:* Retained as localized text extraction engine in hybrid pipeline and classical CPU baseline.
    - *Empirical Finding:* 0.00 GB GPU VRAM footprint; 243 ms/page CPU throughput on Bengali/English script. Flattens reading order and multi-column tables if run without visual bounding box guidance.
+
+---
+
+## Re-run addition (amendment A-2026-12-13): Qwen2.5-3B-Instruct (GGUF Q4_K_M)
+
+- **Hugging Face Hub Repository:** `Qwen/Qwen2.5-3B-Instruct-GGUF`, file `qwen2.5-3b-instruct-q4_k_m.gguf`
+- **Local Path:** `models/qwen2.5-3b-instruct-q4_k_m.gguf`
+- **File Size:** 2,104,932,768 bytes
+- **SHA-256 Hash:** `626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d`
+- **Upstream License:** Qwen Research License (check the model card before redistribution)

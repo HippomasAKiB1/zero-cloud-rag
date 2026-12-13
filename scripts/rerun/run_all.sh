@@ -4,14 +4,18 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 PY="${PY:-E:/Anaconda/envs/zerocloud/python.exe} -X utf8"
-q() { $PY scripts/rerun/e3_query.py "$@"; }
+mkdir -p results/rerun
+# GPU state before each step (this laptop runs power-capped at 30 W and thermally limited; see EXPERIMENT_LOG)
+snap() { echo "$(nvidia-smi --query-gpu=timestamp,temperature.gpu,power.draw,enforced.power.limit,clocks.sm,pstate,clocks_event_reasons.active --format=csv,noheader), $*" >> results/rerun/gpu_state.csv; }
+q() { snap e3 "$@"; $PY scripts/rerun/e3_query.py "$@"; }
+e1() { snap e1 "$@"; $PY scripts/rerun/e1_parse.py "$@"; }
 
 # E1/E2 parsing + measured ingestion policies
-$PY scripts/rerun/e1_parse.py --policy P0      # A (flat Tesseract) and L (Tesseract layout)
-$PY scripts/rerun/e1_parse.py --policy P3      # B (Florence-2 loaded once)
-$PY scripts/rerun/e1_parse.py --policy P5      # classifier routing
-$PY scripts/rerun/e1_parse.py --policy P2      # Florence-2 load/free per page
-$PY scripts/rerun/e1_parse.py --probe          # co-residency probe
+e1 --policy P0      # A (flat Tesseract) and L (Tesseract layout)
+e1 --policy P3      # B (Florence-2 loaded once)
+e1 --policy P5      # classifier routing
+e1 --policy P2      # Florence-2 load/free per page
+e1 --probe          # co-residency probe
 
 # E3 accuracy passes (resident generator, primary retriever e5h)
 for c in P5 A B L O; do q --track t2 --corpus $c --retriever e5h; done

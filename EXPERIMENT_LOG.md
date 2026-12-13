@@ -10,3 +10,9 @@ Every crash, rerun and deviation is logged here with date and reason.
 - GPU idles at ~79 °C on this laptop; the harness pauses above 87 °C until < 80 °C and logs pauses in `results/rerun/thermal_pauses.jsonl`.
 - First P0 attempt stalled in the thermal guard (GPU idle 87 °C > 87 °C rule, release < 80 °C never reached); no page parsed, killed. Thermal rule moved to ≥ 92 / ≤ 88 °C (slowdown 94 °C); P0 exempt (CPU only). Logged in the amendment §8 before re-launch.
 - GPU pilot (2 pages, scratch output, not used in any result): bulk `model.to("cuda")` for Florence-2 raised OutOfMemoryError once with ~1.8 GB reported free (WDDM); a retry loaded in 7.4 s. `load_florence` now falls back to per-tensor moves on OOM (same weights, same dtype; no effect on outputs). Pilot pages hit the frozen 1024-token Florence cap (n_tokens 1025), so B can be truncated on dense pages; truncation rate will be reported, cap not changed.
+- P0 (Tesseract A + L, 75 pages) finished: 0 errors, median 1.77 s/page, total 140.6 s.
+- Query pilot (Track-1 lat20, corpus A, scratch dir, not used): 0 errors, peak 1814 MB; generation dominates e2e (0.4-7.8 s).
+  Prompt check: 3850-token Bengali prompt took 18.2 s with all layers on GPU vs 24.9 s on CPU (Qwen tokenises Bengali at about one token per character).
+- GPU operating state (nvidia-smi, on AC, Windows "Balanced"): enforced power limit 30 W (default 50 W), "SW Power Cap" and "SW Thermal Slowdown" active, 88-89 °C near idle, SM clock 1380 of 1785 MHz.
+  This is the machine's own power management; not changed. `run_all.sh` now appends a GPU-state line before each step to `results/rerun/gpu_state.csv`. All latencies are reported as measured under this state.
+- Qwen2.5-3B GGUF SHA-256 recorded in `models/README.md`.
