@@ -50,7 +50,14 @@ def parse_l(img: Image.Image) -> str:
 def load_florence():
     from transformers import AutoModelForCausalLM, AutoProcessor
     proc = AutoProcessor.from_pretrained(FLORENCE, trust_remote_code=True)
-    model = AutoModelForCausalLM.from_pretrained(FLORENCE, torch_dtype=torch.float16, trust_remote_code=True).to("cuda").eval()
+    model = AutoModelForCausalLM.from_pretrained(FLORENCE, torch_dtype=torch.float16, trust_remote_code=True).eval()
+    try:
+        model.to("cuda")
+    except torch.OutOfMemoryError:
+        # bulk .to() sporadically OOMs under WDDM with GBs free (pilot 2026-12-13); per-tensor moves succeed
+        gc.collect(); torch.cuda.empty_cache()
+        for t in list(model.parameters()) + list(model.buffers()):
+            t.data = t.data.to("cuda")
     torch.cuda.synchronize()
     return model, proc
 

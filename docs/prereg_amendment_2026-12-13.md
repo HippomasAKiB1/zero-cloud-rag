@@ -61,3 +61,4 @@ E1 parse B ≈ 75 × ~35 s ≈ 45 min; E2 ingestion P2/P3/P5 ≈ 2 h; E3 placeme
 ## 8. Amendment rows
 - 2026-12-13 — this document — reason: audit A1–A9 — affected runs not yet started: yes.
 - 2026-12-13 (later the same day, before any data were recorded) — thermal rule changed from "pause above 87 °C until below 80 °C" to "pause at ≥ 92 °C until ≤ 88 °C", and not applied to the CPU-only P0 ingestion — reason: this laptop's GPU idles at 79–87 °C (NVML target 87 °C, slowdown 94 °C), so the first rule never released and the first P0 attempt stalled before parsing any page — affected runs not yet started: yes.
+- 2026-12-13 (before any data were recorded) — `load_florence` falls back to moving parameters one tensor at a time when the bulk `.to("cuda")` raises OOM (sporadic under WDDM during the pilot) — reason: robustness only, identical weights and outputs — affected runs not yet started: yes.
