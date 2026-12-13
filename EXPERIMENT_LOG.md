@@ -16,3 +16,16 @@ Every crash, rerun and deviation is logged here with date and reason.
 - GPU operating state (nvidia-smi, on AC, Windows "Balanced"): enforced power limit 30 W (default 50 W), "SW Power Cap" and "SW Thermal Slowdown" active, 88-89 °C near idle, SM clock 1380 of 1785 MHz.
   This is the machine's own power management; not changed. `run_all.sh` now appends a GPU-state line before each step to `results/rerun/gpu_state.csv`. All latencies are reported as measured under this state.
 - Qwen2.5-3B GGUF SHA-256 recorded in `models/README.md`.
+- 2026-12-13 ~15:00, during P3, before `ingest_P5.jsonl` existed: dry classification of all 75 pages with the frozen
+  `AdaptiveGatingClassifier` routes 75/75 to the GPU. Reason (code behaviour, not a deviation): `char_count` is read only from a
+  PDF text layer, so it is 0 for the `.jpg`/`.png` scans; the CPU branches (char_count >= 150, or >= 50) never fire and 55 pages
+  take the "low text density" GPU fallback. The grid rule (table_score >= 0.08 or h_lines >= 4 and v_lines >= 2) fires on
+  20 pages: 15/15 Khatian, 3/30 BaFCo table-dense, 2/30 BaFCo text-dense. `h_line_threshold=8` is defined but unused (literal 4).
+  Consequence: the P5 corpus equals B, so every `--corpus P5` query arm duplicates its B arm (kept: a determinism check);
+  H2's accuracy conditions hold by construction and its speedup reflects load-once, not gating. Rule applied as written.
+- Monitoring addition (no effect on any result): `scripts/rerun/gpu_mem_sampler.ps1` logs Windows "GPU Adapter Memory"
+  dedicated/shared usage every 2 s to `results/rerun/gpu_mem_counters.csv`, started 14:58 during P3 (P0 not covered, P3 partly).
+  Reason: a pre-run diagnostic showed cudaMalloc succeeding to 6000 MiB on the 4 GB card (WDDM sysmem fallback), so NVML
+  peak <= 4096 MB and 0 OOM cannot show oversubscription. NVIDIA adapter = luid ..._00018101 (shared ~130 MB at P3 start).
+- Pre-fill provenance: `data/s6_queries/unannotated_track2.jsonl` has empty answers and null support levels (300/300); the
+  LLM pre-fills were not saved. Only question-type agreement is recomputable (168/300 = 56%); the manuscript's 98% / 6/300 / 55% are dropped.
