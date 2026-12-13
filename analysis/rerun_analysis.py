@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import os
 import random
 import statistics as st
@@ -327,6 +328,74 @@ def counters_rise():
     return out
 
 
+def _norm(t: str) -> str:
+    import unicodedata
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", t).lower()).strip()
+
+
+def approx_substring(ref: str, text: str):
+    """Min edit distance of `ref` against any substring of `text` (semi-global). Returns (similarity, end index in text)."""
+    import numpy as np
+    r, t = _norm(ref), _norm(text)
+    m, n = len(r), len(t)
+    if m == 0:
+        return 0.0, -1
+    if n == 0:
+        return 0.0, -1
+    tc = np.frombuffer(t.encode("utf-32-le"), dtype=np.uint32)
+    prev = np.zeros(n + 1, dtype=np.int32)  # row 0: a match may start anywhere
+    ar = np.arange(n + 1, dtype=np.int32)
+    for i in range(1, m + 1):
+        cost = (tc != ord(r[i - 1])).astype(np.int32)
+        e = np.empty(n + 1, dtype=np.int32)
+        e[0] = i
+        e[1:] = np.minimum(prev[:-1] + cost, prev[1:] + 1)  # diagonal and vertical
+        prev = np.minimum.accumulate(e - ar) + ar             # horizontal (insertion in text direction) closure
+    j = int(np.argmin(prev))
+    return 1 - prev[j] / m, j
+
+
+def failure_breakdown(corpus: str, thr: float = 0.8, budget: int = 3500):
+    """Post-hoc diagnostic (amendment row 20:10): first failing stage per answerable Track-2 query."""
+    recs = answerable(load(f"t2_{corpus}_e5h_RES_1.5b"))
+    if not recs:
+        return None
+    qs = {json.loads(l)["query_id"]: json.loads(l) for l in (ROOT / "data/s6_queries/annotated_track2.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()}
+    if corpus == "O":
+        sys.path.insert(0, str(ROOT))
+        from scripts.run_s3_p5_followup import build_full_corpora
+        pages = {str(k): v for k, v in build_full_corpora()[2].items()}
+    elif corpus in ("P5", "G"):
+        return None
+    else:
+        pages = {f.stem: f.read_text(encoding="utf-8") for f in (RR / "parse" / corpus).glob("*.md")}
+    out = {"bafco": {}, "khatian": {}}
+    per = []
+    for r in recs:
+        q = qs[r["query_id"]]
+        refs = [q["reference_answer_bn"]] + list(q.get("alternative_answers_bn") or [])
+        page = pages.get(str(r["doc_id"]), "")
+        visible = page[: max(0, budget - len(f"[{r['doc_id']}]\n"))]
+        full = max(approx_substring(x, page)[0] for x in refs if x.strip())
+        vis = max(approx_substring(x, visible)[0] for x in refs if x.strip())
+        top1 = r["retrieval"]["top10"][0] == str(r["doc_id"])
+        if full < thr:
+            stage = "parse"
+        elif vis < thr:
+            stage = "context_cut"
+        elif not top1:
+            stage = "retrieval"
+        elif r["em"] == 0:
+            stage = "generation"
+        else:
+            stage = "correct"
+        src = "khatian" if r.get("partition") == "khatian_synthetic" else "bafco"
+        out[src][stage] = out[src].get(stage, 0) + 1
+        per.append({"query_id": r["query_id"], "src": src, "sim_full": round(full, 3), "sim_visible": round(vis, 3), "top1_gold": top1, "stage": stage})
+    out["per_query"] = per
+    return out
+
+
 def exploratory(S):
     E = {}
     # per-partition / per-language breakdowns for the main Track-2 runs
@@ -406,6 +475,10 @@ def exploratory(S):
     if rep:
         E["latency_repeats_lat20"] = rep
     E["gpu_memory_counters"] = counters_rise()
+    for c in ("A", "L", "B", "O", "B4k"):
+        fb = failure_breakdown(c)
+        if fb:
+            E[f"failure_breakdown__{c}"] = fb
     return E
 
 
@@ -519,6 +592,9 @@ def selftest():
     cf = crossfit_tau(recs, seeds=range(2))
     assert cf["precision_mean"] == 1.0, cf
     assert abs(f_beta(1.0, 0.5) - 0.8333) < 1e-3
+    assert approx_substring("abc", "xxabcxx")[0] == 1.0
+    assert abs(approx_substring("abcd", "zzabxdzz")[0] - 0.75) < 1e-9
+    assert approx_substring("abc", "")[0] == 0.0
     print("selftest OK")
 
 
