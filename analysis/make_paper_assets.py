@@ -217,12 +217,56 @@ def table_verdicts():
                 note="Dedup.: the same rule applied after removing duplicate Track-2 queries (post-hoc sensitivity analysis).")
 
 
+def fig_qualitative(page="khatian_synthetic_06", qid="q_track2_146", y0=130, y1=310, key="OWNER_06_01"):
+    """Real outputs only: page crop + the parsed line holding `key` per condition + each condition's answer to `qid`.
+    Typeset with XeLaTeX (Bengali shaping) into figures/qualitative.pdf; the paper includes the PDF."""
+    import subprocess
+    from PIL import Image
+    Image.open(ROOT / "data/s2_corpus/khatian_synthetic" / f"{page}.png").crop((0, y0, 1600, y1)).save(FIG / "qual_crop.png")
+    q = next(json.loads(l) for l in (ROOT / "data/s6_queries/annotated_track2.jsonl").read_text(encoding="utf-8").splitlines()
+             if l.strip() and json.loads(l)["query_id"] == qid)
+
+    def esc(t):
+        for a, b in (("\\", "/"), ("&", r"\&"), ("%", r"\%"), ("_", r"\_"), ("#", r"\#"), ("|", r"\textbar{}"), ("[", "{[}"), ("]", "{]}"), (">", r"\textgreater{}")):
+            t = t.replace(a, b)
+        return t
+    rows = []
+    for c, nm in (("A", "A, flat OCR"), ("L", "L, OCR layout"), ("B", "B, VLM regions")):
+        line = next((l for l in (RR / "parse" / c / f"{page}.md").read_text(encoding="utf-8").splitlines() if key in l), "(row not found)")
+        rec = next(json.loads(l) for l in (RR / "qa" / f"t2_{c}_e5h_RES_1.5b.jsonl").read_text(encoding="utf-8").splitlines()
+                   if l.strip() and json.loads(l)["query_id"] == qid)
+        top = rec["retrieval"]["top10"][0]
+        ok = "correct page" if top == page else f"wrong page ({top.replace('khatian_synthetic_', 'Khatian ')})"
+        rows.append(f"\\textbf{{{nm}}} & {{\\bn {esc(line.strip())}}} & {{\\bn {esc(rec['raw'])}}} \\newline {{\\scriptsize top-1: {esc(ok)}; EM {int(rec['em'])}}} \\\\")
+    ref = q["alternative_answers_bn"][0] if q.get("alternative_answers_bn") else q["reference_answer_bn"]
+    tex = r"""\documentclass[border=4pt]{standalone}
+\usepackage{fontspec}\setmainfont{Times New Roman}\newfontfamily\bn[Script=Bengali]{Nirmala UI}
+\usepackage{graphicx,array,booktabs}
+\begin{document}
+\begin{minipage}{17cm}
+\includegraphics[width=\linewidth]{qual_crop.png}\par\smallskip
+\footnotesize Query: """ + esc(q["query_bn"]) + r""" \quad Reference (row 1): {\bn """ + esc(ref) + r"""}\par\smallskip
+\begin{tabular}{@{}p{2.2cm}p{10.2cm}p{4.2cm}@{}}\toprule
+Condition & Parsed text of the first row & Answer \\ \midrule
+""" + "\n".join(rows) + r"""
+\bottomrule\end{tabular}
+\end{minipage}
+\end{document}
+"""
+    (FIG / "qualitative_src.tex").write_text(tex, encoding="utf-8")
+    r = subprocess.run(["xelatex", "-interaction=nonstopmode", "-halt-on-error", "qualitative_src.tex"], cwd=FIG, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(r.stdout[-2000:])
+    (FIG / "qualitative_src.pdf").replace(FIG / "qualitative.pdf")
+
+
 def main():
     TAB.mkdir(parents=True, exist_ok=True)
     FIG.mkdir(parents=True, exist_ok=True)
     table_hardware()
     for f in (table_structure, table_ingestion, table_qa, table_abstention, table_placement, table_verdicts):
         f()
+    fig_qualitative()
     print("tables written to", TAB)
 
 
