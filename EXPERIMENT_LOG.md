@@ -29,3 +29,7 @@ Every crash, rerun and deviation is logged here with date and reason.
   peak <= 4096 MB and 0 OOM cannot show oversubscription. NVIDIA adapter = luid ..._00018101 (shared ~130 MB at P3 start).
 - Pre-fill provenance: `data/s6_queries/unannotated_track2.jsonl` has empty answers and null support levels (300/300); the
   LLM pre-fills were not saved. Only question-type agreement is recomputable (168/300 = 56%); the manuscript's 98% / 6/300 / 55% are dropped.
+- Text errata in the amendment (code unchanged, the frozen code is what runs): §2 describes the classifier as
+  "S_table >= 0.08 or N_h >= 8"; the frozen `gating.py` uses s_table = (1.5 N_h + 3 N_v)/100 >= 0.08 or (N_h >= 4 and N_v >= 2),
+  then text-density branches (see entry above). §6 lists `scripts/rerun/e2_ingest.py`; ingestion was implemented inside
+  `e1_parse.py --policy` from the start (tag v3.6-prereg-audit-reruns contains no e2_ingest.py). §3 "temperature > 87 °C" was superseded by the logged ≥92/≤88 rule.
