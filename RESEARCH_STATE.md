@@ -65,8 +65,20 @@ Track-1 retrieval on Condition A (Tesseract), S4 per-query records, verifier lat
   MobileRAG first author Loo, cite wang2024me5 for multilingual-E5, RRF → cormack2009rrf. KhatianDoc data unreleased.
 - 2026-12-13 D13: Florence loader OOM was sporadic; per-tensor fallback added before any data (b4181d4). P0 launched.
 
+- 2026-12-13 D14: Frozen classifier routes 75/75 scans to GPU (no text layer -> char_count 0); P5 = B. Logged before P5 data. Exploratory X1 grid-routing (G) registered.
+- 2026-12-13 D15: GPU runs power-capped (30 W of 50 W) and thermally limited; not changed; reported as operating state. Shared-memory sampler added (WDDM sysmem fallback) -> no spill observed (shared max 125-146 MB in every step).
+- 2026-12-13 D16: Track-2 has 52 duplicate queries (72 distinct answerable). Confirmatory on pre-registered set; post-hoc dedup sensitivity (RERUN_DEDUP=1 -> analysis_dedup/).
+- 2026-12-13 D17: EM hits on Track-2 hybrid come only from wrong pages (shared synthetic Khatian values); post-hoc em_gold_page reported.
+- 2026-12-13 D18: Florence-2 hits 1,024-token cap on 67/75 pages. Post-hoc B4k arm (4,096 cap) gated by a 3-page pilot; runs after run_all on the laptop. Confirmatory H1 stays on B.
+- 2026-12-13 D19: Post-hoc failure breakdown: BaFCo answerables fail at retrieval or parse, never reach generation; Khatian mixes parse and generation. -> Exploratory Surya OCR arm S on Kaggle (user authorised a teammate's account; private dataset/kernel), accuracy only.
+- 2026-12-13 D20: Blind IAA sample (60 distinct queries) + analysis/iaa.py registered; needs a second native Bengali speaker (user action).
+
 ## Open questions for the user
 - (answered) Q1 Track-2 adjudication: human, all 300.
 
 ## Next step
-Run scripts/rerun/run_all.sh steps (E1 P0 running), then analysis, then rewrite manuscript in paper_vjai_v2/.
+1. Wait for run_all.sh (task b8n0r7mdx) to finish; then launch `bash scripts/rerun/run_followup.sh` (G arms, S arms if Kaggle output is in, B4k pilot); if pilot passes, `run_followup.sh b4k`.
+2. Kaggle kernel teammate-kaggle/zcr-surya-ocr -> results/rerun/kaggle_surya/ (background watcher b2mmqqqll).
+3. `python analysis/rerun_analysis.py` and `RERUN_DEDUP=1 python analysis/rerun_analysis.py`, then `python analysis/make_paper_assets.py`.
+4. Write Results, Discussion, Introduction, Abstract, Conclusion in paper_vjai_v2; CLAIMS.tsv + check_claims; humanizer + prose_guard; compile.
+5. Phase 6 review rounds (3 fresh reviewers + area chair per round), REBUTTAL.md, commit each round. Then Phase 7/8.
