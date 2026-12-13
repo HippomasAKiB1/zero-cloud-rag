@@ -59,6 +59,11 @@ Track-1 retrieval on Condition A (Tesseract), S4 per-query records, verifier lat
 - 2026-12-13 D10: Amendment + frozen code committed 9d6ee0c, local tag `v3.6-prereg-audit-reruns` (not pushed).
 - 2026-12-13 D11: Literature: 1 citation-verifier + 2 scouts launched (edge serving; Bengali doc QA + abstention).
   Five references in the old bib look fabricated or mis-identified (BaFCo/KhatianDoc arXiv ids, MaestroRAG, Selim 2026, Kim 2026).
+- 2026-12-13 D12: Verified bib done (`paper_vjai_v2/lit/references_verified.bib`, report `verify_report_final.md`): 31 ok, 22 fixed,
+  1 dropped (kim2026offline4gb: no primary record), 8 added. Spot-check by me: arXiv 2607.05614 = "BaFCo…" by Azad et al. (matches);
+  DOI 10.1007/978-3-032-37335-9_22 resolves at Crossref (Springer). Manuscript must: re-scope MaestroRAG sentences (edge devices),
+  MobileRAG first author Loo, cite wang2024me5 for multilingual-E5, RRF → cormack2009rrf. KhatianDoc data unreleased.
+- 2026-12-13 D13: Florence loader OOM was sporadic; per-tensor fallback added before any data (b4181d4). P0 launched.
 
 ## Open questions for the user
 - (answered) Q1 Track-2 adjudication: human, all 300.
