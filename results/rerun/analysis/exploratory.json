@@ -1,0 +1,574 @@
+{
+  "breakdown__t2_A_e5h_RES_1.5b": {
+    "bafco": {
+      "n": 230,
+      "n_answerable": 46,
+      "em": 0.0,
+      "em_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.0048,
+      "em_raw": 0.0,
+      "false_refusal_rate": 0.413,
+      "r1": 0.0652,
+      "ndcg10": 0.1503,
+      "abstention": {
+        "tp": 75,
+        "fp": 19,
+        "fn": 109,
+        "precision": 0.7979,
+        "recall": 0.4076,
+        "f05": 0.6696
+      }
+    },
+    "khatian": {
+      "n": 70,
+      "n_answerable": 62,
+      "em": 0.0484,
+      "em_ci": [
+        0.0,
+        0.1129
+      ],
+      "f1": 0.3716,
+      "em_raw": 0.0484,
+      "false_refusal_rate": 0.3548,
+      "r1": 0.5714,
+      "ndcg10": 0.7767,
+      "abstention": {
+        "tp": 0,
+        "fp": 22,
+        "fn": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f05": 0.0
+      }
+    },
+    "lang_Bangla": {
+      "n": 101,
+      "n_answerable": 33,
+      "em": 0.0,
+      "em_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.1752,
+      "em_raw": 0.0,
+      "false_refusal_rate": 0.2424,
+      "r1": 0.1881,
+      "ndcg10": 0.2699,
+      "abstention": {
+        "tp": 26,
+        "fp": 8,
+        "fn": 42,
+        "precision": 0.7647,
+        "recall": 0.3824,
+        "f05": 0.6373
+      }
+    },
+    "lang_Code-Mixed": {
+      "n": 100,
+      "n_answerable": 35,
+      "em": 0.0857,
+      "em_ci": [
+        0.0,
+        0.2
+      ],
+      "f1": 0.2218,
+      "em_raw": 0.0857,
+      "false_refusal_rate": 0.4286,
+      "r1": 0.14,
+      "ndcg10": 0.2788,
+      "abstention": {
+        "tp": 22,
+        "fp": 15,
+        "fn": 43,
+        "precision": 0.5946,
+        "recall": 0.3385,
+        "f05": 0.5164
+      }
+    },
+    "lang_English": {
+      "n": 99,
+      "n_answerable": 40,
+      "em": 0.0,
+      "em_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.2429,
+      "em_raw": 0.0,
+      "false_refusal_rate": 0.45,
+      "r1": 0.2222,
+      "ndcg10": 0.3414,
+      "abstention": {
+        "tp": 27,
+        "fp": 18,
+        "fn": 32,
+        "precision": 0.6,
+        "recall": 0.4576,
+        "f05": 0.5649
+      }
+    }
+  },
+  "breakdown__t2_L_e5h_RES_1.5b": {
+    "bafco": {
+      "n": 230,
+      "n_answerable": 46,
+      "em": 0.0,
+      "em_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.0381,
+      "em_raw": 0.0,
+      "false_refusal_rate": 0.3261,
+      "r1": 0.0609,
+      "ndcg10": 0.1507,
+      "abstention": {
+        "tp": 60,
+        "fp": 15,
+        "fn": 124,
+        "precision": 0.8,
+        "recall": 0.3261,
+        "f05": 0.6198
+      }
+    },
+    "khatian": {
+      "n": 70,
+      "n_answerable": 62,
+      "em": 0.0806,
+      "em_ci": [
+        0.0161,
+        0.1613
+      ],
+      "f1": 0.3579,
+      "em_raw": 0.0806,
+      "false_refusal_rate": 0.371,
+      "r1": 0.5571,
+      "ndcg10": 0.7513,
+      "abstention": {
+        "tp": 0,
+        "fp": 23,
+        "fn": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f05": 0.0
+      }
+    },
+    "lang_Bangla": {
+      "n": 101,
+      "n_answerable": 33,
+      "em": 0.0,
+      "em_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.209,
+      "em_raw": 0.0,
+      "false_refusal_rate": 0.2727,
+      "r1": 0.1683,
+      "ndcg10": 0.2729,
+      "abstention": {
+        "tp": 12,
+        "fp": 9,
+        "fn": 56,
+        "precision": 0.5714,
+        "recall": 0.1765,
+        "f05": 0.3947
+      }
+    },
+    "lang_Code-Mixed": {
+      "n": 100,
+      "n_answerable": 35,
+      "em": 0.1429,
+      "em_ci": [
+        0.0286,
+        0.2571
+      ],
+      "f1": 0.2429,
+      "em_raw": 0.1429,
+      "false_refusal_rate": 0.2857,
+      "r1": 0.14,
+      "ndcg10": 0.27,
+      "abstention": {
+        "tp": 25,
+        "fp": 10,
+        "fn": 40,
+        "precision": 0.7143,
+        "recall": 0.3846,
+        "f05": 0.6098
+      }
+    },
+    "lang_English": {
+      "n": 99,
+      "n_answerable": 40,
+      "em": 0.0,
+      "em_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.2137,
+      "em_raw": 0.0,
+      "false_refusal_rate": 0.475,
+      "r1": 0.2222,
+      "ndcg10": 0.3302,
+      "abstention": {
+        "tp": 23,
+        "fp": 19,
+        "fn": 36,
+        "precision": 0.5476,
+        "recall": 0.3898,
+        "f05": 0.5066
+      }
+    }
+  },
+  "breakdown__t2_B_e5h_RES_1.5b": {
+    "bafco": {
+      "n": 230,
+      "n_answerable": 46,
+      "em": 0.0,
+      "em_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.0,
+      "em_raw": 0.0,
+      "false_refusal_rate": 0.1087,
+      "r1": 0.0783,
+      "ndcg10": 0.1368,
+      "abstention": {
+        "tp": 45,
+        "fp": 5,
+        "fn": 139,
+        "precision": 0.9,
+        "recall": 0.2446,
+        "f05": 0.5859
+      }
+    },
+    "khatian": {
+      "n": 70,
+      "n_answerable": 62,
+      "em": 0.0,
+      "em_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.2264,
+      "em_raw": 0.0,
+      "false_refusal_rate": 0.2419,
+      "r1": 0.4429,
+      "ndcg10": 0.6279,
+      "abstention": {
+        "tp": 3,
+        "fp": 15,
+        "fn": 5,
+        "precision": 0.1667,
+        "recall": 0.375,
+        "f05": 0.1875
+      }
+    },
+    "lang_Bangla": {
+      "n": 101,
+      "n_answerable": 33,
+      "em": 0.0,
+      "em_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.1675,
+      "em_raw": 0.0,
+      "false_refusal_rate": 0.1818,
+      "r1": 0.2277,
+      "ndcg10": 0.3024,
+      "abstention": {
+        "tp": 16,
+        "fp": 6,
+        "fn": 52,
+        "precision": 0.7273,
+        "recall": 0.2353,
+        "f05": 0.5128
+      }
+    },
+    "lang_Code-Mixed": {
+      "n": 100,
+      "n_answerable": 35,
+      "em": 0.0,
+      "em_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.119,
+      "em_raw": 0.0,
+      "false_refusal_rate": 0.0857,
+      "r1": 0.08,
+      "ndcg10": 0.1603,
+      "abstention": {
+        "tp": 15,
+        "fp": 3,
+        "fn": 50,
+        "precision": 0.8333,
+        "recall": 0.2308,
+        "f05": 0.5474
+      }
+    },
+    "lang_English": {
+      "n": 99,
+      "n_answerable": 40,
+      "em": 0.0,
+      "em_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.1087,
+      "em_raw": 0.0,
+      "false_refusal_rate": 0.275,
+      "r1": 0.1818,
+      "ndcg10": 0.2912,
+      "abstention": {
+        "tp": 17,
+        "fp": 11,
+        "fn": 42,
+        "precision": 0.6071,
+        "recall": 0.2881,
+        "f05": 0.4971
+      }
+    }
+  },
+  "breakdown__t2_O_e5h_RES_1.5b": {
+    "bafco": {
+      "n": 43,
+      "n_answerable": 33,
+      "em": 0.0,
+      "em_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.0425,
+      "em_raw": 0.0,
+      "false_refusal_rate": 0.2727,
+      "r1": 0.0233,
+      "ndcg10": 0.0666,
+      "abstention": {
+        "tp": 5,
+        "fp": 9,
+        "fn": 5,
+        "precision": 0.3571,
+        "recall": 0.5,
+        "f05": 0.3788
+      }
+    },
+    "lang_Bangla": {
+      "n": 15,
+      "n_answerable": 12,
+      "em": 0.0,
+      "em_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.0405,
+      "em_raw": 0.0,
+      "false_refusal_rate": 0.1667,
+      "r1": 0.0,
+      "ndcg10": 0.0,
+      "abstention": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f05": 0.0
+      }
+    },
+    "lang_Code-Mixed": {
+      "n": 14,
+      "n_answerable": 10,
+      "em": 0.0,
+      "em_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.025,
+      "em_raw": 0.0,
+      "false_refusal_rate": 0.4,
+      "r1": 0.0,
+      "ndcg10": 0.0491,
+      "abstention": {
+        "tp": 4,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f05": 0.5556
+      }
+    },
+    "lang_English": {
+      "n": 14,
+      "n_answerable": 11,
+      "em": 0.0,
+      "em_ci": [
+        0.0,
+        0.0
+      ],
+      "f1": 0.0606,
+      "em_raw": 0.0,
+      "false_refusal_rate": 0.2727,
+      "r1": 0.0714,
+      "ndcg10": 0.1554,
+      "abstention": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 2,
+        "precision": 0.25,
+        "recall": 0.3333,
+        "f05": 0.2632
+      }
+    }
+  },
+  "pair__t2_B_e5h_RES_1.5b__minus__t2_A_e5h_RES_1.5b": {
+    "a": "t2_A_e5h_RES_1.5b",
+    "b": "t2_B_e5h_RES_1.5b",
+    "key": "em",
+    "n": 108,
+    "a_mean": 0.0278,
+    "b_mean": 0.0,
+    "delta": -0.0278,
+    "delta_ci": [
+      -0.0648,
+      0.0
+    ],
+    "b_only": 0,
+    "a_only": 3,
+    "mcnemar_p": 0.25
+  },
+  "pair__t2_B_e5h_RES_1.5b__minus__t2_L_e5h_RES_1.5b": {
+    "a": "t2_L_e5h_RES_1.5b",
+    "b": "t2_B_e5h_RES_1.5b",
+    "key": "em",
+    "n": 108,
+    "a_mean": 0.0463,
+    "b_mean": 0.0,
+    "delta": -0.0463,
+    "delta_ci": [
+      -0.0926,
+      -0.0093
+    ],
+    "b_only": 0,
+    "a_only": 5,
+    "mcnemar_p": 0.0625
+  },
+  "determinism__t2_P5_vs_B": {
+    "n": 300,
+    "identical_raw_and_ranking": 300
+  },
+  "classifier_routing_P5": {
+    "counts": {
+      "table_dense->gpu": 30,
+      "text_dense->gpu": 30,
+      "khatian_synthetic->gpu": 15
+    },
+    "mean_ms": 52.945,
+    "max_ms": 96.08
+  },
+  "X1_grid_routing": {
+    "counts": {
+      "table_dense->cpu": 27,
+      "table_dense->gpu": 3,
+      "text_dense->cpu": 28,
+      "text_dense->gpu": 2,
+      "khatian_synthetic->gpu": 15
+    },
+    "composed_total_wall_s": 877.8,
+    "composed_throughput_ppm": 5.126,
+    "note": "exploratory X1; throughput COMPOSED from measured per-page P0/P3 times, not a single measured run"
+  },
+  "florence_token_cap": {
+    "pages": 75,
+    "at_cap": 67,
+    "at_cap_by_label": {
+      "table_dense": 24,
+      "khatian_synthetic": 15,
+      "text_dense": 28
+    },
+    "vlm_s_median": 31.67,
+    "crop_ocr_s_median": 5.59
+  },
+  "gpu_memory_counters": {
+    "adapter": "luid_0x00000000_0x00018101_phys_0",
+    "idle_shared_mb_first_sample": 124.4,
+    "steps": [
+      {
+        "step": "e1 --policy P3",
+        "samples": 848,
+        "shared_start_mb": 124.4,
+        "shared_max_mb": 125.5,
+        "shared_rise_mb": 1.1,
+        "dedicated_max_mb": 2215.6
+      },
+      {
+        "step": "e1 --policy P5",
+        "samples": 863,
+        "shared_start_mb": 41.4,
+        "shared_max_mb": 124.6,
+        "shared_rise_mb": 83.3,
+        "dedicated_max_mb": 2166.3
+      },
+      {
+        "step": "e1 --policy P2",
+        "samples": 1013,
+        "shared_start_mb": 41.5,
+        "shared_max_mb": 124.5,
+        "shared_rise_mb": 83.0,
+        "dedicated_max_mb": 2142.6
+      },
+      {
+        "step": "e1 --probe",
+        "samples": 28,
+        "shared_start_mb": 40.8,
+        "shared_max_mb": 143.9,
+        "shared_rise_mb": 103.1,
+        "dedicated_max_mb": 3577.7
+      },
+      {
+        "step": "e3 --track t2 --corpus P5 --retriever e5h",
+        "samples": 492,
+        "shared_start_mb": 41.9,
+        "shared_max_mb": 143.9,
+        "shared_rise_mb": 102.0,
+        "dedicated_max_mb": 1654.8
+      },
+      {
+        "step": "e3 --track t2 --corpus A --retriever e5h",
+        "samples": 914,
+        "shared_start_mb": 25.8,
+        "shared_max_mb": 143.7,
+        "shared_rise_mb": 118.0,
+        "dedicated_max_mb": 1747.6
+      },
+      {
+        "step": "e3 --track t2 --corpus B --retriever e5h",
+        "samples": 508,
+        "shared_start_mb": 41.8,
+        "shared_max_mb": 143.8,
+        "shared_rise_mb": 102.0,
+        "dedicated_max_mb": 1649.5
+      },
+      {
+        "step": "e3 --track t2 --corpus L --retriever e5h",
+        "samples": 958,
+        "shared_start_mb": 25.0,
+        "shared_max_mb": 146.3,
+        "shared_rise_mb": 121.3,
+        "dedicated_max_mb": 1771.0
+      },
+      {
+        "step": "e3 --track t2 --corpus O --retriever e5h",
+        "samples": 265,
+        "shared_start_mb": 21.4,
+        "shared_max_mb": 145.2,
+        "shared_rise_mb": 123.8,
+        "dedicated_max_mb": 1787.0
+      }
+    ]
+  }
+}

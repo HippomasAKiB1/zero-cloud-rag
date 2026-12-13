@@ -1,0 +1,94 @@
+# RESUME HERE (paused 2026-12-13 22:47 BST: device switched off)
+
+Read this file first, then `RESEARCH_STATE.md` (decisions D1–D20), `EXPERIMENT_LOG.md` and `AUDIT.md`.
+The task is still the `/rigorpaper` run: make `paper_vjai_v2/` publishable, without pushing.
+
+## 1. State at pause
+
+**Finished and on disk** (`results/rerun/`):
+- E1/E2 parsing and ingestion: P0, P3, P5, P2, the co-residency probe, and the exploratory G arm (`routes_grid.json`).
+- Track-2 e5h runs: P5, A, B, L, O.
+- Track-1 e5h runs: P5, A, B, O, L.
+- Track-2 bm25 runs: P5, A.
+
+**Interrupted:**
+- `qa/t2_P5_gold_RES_1.5b.jsonl` has 54 of 300 queries. Every line parses, and the run resumes by query_id.
+
+**Not started:**
+- The gold arm for A, B and L.
+- Placements P0, P1 and P2.
+- lat20 repeats r1–5 for RES, P0, P1 and P2.
+- The 3B generator on t2 and t1.
+- `rerun_analysis.py`.
+
+**Stopped:**
+- `run_all.sh`.
+- The GPU memory sampler (`gpu_mem_counters.csv` covers everything up to 22:47).
+- The Kaggle watcher.
+
+**Kaggle Surya v2** (`teammate-kaggle/zcr-surya-ocr`, a teammate's account, transformers pinned to 4.56.2):
+- It was QUEUED on Kaggle at the pause and runs on Kaggle's side.
+- The files now in `results/rerun/kaggle_surya/` are from the **failed v1** (`pad_token_id` error, no `surya_lines.json`). Do not use them.
+
+**Uncommitted:** the result folders listed by `git status`, and this file plus `scripts/rerun/run_resume.sh`. They are committed together with this note.
+
+## 2. Next steps, in order
+
+1. **Restart the memory sampler** in the background, so the new runs are monitored the same way:
+   ```
+   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/rerun/gpu_mem_sampler.ps1 -Hours 16
+   ```
+2. **Finish the queue**, about 6–7 h on the GTX 1650:
+   ```
+   bash scripts/rerun/run_resume.sh > results/rerun/logs/run_resume.log 2>&1
+   ```
+   - Do not re-run `run_all.sh`: its e1 steps rewrite the ingestion summaries.
+   - Log in `EXPERIMENT_LOG.md` that the P5 gold arm was split across two sessions at query 54. The arm is exploratory; its latencies are not comparable across the break.
+3. **Check Kaggle v2**:
+   ```
+   export KAGGLE_CONFIG_DIR="C:/Users/AKiB/.kaggle/acc_teammate" PYTHONUTF8=1 PYTHONIOENCODING=utf-8
+   /e/Anaconda/Scripts/kaggle kernels status teammate-kaggle/zcr-surya-ocr
+   /e/Anaconda/Scripts/kaggle kernels output teammate-kaggle/zcr-surya-ocr -p results/rerun/kaggle_surya --force
+   ```
+   - On COMPLETE: check that `surya_lines.json` has 75 pages and that `env.json` shows transformers 4.56.2 on a T4. Commit and log.
+   - On ERROR: make one more minimal fix. If it fails again, report the S arm as "not run" in the paper.
+   - Kaggle gives accuracy only: never report timing or memory measured there.
+4. **Check the O corpus**: the partial R@1 was 0.03, which is suspicious. Confirm that the keys from `build_full_corpora` match the ids from `pages()` before trusting the O numbers.
+5. **Follow-up queue**, after step 2:
+   ```
+   bash scripts/rerun/run_followup.sh
+   ```
+   - It runs G, the S query runs (if `surya_lines.json` exists) and the B4k pilot.
+   - Read `results/rerun/pilot_b4k/pilot_b4k.json`. Only if it passes, run `bash scripts/rerun/run_followup.sh b4k`. Otherwise report truncation as a limitation.
+6. **Analysis**:
+   ```
+   python analysis/rerun_analysis.py
+   RERUN_DEDUP=1 python analysis/rerun_analysis.py
+   python analysis/make_paper_assets.py
+   ```
+   Use the zerocloud env with `-X utf8`.
+7. **Write the paper**:
+   - Write Results, Discussion with limitations, Introduction, Abstract (150–300 words), keywords, highlights and Conclusion in `paper_vjai_v2/sections/`.
+   - Remove the stale old tables and figures from the `main.tex` inputs.
+   - Reach ≥ 6,000 words.
+   - Then run `CLAIMS.tsv` + `check_claims.py`, the humanizer with `prose_guard.py`, and an xelatex/bibtex build.
+8. **Phase 6**: three fresh reviewers (methods, domain, reproducibility) plus the area chair each round, and `reviews/REBUTTAL.md`. Commit after each round.
+9. **Phase 7/8, no push**:
+   - Build the PDF and source in a clean folder, plus the arXiv tarball checked with `arxiv_check.py`.
+   - Write the cover letter, 3–5 reviewers without conflicts, the submission checklist and the release commands.
+   - Flag that VJAI is not Q1 and the possible dual submission with TALLIP.
+
+## 3. Results so far (preliminary; full numbers in EXPERIMENT_LOG.md)
+
+- **Verdicts:** H1, H1b and H4 are not supported; H2 is falsified (speedup 1.17, classifier 52.9 ms); H6 is supported. H3 and H5 are still pending.
+- **Story:** the honest negative result. The VLM parser improves structure (Khatian TEDS +0.24) but not QA:
+  - EM is 0–4.6% on 108 answerable queries;
+  - Track-2 has 52 duplicated queries;
+  - the failures are at retrieval and parsing.
+- **What the user said** (2026-12-13):
+  - Make the negative paper Q1-grade the rigorpaper way.
+  - Kaggle is allowed only through a teammate's account (`C:\Users\AKiB\.kaggle\acc_teammate`), with consent. Never use the user's own account.
+
+## 4. Waiting on the user
+
+- A second native Bengali speaker to fill in `data/s6_queries/iaa_sample_blind.csv`, saved as `iaa_sample_labelled.csv`. Then run `analysis/iaa.py`.

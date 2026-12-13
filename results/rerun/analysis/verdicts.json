@@ -1,0 +1,65 @@
+{
+  "H1": {
+    "rule": "dTEDS(Khatian) >= 0.15 and dEM >= +3.0 pts and Holm McNemar p < .05 (B vs A)",
+    "dTEDS": 0.2426,
+    "dEM_pts": -2.78,
+    "dEM_ci_pts": [
+      -6.48,
+      0.0
+    ],
+    "mcnemar_p": 0.25,
+    "holm_p": 0.25,
+    "verdict": "not supported"
+  },
+  "H1b": {
+    "rule": "dTEDS(Khatian) >= 0.15 and dEM >= +3.0 pts and Holm McNemar p < .05 (B vs L)",
+    "dTEDS": 0.1024,
+    "dEM_pts": -4.63,
+    "dEM_ci_pts": [
+      -9.26,
+      -0.93
+    ],
+    "mcnemar_p": 0.0625,
+    "holm_p": 0.125,
+    "verdict": "not supported"
+  },
+  "H2": {
+    "speedup": 1.173,
+    "EM_P2_minus_P5_pts": 0.0,
+    "F1_P2_minus_P5_pts": 0.0,
+    "classifier_mean_ms": 52.95,
+    "conditions": {
+      "speedup>=3": false,
+      "dEM<=2pts": true,
+      "dF1<=2pts": true,
+      "P5 OOM=0": true,
+      "classifier<=25ms": false
+    },
+    "verdict": "falsified"
+  },
+  "H4": {
+    "precision": 0.7059,
+    "ci": [
+      0.5932,
+      0.8095
+    ],
+    "threshold": 0.85,
+    "verdict": "not supported"
+  },
+  "H6": {
+    "max_peak_mb": 2373.3,
+    "ooms": 0,
+    "probe": {
+      "probe": "co_residency",
+      "after_florence_mb": 1814.4,
+      "after_both_loaded_mb": 3272.0,
+      "page_s": 37.73,
+      "query_s": 13.86,
+      "oom": false,
+      "baseline_mb": 261.5,
+      "nvml_peak_mb": 3734.0,
+      "total_mb": 4096.0
+    },
+    "verdict": "supported"
+  }
+}

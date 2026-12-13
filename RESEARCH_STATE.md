@@ -1,3 +1,5 @@
+> **Paused 2026-12-13 22:47. Start from [RESUME.md](RESUME.md).**
+
 # RESEARCH_STATE
 
 Started: 2026-12-13 (rigorpaper session). Owner of decisions below: lead-researcher agent, logged for the authors.
