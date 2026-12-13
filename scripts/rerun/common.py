@@ -71,13 +71,13 @@ class NvmlPeak:
         return False
 
 
-def thermal_guard(nv: NvmlPeak, tag: str, hi: int = 87, lo: int = 80) -> float:
-    """Pause while the GPU is above `hi` °C until below `lo` °C. Returns paused seconds (logged)."""
-    if nv.temp() <= hi:
+def thermal_guard(nv: NvmlPeak, tag: str, hi: int = 92, lo: int = 88) -> float:
+    """Pause at >= `hi` °C (GTX 1650 slowdown = 94 °C) until <= `lo` °C. Returns paused seconds (logged)."""
+    if nv.temp() < hi:
         return 0.0
     t0 = time.perf_counter()
     start = nv.temp()
-    while nv.temp() > lo:
+    while nv.temp() > lo:  # this laptop idles at 79-87 °C, so lo must sit above idle
         time.sleep(5)
     paused = time.perf_counter() - t0
     append_jsonl(THERMAL_LOG, {"tag": tag, "start_c": start, "end_c": nv.temp(), "paused_s": round(paused, 1),

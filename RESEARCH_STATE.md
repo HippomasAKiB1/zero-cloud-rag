@@ -49,8 +49,19 @@ Track-1 retrieval on Condition A (Tesseract), S4 per-query records, verifier lat
   latency uncertainty = >=5 repeated timed passes.
 - 2026-12-13 D5: The GT-injected "Condition B" corpus is retained only as a labelled *oracle upper bound*, never as a parser result.
 
+- 2026-12-13 D6: User answered Q1: a native-speaker co-author checked all 300 Track-2 labels against the scans
+  ("Chat_Adjudicator" is the tool tag). Paper: "human-adjudicated by a single annotator after an LLM pre-fill; no IAA".
+- 2026-12-13 D7: E5 runs on CPU (documents and queries) in the re-runs: keeps the GPU for the generator, makes query-encoding
+  latency part of E2E, and removes the unmeasured "E5 on GPU, 542.8 MB" figure.
+- 2026-12-13 D8: Citation attached = top-1 retrieved id (the old harness attached the gold id when it was in the top-2).
+- 2026-12-13 D9: BaFCo "ground truth" text is Tesseract on human boxes (silver) and its table cells are placeholders, so BaFCo
+  structure is scored by column-header recall only; true TEDS only on the 15 synthetic Khatian pages.
+- 2026-12-13 D10: Amendment + frozen code committed 9d6ee0c, local tag `v3.6-prereg-audit-reruns` (not pushed).
+- 2026-12-13 D11: Literature: 1 citation-verifier + 2 scouts launched (edge serving; Bengali doc QA + abstention).
+  Five references in the old bib look fabricated or mis-identified (BaFCo/KhatianDoc arXiv ids, MaestroRAG, Selim 2026, Kim 2026).
+
 ## Open questions for the user
-- Q1: Who adjudicated Track-2? All 300 records say `annotator_id = Chat_Adjudicator`.
+- (answered) Q1 Track-2 adjudication: human, all 300.
 
 ## Next step
-Write AUDIT.md; ask Q1; write amendment A-2026-12-13; build real experiments E1-E4.
+Run scripts/rerun/run_all.sh steps (E1 P0 running), then analysis, then rewrite manuscript in paper_vjai_v2/.

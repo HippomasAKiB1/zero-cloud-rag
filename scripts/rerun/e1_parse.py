@@ -111,7 +111,7 @@ def run(policy: str):
             todo = sorted(todo, key=lambda p: p["page_id"] in gpu_ids)  # CPU pages first, then one GPU phase
         for p in todo:
             img = Image.open(p["path"])
-            paused = thermal_guard(nv, f"ingest_{policy}_{p['page_id']}")
+            paused = 0.0 if policy == "P0" else thermal_guard(nv, f"ingest_{policy}_{p['page_id']}")  # P0 is CPU-only
             rec = {"page_id": p["page_id"], "label": p["label"], "policy": policy, "thermal_pause_s": paused}
             t0 = time.perf_counter()
             route = "cpu"
