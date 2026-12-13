@@ -1,7 +1,7 @@
 # S2 Benchmark Evaluation Corpus (BaFCo 60-Document Subset)
 
 - **Dataset Provenance:** Bangladeshi Government Forms & Gazettes (`Mausul/bafco`)
-- **License:** CC BY-NC-SA 4.0
+- **License:** CC BY-NC 4.0 (BaFCo, Azad et al.; per the Hugging Face card of `Mausul/bafco`, checked 2026-12-13)
 - **Selection Seed:** 42 (Deterministic Python `random.Random`)
 - **Total Primary Documents:** 60 real documents (30 table-dense, 30 text-dense)
 - **Secondary Land Record Corpus:** 15 synthetic RS Khatian pages (`khatian_synthetic/`)
