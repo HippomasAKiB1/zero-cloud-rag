@@ -33,3 +33,7 @@ Every crash, rerun and deviation is logged here with date and reason.
   "S_table >= 0.08 or N_h >= 8"; the frozen `gating.py` uses s_table = (1.5 N_h + 3 N_v)/100 >= 0.08 or (N_h >= 4 and N_v >= 2),
   then text-density branches (see entry above). §6 lists `scripts/rerun/e2_ingest.py`; ingestion was implemented inside
   `e1_parse.py --policy` from the start (tag v3.6-prereg-audit-reruns contains no e2_ingest.py). §3 "temperature > 87 °C" was superseded by the logged ≥92/≤88 rule.
+- Analysis fix before any query data (15:05): `abst_metrics(tau)` and cross-fitting now use p < max(tau, 0.30), because the
+  verifier also drops answers it labels Unsupported (p < 0.30); without this, re-thresholding below 0.30 misstated abstentions.
+  Added `exploratory()` (per-partition/language breakdowns, Track-1 answer-in-query split, X1 pairs, P5-vs-B identity check,
+  routing confusion, Florence-2 token-cap rate, lat20 repeat spread, shared-memory rise per step) -> `analysis/exploratory.json`.

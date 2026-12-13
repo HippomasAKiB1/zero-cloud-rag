@@ -83,7 +83,8 @@ def f_beta(p, r, beta=0.5):
 def abst_metrics(recs, tau: Optional[float] = None):
     """Positive = unanswerable. If tau given, recompute abstention as raw_refusal or min_entail < tau."""
     def abst(r):
-        return r["abstained"] if tau is None else (r["raw_refusal"] or r["min_entail"] < tau)
+        # the verifier also drops any answer it labels Unsupported (p < 0.30), so the live rule at tau is p < max(tau, 0.30)
+        return r["abstained"] if tau is None else (r["raw_refusal"] or r["min_entail"] < max(tau, 0.30))
     tp = sum(1 for r in recs if abst(r) and not r["answerable"])
     fp = sum(1 for r in recs if abst(r) and r["answerable"])
     fn = sum(1 for r in recs if not abst(r) and not r["answerable"])
@@ -248,13 +249,144 @@ def crossfit_tau(recs, k=5, seeds=range(10)):
                     best = (key, t)
             for i in f:
                 pred[i] = best[1]
-        test = [dict(recs[i], abstained=(recs[i]["raw_refusal"] or recs[i]["min_entail"] < pred[i])) for i in range(len(recs))]
+        test = [dict(recs[i], abstained=(recs[i]["raw_refusal"] or recs[i]["min_entail"] < max(pred[i], 0.30))) for i in range(len(recs))]
         m = abst_metrics(test)
         m["taus"] = sorted(set(pred.values()))
         res.append(m)
     return {"per_seed": res, "precision_mean": round(st.mean(r["precision"] or 0 for r in res), 4),
             "precision_range": [min(r["precision"] or 0 for r in res), max(r["precision"] or 0 for r in res)],
             "f05_mean": round(st.mean(r["f05"] for r in res), 4)}
+
+
+# ---------------------------------------------------------------- exploratory (amendment §5 and X1; labelled exploratory)
+def sub_summary(recs):
+    ans = answerable(recs)
+    out = {"n": len(recs), "n_answerable": len(ans)}
+    if ans:
+        out.update({"em": round(st.mean(r["em"] for r in ans), 4), "em_ci": boot_mean_ci([r["em"] for r in ans]),
+                    "f1": round(st.mean(r["f1"] for r in ans), 4), "em_raw": round(st.mean(r["em_raw"] for r in ans), 4),
+                    "false_refusal_rate": round(sum(r["abstained"] for r in ans) / len(ans), 4)})
+    if recs and recs[0].get("retrieval"):
+        out["r1"] = round(st.mean(r["retrieval"]["r1"] for r in recs), 4)
+        out["ndcg10"] = round(st.mean(r["retrieval"]["ndcg10"] for r in recs), 4)
+    if any(not r["answerable"] for r in recs):
+        out["abstention"] = abst_metrics(recs)
+    return out
+
+
+def counters_rise():
+    """Max rise of shared / dedicated usage on the NVIDIA adapter per run step (Windows GPU Adapter Memory counters)."""
+    import csv
+    from datetime import datetime
+    f, g = RR / "gpu_mem_counters.csv", RR / "gpu_state.csv"
+    if not f.exists() or not g.exists():
+        return None
+    rows = [r for r in csv.DictReader(f.open(encoding="ascii")) if r["adapter"] != "error"]
+    ded = {}
+    for r in rows:
+        if r["counter"] == "dedicated usage":
+            ded.setdefault(r["adapter"], []).append(int(r["bytes"]))
+    nv = max(ded, key=lambda a: max(ded[a]))  # the adapter with dedicated memory in use is the NVIDIA GPU
+    ser = {}
+    for r in rows:
+        if r["adapter"] == nv:
+            ser.setdefault(r["counter"], []).append((datetime.fromisoformat(r["timestamp"]), int(r["bytes"]) / 2**20))
+    steps = []
+    for line in g.read_text(encoding="utf-8").splitlines():
+        parts = [x.strip() for x in line.split(",")]
+        steps.append((datetime.strptime(parts[0], "%Y/%m/%d %H:%M:%S.%f"), " ".join(parts[7:])))
+    out = {"adapter": nv, "idle_shared_mb_first_sample": round(ser["shared usage"][0][1], 1), "steps": []}
+    for i, (t0, name) in enumerate(steps):
+        t1 = steps[i + 1][0] if i + 1 < len(steps) else datetime.max
+        sh = [v for t, v in ser["shared usage"] if t0 <= t < t1]
+        de = [v for t, v in ser["dedicated usage"] if t0 <= t < t1]
+        if sh:
+            out["steps"].append({"step": name, "samples": len(sh), "shared_start_mb": round(sh[0], 1),
+                                 "shared_max_mb": round(max(sh), 1), "shared_rise_mb": round(max(sh) - sh[0], 1),
+                                 "dedicated_max_mb": round(max(de), 1) if de else None})
+    return out
+
+
+def exploratory(S):
+    E = {}
+    # per-partition / per-language breakdowns for the main Track-2 runs
+    for name in ("t2_A_e5h_RES_1.5b", "t2_L_e5h_RES_1.5b", "t2_B_e5h_RES_1.5b", "t2_O_e5h_RES_1.5b", "t2_G_e5h_RES_1.5b",
+                 "t2_P5_e5h_RES_3b", "t2_A_gold_RES_1.5b", "t2_L_gold_RES_1.5b", "t2_B_gold_RES_1.5b"):
+        recs = load(name)
+        if not recs:
+            continue
+        src = {"bafco": [r for r in recs if r.get("partition") != "khatian_synthetic"],
+               "khatian": [r for r in recs if r.get("partition") == "khatian_synthetic"]}
+        for lang in ("Bangla", "Code-Mixed", "English"):
+            src[f"lang_{lang}"] = [r for r in recs if r.get("language") == lang]
+        E[f"breakdown__{name}"] = {k: sub_summary(v) for k, v in src.items() if v}
+    # paired comparisons restricted to BaFCo / Khatian answerable queries
+    for a, b in [("t2_A_e5h_RES_1.5b", "t2_B_e5h_RES_1.5b"), ("t2_L_e5h_RES_1.5b", "t2_B_e5h_RES_1.5b"),
+                 ("t2_A_e5h_RES_1.5b", "t2_G_e5h_RES_1.5b"), ("t2_G_e5h_RES_1.5b", "t2_B_e5h_RES_1.5b"),
+                 ("t1_A_e5h_RES_1.5b", "t1_G_e5h_RES_1.5b"), ("t2_A_gold_RES_1.5b", "t2_B_gold_RES_1.5b"),
+                 ("t2_A_bm25_RES_1.5b", "t2_A_e5h_RES_1.5b")]:
+        r = paired(a, b)
+        if r:
+            E[f"pair__{b}__minus__{a}"] = r
+    # Track-1 without answer-in-query items
+    for name in ("t1_A_e5h_RES_1.5b", "t1_L_e5h_RES_1.5b", "t1_B_e5h_RES_1.5b", "t1_O_e5h_RES_1.5b", "t1_P5_e5h_RES_1.5b",
+                 "t1_G_e5h_RES_1.5b", "t1_P5_e5h_RES_3b"):
+        recs = load(name)
+        if recs:
+            E[f"t1_aiq_split__{name}"] = {"answer_in_query": sub_summary([r for r in recs if r.get("answer_in_query")]),
+                                          "clean": sub_summary([r for r in recs if not r.get("answer_in_query")])}
+    # P5 corpus equals B (classifier routed every scan to the GPU): records must match one for one
+    for t in ("t1", "t2"):
+        a, b = load(f"{t}_P5_e5h_RES_1.5b"), load(f"{t}_B_e5h_RES_1.5b")
+        if a and b:
+            bb = {r["query_id"]: r for r in b}
+            same = sum(1 for r in a if r["query_id"] in bb and r["raw"] == bb[r["query_id"]]["raw"]
+                       and r["retrieval"]["top10"] == bb[r["query_id"]]["retrieval"]["top10"])
+            E[f"determinism__{t}_P5_vs_B"] = {"n": len(a), "identical_raw_and_ranking": same}
+    # classifier routing vs document class
+    f = RR / "ingest_P5.jsonl"
+    if f.exists():
+        recs = [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
+        conf = {}
+        for r in recs:
+            k = f"{r['label']}->{r.get('route')}"
+            conf[k] = conf.get(k, 0) + 1
+        E["classifier_routing_P5"] = {"counts": conf, "mean_ms": round(st.mean(r.get("classifier_ms", 0) for r in recs), 3),
+                                      "max_ms": round(max(r.get("classifier_ms", 0) for r in recs), 3)}
+    g = RR / "routes_grid.json"
+    if g.exists():
+        G = json.loads(g.read_text(encoding="utf-8"))
+        conf = {}
+        for pid, rt in G["route"].items():
+            k = f"{G['features'][pid]['label']}->{rt}"
+            conf[k] = conf.get(k, 0) + 1
+        E["X1_grid_routing"] = {"counts": conf, "composed_total_wall_s": G["composed_total_wall_s"],
+                                "composed_throughput_ppm": G["composed_throughput_ppm"], "note": G["note"]}
+    # Florence-2 truncation at the 1024-token cap
+    f = RR / "ingest_P3.jsonl"
+    if f.exists():
+        recs = [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
+        cap = [r for r in recs if r.get("n_tokens", 0) >= 1024]
+        E["florence_token_cap"] = {"pages": len(recs), "at_cap": len(cap),
+                                   "at_cap_by_label": {l: sum(1 for r in cap if r["label"] == l) for l in {r["label"] for r in recs}},
+                                   "vlm_s_median": round(st.median(r["vlm_s"] for r in recs if "vlm_s" in r), 2),
+                                   "crop_ocr_s_median": round(st.median(r["crop_ocr_s"] for r in recs if "crop_ocr_s" in r), 2)}
+    # latency repeats on the 20-query subset: per placement, median of per-repeat medians and spread
+    rep = {}
+    for pl in ("RES", "P0", "P1", "P2"):
+        meds = []
+        for k in range(1, 6):
+            recs = load(f"t1_P5_e5h_{pl}_1.5b_lat20_r{k}")
+            if recs:
+                meds.append(st.median(r["lat_ms"]["e2e"] for r in recs))
+        if meds:
+            rep[pl] = {"repeats": len(meds), "per_repeat_median_ms": [round(m, 1) for m in meds],
+                       "median_of_medians_ms": round(st.median(meds), 1),
+                       "cv_of_medians": round(st.pstdev(meds) / st.mean(meds), 4) if len(meds) > 1 else None}
+    if rep:
+        E["latency_repeats_lat20"] = rep
+    E["gpu_memory_counters"] = counters_rise()
+    return E
 
 
 # ---------------------------------------------------------------- verdicts
@@ -343,6 +475,7 @@ def main():
     t2 = load("t2_P5_e5h_RES_1.5b")
     if t2:
         (AN / "crossfit_tau.json").write_text(json.dumps(crossfit_tau(t2), indent=2), encoding="utf-8")
+    (AN / "exploratory.json").write_text(json.dumps(exploratory(S), ensure_ascii=False, indent=2, default=str), encoding="utf-8")
     V = verdicts(S, struct)
     (AN / "verdicts.json").write_text(json.dumps(V, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({k: v.get("verdict") for k, v in V.items()}, indent=1))
@@ -362,6 +495,7 @@ def selftest():
     m = abst_metrics(recs)
     assert m["precision"] == 1.0 and m["recall"] == 1.0
     assert abst_metrics(recs, tau=0.95)["fp"] == 30
+    assert abst_metrics(recs, tau=0.0)["tp"] == 30  # p=0.1 < 0.30 floor still abstains at tau=0
     cf = crossfit_tau(recs, seeds=range(2))
     assert cf["precision_mean"] == 1.0, cf
     assert abs(f_beta(1.0, 0.5) - 0.8333) < 1e-3
