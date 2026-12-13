@@ -136,6 +136,8 @@ def summarize(name: str) -> Optional[dict]:
            "em": round(st.mean(em), 4) if em else None, "em_ci": boot_mean_ci(em),
            "f1": round(st.mean(f1), 4) if f1 else None, "f1_ci": boot_mean_ci(f1),
            "em_raw": round(st.mean(r["em_raw"] for r in ans), 4) if ans else None,
+           # post hoc: exact match AND the cited (top-1) page is the gold page (synthetic Khatian pages share values)
+           "em_gold_page": round(st.mean(r["em"] * (r.get("citation_correct") or r["doc_id"] == r.get("cited_top1")) for r in ans), 4) if ans else None,
            "false_refusal_rate": round(sum(r["abstained"] for r in ans) / len(ans), 4) if ans else None,
            "placeholder_answers": sum(r.get("has_placeholder", False) for r in recs),
            "citation_correct_rate": round(st.mean(r["citation_correct"] for r in recs if not r["abstained"]), 4)
@@ -281,6 +283,7 @@ def sub_summary(recs):
     out = {"n": len(recs), "n_answerable": len(ans)}
     if ans:
         out.update({"em": round(st.mean(r["em"] for r in ans), 4), "em_ci": boot_mean_ci([r["em"] for r in ans]),
+                    "em_gold_page": round(st.mean(r["em"] * (r["doc_id"] == r.get("cited_top1")) for r in ans), 4),
                     "f1": round(st.mean(r["f1"] for r in ans), 4), "em_raw": round(st.mean(r["em_raw"] for r in ans), 4),
                     "false_refusal_rate": round(sum(r["abstained"] for r in ans) / len(ans), 4)})
     if recs and recs[0].get("retrieval"):

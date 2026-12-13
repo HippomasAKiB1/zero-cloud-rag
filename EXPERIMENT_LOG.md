@@ -52,3 +52,7 @@ Every crash, rerun and deviation is logged here with date and reason.
 - `e1_parse.py` takes FLORENCE_MAX_NEW_TOKENS (default 1024 = frozen B; 4096 writes parse/B4k and ingest_P3_4k*) and now also
   records `ended_eos` and `dup_quads` per page (new fields only). `scripts/rerun/run_followup.sh` (stage 1: G arms + B4k pilot gate;
   stage b4k: only if the pilot passes) runs after run_all.sh.
+- 20:05 POST-HOC metric `em_gold_page` (EM and the cited top-1 page is the gold page), added after reading Track-2 outputs:
+  the synthetic Khatian pages reuse share values across pages, so EM can be hit from a wrong page (e.g. q_track2_145 answered
+  exactly from khatian_synthetic_12, gold _05; the verifier passed it at 0.71 because it checks the cited page). On hybrid
+  retrieval, em_gold_page = 0 for A, L and B (all 3, 5 and 0 EM hits come from wrong pages). Reported as post hoc.
