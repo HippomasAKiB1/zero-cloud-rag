@@ -1,0 +1,11 @@
+{
+  "probe": "co_residency",
+  "after_florence_mb": 1814.4,
+  "after_both_loaded_mb": 3272.0,
+  "page_s": 37.73,
+  "query_s": 13.86,
+  "oom": false,
+  "baseline_mb": 261.5,
+  "nvml_peak_mb": 3734.0,
+  "total_mb": 4096.0
+}

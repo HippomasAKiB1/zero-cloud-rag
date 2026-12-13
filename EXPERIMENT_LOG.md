@@ -37,3 +37,12 @@ Every crash, rerun and deviation is logged here with date and reason.
   verifier also drops answers it labels Unsupported (p < 0.30); without this, re-thresholding below 0.30 misstated abstentions.
   Added `exploratory()` (per-partition/language breakdowns, Track-1 answer-in-query split, X1 pairs, P5-vs-B identity check,
   routing confusion, Florence-2 token-cap rate, lat20 repeat spread, shared-memory rise per step) -> `analysis/exploratory.json`.
+- 2026-12-13 19:49, after the first Track-2 runs (A, L, B, P5) were read: Track-2 contains duplicate queries. Only 248 of 300
+  (doc_id, query text) pairs are distinct (42 groups, 52 extra copies); answerable 72 distinct of 108 (Khatian 27 of 62),
+  unanswerable 176 of 192; 2 duplicate groups carry conflicting labels. Greedy decoding gives duplicates identical outputs, so
+  they add weight but no information. Decision: confirmatory verdicts stay on the pre-registered set (n = 108 / 300 as listed);
+  a POST-HOC sensitivity analysis (first occurrence of each (doc_id, query text) kept) re-computes every verdict and headline
+  number; any verdict that changes is reported as not robust. Labelled post hoc because the duplicates were found after data were seen.
+- Ingestion results: P2 3049 s (75 loads), P3 2815 s, P5 2599 s (75/75 GPU, as predicted), 0 OOM, 0 errors, NVML peak <= 2373 MB.
+  Co-residency probe: Florence-2 + Qwen-1.5B resident together, 3272 MB after both loaded, NVML peak 3734 MB, no OOM.
+  X1 composed ingestion (20 GPU pages): 877.8 s.

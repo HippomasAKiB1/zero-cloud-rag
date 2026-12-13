@@ -1,0 +1,13 @@
+{
+  "policy": "P3",
+  "pages": 75,
+  "baseline_mb_at_start": 265.8,
+  "nvml_peak_mb": 2373.3,
+  "total_wall_s": 2815.35,
+  "throughput_ppm": 1.598,
+  "gpu_pages": 75,
+  "loads": 1,
+  "oom": 0,
+  "errors": 0,
+  "thermal_pause_s": 0.0
+}

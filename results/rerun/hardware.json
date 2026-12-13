@@ -1,0 +1,32 @@
+{
+  "gpu": {
+    "name": "NVIDIA GeForce GTX 1650",
+    "memory.total": "4096 MiB",
+    "driver_version": "621.47",
+    "power.default_limit": "50.00 W",
+    "enforced.power.limit": "30.00 W",
+    "clocks.max.sm": "1785 MHz",
+    "temperature.gpu": "91.60"
+  },
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+  "cpu_cores_threads": [
+    12,
+    16
+  ],
+  "ram_gb": 7.68,
+  "os": "Windows-10-10.0.26300-SP0",
+  "os_version": "10.0.26300",
+  "power_plan": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "python": "3.11.9",
+  "torch": "2.5.1+cu121",
+  "cuda_runtime": "12.1",
+  "transformers": "4.46.3",
+  "llama_cpp_python": "0.3.4",
+  "llama_gpu_offload": true,
+  "tesseract": "5.4.0.20240606",
+  "tesseract_langs": [
+    "ben",
+    "eng",
+    "osd"
+  ]
+}

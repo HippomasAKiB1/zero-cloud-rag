@@ -3,7 +3,8 @@
 Pages on which the frozen classifier's grid rule fires (table_score >= 0.08 or h_lines >= 4 and v_lines >= 2) go to B
 (Florence-2), the rest to A (Tesseract). Writes results/rerun/routes_grid.json with the routes, the per-page features and
 a COMPOSED ingestion throughput from measured per-page times (needs ingest_P0.jsonl and ingest_P3.jsonl):
-  wall = sum(classifier ms) + sum(P0 Tesseract time, A pages) + sum(P3 Florence time without load, G pages) + one P3 load.
+  wall = sum(classifier ms) + sum(P0 Tesseract time, A pages) + sum(P3 Florence time without load, G pages) + one P3 load;
+  classifier times are those measured in the P5 run.
   python scripts/rerun/x1_grid_routes.py
 """
 from __future__ import annotations
@@ -26,6 +27,8 @@ def main():
     clf = AdaptiveGatingClassifier()
     p0 = {r["page_id"]: r for r in read_jsonl(OUT / "ingest_P0.jsonl")}
     p3 = {r["page_id"]: r for r in read_jsonl(OUT / "ingest_P3.jsonl")}
+    p5 = {r["page_id"]: r for r in read_jsonl(OUT / "ingest_P5.jsonl")}
+    assert len(p5) == 75, "P5 ingestion must be complete (classifier times)"
     assert len(p0) == 75 and len(p3) == 75, "P0 and P3 ingestion must be complete"
     assert not any("error" in r for r in p3.values()), "P3 has errors; composition would be wrong"
     loads = [r["swap_load_s"] for r in p3.values() if r.get("swap_load_s", 0) > 0]
@@ -35,7 +38,7 @@ def main():
         d = clf.classify(Path(p["path"]))
         route[p["page_id"]] = "gpu" if grid_fires(d.features, clf) else "cpu"
         feats[p["page_id"]] = {"label": p["label"], **d.features.to_dict(), "frozen_target": d.target.name}
-        clf_ms[p["page_id"]] = round(d.classifier_latency_ms, 3)
+        clf_ms[p["page_id"]] = p5[p["page_id"]]["classifier_ms"]  # measured during the P5 ingestion run (same classifier)
     wall = sum(clf_ms.values()) / 1000 + loads[0]
     for pid, r in route.items():
         wall += p0[pid]["parse_s"] if r == "cpu" else p3[pid]["wall_s"] - p3[pid].get("swap_load_s", 0)

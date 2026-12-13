@@ -22,7 +22,20 @@ from typing import Callable, Dict, List, Optional, Sequence
 ROOT = Path(__file__).resolve().parents[1]
 RR = Path(os.environ.get("RERUN_OUT", ROOT / "results" / "rerun"))
 QA = RR / "qa"
-AN = RR / "analysis"
+DEDUP = os.environ.get("RERUN_DEDUP") == "1"  # post-hoc sensitivity: drop duplicate Track-2 (doc_id, query text) pairs
+AN = RR / ("analysis_dedup" if DEDUP else "analysis")
+
+
+def _t2_first_ids() -> set:
+    seen, keep = set(), set()
+    for line in (ROOT / "data/s6_queries/annotated_track2.jsonl").read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            q = json.loads(line)
+            k = (str(q["doc_id"]), q["query_bn"].strip())
+            if k not in seen:
+                seen.add(k)
+                keep.add(q["query_id"])
+    return keep
 B = 10_000
 SEED = 2026
 TAU = 0.58
@@ -100,7 +113,11 @@ def load(name: str) -> List[dict]:
     if not f.exists():
         return []
     recs = [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
-    return [r for r in recs if "error" not in r]
+    recs = [r for r in recs if "error" not in r]
+    if DEDUP and name.startswith("t2_"):
+        keep = _t2_first_ids()
+        recs = [r for r in recs if r["query_id"] in keep]
+    return recs
 
 
 def answerable(recs):
