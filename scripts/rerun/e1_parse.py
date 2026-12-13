@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import gc
+import os
 import hashlib
 import sys
 import time
@@ -29,7 +30,9 @@ from zerocloud.parsing.layout_md import Box, boxes_to_markdown  # noqa: E402
 from zerocloud.scheduler.gating import AdaptiveGatingClassifier, RouteTarget  # noqa: E402
 
 TASK = "<OCR_WITH_REGION>"
-MAX_NEW_TOKENS = 1024
+MAX_NEW_TOKENS = int(os.environ.get("FLORENCE_MAX_NEW_TOKENS", "1024"))  # 4096 only for the post-hoc B4k arm
+B_COND = "B" if MAX_NEW_TOKENS == 1024 else f"B{MAX_NEW_TOKENS // 1024}k"
+TAG = "" if MAX_NEW_TOKENS == 1024 else f"_{MAX_NEW_TOKENS // 1024}k"
 
 
 def sha(s: str) -> str:
@@ -92,7 +95,9 @@ def parse_b(model, proc, img: Image.Image):
         boxes.append(Box(x0, y0, x1, y1, txt))
     t_ocr = time.perf_counter() - t1
     return boxes_to_markdown(boxes), {"vlm_s": round(t_vlm, 3), "crop_ocr_s": round(t_ocr, 3),
-                                      "n_regions": len(parsed.get("quad_boxes", [])), "n_tokens": int(ids.shape[1])}
+                                      "n_regions": len(parsed.get("quad_boxes", [])), "n_tokens": int(ids.shape[1]),
+                                      "ended_eos": int(ids[0, -1]) == int(model.generation_config.eos_token_id or proc.tokenizer.eos_token_id),
+                                      "dup_quads": len(parsed.get("quad_boxes", [])) - len({tuple(round(v) for v in q) for q in parsed.get("quad_boxes", [])})}
 
 
 def save(cond: str, pid: str, text: str):
@@ -102,7 +107,7 @@ def save(cond: str, pid: str, text: str):
 
 
 def run(policy: str):
-    log = OUT / f"ingest_{policy}.jsonl"
+    log = OUT / f"ingest_{policy}{TAG}.jsonl"
     done = done_keys(log, "page_id")
     todo = [p for p in pages() if p["page_id"] not in done]
     clf = AdaptiveGatingClassifier()
@@ -152,7 +157,7 @@ def run(policy: str):
                     rec.update(info)
                     rec["text_sha"] = sha(text)
                     if policy == "P3":
-                        save("B", p["page_id"], text)
+                        save(B_COND, p["page_id"], text)
                     if policy == "P2":
                         te = time.perf_counter()
                         free_florence(model, proc)
@@ -180,7 +185,7 @@ def run(policy: str):
             free_florence(model, proc)
         nv.__exit__(None, None, None)
     recs = read_jsonl(log)
-    write_json(OUT / f"ingest_{policy}_summary.json", {
+    write_json(OUT / f"ingest_{policy}{TAG}_summary.json", {
         "policy": policy, "pages": len(recs), "baseline_mb_at_start": round(nv.base_mb, 1),
         "nvml_peak_mb": round(max(r["nvml_peak_mb_so_far"] for r in recs), 1),
         "total_wall_s": round(sum(r["wall_s"] for r in recs), 2),

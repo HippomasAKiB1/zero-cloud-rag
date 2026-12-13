@@ -46,3 +46,9 @@ Every crash, rerun and deviation is logged here with date and reason.
 - Ingestion results: P2 3049 s (75 loads), P3 2815 s, P5 2599 s (75/75 GPU, as predicted), 0 OOM, 0 errors, NVML peak <= 2373 MB.
   Co-residency probe: Florence-2 + Qwen-1.5B resident together, 3272 MB after both loaded, NVML peak 3734 MB, no OOM.
   X1 composed ingestion (20 GPU pages): 877.8 s.
+- 19:55: H6 evidence check: Windows shared usage on the NVIDIA adapter peaked at 125-146 MB in every step (same range for
+  1.6 GB query steps and the 3.6 GB co-residency probe), so no spill to shared memory was observed. B's Track-2 zero EM was
+  inspected: answers fail on crop-OCR character errors (e.g. "AS", "গণ্তা" for "গণ্ডা"), not on normalisation.
+- `e1_parse.py` takes FLORENCE_MAX_NEW_TOKENS (default 1024 = frozen B; 4096 writes parse/B4k and ingest_P3_4k*) and now also
+  records `ended_eos` and `dup_quads` per page (new fields only). `scripts/rerun/run_followup.sh` (stage 1: G arms + B4k pilot gate;
+  stage b4k: only if the pilot passes) runs after run_all.sh.
