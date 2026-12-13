@@ -1,0 +1,56 @@
+# RESEARCH_STATE
+
+Started: 2026-12-13 (rigorpaper session). Owner of decisions below: lead-researcher agent, logged for the authors.
+
+## Phase
+Phase 0 (audit) done -> fixing (Phases 2-4 re-runs) -> Phase 6 review loop -> Phase 7/8 (no push).
+
+## Repository map
+
+### Manuscript packages (kept unchanged)
+| Folder | Tracked in git | Template / venue | Built | Status |
+|---|---|---|---|---|
+| `paper/` (`tallip_main.tex`, `tallip_submission.zip`) | **No** (`.gitignore: paper/`) | ACM TALLIP (acmart) | 2026-12-04 12:16 | older package |
+| `paper_vjai/` (`main.tex` + `config/`, `frontmatter/`, `sections/01..09`, `tables/`, `figures/`, `cover_letter.md`, `vjai_submission.zip`) | Yes (commit 9a71ca3) | Vietnam Journal of Artificial Intelligence (VJAI), LaTeX recreation of the journal Word template, xelatex, IEEEtran refs | 2026-12-04 12:49 | **latest -> working base** |
+
+Target journal: **VJAI** (clear from the latest package and its cover letter). New improved package goes to `paper_vjai_v2/` (tracked).
+
+VJAI author guide (read 2026-12-13, vjai.org.vn/en/vjai/guide-for-authors): Original Research 6,000-10,000 words excl. refs/tables/figs;
+abstract 150-300 words; 5-7 keywords; 3-5 highlights optional; IEEE references; Data Availability Statement required (4 allowed forms);
+code/model availability encouraged; funding + competing-interest statements required; AI-use disclosure required; single-blind, >=2 reviewers;
+no fees (diamond OA), CC BY 4.0; cover letter and suggested reviewers optional; OJS submission only.
+VJAI is a new journal (Vol 1 Issue 1 published 2026-12-08); no indexing database listed. **It is not a Q1-ranked journal**; the Q1 rubric is used
+as the quality bar only.
+
+### Where each table and figure of `paper_vjai/` comes from
+| Item | Source file | Producer | Audit finding |
+|---|---|---|---|
+| Table 1 hardware (`table1_hardware.tex`) | `results/s0/hardware_fingerprint.json` | `scripts/generate_paper_tables.py` | real |
+| Table 2 parser (`table2_parser.tex`) | `results/s2/parser_structure.json`, `parser_qa.json` | `scripts/run_s2_parser_benchmark.py` | **Condition B = ground truth copied in (A1)** |
+| Table 3 embedder (`table3_embedder.tex`) | `results/s3/embedder_comparison.json` | `scripts/run_s3_retrieval_benchmark.py` | hybrid row uses GT-injected corpus |
+| Table 4 verifier (`table4_verifier.tex`) | `results/s4/verifier_comparison.json`, `abstention_calibration.json` | `scripts/compare_verifiers.py`, `calibrate_abstention.py` | in-sample threshold |
+| Table 5 policy matrix (`table5_policy_matrix.tex`) | `results/s5/policy_matrix.json` | `scripts/run_s5_policy_matrix.py` | **latency/VRAM/OOM modelled, not measured (A3)** |
+| Table 6 Track-2 (`table6_track2_eval.tex`) | `results/s6/final_metrics.json` | `scripts/run_s6_final_eval.py` | **policy is a label; EM counts abstentions (A4)** |
+| Inline tables (query-type, parser bins, fusion, ingestion, tau sweep) in `sections/05_results.tex` | s4 `end_to_end.json`, s2, s3 `fusion_comparison.json`, s2 `h_*.json`, s4 calibration | typed by hand in .tex | |
+| Fig. VRAM ceiling (TikZ in `01_introduction.tex`) | S0 aggregates + hand values | hand | mixes measured and assumed values |
+| Fig. architecture, state machine, Algorithm 1 (TikZ) | - | hand | describes classifier not used in experiments |
+| Fig. qualitative_parser.pdf | `scripts/generate_figures.py` | HTML | **Condition B panel hand-typed (A2)** |
+| Fig. pareto_front.pdf | `results/s5/policy_matrix.json` | `scripts/generate_figures.py` | inherits A3 |
+
+Raw evidence that is real: S0 NVML calibration (3 runs/scenario), S2 H_hybrid and H_gating per-page timings (single run, 10/12 pages),
+Track-1 retrieval on Condition A (Tesseract), S4 per-query records, verifier latency.
+
+## Decisions log
+- 2026-12-13 D1: Work on `paper_vjai/` (newest, committed). Do not touch `paper/` or `paper_vjai/`; new package in `paper_vjai_v2/`.
+- 2026-12-13 D2: Target VJAI and its author guide; report its non-Q1 status to the user; Q1 rubric = internal bar.
+- 2026-12-13 D3: Amendments follow repo convention: append dated rows to `docs/PREREG_AMENDMENTS.md` (+ root `PREREGISTRATION.md` pointer
+  file per skill), local tag per amendment, committed **before** each new run. Tags are local only (no push).
+- 2026-12-13 D4: Generator is greedy (temperature 0) -> accuracy is deterministic; uncertainty = bootstrap/McNemar over queries;
+  latency uncertainty = >=5 repeated timed passes.
+- 2026-12-13 D5: The GT-injected "Condition B" corpus is retained only as a labelled *oracle upper bound*, never as a parser result.
+
+## Open questions for the user
+- Q1: Who adjudicated Track-2? All 300 records say `annotator_id = Chat_Adjudicator`.
+
+## Next step
+Write AUDIT.md; ask Q1; write amendment A-2026-12-13; build real experiments E1-E4.

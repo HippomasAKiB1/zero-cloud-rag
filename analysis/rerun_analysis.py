@@ -1,0 +1,374 @@
+"""Analysis for amendment A-2026-12-13 re-runs: metrics, tests, verdicts (frozen before the runs).
+
+  python -X utf8 analysis/rerun_analysis.py --selftest    # synthetic checks, no data needed
+  python -X utf8 analysis/rerun_analysis.py               # writes results/rerun/analysis/*.json
+
+Unit = query (QA, latency) or page (structure). Paired bootstrap 10,000 resamples, percentile 95% CI, seed 2026.
+EM/F1 are computed over answerable queries only; an abstention on an answerable query scores 0.
+Abstention metrics: positive class = unanswerable; prediction = abstained.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import random
+import statistics as st
+import sys
+from math import comb
+from pathlib import Path
+from typing import Callable, Dict, List, Optional, Sequence
+
+ROOT = Path(__file__).resolve().parents[1]
+RR = Path(os.environ.get("RERUN_OUT", ROOT / "results" / "rerun"))
+QA = RR / "qa"
+AN = RR / "analysis"
+B = 10_000
+SEED = 2026
+TAU = 0.58
+
+
+# ---------------------------------------------------------------- statistics
+def mcnemar_exact(b: int, c: int) -> float:
+    n = b + c
+    if n == 0:
+        return 1.0
+    return min(1.0, 2 * sum(comb(n, i) for i in range(min(b, c) + 1)) / 2 ** n)
+
+
+def boot_mean_ci(xs: Sequence[float], seed: int = SEED, reps: int = B):
+    rnd = random.Random(seed)
+    n = len(xs)
+    if n == 0:
+        return (None, None)
+    m = sorted(sum(xs[rnd.randrange(n)] for _ in range(n)) / n for _ in range(reps))
+    return (round(m[int(0.025 * reps)], 4), round(m[int(0.975 * reps) - 1], 4))
+
+
+def boot_stat_ci(n: int, stat: Callable[[List[int]], Optional[float]], seed: int = SEED, reps: int = B):
+    rnd = random.Random(seed)
+    vals = []
+    for _ in range(reps):
+        v = stat([rnd.randrange(n) for _ in range(n)])
+        if v is not None:
+            vals.append(v)
+    vals.sort()
+    if not vals:
+        return (None, None)
+    return (round(vals[int(0.025 * len(vals))], 4), round(vals[int(0.975 * len(vals)) - 1], 4))
+
+
+def holm(ps: Dict[str, float]) -> Dict[str, float]:
+    order = sorted(ps, key=ps.get)
+    m, out, run = len(ps), {}, 0.0
+    for i, k in enumerate(order):
+        run = max(run, min(1.0, (m - i) * ps[k]))
+        out[k] = round(run, 6)
+    return out
+
+
+def wilcoxon_less(x: Sequence[float], y: Sequence[float]) -> float:
+    """One-sided paired Wilcoxon signed-rank p for H1: x < y."""
+    from scipy.stats import wilcoxon
+    return float(wilcoxon(x, y, alternative="less", zero_method="wilcox").pvalue)
+
+
+def f_beta(p, r, beta=0.5):
+    if p is None or r is None or p + r == 0:
+        return 0.0
+    b2 = beta * beta
+    return (1 + b2) * p * r / (b2 * p + r)
+
+
+def abst_metrics(recs, tau: Optional[float] = None):
+    """Positive = unanswerable. If tau given, recompute abstention as raw_refusal or min_entail < tau."""
+    def abst(r):
+        return r["abstained"] if tau is None else (r["raw_refusal"] or r["min_entail"] < tau)
+    tp = sum(1 for r in recs if abst(r) and not r["answerable"])
+    fp = sum(1 for r in recs if abst(r) and r["answerable"])
+    fn = sum(1 for r in recs if not abst(r) and not r["answerable"])
+    p = tp / (tp + fp) if tp + fp else None
+    rcl = tp / (tp + fn) if tp + fn else None
+    return {"tp": tp, "fp": fp, "fn": fn, "precision": None if p is None else round(p, 4),
+            "recall": None if rcl is None else round(rcl, 4), "f05": round(f_beta(p or 0, rcl or 0), 4)}
+
+
+# ---------------------------------------------------------------- loading
+def load(name: str) -> List[dict]:
+    f = QA / f"{name}.jsonl"
+    if not f.exists():
+        return []
+    recs = [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
+    return [r for r in recs if "error" not in r]
+
+
+def answerable(recs):
+    return [r for r in recs if r["answerable"]]
+
+
+def summarize(name: str) -> Optional[dict]:
+    recs = load(name)
+    if not recs:
+        return None
+    ans = answerable(recs)
+    em = [r["em"] for r in ans]
+    f1 = [r["f1"] for r in ans]
+    lat = [r["lat_ms"]["e2e"] for r in recs]
+    out = {"run": name, "n": len(recs), "n_answerable": len(ans),
+           "em": round(st.mean(em), 4) if em else None, "em_ci": boot_mean_ci(em),
+           "f1": round(st.mean(f1), 4) if f1 else None, "f1_ci": boot_mean_ci(f1),
+           "em_raw": round(st.mean(r["em_raw"] for r in ans), 4) if ans else None,
+           "false_refusal_rate": round(sum(r["abstained"] for r in ans) / len(ans), 4) if ans else None,
+           "placeholder_answers": sum(r.get("has_placeholder", False) for r in recs),
+           "citation_correct_rate": round(st.mean(r["citation_correct"] for r in recs if not r["abstained"]), 4)
+           if any(not r["abstained"] for r in recs) else None,
+           "lat_median_ms": round(st.median(lat), 1), "lat_mean_ms": round(st.mean(lat), 1),
+           "lat_q1_q3_ms": [round(x, 1) for x in st.quantiles(lat, n=4)[::2]] if len(lat) > 1 else None,
+           "lat_parts_mean_ms": {k: round(st.mean(r["lat_ms"][k] for r in recs), 1) for k in recs[0]["lat_ms"]},
+           "nvml_peak_mb": max(r["nvml_peak_mb_so_far"] for r in recs), "oom": sum(r.get("oom", False) for r in recs)}
+    if recs[0].get("retrieval"):
+        for sub, rs in (("all", recs), ("answerable", ans)):
+            out[f"retrieval_{sub}"] = {k: round(st.mean(r["retrieval"][k] for r in rs), 4) for k in ("ndcg10", "r1", "r5", "r10", "mrr")}
+            out[f"retrieval_{sub}"]["ndcg10_ci"] = boot_mean_ci([r["retrieval"]["ndcg10"] for r in rs])
+    if any(not r["answerable"] for r in recs):
+        n = len(recs)
+        out["abstention"] = abst_metrics(recs)
+
+        def prec(idx):
+            return abst_metrics([recs[i] for i in idx])["precision"]
+        out["abstention"]["precision_ci"] = boot_stat_ci(n, prec)
+    return out
+
+
+def paired(a_name: str, b_name: str, key: str = "em"):
+    """b minus a on shared answerable queries: delta, bootstrap CI, exact McNemar (binary key)."""
+    a = {r["query_id"]: r for r in answerable(load(a_name))}
+    b = {r["query_id"]: r for r in answerable(load(b_name))}
+    ids = sorted(set(a) & set(b))
+    if not ids:
+        return None
+    xa = [a[i][key] for i in ids]
+    xb = [b[i][key] for i in ids]
+    d = [y - x for x, y in zip(xa, xb)]
+    res = {"a": a_name, "b": b_name, "key": key, "n": len(ids), "a_mean": round(st.mean(xa), 4),
+           "b_mean": round(st.mean(xb), 4), "delta": round(st.mean(d), 4), "delta_ci": boot_mean_ci(d)}
+    if key == "em":
+        res["b_only"] = sum(1 for x, y in zip(xa, xb) if y == 1 and x == 0)
+        res["a_only"] = sum(1 for x, y in zip(xa, xb) if x == 1 and y == 0)
+        res["mcnemar_p"] = round(mcnemar_exact(res["a_only"], res["b_only"]), 6)
+    return res
+
+
+# ---------------------------------------------------------------- structure (E1)
+def structure():
+    sys.path.insert(0, str(ROOT / "src"))
+    from zerocloud.eval.parser import compute_ned, compute_teds
+    from zerocloud.parsing.layout_md import markdown_tables
+    sel = json.loads((ROOT / "data/s2_corpus/selection.json").read_text(encoding="utf-8"))
+    gt = json.loads((ROOT / "data/s2_corpus/bafco_ground_truth.json").read_text(encoding="utf-8"))
+    kh = json.loads((ROOT / "data/s2_corpus/khatian_synthetic/ground_truth.json").read_text(encoding="utf-8"))
+    pdir = RR / "parse"
+
+    def read(c, pid):
+        f = pdir / c / f"{pid}.md"
+        return f.read_text(encoding="utf-8") if f.exists() else None
+
+    def biggest_table(md):
+        ts = markdown_tables(md)
+        return max(ts, key=lambda t: t.count("\n")) if ts else md
+
+    def units(md, cond):
+        if cond == "A":
+            return [l.strip() for l in md.splitlines() if l.strip()]
+        cells = [c.strip() for t in markdown_tables(md) for l in t.splitlines() if not set(l) <= set("|- ") for c in l.strip("|").split("|")]
+        lines = [l.strip() for l in md.splitlines() if l.strip() and not l.startswith("|")]
+        return cells + lines
+
+    out = {"khatian_teds": {}, "bafco_header_recall": {}, "per_page": []}
+    for c in ("A", "L", "B"):
+        tk = []
+        for k in kh:
+            md = read(c, k["page_id"])
+            if md is None:
+                continue
+            ref = "| " + " | ".join(k["columns"]) + " |\n| " + " | ".join(["---"] * len(k["columns"])) + " |\n" + \
+                  "".join("| " + " | ".join(r) + " |\n" for r in k["row_data"])
+            hyp = md if c == "A" else biggest_table(md)
+            if c == "A":  # amendment v3.4.1: flat text scored via line pseudo-tree
+                hyp = hyp.replace("|", " ")
+            v = compute_teds(ref, hyp)
+            tk.append(v)
+            out["per_page"].append({"page_id": k["page_id"], "cond": c, "teds": round(v, 4)})
+        hr = []
+        for d in sel["documents"]:
+            if d["document_class"] != "table_dense":
+                continue
+            md = read(c, str(d["form_id"]))
+            cols = eval(gt[str(d["form_id"])]["table_columns"]) if isinstance(gt[str(d["form_id"])]["table_columns"], str) \
+                else gt[str(d["form_id"])]["table_columns"]
+            cols = [x for x in cols if str(x).strip()]
+            if md is None or not cols:
+                continue
+            us = units(md, c)
+            found = sum(1 for col in cols if any(compute_ned(col, u) >= 0.6 for u in us))
+            hr.append(found / len(cols))
+            out["per_page"].append({"page_id": str(d["form_id"]), "cond": c, "header_recall": round(found / len(cols), 4)})
+        if tk:
+            out["khatian_teds"][c] = {"n": len(tk), "mean": round(st.mean(tk), 4), "ci": boot_mean_ci(tk)}
+        if hr:
+            out["bafco_header_recall"][c] = {"n": len(hr), "mean": round(st.mean(hr), 4), "ci": boot_mean_ci(hr)}
+    for a, b in (("A", "B"), ("L", "B"), ("A", "L")):
+        for metric, key in (("khatian_teds", "teds"), ("bafco_header_recall", "header_recall")):
+            pa = {p["page_id"]: p[key] for p in out["per_page"] if p["cond"] == a and key in p}
+            pb = {p["page_id"]: p[key] for p in out["per_page"] if p["cond"] == b and key in p}
+            ids = sorted(set(pa) & set(pb))
+            if ids:
+                d = [pb[i] - pa[i] for i in ids]
+                out[f"delta_{metric}_{b}_minus_{a}"] = {"n": len(ids), "delta": round(st.mean(d), 4), "ci": boot_mean_ci(d)}
+    return out
+
+
+# ---------------------------------------------------------------- cross-fitted tau (exploratory)
+def crossfit_tau(recs, k=5, seeds=range(10)):
+    grid = [round(0.02 * i, 2) for i in range(50)]
+    res = []
+    for s in seeds:
+        idx = list(range(len(recs)))
+        random.Random(s).shuffle(idx)
+        folds = [idx[i::k] for i in range(k)]
+        pred = {}
+        for f in folds:
+            train = [recs[i] for i in idx if i not in set(f)]
+            best = None
+            for t in grid:
+                m = abst_metrics(train, t)
+                ok = (m["precision"] or 0) >= 0.85
+                key = (ok, m["f05"])
+                if best is None or key > best[0]:
+                    best = (key, t)
+            for i in f:
+                pred[i] = best[1]
+        test = [dict(recs[i], abstained=(recs[i]["raw_refusal"] or recs[i]["min_entail"] < pred[i])) for i in range(len(recs))]
+        m = abst_metrics(test)
+        m["taus"] = sorted(set(pred.values()))
+        res.append(m)
+    return {"per_seed": res, "precision_mean": round(st.mean(r["precision"] or 0 for r in res), 4),
+            "precision_range": [min(r["precision"] or 0 for r in res), max(r["precision"] or 0 for r in res)],
+            "f05_mean": round(st.mean(r["f05"] for r in res), 4)}
+
+
+# ---------------------------------------------------------------- verdicts
+def ingest(policy):
+    f = RR / f"ingest_{policy}_summary.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+
+
+def verdicts(S, struct):
+    V = {}
+    # H1 / H1b (family F-parse)
+    p1 = paired("t2_A_e5h_RES_1.5b", "t2_B_e5h_RES_1.5b")
+    p1b = paired("t2_L_e5h_RES_1.5b", "t2_B_e5h_RES_1.5b")
+    if p1 and p1b:
+        adj = holm({"H1": p1["mcnemar_p"], "H1b": p1b["mcnemar_p"]})
+        for h, p, base in (("H1", p1, "A"), ("H1b", p1b, "L")):
+            dteds = struct.get(f"delta_khatian_teds_B_minus_{base}", {}).get("delta")
+            ok = dteds is not None and dteds >= 0.15 and 100 * p["delta"] >= 3.0 and adj[h] < 0.05
+            V[h] = {"rule": f"dTEDS(Khatian) >= 0.15 and dEM >= +3.0 pts and Holm McNemar p < .05 (B vs {base})",
+                    "dTEDS": dteds, "dEM_pts": round(100 * p["delta"], 2), "dEM_ci_pts": [None if x is None else round(100 * x, 2) for x in p["delta_ci"]],
+                    "mcnemar_p": p["mcnemar_p"], "holm_p": adj[h], "verdict": "supported" if ok else "not supported"}
+    # H2 (H_gating re-test)
+    i2, i5 = ingest("P2"), ingest("P5")
+    pe = paired("t2_P5_e5h_RES_1.5b", "t2_B_e5h_RES_1.5b")  # P2 corpus = B on all pages
+    pf = paired("t2_P5_e5h_RES_1.5b", "t2_B_e5h_RES_1.5b", key="f1")
+    if i2 and i5 and pe and pf:
+        p5 = [json.loads(l) for l in (RR / "ingest_P5.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+        clf = st.mean(r.get("classifier_ms", 0) for r in p5)
+        ratio = i2["total_wall_s"] / i5["total_wall_s"]
+        conds = {"speedup>=3": ratio >= 3.0, "dEM<=2pts": 100 * pe["delta"] <= 2.0, "dF1<=2pts": 100 * pf["delta"] <= 2.0,
+                 "P5 OOM=0": i5["oom"] == 0, "classifier<=25ms": clf <= 25}
+        V["H2"] = {"speedup": round(ratio, 3), "EM_P2_minus_P5_pts": round(100 * pe["delta"], 2),
+                   "F1_P2_minus_P5_pts": round(100 * pf["delta"], 2), "classifier_mean_ms": round(clf, 2),
+                   "conditions": conds, "verdict": "supported" if all(conds.values()) else "falsified"}
+    # H3 placement latency (family F-lat)
+    res = {r["query_id"]: r["lat_ms"]["e2e"] for r in load("t1_P5_e5h_RES_1.5b")}
+    ps, eff = {}, {}
+    for pl in ("P0", "P1", "P2"):
+        o = {r["query_id"]: r["lat_ms"]["e2e"] for r in load(f"t1_P5_e5h_{pl}_1.5b")}
+        ids = sorted(set(res) & set(o))
+        if len(ids) >= 10:
+            ps[pl] = wilcoxon_less([res[i] for i in ids], [o[i] for i in ids])
+            eff[pl] = {"n": len(ids), "median_res_ms": round(st.median(res[i] for i in ids), 1),
+                       "median_other_ms": round(st.median(o[i] for i in ids), 1),
+                       "median_ratio": round(st.median(o[i] / res[i] for i in ids), 3)}
+    if len(ps) == 3:
+        adj = holm(ps)
+        V["H3"] = {"comparisons": {k: {**eff[k], "p": ps[k], "holm_p": adj[k]} for k in ps},
+                   "verdict": "supported" if all(v < 0.05 for v in adj.values()) else "not supported"}
+    # H4 abstention transfer
+    s = S.get("t2_P5_e5h_RES_1.5b")
+    if s and "abstention" in s:
+        V["H4"] = {"precision": s["abstention"]["precision"], "ci": s["abstention"]["precision_ci"], "threshold": 0.85,
+                   "verdict": "supported" if (s["abstention"]["precision"] or 0) >= 0.85 else "not supported"}
+    # H5 generator size
+    p5 = paired("t2_P5_e5h_RES_1.5b", "t2_P5_e5h_RES_3b")
+    if p5:
+        V["H5"] = {**p5, "verdict": "supported" if p5["delta"] > 0 and p5["mcnemar_p"] < 0.05 else "not supported"}
+    # H6 memory safety
+    peaks = {k: v["nvml_peak_mb"] for k, v in S.items() if v}
+    peaks.update({f"ingest_{p}": ingest(p)["nvml_peak_mb"] for p in ("P0", "P2", "P3", "P5") if ingest(p)})
+    ooms = sum(v["oom"] for v in S.values() if v) + sum(ingest(p)["oom"] for p in ("P0", "P2", "P3", "P5") if ingest(p))
+    probe = RR / "coresidency_probe.json"
+    V["H6"] = {"max_peak_mb": max(peaks.values()) if peaks else None, "ooms": ooms,
+               "probe": json.loads(probe.read_text(encoding="utf-8")) if probe.exists() else None,
+               "verdict": "supported" if peaks and max(peaks.values()) <= 4096 and ooms == 0 else "not supported"}
+    return V
+
+
+def main():
+    AN.mkdir(parents=True, exist_ok=True)
+    S = {f.stem: summarize(f.stem) for f in sorted(QA.glob("*.jsonl"))}
+    (AN / "qa_summaries.json").write_text(json.dumps(S, ensure_ascii=False, indent=2), encoding="utf-8")
+    struct = structure()
+    (AN / "structure.json").write_text(json.dumps(struct, ensure_ascii=False, indent=2), encoding="utf-8")
+    pairs = {}
+    for a, b in [("t2_A_e5h_RES_1.5b", "t2_B_e5h_RES_1.5b"), ("t2_L_e5h_RES_1.5b", "t2_B_e5h_RES_1.5b"),
+                 ("t2_A_e5h_RES_1.5b", "t2_L_e5h_RES_1.5b"), ("t2_P5_e5h_RES_1.5b", "t2_O_e5h_RES_1.5b"),
+                 ("t2_A_gold_RES_1.5b", "t2_B_gold_RES_1.5b"), ("t2_A_gold_RES_1.5b", "t2_L_gold_RES_1.5b"),
+                 ("t2_P5_bm25_RES_1.5b", "t2_P5_e5h_RES_1.5b"), ("t2_P5_e5h_RES_1.5b", "t2_P5_e5h_RES_3b"),
+                 ("t1_A_e5h_RES_1.5b", "t1_B_e5h_RES_1.5b")]:
+        r = paired(a, b)
+        if r:
+            pairs[f"{b}__minus__{a}"] = r
+    (AN / "paired.json").write_text(json.dumps(pairs, ensure_ascii=False, indent=2), encoding="utf-8")
+    t2 = load("t2_P5_e5h_RES_1.5b")
+    if t2:
+        (AN / "crossfit_tau.json").write_text(json.dumps(crossfit_tau(t2), indent=2), encoding="utf-8")
+    V = verdicts(S, struct)
+    (AN / "verdicts.json").write_text(json.dumps(V, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps({k: v.get("verdict") for k, v in V.items()}, indent=1))
+
+
+def selftest():
+    assert abs(mcnemar_exact(0, 6) - 0.03125) < 1e-9
+    assert mcnemar_exact(3, 3) == 1.0
+    h = holm({"a": 0.01, "b": 0.04, "c": 0.03})
+    assert h == {"a": 0.03, "c": 0.06, "b": 0.06}, h
+    lo, hi = boot_mean_ci([0.0] * 50 + [1.0] * 50, reps=2000)
+    assert lo < 0.5 < hi
+    x = [1.0 + 0.01 * i for i in range(30)]
+    assert wilcoxon_less(x, [v + 1 for v in x]) < 0.001
+    recs = [{"answerable": i % 2 == 0, "raw_refusal": False, "min_entail": 0.9 if i % 2 == 0 else 0.1, "abstained": i % 2 == 1}
+            for i in range(60)]
+    m = abst_metrics(recs)
+    assert m["precision"] == 1.0 and m["recall"] == 1.0
+    assert abst_metrics(recs, tau=0.95)["fp"] == 30
+    cf = crossfit_tau(recs, seeds=range(2))
+    assert cf["precision_mean"] == 1.0, cf
+    assert abs(f_beta(1.0, 0.5) - 0.8333) < 1e-3
+    print("selftest OK")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--selftest", action="store_true")
+    selftest() if ap.parse_args().selftest else main()
