@@ -101,3 +101,6 @@ Every crash, rerun and deviation is logged here with date and reason.
   TEDS L11 .560 (L .146, B .249, S .990). BaFCo header recall L11 .420 vs L .383 (CI of the difference -.073 to .160), B .171, S .564.
   CPU time for 75 pages: L11 169 s, measured while a package install was running; a quiet re-timing is queued last. L11x2 reads all keys but only 32/120 answers.
 - The fresh-generator, gold-page and Track-2 runs of A11/L11, and the NFC arm, are still running.
+- 2026-12-15 23:24 Track-3 with the gold page: L11 .225, A11 .075, L .033, B .083. L11 vs A11 +15.0 (24 vs 6, p = .0014, page CI 5.0 to 25.8), so the H8b gain is not a retrieval effect.
+  L11 vs L +19.2 (24 vs 1), L11 vs B +14.2 (22 vs 5, p = .0015). L11x2 (image enlarged twice) falls to .050 with hybrid retrieval, 15.0 points below L11 (3 vs 21): it reads
+  all keys but garbles the answers (32/120 readable). The benefit of --psm 11 therefore depends on the image size.

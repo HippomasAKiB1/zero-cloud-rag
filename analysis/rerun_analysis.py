@@ -546,7 +546,8 @@ def track3_presence():
 def track3_errors():
     """Post hoc: each raw Track-3 answer (NFC, digits folded, whitespace collapsed) goes to the first class that fits:
     correct = equals the reference; refusal = the harness's raw_refusal flag; other_row = equals the asked column's value in another row
-    of the gold page; other_column = equals any other cell of that page's table; else other (misread, partial or invented text)."""
+    of the gold page; other_column = equals any other cell of that page's table; else other (misread, partial or invented text).
+    echoes_key is a sub-count of other_column: the answer is one of the two lookup numbers in the question."""
     norm = lambda t: " ".join(fold_digits(unicodedata.normalize("NFC", t)).split())  # noqa: E731
     qs = {q["query_id"]: q for q in (json.loads(l) for l in (ROOT / "data/s7_track3/track3.jsonl").read_text(encoding="utf-8").splitlines())}
     gt = {p["page_id"]: p for p in json.loads((ROOT / "data/s2_corpus/khatian_synthetic/ground_truth.json").read_text(encoding="utf-8"))}
@@ -555,7 +556,7 @@ def track3_errors():
         recs = load(f.stem)
         if len(recs) != len(qs):
             continue
-        k = dict.fromkeys(("correct", "refusal", "other_row", "other_column", "other"), 0)
+        k = dict.fromkeys(("correct", "refusal", "other_row", "other_column", "other", "echoes_key"), 0)
         for r in recs:
             q = qs[r["query_id"]]
             page, raw = gt[q["doc_id"]], norm(r["raw"])
@@ -563,6 +564,7 @@ def track3_errors():
             k["correct" if raw == norm(q["reference"]) else "refusal" if r["raw_refusal"] else
               "other_row" if raw in {norm(x[col]) for x in page["row_data"]} else
               "other_column" if raw in {norm(y) for x in page["row_data"] for y in x} else "other"] += 1
+            k["echoes_key"] += raw in {norm(x) for x in page["row_data"][q["row"]][:2]}
         out[f.stem] = k
     return out
 

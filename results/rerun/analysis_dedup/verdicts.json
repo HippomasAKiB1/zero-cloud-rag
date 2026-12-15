@@ -1,0 +1,111 @@
+{
+  "H1": {
+    "rule": "dTEDS(Khatian) >= 0.15 and dEM >= +3.0 pts and Holm McNemar p < .05 (B vs A)",
+    "dTEDS": 0.2426,
+    "dEM_pts": -1.39,
+    "dEM_ci_pts": [
+      -4.17,
+      0.0
+    ],
+    "mcnemar_p": 1.0,
+    "holm_p": 1.0,
+    "verdict": "not supported"
+  },
+  "H1b": {
+    "rule": "dTEDS(Khatian) >= 0.15 and dEM >= +3.0 pts and Holm McNemar p < .05 (B vs L)",
+    "dTEDS": 0.1024,
+    "dEM_pts": -2.78,
+    "dEM_ci_pts": [
+      -6.94,
+      0.0
+    ],
+    "mcnemar_p": 0.5,
+    "holm_p": 1.0,
+    "verdict": "not supported"
+  },
+  "H2": {
+    "speedup": 1.173,
+    "EM_P2_minus_P5_pts": 0.0,
+    "F1_P2_minus_P5_pts": 0.0,
+    "classifier_mean_ms": 52.95,
+    "conditions": {
+      "speedup>=3": false,
+      "dEM<=2pts": true,
+      "dF1<=2pts": true,
+      "P5 OOM=0": true,
+      "classifier<=25ms": false
+    },
+    "verdict": "falsified"
+  },
+  "H3": {
+    "comparisons": {
+      "P0": {
+        "n": 100,
+        "median_res_ms": 3766.8,
+        "median_other_ms": 5112.6,
+        "median_ratio": 1.436,
+        "p": 1.9482799225479542e-18,
+        "holm_p": 0.0
+      },
+      "P1": {
+        "n": 100,
+        "median_res_ms": 3766.8,
+        "median_other_ms": 4778.4,
+        "median_ratio": 1.283,
+        "p": 1.9482799225479542e-18,
+        "holm_p": 0.0
+      },
+      "P2": {
+        "n": 100,
+        "median_res_ms": 3766.8,
+        "median_other_ms": 5300.4,
+        "median_ratio": 1.354,
+        "p": 1.9482799225479542e-18,
+        "holm_p": 0.0
+      }
+    },
+    "verdict": "supported"
+  },
+  "H4": {
+    "precision": 0.8077,
+    "ci": [
+      0.6939,
+      0.9107
+    ],
+    "threshold": 0.85,
+    "verdict": "not supported"
+  },
+  "H5": {
+    "a": "t2_P5_e5h_RES_1.5b",
+    "b": "t2_P5_e5h_RES_3b",
+    "key": "em",
+    "n": 72,
+    "a_mean": 0.0,
+    "b_mean": 0.0,
+    "delta": 0.0,
+    "delta_ci": [
+      0.0,
+      0.0
+    ],
+    "b_only": 0,
+    "a_only": 0,
+    "mcnemar_p": 1.0,
+    "verdict": "not supported"
+  },
+  "H6": {
+    "max_peak_mb": 2815.3,
+    "ooms": 0,
+    "probe": {
+      "probe": "co_residency",
+      "after_florence_mb": 1814.4,
+      "after_both_loaded_mb": 3272.0,
+      "page_s": 37.73,
+      "query_s": 13.86,
+      "oom": false,
+      "baseline_mb": 261.5,
+      "nvml_peak_mb": 3734.0,
+      "total_mb": 4096.0
+    },
+    "verdict": "supported"
+  }
+}

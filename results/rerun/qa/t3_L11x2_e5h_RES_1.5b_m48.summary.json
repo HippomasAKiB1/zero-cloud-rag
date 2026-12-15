@@ -1,0 +1,10 @@
+{
+  "run": "t3_L11x2_e5h_RES_1.5b_m48",
+  "n": 120,
+  "baseline_mb_at_start": 282.9,
+  "nvml_peak_mb": 1854.8,
+  "initial_load_s": 1.79,
+  "oom": 0,
+  "errors": 0,
+  "note": "em/f1 None = unanswerable; abstained answerable scored 0"
+}
