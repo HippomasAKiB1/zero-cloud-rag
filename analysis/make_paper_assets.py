@@ -217,8 +217,10 @@ def table_verdicts():
     for h in ("H1", "H1b", "H2", "H3", "H4", "H5", "H6"):
         if h in V:
             rows.append([h, ev(h, V[h]), V[h]["verdict"], (VD.get(h) or {}).get("verdict", "--")])
-    for h, k in (("H7", "B_vs_A"), ("H7b", "B_vs_L"), ("H8", "L11_vs_L"), ("H8b", "L11_vs_A11")):
+    for h, k in (("H7", "B_vs_A"), ("H7b", "B_vs_L"), ("H8", "L11_vs_L"), ("H8b", "L11_vs_A11"), ("H9", "S_vs_SF")):
         v, p = t3.get("verdicts", {}).get(h), t3.get("pairs", {}).get(f"{k}_e5h")
+        if v and h == "H9":
+            p = p["by_column"]["not_rent"]
         if v:
             rows.append([h, f"$\\Delta$EM {100 * p['d_em']:+.1f} pts {ci_pct(p['d_em_ci_page'])} (pages resampled), {p['b_only']} vs {p['a_only']} questions; Holm $p$ " +
                          (pval(v["p_holm"]) if v["p_holm"] < 0.001 else f"= {v['p_holm']:.3f}"), "supported" if v["supported"] else "opposite" if v["opposite"] else "not supported", "n/a"])
@@ -228,7 +230,7 @@ def table_verdicts():
 
 
 T3_ROWS = (("A", "A, flat OCR"), ("L", "L, OCR layout"), ("B", "B, VLM regions"), ("A11", "A11, sparse-text, flat"),
-           ("L11", "L11, sparse-text, layout"), ("L11x2", "L11, image enlarged twice$^\\dagger$"), ("S", "S, Surya OCR, layout$^\\dagger$"),
+           ("L11", "L11, sparse-text, layout"), ("L11x2", "L11, image enlarged twice$^\\dagger$"), ("S", "S, Surya OCR, layout$^\\dagger$"), ("SF", "SF, Surya OCR, flat"),
            ("O", "O, partial oracle$^\\dagger$"))
 
 
@@ -259,6 +261,7 @@ def table_track3():
                 "Condition & \\shortstack[r]{Both\\\\keys} & Answer & R@1 & EM & F1 & \\shortstack[r]{EM, gold\\\\page} & \\shortstack[r]{Other\\\\row} & \\shortstack[r]{Other\\\\column} & Other", rows, star=True,
                 note="Both keys, Answer: questions (of 120) whose two lookup numbers, or whose answer, occur anywhere in the parsed gold page. EM and F1 in \\%, raw answer with digits folded. "
                      "Last three columns: wrong answers with hybrid retrieval that equal the asked column in another row of the gold page, another cell of its table, or neither (post hoc). $^\\dagger$Exploratory.")
+    table_columns(t)
     runs = (("hybrid", t, "e5h", ""), ("gold page", t, "gold", ""), ("fresh generator", E.get("track3_fresh_generator"), "e5h", ""),
             ("3B generator", E.get("track3_3b"), "e5h", ""), ("degraded pages", t, "e5h", "d"))
     rows = []
@@ -273,6 +276,19 @@ def table_track3():
                 "llccccc", "Comparison & Tests & " + " & ".join(n for n, *_ in runs), rows, star=True,
                 note="Each cell: difference, 95\\,\\% interval from resampling whole pages, and the numbers of questions that only the first and only the second condition answers. "
                      "The registered tests use the hybrid column; the other columns are unadjusted robustness checks. ``--'': not run.")
+
+
+def table_columns(t):
+    cols = (("বার্ষিক খাজনা", "Annual rent"), ("জমির শ্রেণী", "Land class"), ("মন্তব্য", "Remark"), ("অংশ / হিস্যা", "Share"), ("not_rent", "All but rent"))
+    use = [(b, a, r) for b, a in (("L11", "L"), ("L11", "A11"), ("S", "SF")) for r in ("e5h", "gold") if f"{b}_vs_{a}_{r}" in t["pairs"]]
+    rows = []
+    for k, nm in cols:
+        g = [t["pairs"][f"{b}_vs_{a}_{r}"]["by_column"][k] for b, a, r in use]
+        rows.append([nm, str(g[0]["n"])] + [f"{x['b_correct']} / {x['a_correct']} ({x['b_only']} : {x['a_only']})" for x in g])
+    write_table("table11_columns.tex", "Where the layout effect occurs: correct Track-3 answers by the column asked for.", "tab:columns", "lr" + "c" * len(use),
+                "Column & $n$ & " + " & ".join(f"\\shortstack{{{b} / {a}\\\\{'hybrid' if r == 'e5h' else 'gold page'}}}" for b, a, r in use), rows, star=True,
+                note="Each cell: questions answered correctly by the first / the second condition, then (only the first : only the second). The split was made after the results "
+                     "were known, except for S / SF with hybrid retrieval, where the row ``All but rent'' is the registered test of H9.")
 
 
 def table_attain():

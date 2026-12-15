@@ -465,7 +465,18 @@ def cluster_ci(d: Sequence[float], groups: Sequence[str], seed: int = SEED, reps
     return boot_stat_ci(len(gs), lambda idx: sum(sum(gs[i]) for i in idx) / sum(len(gs[i]) for i in idx), seed, reps)
 
 
-T3_CONDS = ("A", "L", "B", "A11", "L11", "L11x2", "S", "SL", "O", "Ld", "Bd", "A11d", "L11d")
+T3_CONDS = ("A", "L", "B", "A11", "L11", "L11x2", "S", "SF", "SL", "O", "Ld", "Bd", "A11d", "L11d")
+
+
+RENT = "বার্ষিক খাজনা"
+
+
+def split_counts(t):
+    """t: (em of a, em of b, page) per question. Counts, difference, exact McNemar and page-clustered interval."""
+    b, a = sum(y > x for x, y, _ in t), sum(x > y for x, y, _ in t)
+    d = [y - x for x, y, _ in t]
+    return {"n": len(t), "a_correct": round(sum(x for x, *_ in t)), "b_correct": round(sum(y for _, y, _ in t)), "b_only": b, "a_only": a,
+            "d_em": round(st.mean(d), 4), "d_em_ci_page": cluster_ci(d, [g for *_, g in t]), "mcnemar_p": round(mcnemar_exact(a, b), 6)}
 
 
 def track3(placement: str = "RES", suffix: str = "", gen: str = "1.5b"):
@@ -495,7 +506,7 @@ def track3(placement: str = "RES", suffix: str = "", gen: str = "1.5b"):
             out["summary"][f"{c}_{ret}"] = s
     for ret in ("e5h", "gold"):
         for a, b in (("A", "B"), ("L", "B"), ("A", "L"), ("A", "S"), ("L", "S"), ("B", "O"), ("S", "SL"),
-                     ("L", "L11"), ("A11", "L11"), ("B", "L11"), ("L11", "S"), ("L11", "L11x2"),
+                     ("L", "L11"), ("A11", "L11"), ("B", "L11"), ("L11", "S"), ("SF", "S"), ("L11", "L11x2"),
                      ("Ld", "L11d"), ("A11d", "L11d"), ("Bd", "L11d"), ("Ld", "Bd")):
             if (a, ret) in arms and (b, ret) in arms:
                 x, y = arms[(a, ret)], arms[(b, ret)]
@@ -509,6 +520,10 @@ def track3(placement: str = "RES", suffix: str = "", gen: str = "1.5b"):
                 p["b_only"] = sum(y[i]["em"] > x[i]["em"] for i in ids)
                 p["a_only"] = sum(x[i]["em"] > y[i]["em"] for i in ids)
                 p["mcnemar_p"] = round(mcnemar_exact(p["a_only"], p["b_only"]), 6)
+                # post hoc for every pair except S vs SF, where the split was registered (H9)
+                groups = {**{c: [i for i in ids if ref[i]["column"] == c] for c in sorted({q["column"] for q in ref.values()})},
+                          "not_rent": [i for i in ids if ref[i]["column"] != RENT]}
+                p["by_column"] = {g: split_counts([(x[i]["em"], y[i]["em"], ref[i]["doc_id"]) for i in v]) for g, v in groups.items()}
                 out["pairs"][f"{b}_vs_{a}_{ret}"] = p
     for fam in ({"H7": "B_vs_A_e5h", "H7b": "B_vs_L_e5h"}, {"H8": "L11_vs_L_e5h", "H8b": "L11_vs_A11_e5h"}):
         fam = {h: out["pairs"].get(k) for h, k in fam.items()}
@@ -518,6 +533,10 @@ def track3(placement: str = "RES", suffix: str = "", gen: str = "1.5b"):
         for h, v in fam.items():
             out["verdicts"][h] = {"delta_em": v["d_em"], "p_holm": adj[h], "supported": v["d_em"] >= 0.03 and adj[h] < 0.05,
                                   "opposite": v["d_em"] <= -0.03 and adj[h] < 0.05}
+    h9 = out["pairs"].get("S_vs_SF_e5h", {}).get("by_column", {}).get("not_rent")
+    if h9:  # amendment 2026-12-16: the 83 questions outside the rent column, family of one
+        out["verdicts"]["H9"] = {"delta_em": h9["d_em"], "p_holm": h9["mcnemar_p"], "supported": h9["d_em"] >= 0.03 and h9["mcnemar_p"] < 0.05,
+                                 "opposite": h9["d_em"] <= -0.03 and h9["mcnemar_p"] < 0.05}
     return out
 
 
@@ -602,6 +621,8 @@ def exploratory(S):
         E["track3_presence"] = track3_presence()
         E["track3_errors"] = track3_errors()
         E["nfc_arm"] = nfc_arm()
+        E["psm11_track2"] = {f"{b}_vs_{a}_{k}": paired(f"t2_{a}_e5h_RES_1.5b", f"t2_{b}_e5h_RES_1.5b", k)  # post hoc
+                             for a, b in (("A", "A11"), ("L", "L11")) for k in ("em", "f1", "f1_raw")}
     # per-partition / per-language breakdowns for the main Track-2 runs
     for name in ("t2_A_e5h_RES_1.5b", "t2_L_e5h_RES_1.5b", "t2_B_e5h_RES_1.5b", "t2_O_e5h_RES_1.5b", "t2_G_e5h_RES_1.5b",
                  "t2_S_e5h_RES_1.5b", "t2_S_gold_RES_1.5b", "t2_A11_e5h_RES_1.5b", "t2_L11_e5h_RES_1.5b", "t2_B4k_e5h_RES_1.5b", "t2_B4k_gold_RES_1.5b",
@@ -809,6 +830,8 @@ def selftest():
     assert (lo, hi) == (0.0, 1.0)  # two pages: resampling pages must reach both extremes
     assert index_token("Form 1424 এ কী?", "ফরম 1424 |") and not index_token("Form 1424 এ কী?", "14245")
     assert index_token("Record 09?", "OWNER_09_01") and not index_token("ফরম নং 7 কী", "x 71")
+    c = split_counts([(0, 1, "p"), (0, 1, "q"), (1, 0, "q"), (1, 1, "p")])
+    assert (c["b_only"], c["a_only"], c["a_correct"], c["b_correct"], c["d_em"]) == (2, 1, 2, 3, 0.25)
     print("selftest OK")
 
 
