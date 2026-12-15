@@ -109,3 +109,5 @@ Every crash, rerun and deviation is logged here with date and reason.
   carries U+09DC, U+09DD or U+09DF, so H7, H7b, H8 and H8b are unaffected. Track-2 under NFC: EM unchanged in A (3), L (5), B (0), O (13 of 108); B vs A F1 -.056 [-.110, -.004],
   B vs L F1 -.020 [-.088, .049]; 82 to 104 of 300 raw answers and 100 to 143 rankings change. Normalising matters for the answers but not for the Track-2 verdicts.
 - 2026-12-16 05:14 Surya probe, default precision (FP16 on cuda): 0 lines on 3 of 3 pages, 4.7/1.3/1.4 s, NVML peak 3,155 MB, no OOM. Failure (empty detector output). Fallbacks registered, queue4 waits for queue3.
+- 2026-12-16 05:15 MECHANISM of the U+09DF fault checked (results/rerun/tokenizer_check.json, scripts/rerun/tokenizer_check.py): the original Qwen2.5 tokenizer has an NFC normaliser and gives both
+  forms of U+09DC, U+09DD and U+09DF the same tokens. llama-cpp-python 0.3.4 does not normalise and gives the precomposed forms other tokens (U+09DF: 149527 instead of 146834 11125 120).

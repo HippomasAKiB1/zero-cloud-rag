@@ -249,6 +249,11 @@ def table_track3():
         e = er[f"t3_{c}_e5h_RES_1.5b_m48"]
         rows.append([nm, str(p["both_keys"]), str(p["answer"]), f3(h["r1"], 2), pct(h["em"]), pct(h["f1"]), pct(g["em"]) if g else "--",
                      str(e["other_row"]), str(e["other_column"]), str(e["other"])])
+    n, e = (E.get("nfc_arm") or {}).get("track3", {}).get("summary", {}), er.get("t3_O_e5h_RES_1.5b_m48_nfc")
+    if "O_e5h" in n and "O_gold" in n and e:  # NFC changes the prompt text, not what is on the page
+        h, p = n["O_e5h"], pr["O"]
+        rows.append(["O, normalised to NFC$^\\dagger$", str(p["both_keys"]), str(p["answer"]), f3(h["r1"], 2), pct(h["em"]), pct(h["f1"]), pct(n["O_gold"]["em"]),
+                     str(e["other_row"]), str(e["other_column"]), str(e["other"])])
     write_table("table8_track3.tex", "Track-3, 120 cell-lookup questions on the synthetic Khatian pages. Accuracy follows whether the lookup numbers are readable, and then whether the rows are kept together.",
                 "tab:track3", "lrrrrrrrrr",
                 "Condition & \\shortstack[r]{Both\\\\keys} & Answer & R@1 & EM & F1 & \\shortstack[r]{EM, gold\\\\page} & \\shortstack[r]{Other\\\\row} & \\shortstack[r]{Other\\\\column} & Other", rows, star=True,
