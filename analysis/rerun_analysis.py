@@ -465,15 +465,18 @@ def cluster_ci(d: Sequence[float], groups: Sequence[str], seed: int = SEED, reps
     return boot_stat_ci(len(gs), lambda idx: sum(sum(gs[i]) for i in idx) / sum(len(gs[i]) for i in idx), seed, reps)
 
 
-def track3(placement: str = "RES", suffix: str = ""):
+T3_CONDS = ("A", "L", "B", "A11", "L11", "L11x2", "S", "SL", "O", "Ld", "Bd", "A11d", "L11d")
+
+
+def track3(placement: str = "RES", suffix: str = "", gen: str = "1.5b"):
     """Amendment 2026-12-15 (Track-3): H7 (B vs A) and H7b (B vs L), raw EM with digits folded, e5h retrieval, Holm over the two."""
     sys.path.insert(0, str(ROOT / "src"))
     from zerocloud.eval.qa_harness import compute_exact_match, compute_semantic_f1
     ref = {q["query_id"]: q for q in (json.loads(l) for l in (ROOT / "data/s7_track3/track3.jsonl").read_text(encoding="utf-8").splitlines())}
     arms, out = {}, {"summary": {}, "pairs": {}, "verdicts": {}}
     for ret in ("e5h", "gold"):
-        for c in ("A", "L", "B", "A11", "L11", "L11x2", "S", "SL", "O"):
-            recs = load(f"t3_{c}_{ret}_{placement}_1.5b_m48{suffix}")
+        for c in T3_CONDS:
+            recs = load(f"t3_{c}_{ret}_{placement}_{gen}_m48{suffix}")
             if len(recs) != len(ref):
                 continue
             rows = {}
@@ -492,7 +495,8 @@ def track3(placement: str = "RES", suffix: str = ""):
             out["summary"][f"{c}_{ret}"] = s
     for ret in ("e5h", "gold"):
         for a, b in (("A", "B"), ("L", "B"), ("A", "L"), ("A", "S"), ("L", "S"), ("B", "O"), ("S", "SL"),
-                     ("L", "L11"), ("A11", "L11"), ("B", "L11"), ("L11", "S"), ("L11", "L11x2")):
+                     ("L", "L11"), ("A11", "L11"), ("B", "L11"), ("L11", "S"), ("L11", "L11x2"),
+                     ("Ld", "L11d"), ("A11d", "L11d"), ("Bd", "L11d"), ("Ld", "Bd")):
             if (a, ret) in arms and (b, ret) in arms:
                 x, y = arms[(a, ret)], arms[(b, ret)]
                 ids, p = sorted(x), {}
@@ -525,7 +529,7 @@ def track3_presence():
     qs = [json.loads(l) for l in (ROOT / "data/s7_track3/track3.jsonl").read_text(encoding="utf-8").splitlines()]
     gt = {p["page_id"]: p for p in json.loads((ROOT / "data/s2_corpus/khatian_synthetic/ground_truth.json").read_text(encoding="utf-8"))}
     o, out = build_full_corpora()[2], {}
-    for c in ("A", "L", "B", "A11", "L11", "L11x2", "S", "SL", "O"):
+    for c in T3_CONDS:
         if c != "O" and not (RR / "parse" / c).exists():
             continue
         k = v = both = 0
@@ -536,6 +540,30 @@ def track3_presence():
             vv = norm(q["reference"]) in page
             k, v, both = k + kk, v + vv, both + (kk and vv)
         out[c] = {"n": len(qs), "both_keys": k, "answer": v, "keys_and_answer": both}
+    return out
+
+
+def track3_errors():
+    """Post hoc: each raw Track-3 answer (NFC, digits folded, whitespace collapsed) goes to the first class that fits:
+    correct = equals the reference; refusal = the harness's raw_refusal flag; other_row = equals the asked column's value in another row
+    of the gold page; other_column = equals any other cell of that page's table; else other (misread, partial or invented text)."""
+    norm = lambda t: " ".join(fold_digits(unicodedata.normalize("NFC", t)).split())  # noqa: E731
+    qs = {q["query_id"]: q for q in (json.loads(l) for l in (ROOT / "data/s7_track3/track3.jsonl").read_text(encoding="utf-8").splitlines())}
+    gt = {p["page_id"]: p for p in json.loads((ROOT / "data/s2_corpus/khatian_synthetic/ground_truth.json").read_text(encoding="utf-8"))}
+    out = {}
+    for f in sorted(QA.glob("t3_*_m48*.jsonl")):
+        recs = load(f.stem)
+        if len(recs) != len(qs):
+            continue
+        k = dict.fromkeys(("correct", "refusal", "other_row", "other_column", "other"), 0)
+        for r in recs:
+            q = qs[r["query_id"]]
+            page, raw = gt[q["doc_id"]], norm(r["raw"])
+            col = page["columns"].index(q["column"])
+            k["correct" if raw == norm(q["reference"]) else "refusal" if r["raw_refusal"] else
+              "other_row" if raw in {norm(x[col]) for x in page["row_data"]} else
+              "other_column" if raw in {norm(y) for x in page["row_data"] for y in x} else "other"] += 1
+        out[f.stem] = k
     return out
 
 
@@ -568,7 +596,9 @@ def exploratory(S):
     if (ROOT / "data/s7_track3/track3.jsonl").exists():
         E["track3"] = track3()
         E["track3_fresh_generator"] = track3("P2")  # robustness, not the registered verdict
+        E["track3_3b"] = track3(gen="3b")  # exploratory generator-size check
         E["track3_presence"] = track3_presence()
+        E["track3_errors"] = track3_errors()
         E["nfc_arm"] = nfc_arm()
     # per-partition / per-language breakdowns for the main Track-2 runs
     for name in ("t2_A_e5h_RES_1.5b", "t2_L_e5h_RES_1.5b", "t2_B_e5h_RES_1.5b", "t2_O_e5h_RES_1.5b", "t2_G_e5h_RES_1.5b",
