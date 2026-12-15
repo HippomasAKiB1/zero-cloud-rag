@@ -65,3 +65,12 @@ Every crash, rerun and deviation is logged here with date and reason.
   {retrieval 21, parse 25}, Khatian {parse 38, retrieval 11, generation 13}. No query fails at the 3,500-character cut.
 - Kaggle kernel v1 failed before any page (transformers 5.x on the Kaggle image: `SuryaDecoderConfig` has no `pad_token_id`);
   v2 pins transformers==4.56.2 (within surya 0.17.1's `>=4.56.1`). Environment: Tesla T4, Python 3.13, torch 2.11.0+cu130.
+- 2026-12-15 18:13 Resumed after the pause of 2026-12-13 22:47 (device off). The exploratory P5 gold arm is split across two sessions at query 54;
+  its latencies are not used. About 0.9 GB RAM was free at the restart (browser, editor and chat client open).
+- Kaggle kernel v2 completed: 75/75 pages, transformers 4.56.2, surya 0.17.1, Tesla T4. Condition S built locally (median 57 lines/page).
+- O corpus check: keys match all 75 pages. The R@1 of 0.03 seen part-way was query order (BaFCo queries run first). Per partition,
+  answerable R@1 is 0.58 (Khatian) and 0.02 (BaFCo).
+- FINDING (benchmark validity): BaFCo queries name the page only by dataset index ("Form 1424"), which is printed on no page, so
+  page retrieval from text is impossible for any parser. 33 of 108 answerable references exceed the 24-token generation limit.
+  33 of 62 Khatian references are composites that are not verbatim even in perfect text. EM is therefore near its floor by
+  construction and cannot separate parsers well. See the amendment row of the same time; O is mislabelled as an upper bound on BaFCo.

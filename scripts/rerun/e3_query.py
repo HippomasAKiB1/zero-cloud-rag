@@ -112,10 +112,12 @@ def main():
     ap.add_argument("--gen", choices=list(GGUF), default="1.5b")
     ap.add_argument("--subset", choices=["all", "lat20"], default="all")
     ap.add_argument("--repeat", type=int, default=0)
+    ap.add_argument("--max-tokens", type=int, default=24)  # 96 = post-hoc arm M96
     a = ap.parse_args()
 
     from llama_cpp import Llama
     name = f"{a.track}_{a.corpus}_{a.retriever}_{a.placement}_{a.gen}" + (f"_{a.subset}_r{a.repeat}" if a.subset != "all" else "")
+    name += f"_m{a.max_tokens}" if a.max_tokens != 24 else ""
     log = OUT / "qa" / f"{name}.jsonl"
     queries = load_queries(a.track)
     if a.subset == "lat20":
@@ -166,7 +168,7 @@ def main():
                 llm = Llama(model_path=GGUF[a.gen], n_ctx=8192, n_gpu_layers=-1, verbose=False)
             t_load = time.perf_counter() - tl
             tg = time.perf_counter()
-            out = llm(prompt(q["query"], context), max_tokens=24, temperature=0.0, stop=["<|im_end|>", "\n", "Question:"])
+            out = llm(prompt(q["query"], context), max_tokens=a.max_tokens, temperature=0.0, stop=["<|im_end|>", "\n", "Question:"])
             raw = out["choices"][0]["text"].strip()
             t_gen = time.perf_counter() - tg
             te = time.perf_counter()
