@@ -1,3 +1,19 @@
+# RESUME HERE (updated 2026-12-15 18:17 BST)
+
+**Resumed 2026-12-15 18:06.** `run_resume.sh` (remaining queue) and the GPU memory sampler are running. The 2026-12-13 notes below still
+hold except where this block differs:
+
+- Kaggle Surya v2 is complete and committed; `parse/S` is built (step 3 done).
+- O corpus keys are fine (step 4 done), but O is only a partial oracle, and Track-2 has design defects that stop it telling parsers
+  apart (unlinkable BaFCo queries, answers over the 24-token limit, ambiguous share questions, duplicates). See EXPERIMENT_LOG.md.
+- New, registered before running: **Track-3** (H7, H7b; `run_track3.sh`) and the post-hoc **M96** arm (`run_m96.sh`).
+- Order after `run_resume.sh` finishes, one GPU job at a time: `run_track3.sh`, `run_followup.sh`, `run_m96.sh`, then the `b4k` stage
+  only if its pilot passes. All resume by query_id.
+- Sections 3 and 4 of the manuscript are updated for the above. Results onwards are still the old text; section 5 needs the label
+  `sec:res_attain`.
+
+---
+
 # RESUME HERE (paused 2026-12-13 22:47 BST: device switched off)
 
 Read this file first, then `RESEARCH_STATE.md` (decisions D1–D20), `EXPERIMENT_LOG.md` and `AUDIT.md`.

@@ -1,4 +1,4 @@
-> **Paused 2026-12-13 22:47. Start from [RESUME.md](RESUME.md).**
+> **Start from [RESUME.md](RESUME.md).**
 
 # RESEARCH_STATE
 
@@ -84,3 +84,6 @@ Track-1 retrieval on Condition A (Tesseract), S4 per-query records, verifier lat
 3. `python analysis/rerun_analysis.py` and `RERUN_DEDUP=1 python analysis/rerun_analysis.py`, then `python analysis/make_paper_assets.py`.
 4. Write Results, Discussion, Introduction, Abstract, Conclusion in paper_vjai_v2; CLAIMS.tsv + check_claims; humanizer + prose_guard; compile.
 5. Phase 6 review rounds (3 fresh reviewers + area chair per round), REBUTTAL.md, commit each round. Then Phase 7/8.
+
+- D21 (2026-12-15 18:17): Track-2 is kept and its verdicts stand, but it is not used as evidence that parsers do or do not differ, because its
+  questions cannot show it. Track-3 (registered before running) carries the parser comparison. M96 and the attainability table are exploratory.
