@@ -18,6 +18,7 @@ import random
 import re
 import sys
 import time
+import unicodedata
 from pathlib import Path
 
 import numpy as np
@@ -52,7 +53,7 @@ def prompt(query: str, context: str) -> str:
 
 
 def load_corpus(cond: str) -> dict:
-    if cond in ("A", "L", "B", "B4k", "S"):
+    if cond in ("A", "L", "B", "B4k", "S", "SL"):
         c = {p["page_id"]: (PARSE_DIR / cond / f"{p['page_id']}.md").read_text(encoding="utf-8") for p in pages()}
     elif cond == "G":  # exploratory X1: grid-rule pages -> B, others -> A (routes from x1_grid_routes.py)
         route = json.loads((OUT / "routes_grid.json").read_text(encoding="utf-8"))["route"]
@@ -110,18 +111,20 @@ def clean(ans: str) -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--track", choices=["t1", "t2", "t3"], required=True)
-    ap.add_argument("--corpus", choices=["A", "L", "B", "P5", "O", "G", "B4k", "S"], required=True)
+    ap.add_argument("--corpus", choices=["A", "L", "B", "P5", "O", "G", "B4k", "S", "SL"], required=True)
     ap.add_argument("--retriever", choices=["e5h", "bm25", "gold"], required=True)
     ap.add_argument("--placement", choices=list(LAYERS), default="RES")
     ap.add_argument("--gen", choices=list(GGUF), default="1.5b")
     ap.add_argument("--subset", choices=["all", "lat20"], default="all")
     ap.add_argument("--repeat", type=int, default=0)
     ap.add_argument("--max-tokens", type=int, default=24)  # 96 = post-hoc arm M96
+    ap.add_argument("--nfc", action="store_true")  # post-hoc arm NFC: normalise page texts and queries
     a = ap.parse_args()
 
     from llama_cpp import Llama
     name = f"{a.track}_{a.corpus}_{a.retriever}_{a.placement}_{a.gen}" + (f"_{a.subset}_r{a.repeat}" if a.subset != "all" else "")
     name += f"_m{a.max_tokens}" if a.max_tokens != 24 else ""
+    name += "_nfc" if a.nfc else ""
     log = OUT / "qa" / f"{name}.jsonl"
     queries = load_queries(a.track)
     if a.subset == "lat20":
@@ -129,6 +132,9 @@ def main():
     done = done_keys(log, "query_id")
     queries = [q for q in queries if q["query_id"] not in done]
     corpus = load_corpus(a.corpus)
+    if a.nfc:
+        corpus = {k: unicodedata.normalize("NFC", v) for k, v in corpus.items()}
+        queries = [{**q, "query": unicodedata.normalize("NFC", q["query"])} for q in queries]
     bm25 = BM25Index(corpus, tokenizer_mode="naive")
     emb = dense = None
     if a.retriever == "e5h":

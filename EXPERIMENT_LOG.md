@@ -87,10 +87,10 @@ Every crash, rerun and deviation is logged here with date and reason.
 - 2026-12-15 21:18 FINDING: a resident generator's output depends on query order (llama.cpp prefix cache). RES vs P2: 20/100 Track-1 answers differ, EM 8 %
   in both. Generation with the same top page as the previous query: 0.9 s (RES) vs 4.1 s (P2); otherwise 3.8 s vs 4.0 s. The manuscript
   sentence that decoding is deterministic is wrong across query orders. Track-3 fresh-generator runs registered.
-- 2026-12-15 22:30 Track-3 finished 22:19, exit 0, 10 arms x 120 records, data hash unchanged. VERDICTS: H7 and H7b NOT SUPPORTED. EM (e5h): A 0, L 0, B .050, S .525, O .275;
+- 2026-12-15 22:22 Track-3 finished 22:19, exit 0, 10 arms x 120 records, data hash unchanged. VERDICTS: H7 and H7b NOT SUPPORTED. EM (e5h): A 0, L 0, B .050, S .525, O .275;
   B vs A and B vs L both +5.0 points, 6 vs 0 discordant, McNemar p = .03125, Holm p = .0625 (page-clustered CI 0 to +10.8). Gold page: A .017, L .033, B .083, S .625, O .358.
   Key loss: both lookup numbers are on the parsed gold page for 0/120 questions in A and L, 44/120 in B, 120/120 in S and O; the answer itself for 13, 13, 50, 113, 120.
-- 2026-12-15 22:30 FINDING (encoding fault in O): O scores 0 on all 37 rent questions because its generator records write U+09DF (precomposed) while A, L, B and S carry the
-  decomposed form U+09AF U+09BC. llama.cpp does not normalise, U+09DF becomes one token the model rarely met, and generation stops after the preceding letter
+- 2026-12-15 22:22 OBSERVATION (encoding fault in O): O scores 0 on all 37 rent questions because its generator records write U+09DF (precomposed) while A, L, B and S carry the
+  decomposed form U+09AF U+09BC. llama.cpp does not normalise, U+09DF becomes one token, and generation stops after the preceding letter
   ("10 টাকা 75 প"). BM25 and the scorer normalise (NFC/NFKC), so retrieval and scoring are unaffected. Precomposed characters: O 231 (15 Khatian pages), S 1, A/L/B 0;
   queries: Track-1 46/100, Track-2 167/300, Track-3 0/120 (the same for every condition). O is therefore not a ceiling on Track-3. Cause is inferred; a normalised O arm would test it.
