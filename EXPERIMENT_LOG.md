@@ -74,3 +74,7 @@ Every crash, rerun and deviation is logged here with date and reason.
   page retrieval from text is impossible for any parser. 33 of 108 answerable references exceed the 24-token generation limit.
   33 of 62 Khatian references are composites that are not verbatim even in perfect text. EM is therefore near its floor by
   construction and cannot separate parsers well. See the amendment row of the same time; O is mislabelled as an upper bound on BaFCo.
+- 2026-12-15 18:16 Correction: the 18:13 entry says 33 Khatian references are composites "not verbatim even in perfect text". Wrong cause: the O text omits
+  mouza and J.L. number (30 queries ask for them; Surya's text contains the fields on all 15 pages). Many share references are lists of
+  values, and share questions do not say which of the 6-8 tenants they mean. Track-3 (data/s7_track3) was registered in response.
+- `e3_query.py` gained --max-tokens (default 24, unchanged behaviour) and --track t3 while run_resume.sh was running; existing arms unaffected.

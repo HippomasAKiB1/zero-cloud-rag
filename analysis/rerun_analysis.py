@@ -396,8 +396,123 @@ def failure_breakdown(corpus: str, thr: float = 0.8, budget: int = 3500):
     return out
 
 
+def index_token(query: str, page: str) -> bool:
+    """True if the record/form number the query names occurs as a whole token in the page text."""
+    nums = re.findall(r"(?:ফরম নং|ফরম|খতিয়ান|Form|Khatian|Record)\s+(\d+)", query)
+    return bool(nums) and nums[0] in re.split(r"[\W_]+", page)
+
+
+def attainability():
+    """Post-hoc (amendment 2026-12-15 18:13): can EM be reached at all, whatever the parser? Plus the M96 arm."""
+    sys.path[:0] = [str(ROOT), str(ROOT / "src")]
+    from scripts.run_s3_p5_followup import build_full_corpora
+    from zerocloud.eval.qa_harness import normalize_answer as na
+    toks = json.loads((RR / "ref_tokens.json").read_text(encoding="utf-8"))
+    texts = {"O": {str(k): v for k, v in build_full_corpora()[2].items()}}
+    for c in ("A", "L", "B", "S"):
+        d = {f.stem: f.read_text(encoding="utf-8") for f in (RR / "parse" / c).glob("*.md")}
+        if len(d) == 75:
+            texts[c] = d
+    keep = _t2_first_ids() if DEDUP else None
+    flags = {}
+    for line in (ROOT / "data/s6_queries/annotated_track2.jsonl").read_text(encoding="utf-8").splitlines():
+        q = json.loads(line)
+        if q["question_type"] == "unanswerable" or (keep is not None and q["query_id"] not in keep):
+            continue
+        doc = str(q["doc_id"])
+        refs = [na(r) for r in [q["reference_answer_bn"]] + list(q.get("alternative_answers_bn") or []) if r.strip()]
+        flags[q["query_id"]] = {"src": "khatian" if doc.startswith("khatian") else "bafco", "fits24": toks[q["query_id"]] <= 24,
+                                **{f"verbatim_{c}": any(r in na(t[doc]) for r in refs) for c, t in texts.items()},
+                                **{f"index_{c}": index_token(q["query_bn"], t[doc]) for c, t in texts.items()}}
+    out = {"counts": {}, "subset_em_f1": {}, "m96_pairs": []}
+    for src in ("bafco", "khatian"):
+        fs = [f for f in flags.values() if f["src"] == src]
+        out["counts"][src] = {"n": len(fs), **{k: sum(f[k] for f in fs) for k in fs[0] if k != "src"},
+                              "attainable": sum(f["fits24"] and f["verbatim_O"] for f in fs)}
+    for c in ("A", "L", "B", "O", "S"):
+        for arm in ("e5h_RES_1.5b", "gold_RES_1.5b", "gold_RES_1.5b_m96"):
+            recs = answerable(load(f"t2_{c}_{arm}"))
+            for sub, cond in (("all", lambda f: True), ("attainable", lambda f: f["fits24"] and f["verbatim_O"])):
+                for src in ("all", "bafco", "khatian"):
+                    rs = [r for r in recs if cond(flags[r["query_id"]]) and src in ("all", flags[r["query_id"]]["src"])]
+                    if rs:
+                        out["subset_em_f1"][f"{c}_{arm}__{sub}__{src}"] = {
+                            "n": len(rs), "em": round(st.mean(r["em"] for r in rs), 4), "f1": round(st.mean(r["f1"] for r in rs), 4),
+                            "em_raw": round(st.mean(r["em_raw"] for r in rs), 4), "f1_raw": round(st.mean(r["f1_raw"] for r in rs), 4)}
+    for a, b in (("A", "B"), ("L", "B"), ("A", "S")):
+        for key in ("em", "f1"):
+            p = paired(f"t2_{a}_gold_RES_1.5b_m96", f"t2_{b}_gold_RES_1.5b_m96", key)
+            if p:
+                out["m96_pairs"].append(p)
+    return out
+
+
+def fold_digits(s: str) -> str:
+    return s.translate(str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789"))
+
+
+def cluster_ci(d: Sequence[float], groups: Sequence[str], seed: int = SEED, reps: int = B):
+    """Percentile CI of the mean of d, resampling whole groups (pages)."""
+    by: Dict[str, List[float]] = {}
+    for x, g in zip(d, groups):
+        by.setdefault(g, []).append(x)
+    gs = list(by.values())
+    return boot_stat_ci(len(gs), lambda idx: sum(sum(gs[i]) for i in idx) / sum(len(gs[i]) for i in idx), seed, reps)
+
+
+def track3():
+    """Amendment 2026-12-15 (Track-3): H7 (B vs A) and H7b (B vs L), raw EM with digits folded, e5h retrieval, Holm over the two."""
+    sys.path.insert(0, str(ROOT / "src"))
+    from zerocloud.eval.qa_harness import compute_exact_match, compute_semantic_f1
+    ref = {q["query_id"]: q for q in (json.loads(l) for l in (ROOT / "data/s7_track3/track3.jsonl").read_text(encoding="utf-8").splitlines())}
+    arms, out = {}, {"summary": {}, "pairs": {}, "verdicts": {}}
+    for ret in ("e5h", "gold"):
+        for c in ("A", "L", "B", "S", "O"):
+            recs = load(f"t3_{c}_{ret}_RES_1.5b_m48")
+            if len(recs) != len(ref):
+                continue
+            rows = {}
+            for r in recs:
+                g = fold_digits(ref[r["query_id"]]["reference"])
+                raw = fold_digits(r["raw"])
+                rows[r["query_id"]] = {"em": compute_exact_match(raw, g) / 100, "f1": compute_semantic_f1(raw, g) / 100,
+                                       "abst": float(r["abstained"]), "r1": r["retrieval"]["r1"] if r["retrieval"] else None}
+            arms[(c, ret)] = rows
+            s = {"n": len(rows), **{k: round(st.mean(v[k] for v in rows.values()), 4) for k in ("em", "f1", "abst")}}
+            s["em_after_verifier"] = round(st.mean(v["em"] * (1 - v["abst"]) for v in rows.values()), 4)
+            if ret == "e5h":
+                s["r1"] = round(st.mean(v["r1"] for v in rows.values()), 4)
+            for col in sorted({q["column"] for q in ref.values()}):
+                s[f"em__{col}"] = round(st.mean(v["em"] for k, v in rows.items() if ref[k]["column"] == col), 4)
+            out["summary"][f"{c}_{ret}"] = s
+    for ret in ("e5h", "gold"):
+        for a, b in (("A", "B"), ("L", "B"), ("A", "L"), ("A", "S"), ("L", "S"), ("B", "O")):
+            if (a, ret) in arms and (b, ret) in arms:
+                x, y = arms[(a, ret)], arms[(b, ret)]
+                ids, p = sorted(x), {}
+                pages = [ref[i]["doc_id"] for i in ids]
+                for k in ("em", "f1"):
+                    d = [y[i][k] - x[i][k] for i in ids]
+                    p[f"d_{k}"], p[f"d_{k}_ci_page"] = round(st.mean(d), 4), cluster_ci(d, pages)
+                p["b_only"] = sum(y[i]["em"] > x[i]["em"] for i in ids)
+                p["a_only"] = sum(x[i]["em"] > y[i]["em"] for i in ids)
+                p["mcnemar_p"] = round(mcnemar_exact(p["a_only"], p["b_only"]), 6)
+                out["pairs"][f"{b}_vs_{a}_{ret}"] = p
+    fam = {h: out["pairs"].get(f"B_vs_{c}_e5h") for h, c in (("H7", "A"), ("H7b", "L"))}
+    if all(fam.values()):
+        adj = holm({h: v["mcnemar_p"] for h, v in fam.items()})
+        for h, v in fam.items():
+            out["verdicts"][h] = {"delta_em": v["d_em"], "p_holm": adj[h], "supported": v["d_em"] >= 0.03 and adj[h] < 0.05,
+                                  "opposite": v["d_em"] <= -0.03 and adj[h] < 0.05}
+    return out
+
+
 def exploratory(S):
     E = {}
+    if (RR / "ref_tokens.json").exists():
+        E["attainability"] = attainability()
+    if (ROOT / "data/s7_track3/track3.jsonl").exists():
+        E["track3"] = track3()
     # per-partition / per-language breakdowns for the main Track-2 runs
     for name in ("t2_A_e5h_RES_1.5b", "t2_L_e5h_RES_1.5b", "t2_B_e5h_RES_1.5b", "t2_O_e5h_RES_1.5b", "t2_G_e5h_RES_1.5b",
                  "t2_S_e5h_RES_1.5b", "t2_S_gold_RES_1.5b", "t2_B4k_e5h_RES_1.5b", "t2_B4k_gold_RES_1.5b",
@@ -599,6 +714,11 @@ def selftest():
     assert approx_substring("abc", "xxabcxx")[0] == 1.0
     assert abs(approx_substring("abcd", "zzabxdzz")[0] - 0.75) < 1e-9
     assert approx_substring("abc", "")[0] == 0.0
+    assert fold_digits("১০ টাকা 75") == "10 টাকা 75"
+    lo, hi = cluster_ci([1.0] * 8 + [0.0] * 8, ["p1"] * 8 + ["p2"] * 8, reps=2000)
+    assert (lo, hi) == (0.0, 1.0)  # two pages: resampling pages must reach both extremes
+    assert index_token("Form 1424 এ কী?", "ফরম 1424 |") and not index_token("Form 1424 এ কী?", "14245")
+    assert index_token("Record 09?", "OWNER_09_01") and not index_token("ফরম নং 7 কী", "x 71")
     print("selftest OK")
 
 

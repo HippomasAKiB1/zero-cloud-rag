@@ -79,6 +79,10 @@ def load_queries(track: str):
         qs = [json.loads(l) for l in open("data/s3_queries/extended.jsonl", encoding="utf-8")]
         return [{"query_id": q["query_id"], "query": q["query"], "doc_id": str(q["doc_id"]), "refs": [q["reference_answer"]],
                  "answerable": True, "qtype": q["query_type"], "answer_in_query": q["reference_answer"].strip() in q["query"]} for q in qs]
+    if track == "t3":
+        qs = [json.loads(l) for l in open("data/s7_track3/track3.jsonl", encoding="utf-8")]
+        return [{"query_id": q["query_id"], "query": q["query"], "doc_id": q["doc_id"], "refs": [q["reference"]],
+                 "answerable": True, "qtype": q["column"]} for q in qs]
     qs = [json.loads(l) for l in open("data/s6_queries/annotated_track2.jsonl", encoding="utf-8")]
     return [{"query_id": q["query_id"], "query": q["query_bn"], "doc_id": str(q["doc_id"]),
              "refs": [q["reference_answer_bn"]] + list(q.get("alternative_answers_bn") or []),
@@ -105,7 +109,7 @@ def clean(ans: str) -> str:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--track", choices=["t1", "t2"], required=True)
+    ap.add_argument("--track", choices=["t1", "t2", "t3"], required=True)
     ap.add_argument("--corpus", choices=["A", "L", "B", "P5", "O", "G", "B4k", "S"], required=True)
     ap.add_argument("--retriever", choices=["e5h", "bm25", "gold"], required=True)
     ap.add_argument("--placement", choices=list(LAYERS), default="RES")

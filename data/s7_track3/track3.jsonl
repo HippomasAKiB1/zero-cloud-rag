@@ -1,0 +1,120 @@
+{"query_id": "t3_000", "doc_id": "khatian_synthetic_01", "row": 0, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 299, দাগ নং 2787 এর জমির শ্রেণী কী?", "reference": "পতিত জমি"}
+{"query_id": "t3_001", "doc_id": "khatian_synthetic_01", "row": 0, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 299, দাগ নং 2787 এর বার্ষিক খাজনা কত?", "reference": "10 টাকা 75 পয়সা"}
+{"query_id": "t3_002", "doc_id": "khatian_synthetic_01", "row": 2, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 301, দাগ নং 4024 এর বার্ষিক খাজনা কত?", "reference": "40 টাকা 25 পয়সা"}
+{"query_id": "t3_003", "doc_id": "khatian_synthetic_01", "row": 2, "column": "মন্তব্য", "query": "খতিয়ান নং 301, দাগ নং 4024 এর মন্তব্য কী লেখা আছে?", "reference": "রেকর্ডীয়"}
+{"query_id": "t3_004", "doc_id": "khatian_synthetic_01", "row": 4, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 303, দাগ নং 2880 এর বার্ষিক খাজনা কত?", "reference": "4 টাকা 75 পয়সা"}
+{"query_id": "t3_005", "doc_id": "khatian_synthetic_01", "row": 4, "column": "মন্তব্য", "query": "খতিয়ান নং 303, দাগ নং 2880 এর মন্তব্য কী লেখা আছে?", "reference": "দখলীয়"}
+{"query_id": "t3_006", "doc_id": "khatian_synthetic_01", "row": 6, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 305, দাগ নং 1408 এর অংশ / হিস্যা কত?", "reference": "২ আনা ৫ গণ্ডা ০ কড়া ১ ক্রান্তি"}
+{"query_id": "t3_007", "doc_id": "khatian_synthetic_01", "row": 6, "column": "মন্তব্য", "query": "খতিয়ান নং 305, দাগ নং 1408 এর মন্তব্য কী লেখা আছে?", "reference": "ইজারাকৃত"}
+{"query_id": "t3_008", "doc_id": "khatian_synthetic_02", "row": 0, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 827, দাগ নং 1165 এর অংশ / হিস্যা কত?", "reference": "৩ আনা ২ গণ্ডা ১ কড়া"}
+{"query_id": "t3_009", "doc_id": "khatian_synthetic_02", "row": 0, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 827, দাগ নং 1165 এর বার্ষিক খাজনা কত?", "reference": "34 টাকা 25 পয়সা"}
+{"query_id": "t3_010", "doc_id": "khatian_synthetic_02", "row": 4, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 831, দাগ নং 2582 এর অংশ / হিস্যা কত?", "reference": "১ আনা ৫ গণ্ডা ২ কড়া ১ ক্রান্তি"}
+{"query_id": "t3_011", "doc_id": "khatian_synthetic_02", "row": 4, "column": "মন্তব্য", "query": "খতিয়ান নং 831, দাগ নং 2582 এর মন্তব্য কী লেখা আছে?", "reference": "ইজারাকৃত"}
+{"query_id": "t3_012", "doc_id": "khatian_synthetic_02", "row": 5, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 832, দাগ নং 2824 এর বার্ষিক খাজনা কত?", "reference": "14 টাকা 00 পয়সা"}
+{"query_id": "t3_013", "doc_id": "khatian_synthetic_02", "row": 5, "column": "মন্তব্য", "query": "খতিয়ান নং 832, দাগ নং 2824 এর মন্তব্য কী লেখা আছে?", "reference": "ইজারাকৃত"}
+{"query_id": "t3_014", "doc_id": "khatian_synthetic_02", "row": 6, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 833, দাগ নং 2507 এর অংশ / হিস্যা কত?", "reference": "৩ আনা ২ গণ্ডা ১ কড়া"}
+{"query_id": "t3_015", "doc_id": "khatian_synthetic_02", "row": 6, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 833, দাগ নং 2507 এর বার্ষিক খাজনা কত?", "reference": "35 টাকা 00 পয়সা"}
+{"query_id": "t3_016", "doc_id": "khatian_synthetic_03", "row": 2, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 606, দাগ নং 1833 এর বার্ষিক খাজনা কত?", "reference": "21 টাকা 25 পয়সা"}
+{"query_id": "t3_017", "doc_id": "khatian_synthetic_03", "row": 2, "column": "মন্তব্য", "query": "খতিয়ান নং 606, দাগ নং 1833 এর মন্তব্য কী লেখা আছে?", "reference": "বিক্রয় সূত্রে প্রাপ্ত"}
+{"query_id": "t3_018", "doc_id": "khatian_synthetic_03", "row": 3, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 607, দাগ নং 1372 এর অংশ / হিস্যা কত?", "reference": "১ আনা ১২ গণ্ডা ৩ কড়া"}
+{"query_id": "t3_019", "doc_id": "khatian_synthetic_03", "row": 3, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 607, দাগ নং 1372 এর বার্ষিক খাজনা কত?", "reference": "12 টাকা 00 পয়সা"}
+{"query_id": "t3_020", "doc_id": "khatian_synthetic_03", "row": 4, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 608, দাগ নং 3032 এর অংশ / হিস্যা কত?", "reference": "৪ আনা ০ গণ্ডা"}
+{"query_id": "t3_021", "doc_id": "khatian_synthetic_03", "row": 4, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 608, দাগ নং 3032 এর বার্ষিক খাজনা কত?", "reference": "19 টাকা 75 পয়সা"}
+{"query_id": "t3_022", "doc_id": "khatian_synthetic_03", "row": 5, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 609, দাগ নং 4238 এর জমির শ্রেণী কী?", "reference": "বাড়ি"}
+{"query_id": "t3_023", "doc_id": "khatian_synthetic_03", "row": 5, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 609, দাগ নং 4238 এর বার্ষিক খাজনা কত?", "reference": "14 টাকা 25 পয়সা"}
+{"query_id": "t3_024", "doc_id": "khatian_synthetic_04", "row": 0, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 631, দাগ নং 3103 এর জমির শ্রেণী কী?", "reference": "পতিত জমি"}
+{"query_id": "t3_025", "doc_id": "khatian_synthetic_04", "row": 0, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 631, দাগ নং 3103 এর বার্ষিক খাজনা কত?", "reference": "10 টাকা 00 পয়সা"}
+{"query_id": "t3_026", "doc_id": "khatian_synthetic_04", "row": 1, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 632, দাগ নং 2887 এর জমির শ্রেণী কী?", "reference": "বাগান"}
+{"query_id": "t3_027", "doc_id": "khatian_synthetic_04", "row": 1, "column": "মন্তব্য", "query": "খতিয়ান নং 632, দাগ নং 2887 এর মন্তব্য কী লেখা আছে?", "reference": "পৈতৃক সূত্রে প্রাপ্ত"}
+{"query_id": "t3_028", "doc_id": "khatian_synthetic_04", "row": 2, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 633, দাগ নং 3326 এর অংশ / হিস্যা কত?", "reference": "২ আনা ১০ গণ্ডা"}
+{"query_id": "t3_029", "doc_id": "khatian_synthetic_04", "row": 2, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 633, দাগ নং 3326 এর জমির শ্রেণী কী?", "reference": "ধানী জমি"}
+{"query_id": "t3_030", "doc_id": "khatian_synthetic_04", "row": 3, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 634, দাগ নং 4184 এর অংশ / হিস্যা কত?", "reference": "৩ আনা ২ গণ্ডা ১ কড়া"}
+{"query_id": "t3_031", "doc_id": "khatian_synthetic_04", "row": 3, "column": "মন্তব্য", "query": "খতিয়ান নং 634, দাগ নং 4184 এর মন্তব্য কী লেখা আছে?", "reference": "বিক্রয় সূত্রে প্রাপ্ত"}
+{"query_id": "t3_032", "doc_id": "khatian_synthetic_05", "row": 3, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 729, দাগ নং 4573 এর বার্ষিক খাজনা কত?", "reference": "34 টাকা 25 পয়সা"}
+{"query_id": "t3_033", "doc_id": "khatian_synthetic_05", "row": 3, "column": "মন্তব্য", "query": "খতিয়ান নং 729, দাগ নং 4573 এর মন্তব্য কী লেখা আছে?", "reference": "পৈতৃক সূত্রে প্রাপ্ত"}
+{"query_id": "t3_034", "doc_id": "khatian_synthetic_05", "row": 4, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 730, দাগ নং 2431 এর জমির শ্রেণী কী?", "reference": "পুকুর"}
+{"query_id": "t3_035", "doc_id": "khatian_synthetic_05", "row": 4, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 730, দাগ নং 2431 এর বার্ষিক খাজনা কত?", "reference": "23 টাকা 75 পয়সা"}
+{"query_id": "t3_036", "doc_id": "khatian_synthetic_05", "row": 5, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 731, দাগ নং 3527 এর বার্ষিক খাজনা কত?", "reference": "5 টাকা 75 পয়সা"}
+{"query_id": "t3_037", "doc_id": "khatian_synthetic_05", "row": 5, "column": "মন্তব্য", "query": "খতিয়ান নং 731, দাগ নং 3527 এর মন্তব্য কী লেখা আছে?", "reference": "রেকর্ডীয়"}
+{"query_id": "t3_038", "doc_id": "khatian_synthetic_05", "row": 6, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 732, দাগ নং 1658 এর অংশ / হিস্যা কত?", "reference": "৮ আনা ০ গণ্ডা"}
+{"query_id": "t3_039", "doc_id": "khatian_synthetic_05", "row": 6, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 732, দাগ নং 1658 এর বার্ষিক খাজনা কত?", "reference": "22 টাকা 25 পয়সা"}
+{"query_id": "t3_040", "doc_id": "khatian_synthetic_06", "row": 0, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 217, দাগ নং 4242 এর অংশ / হিস্যা কত?", "reference": "৩ আনা ২ গণ্ডা ১ কড়া"}
+{"query_id": "t3_041", "doc_id": "khatian_synthetic_06", "row": 0, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 217, দাগ নং 4242 এর বার্ষিক খাজনা কত?", "reference": "28 টাকা 50 পয়সা"}
+{"query_id": "t3_042", "doc_id": "khatian_synthetic_06", "row": 1, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 218, দাগ নং 1989 এর জমির শ্রেণী কী?", "reference": "চালা"}
+{"query_id": "t3_043", "doc_id": "khatian_synthetic_06", "row": 1, "column": "মন্তব্য", "query": "খতিয়ান নং 218, দাগ নং 1989 এর মন্তব্য কী লেখা আছে?", "reference": "পৈতৃক সূত্রে প্রাপ্ত"}
+{"query_id": "t3_044", "doc_id": "khatian_synthetic_06", "row": 3, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 220, দাগ নং 4508 এর জমির শ্রেণী কী?", "reference": "ভিটি"}
+{"query_id": "t3_045", "doc_id": "khatian_synthetic_06", "row": 3, "column": "মন্তব্য", "query": "খতিয়ান নং 220, দাগ নং 4508 এর মন্তব্য কী লেখা আছে?", "reference": "বিক্রয় সূত্রে প্রাপ্ত"}
+{"query_id": "t3_046", "doc_id": "khatian_synthetic_06", "row": 6, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 223, দাগ নং 2699 এর অংশ / হিস্যা কত?", "reference": "৬ আনা ৮ গণ্ডা ২ কড়া"}
+{"query_id": "t3_047", "doc_id": "khatian_synthetic_06", "row": 6, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 223, দাগ নং 2699 এর জমির শ্রেণী কী?", "reference": "নাল"}
+{"query_id": "t3_048", "doc_id": "khatian_synthetic_07", "row": 2, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 408, দাগ নং 4851 এর বার্ষিক খাজনা কত?", "reference": "16 টাকা 00 পয়সা"}
+{"query_id": "t3_049", "doc_id": "khatian_synthetic_07", "row": 2, "column": "মন্তব্য", "query": "খতিয়ান নং 408, দাগ নং 4851 এর মন্তব্য কী লেখা আছে?", "reference": "খাস খতিয়ানভুক্ত"}
+{"query_id": "t3_050", "doc_id": "khatian_synthetic_07", "row": 3, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 409, দাগ নং 3045 এর বার্ষিক খাজনা কত?", "reference": "6 টাকা 75 পয়সা"}
+{"query_id": "t3_051", "doc_id": "khatian_synthetic_07", "row": 3, "column": "মন্তব্য", "query": "খতিয়ান নং 409, দাগ নং 3045 এর মন্তব্য কী লেখা আছে?", "reference": "রেকর্ডীয়"}
+{"query_id": "t3_052", "doc_id": "khatian_synthetic_07", "row": 4, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 410, দাগ নং 4699 এর বার্ষিক খাজনা কত?", "reference": "13 টাকা 75 পয়সা"}
+{"query_id": "t3_053", "doc_id": "khatian_synthetic_07", "row": 4, "column": "মন্তব্য", "query": "খতিয়ান নং 410, দাগ নং 4699 এর মন্তব্য কী লেখা আছে?", "reference": "বিক্রয় সূত্রে প্রাপ্ত"}
+{"query_id": "t3_054", "doc_id": "khatian_synthetic_07", "row": 5, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 411, দাগ নং 3226 এর জমির শ্রেণী কী?", "reference": "চালা"}
+{"query_id": "t3_055", "doc_id": "khatian_synthetic_07", "row": 5, "column": "মন্তব্য", "query": "খতিয়ান নং 411, দাগ নং 3226 এর মন্তব্য কী লেখা আছে?", "reference": "বিক্রয় সূত্রে প্রাপ্ত"}
+{"query_id": "t3_056", "doc_id": "khatian_synthetic_08", "row": 1, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 790, দাগ নং 4309 এর অংশ / হিস্যা কত?", "reference": "৮ আনা ০ গণ্ডা"}
+{"query_id": "t3_057", "doc_id": "khatian_synthetic_08", "row": 1, "column": "মন্তব্য", "query": "খতিয়ান নং 790, দাগ নং 4309 এর মন্তব্য কী লেখা আছে?", "reference": "রেকর্ডীয়"}
+{"query_id": "t3_058", "doc_id": "khatian_synthetic_08", "row": 2, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 791, দাগ নং 2138 এর জমির শ্রেণী কী?", "reference": "চালা"}
+{"query_id": "t3_059", "doc_id": "khatian_synthetic_08", "row": 2, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 791, দাগ নং 2138 এর বার্ষিক খাজনা কত?", "reference": "26 টাকা 75 পয়সা"}
+{"query_id": "t3_060", "doc_id": "khatian_synthetic_08", "row": 5, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 794, দাগ নং 2638 এর বার্ষিক খাজনা কত?", "reference": "29 টাকা 75 পয়সা"}
+{"query_id": "t3_061", "doc_id": "khatian_synthetic_08", "row": 5, "column": "মন্তব্য", "query": "খতিয়ান নং 794, দাগ নং 2638 এর মন্তব্য কী লেখা আছে?", "reference": "দখলীয়"}
+{"query_id": "t3_062", "doc_id": "khatian_synthetic_08", "row": 6, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 795, দাগ নং 2343 এর জমির শ্রেণী কী?", "reference": "চালা"}
+{"query_id": "t3_063", "doc_id": "khatian_synthetic_08", "row": 6, "column": "মন্তব্য", "query": "খতিয়ান নং 795, দাগ নং 2343 এর মন্তব্য কী লেখা আছে?", "reference": "বিক্রয় সূত্রে প্রাপ্ত"}
+{"query_id": "t3_064", "doc_id": "khatian_synthetic_09", "row": 2, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 852, দাগ নং 2026 এর বার্ষিক খাজনা কত?", "reference": "16 টাকা 50 পয়সা"}
+{"query_id": "t3_065", "doc_id": "khatian_synthetic_09", "row": 2, "column": "মন্তব্য", "query": "খতিয়ান নং 852, দাগ নং 2026 এর মন্তব্য কী লেখা আছে?", "reference": "বিক্রয় সূত্রে প্রাপ্ত"}
+{"query_id": "t3_066", "doc_id": "khatian_synthetic_09", "row": 3, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 853, দাগ নং 1024 এর জমির শ্রেণী কী?", "reference": "ধানী জমি"}
+{"query_id": "t3_067", "doc_id": "khatian_synthetic_09", "row": 3, "column": "মন্তব্য", "query": "খতিয়ান নং 853, দাগ নং 1024 এর মন্তব্য কী লেখা আছে?", "reference": "পৈতৃক সূত্রে প্রাপ্ত"}
+{"query_id": "t3_068", "doc_id": "khatian_synthetic_09", "row": 5, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 855, দাগ নং 2171 এর অংশ / হিস্যা কত?", "reference": "১৬ আনা ০ গণ্ডা"}
+{"query_id": "t3_069", "doc_id": "khatian_synthetic_09", "row": 5, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 855, দাগ নং 2171 এর জমির শ্রেণী কী?", "reference": "বাগান"}
+{"query_id": "t3_070", "doc_id": "khatian_synthetic_09", "row": 7, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 857, দাগ নং 2157 এর জমির শ্রেণী কী?", "reference": "ভিটি"}
+{"query_id": "t3_071", "doc_id": "khatian_synthetic_09", "row": 7, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 857, দাগ নং 2157 এর বার্ষিক খাজনা কত?", "reference": "45 টাকা 75 পয়সা"}
+{"query_id": "t3_072", "doc_id": "khatian_synthetic_10", "row": 0, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 821, দাগ নং 4687 এর জমির শ্রেণী কী?", "reference": "পুকুর"}
+{"query_id": "t3_073", "doc_id": "khatian_synthetic_10", "row": 0, "column": "মন্তব্য", "query": "খতিয়ান নং 821, দাগ নং 4687 এর মন্তব্য কী লেখা আছে?", "reference": "খাস খতিয়ানভুক্ত"}
+{"query_id": "t3_074", "doc_id": "khatian_synthetic_10", "row": 1, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 822, দাগ নং 3999 এর অংশ / হিস্যা কত?", "reference": "৫ আনা ৪ গণ্ডা"}
+{"query_id": "t3_075", "doc_id": "khatian_synthetic_10", "row": 1, "column": "মন্তব্য", "query": "খতিয়ান নং 822, দাগ নং 3999 এর মন্তব্য কী লেখা আছে?", "reference": "ইজারাকৃত"}
+{"query_id": "t3_076", "doc_id": "khatian_synthetic_10", "row": 2, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 823, দাগ নং 3632 এর জমির শ্রেণী কী?", "reference": "বাড়ি"}
+{"query_id": "t3_077", "doc_id": "khatian_synthetic_10", "row": 2, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 823, দাগ নং 3632 এর বার্ষিক খাজনা কত?", "reference": "17 টাকা 00 পয়সা"}
+{"query_id": "t3_078", "doc_id": "khatian_synthetic_10", "row": 3, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 824, দাগ নং 1638 এর অংশ / হিস্যা কত?", "reference": "২ আনা ৫ গণ্ডা ০ কড়া ১ ক্রান্তি"}
+{"query_id": "t3_079", "doc_id": "khatian_synthetic_10", "row": 3, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 824, দাগ নং 1638 এর বার্ষিক খাজনা কত?", "reference": "25 টাকা 25 পয়সা"}
+{"query_id": "t3_080", "doc_id": "khatian_synthetic_11", "row": 1, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 457, দাগ নং 1542 এর অংশ / হিস্যা কত?", "reference": "৬ আনা ৮ গণ্ডা ২ কড়া"}
+{"query_id": "t3_081", "doc_id": "khatian_synthetic_11", "row": 1, "column": "মন্তব্য", "query": "খতিয়ান নং 457, দাগ নং 1542 এর মন্তব্য কী লেখা আছে?", "reference": "পৈতৃক সূত্রে প্রাপ্ত"}
+{"query_id": "t3_082", "doc_id": "khatian_synthetic_11", "row": 3, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 459, দাগ নং 2211 এর অংশ / হিস্যা কত?", "reference": "৭ আনা ০ গণ্ডা ১ কড়া"}
+{"query_id": "t3_083", "doc_id": "khatian_synthetic_11", "row": 3, "column": "মন্তব্য", "query": "খতিয়ান নং 459, দাগ নং 2211 এর মন্তব্য কী লেখা আছে?", "reference": "দখলীয়"}
+{"query_id": "t3_084", "doc_id": "khatian_synthetic_11", "row": 5, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 461, দাগ নং 2518 এর বার্ষিক খাজনা কত?", "reference": "45 টাকা 25 পয়সা"}
+{"query_id": "t3_085", "doc_id": "khatian_synthetic_11", "row": 5, "column": "মন্তব্য", "query": "খতিয়ান নং 461, দাগ নং 2518 এর মন্তব্য কী লেখা আছে?", "reference": "দখলীয়"}
+{"query_id": "t3_086", "doc_id": "khatian_synthetic_11", "row": 7, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 463, দাগ নং 3205 এর অংশ / হিস্যা কত?", "reference": "৭ আনা ০ গণ্ডা ১ কড়া"}
+{"query_id": "t3_087", "doc_id": "khatian_synthetic_11", "row": 7, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 463, দাগ নং 3205 এর বার্ষিক খাজনা কত?", "reference": "42 টাকা 50 পয়সা"}
+{"query_id": "t3_088", "doc_id": "khatian_synthetic_12", "row": 0, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 224, দাগ নং 2804 এর অংশ / হিস্যা কত?", "reference": "২ আনা ৫ গণ্ডা ০ কড়া ১ ক্রান্তি"}
+{"query_id": "t3_089", "doc_id": "khatian_synthetic_12", "row": 0, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 224, দাগ নং 2804 এর বার্ষিক খাজনা কত?", "reference": "18 টাকা 50 পয়সা"}
+{"query_id": "t3_090", "doc_id": "khatian_synthetic_12", "row": 1, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 225, দাগ নং 1702 এর বার্ষিক খাজনা কত?", "reference": "6 টাকা 25 পয়সা"}
+{"query_id": "t3_091", "doc_id": "khatian_synthetic_12", "row": 1, "column": "মন্তব্য", "query": "খতিয়ান নং 225, দাগ নং 1702 এর মন্তব্য কী লেখা আছে?", "reference": "রেকর্ডীয়"}
+{"query_id": "t3_092", "doc_id": "khatian_synthetic_12", "row": 3, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 227, দাগ নং 1194 এর অংশ / হিস্যা কত?", "reference": "৮ আনা ০ গণ্ডা"}
+{"query_id": "t3_093", "doc_id": "khatian_synthetic_12", "row": 3, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 227, দাগ নং 1194 এর বার্ষিক খাজনা কত?", "reference": "17 টাকা 00 পয়সা"}
+{"query_id": "t3_094", "doc_id": "khatian_synthetic_12", "row": 4, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 228, দাগ নং 1081 এর অংশ / হিস্যা কত?", "reference": "১৬ আনা ০ গণ্ডা"}
+{"query_id": "t3_095", "doc_id": "khatian_synthetic_12", "row": 4, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 228, দাগ নং 1081 এর জমির শ্রেণী কী?", "reference": "ধানী জমি"}
+{"query_id": "t3_096", "doc_id": "khatian_synthetic_13", "row": 3, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 443, দাগ নং 2048 এর জমির শ্রেণী কী?", "reference": "নাল"}
+{"query_id": "t3_097", "doc_id": "khatian_synthetic_13", "row": 3, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 443, দাগ নং 2048 এর বার্ষিক খাজনা কত?", "reference": "36 টাকা 50 পয়সা"}
+{"query_id": "t3_098", "doc_id": "khatian_synthetic_13", "row": 4, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 444, দাগ নং 2643 এর জমির শ্রেণী কী?", "reference": "বাগান"}
+{"query_id": "t3_099", "doc_id": "khatian_synthetic_13", "row": 4, "column": "মন্তব্য", "query": "খতিয়ান নং 444, দাগ নং 2643 এর মন্তব্য কী লেখা আছে?", "reference": "দখলীয়"}
+{"query_id": "t3_100", "doc_id": "khatian_synthetic_13", "row": 5, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 445, দাগ নং 3623 এর জমির শ্রেণী কী?", "reference": "ধানী জমি"}
+{"query_id": "t3_101", "doc_id": "khatian_synthetic_13", "row": 5, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 445, দাগ নং 3623 এর বার্ষিক খাজনা কত?", "reference": "32 টাকা 25 পয়সা"}
+{"query_id": "t3_102", "doc_id": "khatian_synthetic_13", "row": 6, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 446, দাগ নং 3713 এর অংশ / হিস্যা কত?", "reference": "৭ আনা ০ গণ্ডা ১ কড়া"}
+{"query_id": "t3_103", "doc_id": "khatian_synthetic_13", "row": 6, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 446, দাগ নং 3713 এর বার্ষিক খাজনা কত?", "reference": "9 টাকা 75 পয়সা"}
+{"query_id": "t3_104", "doc_id": "khatian_synthetic_14", "row": 1, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 366, দাগ নং 1604 এর বার্ষিক খাজনা কত?", "reference": "18 টাকা 00 পয়সা"}
+{"query_id": "t3_105", "doc_id": "khatian_synthetic_14", "row": 1, "column": "মন্তব্য", "query": "খতিয়ান নং 366, দাগ নং 1604 এর মন্তব্য কী লেখা আছে?", "reference": "ইজারাকৃত"}
+{"query_id": "t3_106", "doc_id": "khatian_synthetic_14", "row": 3, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 368, দাগ নং 2531 এর জমির শ্রেণী কী?", "reference": "পুকুর"}
+{"query_id": "t3_107", "doc_id": "khatian_synthetic_14", "row": 3, "column": "মন্তব্য", "query": "খতিয়ান নং 368, দাগ নং 2531 এর মন্তব্য কী লেখা আছে?", "reference": "ইজারাকৃত"}
+{"query_id": "t3_108", "doc_id": "khatian_synthetic_14", "row": 4, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 369, দাগ নং 3906 এর জমির শ্রেণী কী?", "reference": "বাড়ি"}
+{"query_id": "t3_109", "doc_id": "khatian_synthetic_14", "row": 4, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 369, দাগ নং 3906 এর বার্ষিক খাজনা কত?", "reference": "31 টাকা 75 পয়সা"}
+{"query_id": "t3_110", "doc_id": "khatian_synthetic_14", "row": 5, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 370, দাগ নং 1431 এর জমির শ্রেণী কী?", "reference": "চালা"}
+{"query_id": "t3_111", "doc_id": "khatian_synthetic_14", "row": 5, "column": "মন্তব্য", "query": "খতিয়ান নং 370, দাগ নং 1431 এর মন্তব্য কী লেখা আছে?", "reference": "পৈতৃক সূত্রে প্রাপ্ত"}
+{"query_id": "t3_112", "doc_id": "khatian_synthetic_15", "row": 0, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 280, দাগ নং 4391 এর অংশ / হিস্যা কত?", "reference": "৩ আনা ২ গণ্ডা ১ কড়া"}
+{"query_id": "t3_113", "doc_id": "khatian_synthetic_15", "row": 0, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 280, দাগ নং 4391 এর জমির শ্রেণী কী?", "reference": "ভিটি"}
+{"query_id": "t3_114", "doc_id": "khatian_synthetic_15", "row": 3, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 283, দাগ নং 1054 এর অংশ / হিস্যা কত?", "reference": "২ আনা ৫ গণ্ডা ০ কড়া ১ ক্রান্তি"}
+{"query_id": "t3_115", "doc_id": "khatian_synthetic_15", "row": 3, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 283, দাগ নং 1054 এর বার্ষিক খাজনা কত?", "reference": "9 টাকা 50 পয়সা"}
+{"query_id": "t3_116", "doc_id": "khatian_synthetic_15", "row": 6, "column": "অংশ / হিস্যা", "query": "খতিয়ান নং 286, দাগ নং 2683 এর অংশ / হিস্যা কত?", "reference": "৪ আনা ০ গণ্ডা"}
+{"query_id": "t3_117", "doc_id": "khatian_synthetic_15", "row": 6, "column": "বার্ষিক খাজনা", "query": "খতিয়ান নং 286, দাগ নং 2683 এর বার্ষিক খাজনা কত?", "reference": "25 টাকা 25 পয়সা"}
+{"query_id": "t3_118", "doc_id": "khatian_synthetic_15", "row": 7, "column": "জমির শ্রেণী", "query": "খতিয়ান নং 287, দাগ নং 4883 এর জমির শ্রেণী কী?", "reference": "চালা"}
+{"query_id": "t3_119", "doc_id": "khatian_synthetic_15", "row": 7, "column": "মন্তব্য", "query": "খতিয়ান নং 287, দাগ নং 4883 এর মন্তব্য কী লেখা আছে?", "reference": "ইজারাকৃত"}
