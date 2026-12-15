@@ -80,3 +80,10 @@ Every crash, rerun and deviation is logged here with date and reason.
 - `e3_query.py` gained --max-tokens (default 24, unchanged behaviour) and --track t3 while run_resume.sh was running; existing arms unaffected.
 - 2026-12-15 18:20 The user closed other applications (editor still open). RAM during t2 A gold: 1.16 GB available, page-ins at most 104 pages/s
   (about 0.4 MB/s) over 20 s, page file 8 %: no memory pressure. No working-set trimming was done, because it would page the models out.
+- 2026-12-15 21:17 run_resume.sh finished, exit 0. Verdicts: H1, H1b, H4, H5 not supported; H2 falsified; H3, H6 supported. H5 is 0 vs 0 EM (floor).
+  H4: abstaining on every query would give precision 192/300 = 0.64, so 0.706 is only a little above that.
+- H3 check: the 100-query RES run is from 2026-12-13 and the placement runs from 2026-12-15, so it is confounded with the session. The five
+  interleaved lat20 repeats are not: RES is faster on 20/20 queries against P0, P1 and P2 (median ratios 1.31, 1.24, 1.34).
+- 2026-12-15 21:18 FINDING: a resident generator's output depends on query order (llama.cpp prefix cache). RES vs P2: 20/100 Track-1 answers differ, EM 8 %
+  in both. Generation with the same top page as the previous query: 0.9 s (RES) vs 4.1 s (P2); otherwise 3.8 s vs 4.0 s. The manuscript
+  sentence that decoding is deterministic is wrong across query orders. Track-3 fresh-generator runs registered.

@@ -37,6 +37,35 @@
     },
     "verdict": "falsified"
   },
+  "H3": {
+    "comparisons": {
+      "P0": {
+        "n": 100,
+        "median_res_ms": 3766.8,
+        "median_other_ms": 5112.6,
+        "median_ratio": 1.436,
+        "p": 1.9482799225479542e-18,
+        "holm_p": 0.0
+      },
+      "P1": {
+        "n": 100,
+        "median_res_ms": 3766.8,
+        "median_other_ms": 4778.4,
+        "median_ratio": 1.283,
+        "p": 1.9482799225479542e-18,
+        "holm_p": 0.0
+      },
+      "P2": {
+        "n": 100,
+        "median_res_ms": 3766.8,
+        "median_other_ms": 5300.4,
+        "median_ratio": 1.354,
+        "p": 1.9482799225479542e-18,
+        "holm_p": 0.0
+      }
+    },
+    "verdict": "supported"
+  },
   "H4": {
     "precision": 0.7059,
     "ci": [
@@ -46,8 +75,25 @@
     "threshold": 0.85,
     "verdict": "not supported"
   },
+  "H5": {
+    "a": "t2_P5_e5h_RES_1.5b",
+    "b": "t2_P5_e5h_RES_3b",
+    "key": "em",
+    "n": 108,
+    "a_mean": 0.0,
+    "b_mean": 0.0,
+    "delta": 0.0,
+    "delta_ci": [
+      0.0,
+      0.0
+    ],
+    "b_only": 0,
+    "a_only": 0,
+    "mcnemar_p": 1.0,
+    "verdict": "not supported"
+  },
   "H6": {
-    "max_peak_mb": 2373.3,
+    "max_peak_mb": 2815.3,
     "ooms": 0,
     "probe": {
       "probe": "co_residency",

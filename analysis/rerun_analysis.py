@@ -460,7 +460,7 @@ def cluster_ci(d: Sequence[float], groups: Sequence[str], seed: int = SEED, reps
     return boot_stat_ci(len(gs), lambda idx: sum(sum(gs[i]) for i in idx) / sum(len(gs[i]) for i in idx), seed, reps)
 
 
-def track3():
+def track3(placement: str = "RES"):
     """Amendment 2026-12-15 (Track-3): H7 (B vs A) and H7b (B vs L), raw EM with digits folded, e5h retrieval, Holm over the two."""
     sys.path.insert(0, str(ROOT / "src"))
     from zerocloud.eval.qa_harness import compute_exact_match, compute_semantic_f1
@@ -468,7 +468,7 @@ def track3():
     arms, out = {}, {"summary": {}, "pairs": {}, "verdicts": {}}
     for ret in ("e5h", "gold"):
         for c in ("A", "L", "B", "S", "O"):
-            recs = load(f"t3_{c}_{ret}_RES_1.5b_m48")
+            recs = load(f"t3_{c}_{ret}_{placement}_1.5b_m48")
             if len(recs) != len(ref):
                 continue
             rows = {}
@@ -513,6 +513,7 @@ def exploratory(S):
         E["attainability"] = attainability()
     if (ROOT / "data/s7_track3/track3.jsonl").exists():
         E["track3"] = track3()
+        E["track3_fresh_generator"] = track3("P2")  # robustness, not the registered verdict
     # per-partition / per-language breakdowns for the main Track-2 runs
     for name in ("t2_A_e5h_RES_1.5b", "t2_L_e5h_RES_1.5b", "t2_B_e5h_RES_1.5b", "t2_O_e5h_RES_1.5b", "t2_G_e5h_RES_1.5b",
                  "t2_S_e5h_RES_1.5b", "t2_S_gold_RES_1.5b", "t2_B4k_e5h_RES_1.5b", "t2_B4k_gold_RES_1.5b",

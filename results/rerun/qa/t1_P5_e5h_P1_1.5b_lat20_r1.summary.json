@@ -1,0 +1,10 @@
+{
+  "run": "t1_P5_e5h_P1_1.5b_lat20_r1",
+  "n": 20,
+  "baseline_mb_at_start": 277.2,
+  "nvml_peak_mb": 1325.0,
+  "initial_load_s": 0.83,
+  "oom": 0,
+  "errors": 0,
+  "note": "em/f1 None = unanswerable; abstained answerable scored 0"
+}

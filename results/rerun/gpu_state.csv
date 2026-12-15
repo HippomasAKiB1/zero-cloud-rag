@@ -16,3 +16,32 @@
 2026/12/13 21:37:40.595, 88.40, 14.26 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, e3 --track t2 --corpus P5 --retriever bm25
 2026/12/13 21:59:23.060, 88.30, 14.30 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, e3 --track t2 --corpus A --retriever bm25
 2026/12/13 22:44:58.915, 88.40, 14.38 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, e3 --track t2 --corpus P5 --retriever gold
+2026/12/15 18:06:29.287, 75.50, 12.34 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t2 --corpus P5 --retriever gold
+2026/12/15 18:16:41.329, 88.70, 13.62 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t2 --corpus A --retriever gold
+2026/12/15 18:43:50.891, 88.20, 13.54 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t2 --corpus B --retriever gold
+2026/12/15 18:56:06.065, 88.20, 13.60 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t2 --corpus L --retriever gold
+2026/12/15 19:24:53.405, 88.50, 13.30 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement P0
+2026/12/15 19:32:57.717, 90.80, 13.53 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement P1
+2026/12/15 19:40:11.423, 90.50, 13.66 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement P2
+2026/12/15 19:49:53.056, 88.80, 13.67 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement RES --subset lat20 --repeat 1
+2026/12/15 19:51:24.233, 88.80, 13.59 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement P0 --subset lat20 --repeat 1
+2026/12/15 19:53:09.606, 90.60, 13.55 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement P1 --subset lat20 --repeat 1
+2026/12/15 19:54:49.610, 90.60, 13.54 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement P2 --subset lat20 --repeat 1
+2026/12/15 19:56:59.581, 89.30, 13.47 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement RES --subset lat20 --repeat 2
+2026/12/15 19:58:36.134, 88.40, 13.51 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement P0 --subset lat20 --repeat 2
+2026/12/15 20:00:20.803, 90.60, 13.87 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement P1 --subset lat20 --repeat 2
+2026/12/15 20:02:00.148, 90.70, 13.64 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement P2 --subset lat20 --repeat 2
+2026/12/15 20:04:05.338, 89.30, 13.40 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement RES --subset lat20 --repeat 3
+2026/12/15 20:05:37.158, 88.50, 13.75 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement P0 --subset lat20 --repeat 3
+2026/12/15 20:07:22.233, 90.80, 13.75 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement P1 --subset lat20 --repeat 3
+2026/12/15 20:09:03.546, 90.70, 13.49 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement P2 --subset lat20 --repeat 3
+2026/12/15 20:11:00.318, 89.80, 13.58 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement RES --subset lat20 --repeat 4
+2026/12/15 20:13:16.511, 89.30, 13.54 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement P0 --subset lat20 --repeat 4
+2026/12/15 20:15:21.853, 90.80, 13.81 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement P1 --subset lat20 --repeat 4
+2026/12/15 20:17:16.775, 90.50, 13.77 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement P2 --subset lat20 --repeat 4
+2026/12/15 20:19:13.124, 89.50, 13.66 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement RES --subset lat20 --repeat 5
+2026/12/15 20:20:59.376, 88.50, 13.65 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement P0 --subset lat20 --repeat 5
+2026/12/15 20:22:43.868, 90.80, 13.80 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement P1 --subset lat20 --repeat 5
+2026/12/15 20:24:24.245, 90.50, 13.73 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement P2 --subset lat20 --repeat 5
+2026/12/15 20:26:37.783, 88.80, 13.53 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t2 --corpus P5 --retriever e5h --gen 3b
+2026/12/15 21:05:14.354, 85.60, 13.30 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --gen 3b

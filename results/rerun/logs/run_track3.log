@@ -1,0 +1,8 @@
+E:\Anaconda\envs\zerocloud\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_RES_1.5b_m48 t3_000 4283.8 'খতিয়ান (স্বত্বলিপি)'
+t3_A_e5h_RES_1.5b_m48 t3_001 857.9 '৩ আনা ২ গণ্তা ১ কড়া'
+t3_A_e5h_RES_1.5b_m48 t3_002 3243.8 '৩ আনা ২ গণ্তা ১ কড়া'
+t3_A_e5h_RES_1.5b_m48 t3_003 7865.1 'খামারের মোট আয়তন (হেক্টর)'
+t3_A_e5h_RES_1.5b_m48 t3_004 3918.1 '১ আনা ১২ ১G ৩ কড়া'
