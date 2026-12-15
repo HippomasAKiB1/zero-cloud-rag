@@ -119,3 +119,6 @@ Every crash, rerun and deviation is logged here with date and reason.
 - 2026-12-16 05:20 The queue was stopped (queue tasks run_queue2-4) and restarted as run_queue5.sh with the SF arm first. Resident runs that had started (Track-2 G, 46 of 300) resume with an empty prompt cache.
 - 2026-12-16 05:22 CORRECTION to the Track-2 entry above: misreading of "গণ্ডা" does not explain the loss. The default mode spells it correctly 12 times on the Khatian pages and sparse-text mode 40 times.
   What the records show: of the 32 Khatian share questions, the raw answer contains a share in 30 (A), 26 (L), 22 (A11) and 11 (L11). These questions carry 73 % of the L to L11 loss in F1. Before the verifier L11 - L is -.114 [-.192, -.039].
+- 2026-12-16 05:37 VERDICT H9 SUPPORTED. Outside the rent column (83 questions, hybrid) S 41 vs SF 6 correct: +42.2 points, 36 vs 1, p < .001, page CI 30.4 to 52.9. All 120: S .525 vs SF .050 (58:1);
+  rent 22:0, class 12:0, remark 13:1, share 11:0. Gold page: S .625 vs SF .092 (65:1); outside rent 44:1. SF errors (hybrid): another column 67, another row 20, other 27. R@1 SF .742, S .825.
+  Reading: complete text alone is not enough (SF .050, below L11 .200). Layout gains are small when cells are misread (L11 vs A11 outside rent 3:1) and large when they are not.

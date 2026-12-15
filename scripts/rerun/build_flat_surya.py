@@ -1,27 +1,30 @@
 """Condition SF (amendment row of 2026-12-16, H9): the text of S with the row marks removed. Same cells in the same order,
-each on its own line with a blank line between, as Tesseract writes them in A11. Output: parse/SF/<page>.md"""
+each on its own line with a blank line between, as Tesseract writes them in A11. Output: parse/SF/<page>.md
+Condition SR (row of 2026-12-16 05:37): each table row on one line, cells separated by two spaces, no table marks. Output: parse/SR/<page>.md"""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import PARSE_DIR, pages  # noqa: E402
 
 
-def flatten(md: str) -> str:
+def flatten(md: str, rows: bool = False) -> str:
     out = []
     for line in md.splitlines():
         if not line.startswith("|"):
             out.append(line.strip())
         elif set(line) - set("|- "):  # skip the |---| separator
-            out += [c.strip() for c in line.strip().strip("|").split("|")]
-    return "\n\n".join(x for x in out if x) + "\n"
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            out += ["  ".join(c for c in cells if c)] if rows else cells
+    return ("\n" if rows else "\n\n").join(x for x in out if x) + "\n"
 
 
 assert flatten("t\n| a | b c |\n| --- | --- |\n| 1 |  |\n") == "t\n\na\n\nb c\n\n1\n"
-(PARSE_DIR / "SF").mkdir(parents=True, exist_ok=True)
-for p in pages():
+assert flatten("t\n| a | b c |\n| --- | --- |\n| 1 |  |\n", rows=True) == "t\na  b c\n1\n"
+for p, cond in ((p, c) for c in ("SF", "SR") for p in pages()):
+    (PARSE_DIR / cond).mkdir(parents=True, exist_ok=True)
     s = (PARSE_DIR / "S" / f"{p['page_id']}.md").read_text(encoding="utf-8")
-    f = flatten(s)
+    f = flatten(s, rows=cond == "SR")
     assert [w for w in s.split() if set(w) - set("|-")] == [w for w in f.split() if set(w) - set("|-")], p["page_id"]
-    (PARSE_DIR / "SF" / f"{p['page_id']}.md").write_text(f, encoding="utf-8")
+    (PARSE_DIR / cond / f"{p['page_id']}.md").write_text(f, encoding="utf-8")
     if p["page_id"].startswith("khatian"):
-        print(p["page_id"], len(s), len(f))
+        print(cond, p["page_id"], len(s), len(f))
