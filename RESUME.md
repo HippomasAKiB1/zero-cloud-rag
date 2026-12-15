@@ -1,3 +1,9 @@
+> **Update 2026-12-15 22:30 (read this first; it replaces the run order below).**
+> Track-3 is done: H7 and H7b not supported. New registered work: A11/L11 (H8, H8b), arm NFC, local Surya probe.
+> All remaining runs: `bash scripts/rerun/run_queue2.sh` (every step resumes; run one GPU job at a time).
+> After it: stage 2 of the Surya probe only if its gate passes (see the amendment), and `run_followup.sh b4k` only if the B4k pilot passed.
+> Then: `analysis/rerun_analysis.py`, the same with `RERUN_DEDUP=1`, `analysis/make_paper_assets.py`, and write sections 1 and 5 to 8 and the abstract (still old text with wrong claims).
+
 # RESUME HERE (updated 2026-12-15 18:17 BST)
 
 **Resumed 2026-12-15 18:06.** `run_resume.sh` (remaining queue) and the GPU memory sampler are running. The 2026-12-13 notes below still
