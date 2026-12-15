@@ -95,3 +95,9 @@ Every crash, rerun and deviation is logged here with date and reason.
   ("10 টাকা 75 প"). BM25 and the scorer normalise (NFC/NFKC), so retrieval and scoring are unaffected. Precomposed characters: O 231 (15 Khatian pages), S 1, A/L/B 0;
   queries: Track-1 46/100, Track-2 167/300, Track-3 0/120 (the same for every condition). O is therefore not a ceiling on Track-3. Cause is inferred; a normalised O arm would test it.
 - 2026-12-15 22:28 OBSERVATION: Tesseract's default page segmentation drops the khatian and plot number columns on every Khatian page; --psm 11 reads them (2 pages checked, CPU, about 1 s per page). A11/L11 and H8/H8b registered. Queue reordered: the running chain is stopped at whatever query it has reached (all steps resume) and psm11 runs first.
+- 2026-12-15 23:05 VERDICTS H8 and H8b SUPPORTED (Track-3, e5h, raw EM). L11 .200 vs L .000: +20.0 points, 24 vs 0 discordant, Holm p < .001, page CI 13.3 to 27.5.
+  L11 .200 vs A11 .042: +15.8 points, 20 vs 1, Holm p = .000021, page CI 10.0 to 21.7. On the 13 pages not looked at: +19.2 and +15.4. Secondary: L11 vs B +15.0 (22 vs 4, p = .0005);
+  S vs L11 +32.5 (41 vs 2). A11 and L11 read the same content (both keys 110/120 in each; answer 79 and 78), so H8b compares arrangement, not recognition.
+  TEDS L11 .560 (L .146, B .249, S .990). BaFCo header recall L11 .420 vs L .383 (CI of the difference -.073 to .160), B .171, S .564.
+  CPU time for 75 pages: L11 169 s, measured while a package install was running; a quiet re-timing is queued last. L11x2 reads all keys but only 32/120 answers.
+- The fresh-generator, gold-page and Track-2 runs of A11/L11, and the NFC arm, are still running.

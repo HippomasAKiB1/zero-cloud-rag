@@ -45,3 +45,4 @@
 2026/12/15 20:24:24.245, 90.50, 13.73 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --placement P2 --subset lat20 --repeat 5
 2026/12/15 20:26:37.783, 88.80, 13.53 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t2 --corpus P5 --retriever e5h --gen 3b
 2026/12/15 21:05:14.354, 85.60, 13.30 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, resume e3 --track t1 --corpus P5 --retriever e5h --gen 3b
+2026/12/15 22:19:59.981, 88.00, 13.49 W, 30.00 W, 1380 MHz, P3, 0x0000000000000024, e3 --track t2 --corpus G --retriever e5h
