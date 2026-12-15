@@ -200,7 +200,7 @@ def table_verdicts():
 
     def ev(h, v):
         if h in ("H1", "H1b"):
-            return f"$\\Delta$TEDS {f3(v.get('dTEDS'), 2)}; $\\Delta$EM {v['dEM_pts']:+.1f} pts {ci_pct([x / 100 if x is not None else None for x in v['dEM_ci_pts']])}; Holm $p$={v['holm_p']:.2f}"
+            return f"$\\Delta$TEDS {f3(v.get('dTEDS'), 2)}; $\\Delta$EM {v['dEM_pts']:+.1f} pts {ci_pct([x / 100 if x is not None else None for x in v['dEM_ci_pts']])}; Holm $p$={v['holm_p']:.3f}"
         if h == "H2":
             return f"speedup {v['speedup']:.2f}; $\\Delta$EM {v['EM_P2_minus_P5_pts']:+.1f}; classifier {v['classifier_mean_ms']:.0f}\\,ms"
         if h == "H3":
@@ -223,7 +223,7 @@ def table_verdicts():
             p = p["by_column"]["not_rent"]
         if v:
             rows.append([h, f"$\\Delta$EM {100 * p['d_em']:+.1f} pts {ci_pct(p['d_em_ci_page'])} (pages resampled), {p['b_only']} vs {p['a_only']} questions; {'McNemar' if h == 'H9' else 'Holm'} $p$ " +
-                         (pval(v["p_holm"]) if v["p_holm"] < 0.001 else f"= {v['p_holm']:.3f}"), "supported" if v["supported"] else "opposite" if v["opposite"] else "not supported", "n/a"])
+                         (pval(v["p_holm"]) if v["p_holm"] < 0.001 else f"= {v['p_holm']:.4f}"), "supported" if v["supported"] else "opposite" if v["opposite"] else "not supported", "n/a"])
     write_table("table7_verdicts.tex", "Verdicts on the pre-registered hypotheses, applied as written.", "tab:verdicts",
                 "lp{9.6cm}ll", "ID & Evidence & Verdict & Dedup.", rows, star=True,
                 note="Dedup.: the same rule applied after removing duplicate Track-2 queries (post-hoc sensitivity analysis); Track-3 has no duplicates.")
@@ -256,7 +256,7 @@ def table_track3():
         h, p = n["O_e5h"], pr["O"]
         rows.append(["O, normalised to NFC$^\\dagger$", str(p["both_keys"]), str(p["answer"]), f3(h["r1"], 2), pct(h["em"]), pct(h["f1"]), pct(n["O_gold"]["em"]),
                      str(e["other_row"]), str(e["other_column"]), str(e["other"])])
-    write_table("table8_track3.tex", "Track-3, 120 cell-lookup questions on the synthetic Khatian pages. Accuracy follows whether the lookup numbers are readable, and then whether the rows are kept together.",
+    write_table("table8_track3.tex", "Track-3, 120 cell-lookup questions on the synthetic Khatian pages. Accuracy is above a few points only when the lookup numbers are readable and the rows are kept together.",
                 "tab:track3", "lrrrrrrrrr",
                 "Condition & \\shortstack[r]{Both\\\\keys} & Answer & R@1 & EM & F1 & \\shortstack[r]{EM, gold\\\\page} & \\shortstack[r]{Other\\\\row} & \\shortstack[r]{Other\\\\column} & Other", rows, star=True,
                 note="Both keys, Answer: questions (of 120) whose two lookup numbers, or whose answer, occur anywhere in the parsed gold page. EM and F1 in \\%, raw answer with digits folded. "
