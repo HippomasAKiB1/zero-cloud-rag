@@ -465,7 +465,7 @@ def cluster_ci(d: Sequence[float], groups: Sequence[str], seed: int = SEED, reps
     return boot_stat_ci(len(gs), lambda idx: sum(sum(gs[i]) for i in idx) / sum(len(gs[i]) for i in idx), seed, reps)
 
 
-T3_CONDS = ("A", "L", "B", "A11", "L11", "L11x2", "S", "SF", "SL", "O", "Ld", "Bd", "A11d", "L11d")
+T3_CONDS = ("A", "L", "B", "A11", "L11", "L11x2", "S", "SF", "SR", "SL", "O", "Ld", "Bd", "A11d", "L11d")
 
 
 RENT = "বার্ষিক খাজনা"
@@ -498,6 +498,7 @@ def track3(placement: str = "RES", suffix: str = "", gen: str = "1.5b"):
                                        "abst": float(r["abstained"]), "r1": r["retrieval"]["r1"] if r["retrieval"] else None}
             arms[(c, ret)] = rows
             s = {"n": len(rows), **{k: round(st.mean(v[k] for v in rows.values()), 4) for k in ("em", "f1", "abst")}}
+            s["em_ci_page"] = cluster_ci([v["em"] for v in rows.values()], [ref[k]["doc_id"] for k in rows])
             s["em_after_verifier"] = round(st.mean(v["em"] * (1 - v["abst"]) for v in rows.values()), 4)
             if ret == "e5h":
                 s["r1"] = round(st.mean(v["r1"] for v in rows.values()), 4)
@@ -506,7 +507,7 @@ def track3(placement: str = "RES", suffix: str = "", gen: str = "1.5b"):
             out["summary"][f"{c}_{ret}"] = s
     for ret in ("e5h", "gold"):
         for a, b in (("A", "B"), ("L", "B"), ("A", "L"), ("A", "S"), ("L", "S"), ("B", "O"), ("S", "SL"),
-                     ("L", "L11"), ("A11", "L11"), ("B", "L11"), ("L11", "S"), ("SF", "S"), ("L11", "L11x2"),
+                     ("L", "L11"), ("A11", "L11"), ("B", "L11"), ("L11", "S"), ("SF", "S"), ("SF", "SR"), ("SR", "S"), ("L11", "L11x2"),
                      ("Ld", "L11d"), ("A11d", "L11d"), ("Bd", "L11d"), ("Ld", "Bd")):
             if (a, ret) in arms and (b, ret) in arms:
                 x, y = arms[(a, ret)], arms[(b, ret)]

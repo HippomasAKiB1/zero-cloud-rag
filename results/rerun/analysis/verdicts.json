@@ -93,7 +93,7 @@
     "verdict": "not supported"
   },
   "H6": {
-    "max_peak_mb": 2815.3,
+    "max_peak_mb": 2822.6,
     "ooms": 0,
     "probe": {
       "probe": "co_residency",

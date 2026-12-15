@@ -222,7 +222,7 @@ def table_verdicts():
         if v and h == "H9":
             p = p["by_column"]["not_rent"]
         if v:
-            rows.append([h, f"$\\Delta$EM {100 * p['d_em']:+.1f} pts {ci_pct(p['d_em_ci_page'])} (pages resampled), {p['b_only']} vs {p['a_only']} questions; Holm $p$ " +
+            rows.append([h, f"$\\Delta$EM {100 * p['d_em']:+.1f} pts {ci_pct(p['d_em_ci_page'])} (pages resampled), {p['b_only']} vs {p['a_only']} questions; {'McNemar' if h == 'H9' else 'Holm'} $p$ " +
                          (pval(v["p_holm"]) if v["p_holm"] < 0.001 else f"= {v['p_holm']:.3f}"), "supported" if v["supported"] else "opposite" if v["opposite"] else "not supported", "n/a"])
     write_table("table7_verdicts.tex", "Verdicts on the pre-registered hypotheses, applied as written.", "tab:verdicts",
                 "lp{9.6cm}ll", "ID & Evidence & Verdict & Dedup.", rows, star=True,
@@ -230,7 +230,7 @@ def table_verdicts():
 
 
 T3_ROWS = (("A", "A, flat OCR"), ("L", "L, OCR layout"), ("B", "B, VLM regions"), ("A11", "A11, sparse-text, flat"),
-           ("L11", "L11, sparse-text, layout"), ("L11x2", "L11, image enlarged twice$^\\dagger$"), ("S", "S, Surya OCR, layout$^\\dagger$"), ("SF", "SF, Surya OCR, flat"),
+           ("L11", "L11, sparse-text, layout"), ("L11x2", "L11, image enlarged twice$^\\dagger$"), ("S", "S, Surya OCR, layout$^\\dagger$"), ("SF", "SF, Surya OCR, flat"), ("SR", "SR, Surya OCR, rows, no marks$^\\dagger$"),
            ("O", "O, partial oracle$^\\dagger$"))
 
 
