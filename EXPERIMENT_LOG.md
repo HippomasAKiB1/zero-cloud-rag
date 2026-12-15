@@ -122,3 +122,6 @@ Every crash, rerun and deviation is logged here with date and reason.
 - 2026-12-16 05:37 VERDICT H9 SUPPORTED. Outside the rent column (83 questions, hybrid) S 41 vs SF 6 correct: +42.2 points, 36 vs 1, p < .001, page CI 30.4 to 52.9. All 120: S .525 vs SF .050 (58:1);
   rent 22:0, class 12:0, remark 13:1, share 11:0. Gold page: S .625 vs SF .092 (65:1); outside rent 44:1. SF errors (hybrid): another column 67, another row 20, other 27. R@1 SF .742, S .825.
   Reading: complete text alone is not enough (SF .050, below L11 .200). Layout gains are small when cells are misread (L11 vs A11 outside rent 3:1) and large when they are not.
+- 2026-12-16 05:57 SR (exploratory): hybrid .200, gold .375. SR vs SF +15.0 (22:4, p = .0005) and +28.3 with the gold page (40:6); S vs SR +32.5 (45:6, p < .001) and +25.0 (40:10). Rows on one line help, and
+  marked cell boundaries help again. SR errors (hybrid): no cell of the table 67, another column 20, another row 9. Outside rent, hybrid: SR vs SF 8:4, S vs SR 32:1.
+  The claim is therefore about table structure (rows and marked cells), not about rows alone.
