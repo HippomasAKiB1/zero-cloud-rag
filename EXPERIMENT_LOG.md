@@ -104,3 +104,8 @@ Every crash, rerun and deviation is logged here with date and reason.
 - 2026-12-15 23:24 Track-3 with the gold page: L11 .225, A11 .075, L .033, B .083. L11 vs A11 +15.0 (24 vs 6, p = .0014, page CI 5.0 to 25.8), so the H8b gain is not a retrieval effect.
   L11 vs L +19.2 (24 vs 1), L11 vs B +14.2 (22 vs 5, p = .0015). L11x2 (image enlarged twice) falls to .050 with hybrid retrieval, 15.0 points below L11 (3 vs 21): it reads
   all keys but garbles the answers (32/120 readable). The benefit of --psm 11 therefore depends on the image size.
+- 2026-12-16 05:14 NFC ARM (post-hoc): CAUSE ACCEPTED by its registered rule. Rent EM of O on the gold page 0/37 -> 19/37, answers cut after "প" 36/37 -> 0/37 (hybrid 0 -> 17, cut 37 -> 0).
+  Remarks also recover ("দখলী" -> "দখলীয়"): gold 12 -> 26 of 32. O overall: gold .358 -> .658, hybrid .275 -> .467. No Khatian page of A, L, B, A11, L11 or S and no Track-3 question
+  carries U+09DC, U+09DD or U+09DF, so H7, H7b, H8 and H8b are unaffected. Track-2 under NFC: EM unchanged in A (3), L (5), B (0), O (13 of 108); B vs A F1 -.056 [-.110, -.004],
+  B vs L F1 -.020 [-.088, .049]; 82 to 104 of 300 raw answers and 100 to 143 rankings change. Normalising matters for the answers but not for the Track-2 verdicts.
+- 2026-12-16 05:14 Surya probe, default precision (FP16 on cuda): 0 lines on 3 of 3 pages, 4.7/1.3/1.4 s, NVML peak 3,155 MB, no OOM. Failure (empty detector output). Fallbacks registered, queue4 waits for queue3.

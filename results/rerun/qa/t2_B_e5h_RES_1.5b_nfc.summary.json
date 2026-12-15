@@ -1,0 +1,10 @@
+{
+  "run": "t2_B_e5h_RES_1.5b_nfc",
+  "n": 300,
+  "baseline_mb_at_start": 284.7,
+  "nvml_peak_mb": 1832.5,
+  "initial_load_s": 1.49,
+  "oom": 0,
+  "errors": 0,
+  "note": "em/f1 None = unanswerable; abstained answerable scored 0"
+}
