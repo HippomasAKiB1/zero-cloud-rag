@@ -111,3 +111,9 @@ Every crash, rerun and deviation is logged here with date and reason.
 - 2026-12-16 05:14 Surya probe, default precision (FP16 on cuda): 0 lines on 3 of 3 pages, 4.7/1.3/1.4 s, NVML peak 3,155 MB, no OOM. Failure (empty detector output). Fallbacks registered, queue4 waits for queue3.
 - 2026-12-16 05:15 MECHANISM of the U+09DF fault checked (results/rerun/tokenizer_check.json, scripts/rerun/tokenizer_check.py): the original Qwen2.5 tokenizer has an NFC normaliser and gives both
   forms of U+09DC, U+09DD and U+09DF the same tokens. llama-cpp-python 0.3.4 does not normalise and gives the precomposed forms other tokens (U+09DF: 149527 instead of 146834 11125 120).
+- 2026-12-16 05:20 FINDING (post hoc, limits H8b): the L11 vs A11 gain is almost all in the rent column. Hybrid: rent 17 gained, 0 lost (of 37); land class 1:0 (26), remark 2:1 (32), share 0:0 (25);
+  outside rent 3:1, p = .63. Gold page: rent 17:0, outside rent 7:6. Fresh generator: rent 17:0, outside rent 2:3. A11 answers rent questions with a number copied from a key column.
+  L11 vs B: rent 15:0, outside rent 7:4. L11 vs L: rent 17:0, outside rent 7:0 (p = .016). S vs L11 outside rent 34:0. H8b verdict unchanged; the claim in the text must be narrowed.
+- 2026-12-16 05:20 FINDING: sparse-text mode is WORSE than the default mode on Track-2 (hybrid). EM A11 0 vs A .028, L11 0 vs L .046. F1 after the verifier: L11 - L -.149 [-.219, -.082], A11 - A -.088 [-.143, -.034].
+  Cause seen so far: share questions that accept any tenant's share. Default mode loses the other columns, so a share is almost all the model can return; L11 returns numbers from other columns, and it reads "গণ্ডা" as "AGT" in 28 places.
+- 2026-12-16 05:20 The queue was stopped (queue tasks run_queue2-4) and restarted as run_queue5.sh with the SF arm first. Resident runs that had started (Track-2 G, 46 of 300) resume with an empty prompt cache.
