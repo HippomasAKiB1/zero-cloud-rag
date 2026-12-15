@@ -78,3 +78,5 @@ Every crash, rerun and deviation is logged here with date and reason.
   mouza and J.L. number (30 queries ask for them; Surya's text contains the fields on all 15 pages). Many share references are lists of
   values, and share questions do not say which of the 6-8 tenants they mean. Track-3 (data/s7_track3) was registered in response.
 - `e3_query.py` gained --max-tokens (default 24, unchanged behaviour) and --track t3 while run_resume.sh was running; existing arms unaffected.
+- 2026-12-15 18:20 The user closed other applications (editor still open). RAM during t2 A gold: 1.16 GB available, page-ins at most 104 pages/s
+  (about 0.4 MB/s) over 20 s, page file 8 %: no memory pressure. No working-set trimming was done, because it would page the models out.
