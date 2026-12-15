@@ -1,0 +1,2 @@
+data/s7_track3/*.jsonl -text
+*.sh text eol=lf

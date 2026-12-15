@@ -15,6 +15,7 @@ import re
 import os
 import random
 import statistics as st
+import unicodedata
 import sys
 from math import comb
 from pathlib import Path
@@ -199,14 +200,14 @@ def structure():
         return max(ts, key=lambda t: t.count("\n")) if ts else md
 
     def units(md, cond):
-        if cond == "A":
+        if cond in ("A", "A11"):
             return [l.strip() for l in md.splitlines() if l.strip()]
         cells = [c.strip() for t in markdown_tables(md) for l in t.splitlines() if not set(l) <= set("|- ") for c in l.strip("|").split("|")]
         lines = [l.strip() for l in md.splitlines() if l.strip() and not l.startswith("|")]
         return cells + lines
 
     out = {"khatian_teds": {}, "bafco_header_recall": {}, "per_page": []}
-    for c in ("A", "L", "B", "B4k", "S"):
+    for c in ("A", "L", "B", "B4k", "S", "SL", "A11", "L11", "L11x2"):
         tk = []
         for k in kh:
             md = read(c, k["page_id"])
@@ -214,8 +215,8 @@ def structure():
                 continue
             ref = "| " + " | ".join(k["columns"]) + " |\n| " + " | ".join(["---"] * len(k["columns"])) + " |\n" + \
                   "".join("| " + " | ".join(r) + " |\n" for r in k["row_data"])
-            hyp = md if c == "A" else biggest_table(md)
-            if c == "A":  # amendment v3.4.1: flat text scored via line pseudo-tree
+            hyp = md if c in ("A", "A11") else biggest_table(md)
+            if c in ("A", "A11"):  # amendment v3.4.1: flat text scored via line pseudo-tree
                 hyp = hyp.replace("|", " ")
             v = compute_teds(ref, hyp)
             tk.append(v)
@@ -238,7 +239,7 @@ def structure():
             out["khatian_teds"][c] = {"n": len(tk), "mean": round(st.mean(tk), 4), "ci": boot_mean_ci(tk)}
         if hr:
             out["bafco_header_recall"][c] = {"n": len(hr), "mean": round(st.mean(hr), 4), "ci": boot_mean_ci(hr)}
-    for a, b in (("A", "B"), ("L", "B"), ("A", "L"), ("A", "S"), ("L", "S"), ("B", "B4k")):
+    for a, b in (("A", "B"), ("L", "B"), ("A", "L"), ("A", "S"), ("L", "S"), ("B", "B4k"), ("L", "L11"), ("B", "L11"), ("A11", "L11"), ("L11", "S"), ("S", "SL")):
         for metric, key in (("khatian_teds", "teds"), ("bafco_header_recall", "header_recall")):
             pa = {p["page_id"]: p[key] for p in out["per_page"] if p["cond"] == a and key in p}
             pb = {p["page_id"]: p[key] for p in out["per_page"] if p["cond"] == b and key in p}
@@ -424,15 +425,19 @@ def attainability():
         flags[q["query_id"]] = {"src": "khatian" if doc.startswith("khatian") else "bafco", "fits24": toks[q["query_id"]] <= 24,
                                 **{f"verbatim_{c}": any(r in na(t[doc]) for r in refs) for c, t in texts.items()},
                                 **{f"index_{c}": index_token(q["query_bn"], t[doc]) for c, t in texts.items()}}
+    for f in flags.values():  # correction row 18:16: O omits mouza and J.L. number, so judge on any parse as well
+        f["verbatim_any"] = any(f[f"verbatim_{c}"] for c in texts)
     out = {"counts": {}, "subset_em_f1": {}, "m96_pairs": []}
     for src in ("bafco", "khatian"):
         fs = [f for f in flags.values() if f["src"] == src]
         out["counts"][src] = {"n": len(fs), **{k: sum(f[k] for f in fs) for k in fs[0] if k != "src"},
-                              "attainable": sum(f["fits24"] and f["verbatim_O"] for f in fs)}
+                              "attainable": sum(f["fits24"] and f["verbatim_O"] for f in fs),
+                              "attainable_any": sum(f["fits24"] and f["verbatim_any"] for f in fs)}
     for c in ("A", "L", "B", "O", "S"):
         for arm in ("e5h_RES_1.5b", "gold_RES_1.5b", "gold_RES_1.5b_m96"):
             recs = answerable(load(f"t2_{c}_{arm}"))
-            for sub, cond in (("all", lambda f: True), ("attainable", lambda f: f["fits24"] and f["verbatim_O"])):
+            for sub, cond in (("all", lambda f: True), ("attainable", lambda f: f["fits24"] and f["verbatim_O"]),
+                              ("attainable_any", lambda f: f["fits24"] and f["verbatim_any"])):
                 for src in ("all", "bafco", "khatian"):
                     rs = [r for r in recs if cond(flags[r["query_id"]]) and src in ("all", flags[r["query_id"]]["src"])]
                     if rs:
@@ -460,15 +465,15 @@ def cluster_ci(d: Sequence[float], groups: Sequence[str], seed: int = SEED, reps
     return boot_stat_ci(len(gs), lambda idx: sum(sum(gs[i]) for i in idx) / sum(len(gs[i]) for i in idx), seed, reps)
 
 
-def track3(placement: str = "RES"):
+def track3(placement: str = "RES", suffix: str = ""):
     """Amendment 2026-12-15 (Track-3): H7 (B vs A) and H7b (B vs L), raw EM with digits folded, e5h retrieval, Holm over the two."""
     sys.path.insert(0, str(ROOT / "src"))
     from zerocloud.eval.qa_harness import compute_exact_match, compute_semantic_f1
     ref = {q["query_id"]: q for q in (json.loads(l) for l in (ROOT / "data/s7_track3/track3.jsonl").read_text(encoding="utf-8").splitlines())}
     arms, out = {}, {"summary": {}, "pairs": {}, "verdicts": {}}
     for ret in ("e5h", "gold"):
-        for c in ("A", "L", "B", "S", "O"):
-            recs = load(f"t3_{c}_{ret}_{placement}_1.5b_m48")
+        for c in ("A", "L", "B", "A11", "L11", "L11x2", "S", "SL", "O"):
+            recs = load(f"t3_{c}_{ret}_{placement}_1.5b_m48{suffix}")
             if len(recs) != len(ref):
                 continue
             rows = {}
@@ -486,7 +491,8 @@ def track3(placement: str = "RES"):
                 s[f"em__{col}"] = round(st.mean(v["em"] for k, v in rows.items() if ref[k]["column"] == col), 4)
             out["summary"][f"{c}_{ret}"] = s
     for ret in ("e5h", "gold"):
-        for a, b in (("A", "B"), ("L", "B"), ("A", "L"), ("A", "S"), ("L", "S"), ("B", "O")):
+        for a, b in (("A", "B"), ("L", "B"), ("A", "L"), ("A", "S"), ("L", "S"), ("B", "O"), ("S", "SL"),
+                     ("L", "L11"), ("A11", "L11"), ("B", "L11"), ("L11", "S"), ("L11", "L11x2")):
             if (a, ret) in arms and (b, ret) in arms:
                 x, y = arms[(a, ret)], arms[(b, ret)]
                 ids, p = sorted(x), {}
@@ -494,16 +500,64 @@ def track3(placement: str = "RES"):
                 for k in ("em", "f1"):
                     d = [y[i][k] - x[i][k] for i in ids]
                     p[f"d_{k}"], p[f"d_{k}_ci_page"] = round(st.mean(d), 4), cluster_ci(d, pages)
+                rest = [i for i in ids if ref[i]["doc_id"] not in ("khatian_synthetic_01", "khatian_synthetic_09")]  # pages seen when --psm 11 was chosen
+                p["d_em_13_unseen_pages"] = round(st.mean(y[i]["em"] - x[i]["em"] for i in rest), 4)
                 p["b_only"] = sum(y[i]["em"] > x[i]["em"] for i in ids)
                 p["a_only"] = sum(x[i]["em"] > y[i]["em"] for i in ids)
                 p["mcnemar_p"] = round(mcnemar_exact(p["a_only"], p["b_only"]), 6)
                 out["pairs"][f"{b}_vs_{a}_{ret}"] = p
-    fam = {h: out["pairs"].get(f"B_vs_{c}_e5h") for h, c in (("H7", "A"), ("H7b", "L"))}
-    if all(fam.values()):
+    for fam in ({"H7": "B_vs_A_e5h", "H7b": "B_vs_L_e5h"}, {"H8": "L11_vs_L_e5h", "H8b": "L11_vs_A11_e5h"}):
+        fam = {h: out["pairs"].get(k) for h, k in fam.items()}
+        if not all(fam.values()):
+            continue
         adj = holm({h: v["mcnemar_p"] for h, v in fam.items()})
         for h, v in fam.items():
             out["verdicts"][h] = {"delta_em": v["d_em"], "p_holm": adj[h], "supported": v["d_em"] >= 0.03 and adj[h] < 0.05,
                                   "opposite": v["d_em"] <= -0.03 and adj[h] < 0.05}
+    return out
+
+
+def track3_presence():
+    """Post hoc: how many Track-3 questions have both lookup numbers, and the answer, anywhere in the parsed gold page."""
+    sys.path[:0] = [str(ROOT), str(ROOT / "src")]
+    from scripts.run_s3_p5_followup import build_full_corpora
+    norm = lambda t: re.sub(r"\s+", " ", fold_digits(unicodedata.normalize("NFC", t)))  # noqa: E731
+    qs = [json.loads(l) for l in (ROOT / "data/s7_track3/track3.jsonl").read_text(encoding="utf-8").splitlines()]
+    gt = {p["page_id"]: p for p in json.loads((ROOT / "data/s2_corpus/khatian_synthetic/ground_truth.json").read_text(encoding="utf-8"))}
+    o, out = build_full_corpora()[2], {}
+    for c in ("A", "L", "B", "A11", "L11", "L11x2", "S", "SL", "O"):
+        if c != "O" and not (RR / "parse" / c).exists():
+            continue
+        k = v = both = 0
+        for q in qs:
+            page = norm(o[q["doc_id"]] if c == "O" else (RR / "parse" / c / f"{q['doc_id']}.md").read_text(encoding="utf-8"))
+            words = set(re.split(r"[^\w]+", page))
+            kk = all(norm(x) in words for x in gt[q["doc_id"]]["row_data"][q["row"]][:2])
+            vv = norm(q["reference"]) in page
+            k, v, both = k + kk, v + vv, both + (kk and vv)
+        out[c] = {"n": len(qs), "both_keys": k, "answer": v, "keys_and_answer": both}
+    return out
+
+
+def nfc_arm():
+    """Post-hoc arm NFC: O's rent answers on Track-3, and the Track-2 parser differences, with and without normalisation."""
+    out = {"track3": track3(suffix="_nfc"), "rent_cut_after_pa": {}, "track2": {}}
+    for ret in ("gold", "e5h"):
+        for sfx in ("", "_nfc"):
+            recs = [r for r in load(f"t3_O_{ret}_RES_1.5b_m48{sfx}") if r["qtype"] == "বার্ষিক খাজনা"]
+            if recs:
+                out["rent_cut_after_pa"][f"{ret}{sfx}"] = {"n": len(recs), "cut": sum(r["raw"].rstrip().endswith(" \u09aa") for r in recs)}
+    for a, b in (("A", "B"), ("L", "B")):
+        for key in ("em", "f1"):
+            p = paired(f"t2_{a}_e5h_RES_1.5b_nfc", f"t2_{b}_e5h_RES_1.5b_nfc", key)
+            if p:
+                out["track2"][f"{b}_vs_{a}_{key}"] = p
+    for c in ("A", "L", "B", "O"):
+        x = {r["query_id"]: r for r in load(f"t2_{c}_e5h_RES_1.5b")}
+        y = {r["query_id"]: r for r in load(f"t2_{c}_e5h_RES_1.5b_nfc")}
+        if y and set(x) == set(y):
+            out["track2"][f"changed_{c}"] = {"n": len(y), "raw_differs": sum(x[i]["raw"] != y[i]["raw"] for i in y),
+                                             "ranking_differs": sum(x[i]["retrieval"]["top10"] != y[i]["retrieval"]["top10"] for i in y)}
     return out
 
 
@@ -514,9 +568,11 @@ def exploratory(S):
     if (ROOT / "data/s7_track3/track3.jsonl").exists():
         E["track3"] = track3()
         E["track3_fresh_generator"] = track3("P2")  # robustness, not the registered verdict
+        E["track3_presence"] = track3_presence()
+        E["nfc_arm"] = nfc_arm()
     # per-partition / per-language breakdowns for the main Track-2 runs
     for name in ("t2_A_e5h_RES_1.5b", "t2_L_e5h_RES_1.5b", "t2_B_e5h_RES_1.5b", "t2_O_e5h_RES_1.5b", "t2_G_e5h_RES_1.5b",
-                 "t2_S_e5h_RES_1.5b", "t2_S_gold_RES_1.5b", "t2_B4k_e5h_RES_1.5b", "t2_B4k_gold_RES_1.5b",
+                 "t2_S_e5h_RES_1.5b", "t2_S_gold_RES_1.5b", "t2_A11_e5h_RES_1.5b", "t2_L11_e5h_RES_1.5b", "t2_B4k_e5h_RES_1.5b", "t2_B4k_gold_RES_1.5b",
                  "t2_P5_e5h_RES_3b", "t2_A_gold_RES_1.5b", "t2_L_gold_RES_1.5b", "t2_B_gold_RES_1.5b"):
         recs = load(name)
         if not recs:
@@ -533,7 +589,8 @@ def exploratory(S):
                  ("t2_A_bm25_RES_1.5b", "t2_A_e5h_RES_1.5b"), ("t2_A_e5h_RES_1.5b", "t2_S_e5h_RES_1.5b"),
                  ("t2_L_e5h_RES_1.5b", "t2_S_e5h_RES_1.5b"), ("t2_A_gold_RES_1.5b", "t2_S_gold_RES_1.5b"),
                  ("t2_L_gold_RES_1.5b", "t2_S_gold_RES_1.5b"), ("t1_A_e5h_RES_1.5b", "t1_S_e5h_RES_1.5b"),
-                 ("t2_B_e5h_RES_1.5b", "t2_B4k_e5h_RES_1.5b"), ("t2_B_gold_RES_1.5b", "t2_B4k_gold_RES_1.5b")]:
+                 ("t2_L_e5h_RES_1.5b", "t2_L11_e5h_RES_1.5b"), ("t2_A11_e5h_RES_1.5b", "t2_L11_e5h_RES_1.5b"),
+                 ("t2_B_e5h_RES_1.5b", "t2_L11_e5h_RES_1.5b"), ("t2_B_e5h_RES_1.5b", "t2_B4k_e5h_RES_1.5b"), ("t2_B_gold_RES_1.5b", "t2_B4k_gold_RES_1.5b")]:
         r = paired(a, b)
         if r:
             E[f"pair__{b}__minus__{a}"] = r

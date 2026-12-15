@@ -94,3 +94,4 @@ Every crash, rerun and deviation is logged here with date and reason.
   decomposed form U+09AF U+09BC. llama.cpp does not normalise, U+09DF becomes one token, and generation stops after the preceding letter
   ("10 টাকা 75 প"). BM25 and the scorer normalise (NFC/NFKC), so retrieval and scoring are unaffected. Precomposed characters: O 231 (15 Khatian pages), S 1, A/L/B 0;
   queries: Track-1 46/100, Track-2 167/300, Track-3 0/120 (the same for every condition). O is therefore not a ceiling on Track-3. Cause is inferred; a normalised O arm would test it.
+- 2026-12-15 22:28 OBSERVATION: Tesseract's default page segmentation drops the khatian and plot number columns on every Khatian page; --psm 11 reads them (2 pages checked, CPU, about 1 s per page). A11/L11 and H8/H8b registered. Queue reordered: the running chain is stopped at whatever query it has reached (all steps resume) and psm11 runs first.
