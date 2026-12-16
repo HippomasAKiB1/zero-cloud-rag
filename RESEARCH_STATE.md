@@ -83,6 +83,9 @@ Track-1 retrieval on Condition A (Tesseract), S4 per-query records, verifier lat
 - 2026-12-16 D27: "Flat readable text scores 5 % or less" is limited to the 1.5B generator, because the 3B model gets 25.8 % from A11.
 - 2026-12-16 D28: Surya reads all pages on the laptop but overflows 4 GB by about 2.4 GB. Reported as "runs, does not fit". The half-precision recogniser is queued.
 - 2026-12-16 D29: `paper_vjai_v2/CLAIMS.tsv` ties 212 numbers to their sources; `analysis/misc_numbers.py` reproduces the ones no table carries.
+- 2026-12-16 D30: D28 was wrong. Surya's shared-memory use comes in bursts (19 % of samples above 200 MiB), not during the whole run. Text corrected.
+- 2026-12-16 D31: Working title is now "Readable Cells and Table Structure: ...", because rows without cell marks do not help the 3B model. Confirm at Gate 2.
+- 2026-12-16 D32: Phase 6 round 1 started: three independent reviewers (methods, domain, reproducibility), then an area chair.
 
 ## Open questions for the user
 - (answered) Q1 Track-2 adjudication: human, all 300.

@@ -1,3 +1,8 @@
+> **Update 2026-12-16 20:18 (read this first; it replaces everything below).**
+> All experiments are finished, analysed and in the paper. No GPU job is left to run. CLAIMS.tsv passes, the PDF builds (23 pages).
+> Phase 6 is under way: reviews are in `reviews/roundN/` (kept out of git through `.git/info/exclude`). After each round: fix, `reviews/REBUTTAL.md`, `check_claims.py`, build, commit.
+> Then Phase 7 and 8 without pushing. `cover_letter.md` is still old.
+
 > **Update 2026-12-16 09:49 (read this first; it replaces everything below).**
 > The GPU queue is `bash scripts/rerun/run_queue5.sh`, then `bash scripts/rerun/run_queue6.sh` (never both at once; every step resumes).
 > The memory sampler must run beside them: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/rerun/gpu_mem_sampler.ps1 -Hours 14`.

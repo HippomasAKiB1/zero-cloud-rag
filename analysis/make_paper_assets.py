@@ -266,7 +266,7 @@ def table_track3():
         h, p = n["O_e5h"], pr["O"]
         rows.append(["O, normalised to NFC$^\\dagger$", str(p["both_keys"]), str(p["answer"]), f3(h["r1"], 2), pct(h["em"]), pct(h["f1"]), pct(n["O_gold"]["em"]), "--", "--",
                      str(e["other_row"]), str(e["other_column"]), str(e["other"])])
-    write_table("table8_track3.tex", "Track-3, 120 cell-lookup questions on the synthetic Khatian pages. Accuracy is above a few points only when the lookup numbers are readable and the rows are kept together.",
+    write_table("table8_track3.tex", "Track-3, 120 cell-lookup questions on the synthetic Khatian pages. With the 1.5B generator, accuracy is above a few points only when the lookup numbers are readable and the table structure is kept.",
                 "tab:track3", "lrrrrrrrrrrr",
                 "Condition & \\shortstack[r]{Both\\\\keys} & Answer & R@1 & EM & F1 & \\shortstack[r]{EM, gold\\\\page} & \\shortstack[r]{EM,\\\\3B$^\\dagger$} & \\shortstack[r]{EM, scan-\\\\like$^\\dagger$} & \\shortstack[r]{Other\\\\row} & \\shortstack[r]{Other\\\\column} & Other", rows, star=True,
                 note="Both keys, Answer: questions (of 120) whose two lookup numbers, or whose answer, occur anywhere in the parsed gold page. EM and F1 in \\%, raw answer with digits folded. EM, 3B: the larger generator with hybrid retrieval. EM, scan-like: damaged copies of the pages (for S and SF read by Surya on the laptop). "
