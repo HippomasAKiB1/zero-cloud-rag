@@ -1,3 +1,12 @@
+> **Update 2026-12-16 09:49 (read this first; it replaces everything below).**
+> The GPU queue is `bash scripts/rerun/run_queue5.sh`, then `bash scripts/rerun/run_queue6.sh` (never both at once; every step resumes).
+> The memory sampler must run beside them: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/rerun/gpu_mem_sampler.ps1 -Hours 14`.
+> The last step of queue5, `time_psm11`, is a timing run: keep the machine idle while it runs.
+> Then: if `results/rerun/pilot_b4k/pilot_b4k.json` passes, `run_followup.sh b4k`; `analysis/rerun_analysis.py` (also with `RERUN_DEDUP=1`), `analysis/misc_numbers.py`,
+> `analysis/make_paper_assets.py`, `E:/Anaconda/python.exe analysis/fig_track3.py`; fill the `% PENDING` marks (`grep -rn PENDING paper_vjai_v2/sections`);
+> `check_claims.py paper_vjai_v2/CLAIMS.tsv`; humanizer with `prose_guard.py`; Phase 6 reviews; Phases 7 and 8 without pushing.
+> The text, abstract and highlights are current as of this time. `cover_letter.md` is still old.
+
 > **Update 2026-12-15 22:30 (read this first; it replaces the run order below).**
 > Track-3 is done: H7 and H7b not supported. New registered work: A11/L11 (H8, H8b), arm NFC, local Surya probe.
 > All remaining runs: `bash scripts/rerun/run_queue2.sh` (every step resumes; run one GPU job at a time).

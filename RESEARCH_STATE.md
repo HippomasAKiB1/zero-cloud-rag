@@ -77,15 +77,21 @@ Track-1 retrieval on Condition A (Tesseract), S4 per-query records, verifier lat
 - 2026-12-15 D22: New framing after H8/H8b. The paper no longer claims a residency scheduler or a parser gain. Main message: on clean Bengali record tables, what limits offline QA is first whether the OCR reads the key cells, then whether the text keeps rows together, then whether a 1.5B model picks the right row; Tesseract's sparse-text setting does more than a GPU region detector. Systems part (placement, memory, gating) stays as measured support. Surya is exploratory evidence, not the headline. Working title: "Readable Text First: OCR, Layout and Model Placement in Offline Bengali Form Question Answering on a 4 GB Laptop". To be confirmed by the user at Gate 2.
 - 2026-12-15 D23: H1/H1b verdicts stay as registered, but the text says next to them that their baseline used Tesseract's default segmentation and that B's structure advantage disappears against L11. H8 is claimed for clean tables only; BaFCo header recall shows no clear L11 gain. H8b is called a layout effect only if the gold-page runs agree.
 
+- 2026-12-16 D24: H8b keeps its verdict, but the text says that 17 of its 20 gained questions ask for the rent. H9 (S against the same words without table structure, outside the rent column) was registered to separate the explanations; supported.
+- 2026-12-16 D25: SR shows that rows on one line and marked cells both matter, so the claim is about table structure. Working title: "Readable Cells and Intact Rows: ..." (to confirm with the user at Gate 2).
+- 2026-12-16 D26: The sparse-text mode lowers Track-2 F1 and fails on damaged pages. Both are in the abstract; it is not recommended as a default.
+- 2026-12-16 D27: "Flat readable text scores 5 % or less" is limited to the 1.5B generator, because the 3B model gets 25.8 % from A11.
+- 2026-12-16 D28: Surya reads all pages on the laptop but overflows 4 GB by about 2.4 GB. Reported as "runs, does not fit". The half-precision recogniser is queued.
+- 2026-12-16 D29: `paper_vjai_v2/CLAIMS.tsv` ties 212 numbers to their sources; `analysis/misc_numbers.py` reproduces the ones no table carries.
+
 ## Open questions for the user
 - (answered) Q1 Track-2 adjudication: human, all 300.
+- Second native Bengali speaker for `data/s6_queries/iaa_sample_blind.csv`.
+- New questions on the real forms, checked by two native speakers. This is the largest remaining gap.
+- Title (Gate 2); target journal: VJAI is new and not Q1.
 
 ## Next step
-1. Wait for run_all.sh (task b8n0r7mdx) to finish; then launch `bash scripts/rerun/run_followup.sh` (G arms, S arms if Kaggle output is in, B4k pilot); if pilot passes, `run_followup.sh b4k`.
-2. Kaggle kernel teammate-kaggle/zcr-surya-ocr -> results/rerun/kaggle_surya/ (background watcher b2mmqqqll).
-3. `python analysis/rerun_analysis.py` and `RERUN_DEDUP=1 python analysis/rerun_analysis.py`, then `python analysis/make_paper_assets.py`.
-4. Write Results, Discussion, Introduction, Abstract, Conclusion in paper_vjai_v2; CLAIMS.tsv + check_claims; humanizer + prose_guard; compile.
-5. Phase 6 review rounds (3 fresh reviewers + area chair per round), REBUTTAL.md, commit each round. Then Phase 7/8.
+See the first block of RESUME.md.
 
 - D21 (2026-12-15 18:17): Track-2 is kept and its verdicts stand, but it is not used as evidence that parsers do or do not differ, because its
   questions cannot show it. Track-3 (registered before running) carries the parser comparison. M96 and the attainability table are exploratory.

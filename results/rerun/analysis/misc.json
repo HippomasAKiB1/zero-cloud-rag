@@ -1,0 +1,52 @@
+{
+ "share_rows": {
+  "rows": 108,
+  "verbatim_A11": 22
+ },
+ "one_part_letters": {
+  "track1": 46,
+  "track2": 167,
+  "track3": 0,
+  "ocr_khatian_pages": 0
+ },
+ "median_chars": {
+  "A": 1081,
+  "L": 1200,
+  "B": 455
+ },
+ "share_questions": {
+  "n": 32,
+  "A": 30,
+  "L": 26,
+  "A11": 22,
+  "L11": 11
+ },
+ "prompt_cache": {
+  "load_mean_s_P2": 0.86,
+  "answers_differ_RES_P2": 20,
+  "RES": {
+   "same_top_page_s": 0.91,
+   "other_page_s": 3.83,
+   "n_same": 34
+  },
+  "P2": {
+   "same_top_page_s": 4.05,
+   "other_page_s": 4.0,
+   "n_same": 34
+  }
+ },
+ "surya_laptop": {
+  "pages": 75,
+  "median_s": 42.51,
+  "total_min": 58.65,
+  "same_text": 53,
+  "same_text_khatian": 15,
+  "probe_default_precision_lines": 0
+ },
+ "e2e_median_s": {
+  "t3_S_e5h_RES_1.5b_m48": 5.03,
+  "t3_S_e5h_RES_3b_m48": 9.77,
+  "t2_P5_e5h_RES_3b": 7.34,
+  "t2_P5_e5h_RES_1.5b": 3.84
+ }
+}
