@@ -51,6 +51,25 @@ def mcnemar_exact(b: int, c: int) -> float:
     return min(1.0, 2 * sum(comb(n, i) for i in range(min(b, c) + 1)) / 2 ** n)
 
 
+def signflip_exact(d: Sequence[float], groups: Sequence[str]) -> float:
+    """Two-sided exact sign-flip test on group (page) totals of integer differences: the share of the 2^k sign patterns at least as extreme."""
+    tot: Dict[str, int] = {}
+    for x, g in zip(d, groups):
+        tot[g] = tot.get(g, 0) + round(x)
+    dist = {0: 1}
+    for t in tot.values():
+        new: Dict[int, int] = {}
+        for s, n in dist.items():
+            for v in (s + t, s - t):
+                new[v] = new.get(v, 0) + n
+        dist = new
+    obs = abs(sum(tot.values()))
+    return sum(n for s, n in dist.items() if abs(s) >= obs) / 2 ** len(tot)
+
+
+assert signflip_exact([1] * 6, list("abcdef")) == 2 / 64 and signflip_exact([1, 1, -1], list("aab")) == 1.0
+
+
 def boot_mean_ci(xs: Sequence[float], seed: int = SEED, reps: int = B):
     rnd = random.Random(seed)
     n = len(xs)
@@ -207,7 +226,7 @@ def structure():
         return cells + lines
 
     out = {"khatian_teds": {}, "bafco_header_recall": {}, "per_page": []}
-    for c in ("A", "L", "B", "B4k", "S", "SL", "A11", "L11", "L11x2"):
+    for c in ("A", "L", "B", "B4k", "S", "SL", "A11", "L11", "L11x2", "BX"):
         tk = []
         for k in kh:
             md = read(c, k["page_id"])
@@ -473,7 +492,7 @@ def cluster_ci(d: Sequence[float], groups: Sequence[str], seed: int = SEED, reps
     return boot_stat_ci(len(gs), lambda idx: sum(sum(gs[i]) for i in idx) / sum(len(gs[i]) for i in idx), seed, reps)
 
 
-T3_CONDS = ("A", "L", "B", "A11", "L11", "L11x2", "S", "SF", "SR", "SL", "O", "Ld", "Bd", "A11d", "L11d", "SLd", "SLFd")
+T3_CONDS = ("A", "L", "B", "A11", "L11", "L11x2", "S", "SF", "SR", "SL", "O", "Ld", "Bd", "A11d", "L11d", "SLd", "SLFd", "BX", "BXd")
 
 
 RENT = "বার্ষিক খাজনা"
@@ -484,7 +503,8 @@ def split_counts(t):
     b, a = sum(y > x for x, y, _ in t), sum(x > y for x, y, _ in t)
     d = [y - x for x, y, _ in t]
     return {"n": len(t), "a_correct": round(sum(x for x, *_ in t)), "b_correct": round(sum(y for _, y, _ in t)), "b_only": b, "a_only": a,
-            "d_em": round(st.mean(d), 6), "d_em_ci_page": cluster_ci(d, [g for *_, g in t]), "mcnemar_p": round(mcnemar_exact(a, b), 6)}
+            "d_em": round(st.mean(d), 6), "d_em_ci_page": cluster_ci(d, [g for *_, g in t]), "mcnemar_p": round(mcnemar_exact(a, b), 6),
+            "page_p": round(signflip_exact(d, [g for *_, g in t]), 6)}
 
 
 def track3(placement: str = "RES", suffix: str = "", gen: str = "1.5b"):
@@ -516,7 +536,8 @@ def track3(placement: str = "RES", suffix: str = "", gen: str = "1.5b"):
     for ret in ("e5h", "gold"):
         for a, b in (("A", "B"), ("L", "B"), ("A", "L"), ("A", "S"), ("L", "S"), ("B", "O"), ("S", "SL"),
                      ("L", "L11"), ("A11", "L11"), ("B", "L11"), ("L11", "S"), ("SF", "S"), ("SF", "SR"), ("SR", "S"), ("L11", "L11x2"),
-                     ("Ld", "L11d"), ("A11d", "L11d"), ("Bd", "L11d"), ("Ld", "Bd"), ("L11d", "SLd"), ("SLFd", "SLd"), ("SLd", "SL")):
+                     ("Ld", "L11d"), ("A11d", "L11d"), ("Bd", "L11d"), ("Ld", "Bd"), ("L11d", "SLd"), ("SLFd", "SLd"), ("SLd", "SL"),
+                     ("BX", "L11"), ("B", "BX"), ("A", "BX"), ("L", "BX"), ("A11", "BX"), ("BX", "S"), ("BXd", "L11d"), ("BXd", "SLd")):
             if (a, ret) in arms and (b, ret) in arms:
                 x, y = arms[(a, ret)], arms[(b, ret)]
                 ids, p = sorted(x), {}
@@ -529,6 +550,7 @@ def track3(placement: str = "RES", suffix: str = "", gen: str = "1.5b"):
                 p["b_only"] = sum(y[i]["em"] > x[i]["em"] for i in ids)
                 p["a_only"] = sum(x[i]["em"] > y[i]["em"] for i in ids)
                 p["mcnemar_p"] = round(mcnemar_exact(p["a_only"], p["b_only"]), 6)
+                p["page_p"] = round(signflip_exact([y[i]["em"] - x[i]["em"] for i in ids], pages), 6)
                 # post hoc for every pair except S vs SF, where the split was registered (H9)
                 groups = {**{c: [i for i in ids if ref[i]["column"] == c] for c in sorted({q["column"] for q in ref.values()})},
                           "not_rent": [i for i in ids if ref[i]["column"] != RENT]}
