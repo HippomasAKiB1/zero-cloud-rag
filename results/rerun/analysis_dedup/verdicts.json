@@ -1,7 +1,7 @@
 {
   "H1": {
     "rule": "dTEDS(Khatian) >= 0.15 and dEM >= +3.0 pts and Holm McNemar p < .05 (B vs A)",
-    "dTEDS": 0.2426,
+    "dTEDS": 0.24258,
     "dEM_pts": -1.39,
     "dEM_ci_pts": [
       -4.17,
@@ -13,7 +13,7 @@
   },
   "H1b": {
     "rule": "dTEDS(Khatian) >= 0.15 and dEM >= +3.0 pts and Holm McNemar p < .05 (B vs L)",
-    "dTEDS": 0.1024,
+    "dTEDS": 0.10244,
     "dEM_pts": -2.78,
     "dEM_ci_pts": [
       -6.94,
@@ -67,10 +67,10 @@
     "verdict": "supported"
   },
   "H4": {
-    "precision": 0.8077,
+    "precision": 0.807692,
     "ci": [
-      0.6939,
-      0.9107
+      0.693878,
+      0.910714
     ],
     "threshold": 0.85,
     "verdict": "not supported"
@@ -93,7 +93,7 @@
     "verdict": "not supported"
   },
   "H6": {
-    "max_peak_mb": 2815.3,
+    "max_peak_mb": 2830.8,
     "ooms": 0,
     "probe": {
       "probe": "co_residency",

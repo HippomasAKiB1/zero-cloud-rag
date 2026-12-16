@@ -1315,6 +1315,38 @@
         "em__বার্ষিক খাজনা": 0.0,
         "em__মন্তব্য": 0.0
       },
+      "SLd_e5h": {
+        "n": 120,
+        "em": 0.191667,
+        "f1": 0.342708,
+        "abst": 0.108333,
+        "em_ci_page": [
+          0.108333,
+          0.275
+        ],
+        "em_after_verifier": 0.183333,
+        "r1": 0.908333,
+        "em__অংশ / হিস্যা": 0.12,
+        "em__জমির শ্রেণী": 0.230769,
+        "em__বার্ষিক খাজনা": 0.27027,
+        "em__মন্তব্য": 0.125
+      },
+      "SLFd_e5h": {
+        "n": 120,
+        "em": 0.025,
+        "f1": 0.041389,
+        "abst": 0.508333,
+        "em_ci_page": [
+          0.0,
+          0.066667
+        ],
+        "em_after_verifier": 0.025,
+        "r1": 0.9,
+        "em__অংশ / হিস্যা": 0.0,
+        "em__জমির শ্রেণী": 0.0,
+        "em__বার্ষিক খাজনা": 0.0,
+        "em__মন্তব্য": 0.09375
+      },
       "A_gold": {
         "n": 120,
         "em": 0.016667,
@@ -3026,6 +3058,255 @@
               0.107143
             ],
             "mcnemar_p": 0.125
+          }
+        }
+      },
+      "SLd_vs_L11d_e5h": {
+        "d_em": 0.15,
+        "d_em_ci_page": [
+          0.05,
+          0.25
+        ],
+        "d_f1": 0.207411,
+        "d_f1_ci_page": [
+          0.100566,
+          0.304813
+        ],
+        "d_em_13_unseen_pages": 0.134615,
+        "b_only": 23,
+        "a_only": 5,
+        "mcnemar_p": 0.000912,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 4,
+            "b_correct": 3,
+            "b_only": 3,
+            "a_only": 4,
+            "d_em": -0.04,
+            "d_em_ci_page": [
+              -0.230769,
+              0.173913
+            ],
+            "mcnemar_p": 1.0
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 1,
+            "b_correct": 6,
+            "b_only": 6,
+            "a_only": 1,
+            "d_em": 0.192308,
+            "d_em_ci_page": [
+              0.0,
+              0.391304
+            ],
+            "mcnemar_p": 0.125
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 0,
+            "b_correct": 10,
+            "b_only": 10,
+            "a_only": 0,
+            "d_em": 0.27027,
+            "d_em_ci_page": [
+              0.138889,
+              0.424242
+            ],
+            "mcnemar_p": 0.001953
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 0,
+            "b_correct": 4,
+            "b_only": 4,
+            "a_only": 0,
+            "d_em": 0.125,
+            "d_em_ci_page": [
+              0.0,
+              0.290323
+            ],
+            "mcnemar_p": 0.125
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 5,
+            "b_correct": 13,
+            "b_only": 13,
+            "a_only": 5,
+            "d_em": 0.096386,
+            "d_em_ci_page": [
+              0.0,
+              0.210526
+            ],
+            "mcnemar_p": 0.096252
+          }
+        }
+      },
+      "SLd_vs_SLFd_e5h": {
+        "d_em": 0.166667,
+        "d_em_ci_page": [
+          0.083333,
+          0.258333
+        ],
+        "d_f1": 0.301319,
+        "d_f1_ci_page": [
+          0.218056,
+          0.389862
+        ],
+        "d_em_13_unseen_pages": 0.153846,
+        "b_only": 21,
+        "a_only": 1,
+        "mcnemar_p": 1.1e-05,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 0,
+            "b_correct": 3,
+            "b_only": 3,
+            "a_only": 0,
+            "d_em": 0.12,
+            "d_em_ci_page": [
+              0.0,
+              0.24
+            ],
+            "mcnemar_p": 0.25
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 0,
+            "b_correct": 6,
+            "b_only": 6,
+            "a_only": 0,
+            "d_em": 0.230769,
+            "d_em_ci_page": [
+              0.074074,
+              0.416667
+            ],
+            "mcnemar_p": 0.03125
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 0,
+            "b_correct": 10,
+            "b_only": 10,
+            "a_only": 0,
+            "d_em": 0.27027,
+            "d_em_ci_page": [
+              0.138889,
+              0.424242
+            ],
+            "mcnemar_p": 0.001953
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 3,
+            "b_correct": 4,
+            "b_only": 2,
+            "a_only": 1,
+            "d_em": 0.03125,
+            "d_em_ci_page": [
+              -0.066667,
+              0.148148
+            ],
+            "mcnemar_p": 1.0
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 3,
+            "b_correct": 13,
+            "b_only": 11,
+            "a_only": 1,
+            "d_em": 0.120482,
+            "d_em_ci_page": [
+              0.034483,
+              0.222222
+            ],
+            "mcnemar_p": 0.006348
+          }
+        }
+      },
+      "SL_vs_SLd_e5h": {
+        "d_em": 0.333333,
+        "d_em_ci_page": [
+          0.216667,
+          0.45
+        ],
+        "d_f1": 0.310188,
+        "d_f1_ci_page": [
+          0.224199,
+          0.392327
+        ],
+        "d_em_13_unseen_pages": 0.355769,
+        "b_only": 47,
+        "a_only": 7,
+        "mcnemar_p": 0.0,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 3,
+            "b_correct": 12,
+            "b_only": 11,
+            "a_only": 2,
+            "d_em": 0.36,
+            "d_em_ci_page": [
+              0.136364,
+              0.588235
+            ],
+            "mcnemar_p": 0.022461
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 6,
+            "b_correct": 15,
+            "b_only": 9,
+            "a_only": 0,
+            "d_em": 0.346154,
+            "d_em_ci_page": [
+              0.142857,
+              0.566667
+            ],
+            "mcnemar_p": 0.003906
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 10,
+            "b_correct": 22,
+            "b_only": 16,
+            "a_only": 4,
+            "d_em": 0.324324,
+            "d_em_ci_page": [
+              0.114286,
+              0.529412
+            ],
+            "mcnemar_p": 0.011818
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 4,
+            "b_correct": 14,
+            "b_only": 11,
+            "a_only": 1,
+            "d_em": 0.3125,
+            "d_em_ci_page": [
+              0.142857,
+              0.470588
+            ],
+            "mcnemar_p": 0.006348
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 13,
+            "b_correct": 41,
+            "b_only": 31,
+            "a_only": 3,
+            "d_em": 0.337349,
+            "d_em_ci_page": [
+              0.205128,
+              0.461538
+            ],
+            "mcnemar_p": 1e-06
           }
         }
       },
@@ -4754,6 +5035,22 @@
   },
   "track3_3b": {
     "summary": {
+      "A_e5h": {
+        "n": 120,
+        "em": 0.008333,
+        "f1": 0.219413,
+        "abst": 0.283333,
+        "em_ci_page": [
+          0.0,
+          0.025
+        ],
+        "em_after_verifier": 0.0,
+        "r1": 0.016667,
+        "em__অংশ / হিস্যা": 0.0,
+        "em__জমির শ্রেণী": 0.0,
+        "em__বার্ষিক খাজনা": 0.027027,
+        "em__মন্তব্য": 0.0
+      },
       "L_e5h": {
         "n": 120,
         "em": 0.008333,
@@ -4769,6 +5066,22 @@
         "em__জমির শ্রেণী": 0.0,
         "em__বার্ষিক খাজনা": 0.027027,
         "em__মন্তব্য": 0.0
+      },
+      "B_e5h": {
+        "n": 120,
+        "em": 0.125,
+        "f1": 0.287222,
+        "abst": 0.116667,
+        "em_ci_page": [
+          0.041667,
+          0.225
+        ],
+        "em_after_verifier": 0.1,
+        "r1": 0.391667,
+        "em__অংশ / হিস্যা": 0.0,
+        "em__জমির শ্রেণী": 0.153846,
+        "em__বার্ষিক খাজনা": 0.243243,
+        "em__মন্তব্য": 0.0625
       },
       "A11_e5h": {
         "n": 120,
@@ -4817,9 +5130,373 @@
         "em__জমির শ্রেণী": 0.807692,
         "em__বার্ষিক খাজনা": 1.0,
         "em__মন্তব্য": 0.78125
+      },
+      "SF_e5h": {
+        "n": 120,
+        "em": 0.433333,
+        "f1": 0.51371,
+        "abst": 0.375,
+        "em_ci_page": [
+          0.341667,
+          0.525
+        ],
+        "em_after_verifier": 0.308333,
+        "r1": 0.741667,
+        "em__অংশ / হিস্যা": 0.36,
+        "em__জমির শ্রেণী": 0.730769,
+        "em__বার্ষিক খাজনা": 0.297297,
+        "em__মন্তব্য": 0.40625
+      },
+      "SR_e5h": {
+        "n": 120,
+        "em": 0.458333,
+        "f1": 0.528422,
+        "abst": 0.35,
+        "em_ci_page": [
+          0.375,
+          0.533333
+        ],
+        "em_after_verifier": 0.433333,
+        "r1": 0.741667,
+        "em__অংশ / হিস্যা": 0.12,
+        "em__জমির শ্রেণী": 0.615385,
+        "em__বার্ষিক খাজনা": 0.864865,
+        "em__মন্তব্য": 0.125
       }
     },
     "pairs": {
+      "B_vs_A_e5h": {
+        "d_em": 0.116667,
+        "d_em_ci_page": [
+          0.033333,
+          0.216667
+        ],
+        "d_f1": 0.067809,
+        "d_f1_ci_page": [
+          0.006413,
+          0.14179
+        ],
+        "d_em_13_unseen_pages": 0.125,
+        "b_only": 14,
+        "a_only": 0,
+        "mcnemar_p": 0.000122,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 0,
+            "b_correct": 0,
+            "b_only": 0,
+            "a_only": 0,
+            "d_em": 0.0,
+            "d_em_ci_page": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 0,
+            "b_correct": 4,
+            "b_only": 4,
+            "a_only": 0,
+            "d_em": 0.153846,
+            "d_em_ci_page": [
+              0.0,
+              0.347826
+            ],
+            "mcnemar_p": 0.125
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 1,
+            "b_correct": 9,
+            "b_only": 8,
+            "a_only": 0,
+            "d_em": 0.216216,
+            "d_em_ci_page": [
+              0.058824,
+              0.386364
+            ],
+            "mcnemar_p": 0.007812
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 0,
+            "b_correct": 2,
+            "b_only": 2,
+            "a_only": 0,
+            "d_em": 0.0625,
+            "d_em_ci_page": [
+              0.0,
+              0.16
+            ],
+            "mcnemar_p": 0.5
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 0,
+            "b_correct": 6,
+            "b_only": 6,
+            "a_only": 0,
+            "d_em": 0.072289,
+            "d_em_ci_page": [
+              0.0,
+              0.158537
+            ],
+            "mcnemar_p": 0.03125
+          }
+        }
+      },
+      "B_vs_L_e5h": {
+        "d_em": 0.116667,
+        "d_em_ci_page": [
+          0.033333,
+          0.216667
+        ],
+        "d_f1": 0.108793,
+        "d_f1_ci_page": [
+          0.041059,
+          0.187222
+        ],
+        "d_em_13_unseen_pages": 0.125,
+        "b_only": 15,
+        "a_only": 1,
+        "mcnemar_p": 0.000519,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 0,
+            "b_correct": 0,
+            "b_only": 0,
+            "a_only": 0,
+            "d_em": 0.0,
+            "d_em_ci_page": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 0,
+            "b_correct": 4,
+            "b_only": 4,
+            "a_only": 0,
+            "d_em": 0.153846,
+            "d_em_ci_page": [
+              0.0,
+              0.347826
+            ],
+            "mcnemar_p": 0.125
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 1,
+            "b_correct": 9,
+            "b_only": 9,
+            "a_only": 1,
+            "d_em": 0.216216,
+            "d_em_ci_page": [
+              0.046512,
+              0.405405
+            ],
+            "mcnemar_p": 0.021484
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 0,
+            "b_correct": 2,
+            "b_only": 2,
+            "a_only": 0,
+            "d_em": 0.0625,
+            "d_em_ci_page": [
+              0.0,
+              0.16
+            ],
+            "mcnemar_p": 0.5
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 0,
+            "b_correct": 6,
+            "b_only": 6,
+            "a_only": 0,
+            "d_em": 0.072289,
+            "d_em_ci_page": [
+              0.0,
+              0.158537
+            ],
+            "mcnemar_p": 0.03125
+          }
+        }
+      },
+      "L_vs_A_e5h": {
+        "d_em": 0.0,
+        "d_em_ci_page": [
+          -0.025,
+          0.025
+        ],
+        "d_f1": -0.040984,
+        "d_f1_ci_page": [
+          -0.076419,
+          -0.015319
+        ],
+        "d_em_13_unseen_pages": 0.0,
+        "b_only": 1,
+        "a_only": 1,
+        "mcnemar_p": 1.0,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 0,
+            "b_correct": 0,
+            "b_only": 0,
+            "a_only": 0,
+            "d_em": 0.0,
+            "d_em_ci_page": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 0,
+            "b_correct": 0,
+            "b_only": 0,
+            "a_only": 0,
+            "d_em": 0.0,
+            "d_em_ci_page": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 1,
+            "b_correct": 1,
+            "b_only": 1,
+            "a_only": 1,
+            "d_em": 0.0,
+            "d_em_ci_page": [
+              -0.085714,
+              0.073171
+            ],
+            "mcnemar_p": 1.0
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 0,
+            "b_correct": 0,
+            "b_only": 0,
+            "a_only": 0,
+            "d_em": 0.0,
+            "d_em_ci_page": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 0,
+            "b_correct": 0,
+            "b_only": 0,
+            "a_only": 0,
+            "d_em": 0.0,
+            "d_em_ci_page": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0
+          }
+        }
+      },
+      "S_vs_A_e5h": {
+        "d_em": 0.8,
+        "d_em_ci_page": [
+          0.733333,
+          0.866667
+        ],
+        "d_f1": 0.658038,
+        "d_f1_ci_page": [
+          0.606058,
+          0.711338
+        ],
+        "d_em_13_unseen_pages": 0.807692,
+        "b_only": 96,
+        "a_only": 0,
+        "mcnemar_p": 0.0,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 0,
+            "b_correct": 14,
+            "b_only": 14,
+            "a_only": 0,
+            "d_em": 0.56,
+            "d_em_ci_page": [
+              0.36,
+              0.73913
+            ],
+            "mcnemar_p": 0.000122
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 0,
+            "b_correct": 21,
+            "b_only": 21,
+            "a_only": 0,
+            "d_em": 0.807692,
+            "d_em_ci_page": [
+              0.625,
+              0.958333
+            ],
+            "mcnemar_p": 1e-06
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 1,
+            "b_correct": 37,
+            "b_only": 36,
+            "a_only": 0,
+            "d_em": 0.972973,
+            "d_em_ci_page": [
+              0.909091,
+              1.0
+            ],
+            "mcnemar_p": 0.0
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 0,
+            "b_correct": 25,
+            "b_only": 25,
+            "a_only": 0,
+            "d_em": 0.78125,
+            "d_em_ci_page": [
+              0.675676,
+              0.892857
+            ],
+            "mcnemar_p": 0.0
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 0,
+            "b_correct": 60,
+            "b_only": 60,
+            "a_only": 0,
+            "d_em": 0.722892,
+            "d_em_ci_page": [
+              0.619048,
+              0.823529
+            ],
+            "mcnemar_p": 0.0
+          }
+        }
+      },
       "S_vs_L_e5h": {
         "d_em": 0.8,
         "d_em_ci_page": [
@@ -5069,6 +5746,89 @@
           }
         }
       },
+      "L11_vs_B_e5h": {
+        "d_em": 0.316667,
+        "d_em_ci_page": [
+          0.225,
+          0.4
+        ],
+        "d_f1": 0.289458,
+        "d_f1_ci_page": [
+          0.212594,
+          0.361285
+        ],
+        "d_em_13_unseen_pages": 0.298077,
+        "b_only": 40,
+        "a_only": 2,
+        "mcnemar_p": 0.0,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 0,
+            "b_correct": 4,
+            "b_only": 4,
+            "a_only": 0,
+            "d_em": 0.16,
+            "d_em_ci_page": [
+              0.04,
+              0.291667
+            ],
+            "mcnemar_p": 0.125
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 4,
+            "b_correct": 11,
+            "b_only": 9,
+            "a_only": 2,
+            "d_em": 0.269231,
+            "d_em_ci_page": [
+              -0.074074,
+              0.545455
+            ],
+            "mcnemar_p": 0.06543
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 9,
+            "b_correct": 34,
+            "b_only": 25,
+            "a_only": 0,
+            "d_em": 0.675676,
+            "d_em_ci_page": [
+              0.522727,
+              0.820513
+            ],
+            "mcnemar_p": 0.0
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 2,
+            "b_correct": 4,
+            "b_only": 2,
+            "a_only": 0,
+            "d_em": 0.0625,
+            "d_em_ci_page": [
+              0.0,
+              0.151515
+            ],
+            "mcnemar_p": 0.5
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 6,
+            "b_correct": 19,
+            "b_only": 15,
+            "a_only": 2,
+            "d_em": 0.156627,
+            "d_em_ci_page": [
+              0.064935,
+              0.25
+            ],
+            "mcnemar_p": 0.00235
+          }
+        }
+      },
       "S_vs_L11_e5h": {
         "d_em": 0.366667,
         "d_em_ci_page": [
@@ -5151,9 +5911,270 @@
             "mcnemar_p": 0.0
           }
         }
+      },
+      "S_vs_SF_e5h": {
+        "d_em": 0.375,
+        "d_em_ci_page": [
+          0.3,
+          0.45
+        ],
+        "d_f1": 0.363742,
+        "d_f1_ci_page": [
+          0.289499,
+          0.435965
+        ],
+        "d_em_13_unseen_pages": 0.355769,
+        "b_only": 48,
+        "a_only": 3,
+        "mcnemar_p": 0.0,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 9,
+            "b_correct": 14,
+            "b_only": 7,
+            "a_only": 2,
+            "d_em": 0.2,
+            "d_em_ci_page": [
+              -0.041667,
+              0.392857
+            ],
+            "mcnemar_p": 0.179688
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 19,
+            "b_correct": 21,
+            "b_only": 2,
+            "a_only": 0,
+            "d_em": 0.076923,
+            "d_em_ci_page": [
+              0.0,
+              0.2
+            ],
+            "mcnemar_p": 0.5
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 11,
+            "b_correct": 37,
+            "b_only": 26,
+            "a_only": 0,
+            "d_em": 0.702703,
+            "d_em_ci_page": [
+              0.533333,
+              0.860465
+            ],
+            "mcnemar_p": 0.0
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 13,
+            "b_correct": 25,
+            "b_only": 13,
+            "a_only": 1,
+            "d_em": 0.375,
+            "d_em_ci_page": [
+              0.205882,
+              0.558824
+            ],
+            "mcnemar_p": 0.001831
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 41,
+            "b_correct": 60,
+            "b_only": 22,
+            "a_only": 3,
+            "d_em": 0.228916,
+            "d_em_ci_page": [
+              0.146341,
+              0.309524
+            ],
+            "mcnemar_p": 0.000157
+          }
+        }
+      },
+      "SR_vs_SF_e5h": {
+        "d_em": 0.025,
+        "d_em_ci_page": [
+          -0.091667,
+          0.15
+        ],
+        "d_f1": 0.014712,
+        "d_f1_ci_page": [
+          -0.09,
+          0.118351
+        ],
+        "d_em_13_unseen_pages": -0.009615,
+        "b_only": 27,
+        "a_only": 24,
+        "mcnemar_p": 0.779768,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 9,
+            "b_correct": 3,
+            "b_only": 2,
+            "a_only": 8,
+            "d_em": -0.24,
+            "d_em_ci_page": [
+              -0.458333,
+              -0.037037
+            ],
+            "mcnemar_p": 0.109375
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 19,
+            "b_correct": 16,
+            "b_only": 2,
+            "a_only": 5,
+            "d_em": -0.115385,
+            "d_em_ci_page": [
+              -0.36,
+              0.1
+            ],
+            "mcnemar_p": 0.453125
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 11,
+            "b_correct": 32,
+            "b_only": 22,
+            "a_only": 1,
+            "d_em": 0.567568,
+            "d_em_ci_page": [
+              0.333333,
+              0.777778
+            ],
+            "mcnemar_p": 6e-06
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 13,
+            "b_correct": 4,
+            "b_only": 1,
+            "a_only": 10,
+            "d_em": -0.28125,
+            "d_em_ci_page": [
+              -0.448276,
+              -0.114286
+            ],
+            "mcnemar_p": 0.011719
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 41,
+            "b_correct": 23,
+            "b_only": 5,
+            "a_only": 23,
+            "d_em": -0.216867,
+            "d_em_ci_page": [
+              -0.3375,
+              -0.098765
+            ],
+            "mcnemar_p": 0.000912
+          }
+        }
+      },
+      "S_vs_SR_e5h": {
+        "d_em": 0.35,
+        "d_em_ci_page": [
+          0.283333,
+          0.416667
+        ],
+        "d_f1": 0.34903,
+        "d_f1_ci_page": [
+          0.28658,
+          0.414242
+        ],
+        "d_em_13_unseen_pages": 0.365385,
+        "b_only": 42,
+        "a_only": 0,
+        "mcnemar_p": 0.0,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 3,
+            "b_correct": 14,
+            "b_only": 11,
+            "a_only": 0,
+            "d_em": 0.44,
+            "d_em_ci_page": [
+              0.25,
+              0.608696
+            ],
+            "mcnemar_p": 0.000977
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 16,
+            "b_correct": 21,
+            "b_only": 5,
+            "a_only": 0,
+            "d_em": 0.192308,
+            "d_em_ci_page": [
+              0.037037,
+              0.4
+            ],
+            "mcnemar_p": 0.0625
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 32,
+            "b_correct": 37,
+            "b_only": 5,
+            "a_only": 0,
+            "d_em": 0.135135,
+            "d_em_ci_page": [
+              0.04878,
+              0.25
+            ],
+            "mcnemar_p": 0.0625
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 4,
+            "b_correct": 25,
+            "b_only": 21,
+            "a_only": 0,
+            "d_em": 0.65625,
+            "d_em_ci_page": [
+              0.514286,
+              0.806452
+            ],
+            "mcnemar_p": 1e-06
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 23,
+            "b_correct": 60,
+            "b_only": 37,
+            "a_only": 0,
+            "d_em": 0.445783,
+            "d_em_ci_page": [
+              0.367816,
+              0.532468
+            ],
+            "mcnemar_p": 0.0
+          }
+        }
       }
     },
     "verdicts": {
+      "H7": {
+        "delta_em": 0.116667,
+        "p_holm": 0.000244,
+        "supported": true,
+        "opposite": false
+      },
+      "H7b": {
+        "delta_em": 0.116667,
+        "p_holm": 0.000519,
+        "supported": true,
+        "opposite": false
+      },
       "H8": {
         "delta_em": 0.433333,
         "p_holm": 0.0,
@@ -5163,6 +6184,12 @@
       "H8b": {
         "delta_em": 0.183333,
         "p_holm": 2.7e-05,
+        "supported": true,
+        "opposite": false
+      },
+      "H9": {
+        "delta_em": 0.228916,
+        "p_holm": 0.000157,
         "supported": true,
         "opposite": false
       }
@@ -5258,6 +6285,18 @@
       "both_keys": 90,
       "answer": 10,
       "keys_and_answer": 10
+    },
+    "SLd": {
+      "n": 120,
+      "both_keys": 120,
+      "answer": 62,
+      "keys_and_answer": 62
+    },
+    "SLFd": {
+      "n": 120,
+      "both_keys": 120,
+      "answer": 62,
+      "keys_and_answer": 62
     }
   },
   "track3_errors": {
@@ -5317,6 +6356,14 @@
       "other": 119,
       "echoes_key": 0
     },
+    "t3_A_e5h_RES_3b_m48": {
+      "correct": 1,
+      "refusal": 0,
+      "other_row": 5,
+      "other_column": 0,
+      "other": 114,
+      "echoes_key": 0
+    },
     "t3_A_gold_RES_1.5b_m48": {
       "correct": 2,
       "refusal": 0,
@@ -5340,6 +6387,14 @@
       "other_column": 10,
       "other": 104,
       "echoes_key": 0
+    },
+    "t3_B_e5h_RES_3b_m48": {
+      "correct": 15,
+      "refusal": 0,
+      "other_row": 5,
+      "other_column": 11,
+      "other": 89,
+      "echoes_key": 1
     },
     "t3_B_gold_RES_1.5b_m48": {
       "correct": 10,
@@ -5509,6 +6564,14 @@
       "other": 27,
       "echoes_key": 25
     },
+    "t3_SF_e5h_RES_3b_m48": {
+      "correct": 52,
+      "refusal": 0,
+      "other_row": 26,
+      "other_column": 32,
+      "other": 10,
+      "echoes_key": 13
+    },
     "t3_SF_gold_RES_1.5b_m48": {
       "correct": 11,
       "refusal": 0,
@@ -5525,6 +6588,22 @@
       "other": 15,
       "echoes_key": 0
     },
+    "t3_SLd_e5h_RES_1.5b_m48": {
+      "correct": 23,
+      "refusal": 0,
+      "other_row": 23,
+      "other_column": 14,
+      "other": 60,
+      "echoes_key": 0
+    },
+    "t3_SLFd_e5h_RES_1.5b_m48": {
+      "correct": 3,
+      "refusal": 0,
+      "other_row": 3,
+      "other_column": 59,
+      "other": 55,
+      "echoes_key": 22
+    },
     "t3_SR_e5h_RES_1.5b_m48": {
       "correct": 24,
       "refusal": 0,
@@ -5532,6 +6611,14 @@
       "other_column": 20,
       "other": 67,
       "echoes_key": 3
+    },
+    "t3_SR_e5h_RES_3b_m48": {
+      "correct": 55,
+      "refusal": 0,
+      "other_row": 10,
+      "other_column": 33,
+      "other": 22,
+      "echoes_key": 7
     },
     "t3_SR_gold_RES_1.5b_m48": {
       "correct": 45,
@@ -6571,6 +7658,113 @@
         "precision": 0.75,
         "recall": 0.20339,
         "f05": 0.487805
+      }
+    }
+  },
+  "breakdown__t2_O_gold_RES_1.5b": {
+    "bafco": {
+      "n": 230,
+      "n_answerable": 46,
+      "em": 0.043478,
+      "em_ci": [
+        0.0,
+        0.108696
+      ],
+      "em_gold_page": 0.043478,
+      "f1": 0.324415,
+      "em_raw": 0.043478,
+      "false_refusal_rate": 0.043478,
+      "abstention": {
+        "tp": 33,
+        "fp": 2,
+        "fn": 151,
+        "precision": 0.942857,
+        "recall": 0.179348,
+        "f05": 0.509259
+      }
+    },
+    "khatian": {
+      "n": 70,
+      "n_answerable": 62,
+      "em": 0.225806,
+      "em_ci": [
+        0.129032,
+        0.33871
+      ],
+      "em_gold_page": 0.225806,
+      "f1": 0.45964,
+      "em_raw": 0.225806,
+      "false_refusal_rate": 0.209677,
+      "abstention": {
+        "tp": 0,
+        "fp": 13,
+        "fn": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f05": 0.0
+      }
+    },
+    "lang_Bangla": {
+      "n": 101,
+      "n_answerable": 33,
+      "em": 0.030303,
+      "em_ci": [
+        0.0,
+        0.090909
+      ],
+      "em_gold_page": 0.030303,
+      "f1": 0.329948,
+      "em_raw": 0.030303,
+      "false_refusal_rate": 0.151515,
+      "abstention": {
+        "tp": 7,
+        "fp": 5,
+        "fn": 61,
+        "precision": 0.583333,
+        "recall": 0.102941,
+        "f05": 0.301724
+      }
+    },
+    "lang_Code-Mixed": {
+      "n": 100,
+      "n_answerable": 35,
+      "em": 0.114286,
+      "em_ci": [
+        0.028571,
+        0.228571
+      ],
+      "em_gold_page": 0.114286,
+      "f1": 0.437937,
+      "em_raw": 0.114286,
+      "false_refusal_rate": 0.2,
+      "abstention": {
+        "tp": 10,
+        "fp": 7,
+        "fn": 55,
+        "precision": 0.588235,
+        "recall": 0.153846,
+        "f05": 0.37594
+      }
+    },
+    "lang_English": {
+      "n": 99,
+      "n_answerable": 40,
+      "em": 0.275,
+      "em_ci": [
+        0.15,
+        0.425
+      ],
+      "em_gold_page": 0.275,
+      "f1": 0.430117,
+      "em_raw": 0.275,
+      "false_refusal_rate": 0.075,
+      "abstention": {
+        "tp": 16,
+        "fp": 3,
+        "fn": 43,
+        "precision": 0.842105,
+        "recall": 0.271186,
+        "f05": 0.592593
       }
     }
   },
@@ -7743,9 +8937,9 @@
     "pages": 75,
     "at_cap": 67,
     "at_cap_by_label": {
-      "table_dense": 24,
       "khatian_synthetic": 15,
-      "text_dense": 28
+      "text_dense": 28,
+      "table_dense": 24
     },
     "vlm_s_median": 31.67,
     "crop_ocr_s_median": 5.59
@@ -7813,6 +9007,8 @@
         "shared_start_mb": 124.4,
         "shared_max_mb": 125.5,
         "shared_rise_mb": 1.1,
+        "shared_median_mb": 123.8,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 2215.6
       },
       {
@@ -7821,6 +9017,8 @@
         "shared_start_mb": 41.4,
         "shared_max_mb": 124.6,
         "shared_rise_mb": 83.3,
+        "shared_median_mb": 123.2,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 2166.3
       },
       {
@@ -7829,6 +9027,8 @@
         "shared_start_mb": 41.5,
         "shared_max_mb": 124.5,
         "shared_rise_mb": 83.0,
+        "shared_median_mb": 107.1,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 2142.6
       },
       {
@@ -7837,6 +9037,8 @@
         "shared_start_mb": 40.8,
         "shared_max_mb": 143.9,
         "shared_rise_mb": 103.1,
+        "shared_median_mb": 143.9,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 3577.7
       },
       {
@@ -7845,6 +9047,8 @@
         "shared_start_mb": 41.9,
         "shared_max_mb": 143.9,
         "shared_rise_mb": 102.0,
+        "shared_median_mb": 127.0,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1654.8
       },
       {
@@ -7853,6 +9057,8 @@
         "shared_start_mb": 25.8,
         "shared_max_mb": 143.7,
         "shared_rise_mb": 118.0,
+        "shared_median_mb": 127.0,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1747.6
       },
       {
@@ -7861,6 +9067,8 @@
         "shared_start_mb": 41.8,
         "shared_max_mb": 143.8,
         "shared_rise_mb": 102.0,
+        "shared_median_mb": 127.0,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1649.5
       },
       {
@@ -7869,6 +9077,8 @@
         "shared_start_mb": 25.0,
         "shared_max_mb": 146.3,
         "shared_rise_mb": 121.3,
+        "shared_median_mb": 127.2,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1771.0
       },
       {
@@ -7877,6 +9087,8 @@
         "shared_start_mb": 21.4,
         "shared_max_mb": 145.4,
         "shared_rise_mb": 123.9,
+        "shared_median_mb": 144.1,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1787.0
       },
       {
@@ -7885,6 +9097,8 @@
         "shared_start_mb": 40.5,
         "shared_max_mb": 144.4,
         "shared_rise_mb": 103.9,
+        "shared_median_mb": 142.7,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1714.7
       },
       {
@@ -7893,6 +9107,8 @@
         "shared_start_mb": 40.7,
         "shared_max_mb": 144.0,
         "shared_rise_mb": 103.3,
+        "shared_median_mb": 142.8,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1738.7
       },
       {
@@ -7901,6 +9117,8 @@
         "shared_start_mb": 41.6,
         "shared_max_mb": 143.8,
         "shared_rise_mb": 102.2,
+        "shared_median_mb": 142.6,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1714.7
       },
       {
@@ -7909,6 +9127,8 @@
         "shared_start_mb": 41.7,
         "shared_max_mb": 145.8,
         "shared_rise_mb": 104.0,
+        "shared_median_mb": 142.3,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1726.2
       },
       {
@@ -7917,6 +9137,8 @@
         "shared_start_mb": 43.3,
         "shared_max_mb": 146.4,
         "shared_rise_mb": 103.1,
+        "shared_median_mb": 129.8,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1702.9
       },
       {
@@ -7925,6 +9147,8 @@
         "shared_start_mb": 27.3,
         "shared_max_mb": 144.7,
         "shared_rise_mb": 117.4,
+        "shared_median_mb": 126.4,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1696.7
       },
       {
@@ -7933,6 +9157,8 @@
         "shared_start_mb": 22.5,
         "shared_max_mb": 144.4,
         "shared_rise_mb": 121.9,
+        "shared_median_mb": 125.7,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1791.9
       },
       {
@@ -7941,6 +9167,8 @@
         "shared_start_mb": 32.1,
         "shared_max_mb": 211.7,
         "shared_rise_mb": 179.5,
+        "shared_median_mb": 132.9,
+        "shared_over_200mb_pct": 0.99,
         "dedicated_max_mb": 1715.9
       },
       {
@@ -7949,6 +9177,8 @@
         "shared_start_mb": 30.6,
         "shared_max_mb": 139.5,
         "shared_rise_mb": 108.9,
+        "shared_median_mb": 131.7,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1827.4
       },
       {
@@ -7957,6 +9187,8 @@
         "shared_start_mb": 29.5,
         "shared_max_mb": 131.9,
         "shared_rise_mb": 102.4,
+        "shared_median_mb": 130.6,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1664.0
       },
       {
@@ -7965,6 +9197,8 @@
         "shared_start_mb": 28.6,
         "shared_max_mb": 131.9,
         "shared_rise_mb": 103.3,
+        "shared_median_mb": 130.6,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1694.0
       },
       {
@@ -7973,6 +9207,8 @@
         "shared_start_mb": 28.3,
         "shared_max_mb": 129.3,
         "shared_rise_mb": 101.0,
+        "shared_median_mb": 128.5,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 691.6
       },
       {
@@ -7981,6 +9217,8 @@
         "shared_start_mb": 29.3,
         "shared_max_mb": 129.6,
         "shared_rise_mb": 100.3,
+        "shared_median_mb": 128.6,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1171.6
       },
       {
@@ -7989,6 +9227,8 @@
         "shared_start_mb": 28.5,
         "shared_max_mb": 131.6,
         "shared_rise_mb": 103.1,
+        "shared_median_mb": 130.2,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1662.9
       },
       {
@@ -7997,6 +9237,8 @@
         "shared_start_mb": 28.4,
         "shared_max_mb": 130.5,
         "shared_rise_mb": 102.1,
+        "shared_median_mb": 130.0,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1662.9
       },
       {
@@ -8005,6 +9247,8 @@
         "shared_start_mb": 28.2,
         "shared_max_mb": 128.6,
         "shared_rise_mb": 100.4,
+        "shared_median_mb": 128.2,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 687.6
       },
       {
@@ -8013,6 +9257,8 @@
         "shared_start_mb": 28.6,
         "shared_max_mb": 128.6,
         "shared_rise_mb": 100.0,
+        "shared_median_mb": 128.4,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1168.9
       },
       {
@@ -8021,6 +9267,8 @@
         "shared_start_mb": 28.4,
         "shared_max_mb": 130.6,
         "shared_rise_mb": 102.2,
+        "shared_median_mb": 130.4,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1658.9
       },
       {
@@ -8029,6 +9277,8 @@
         "shared_start_mb": 28.4,
         "shared_max_mb": 131.5,
         "shared_rise_mb": 103.1,
+        "shared_median_mb": 130.4,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1662.9
       },
       {
@@ -8037,6 +9287,8 @@
         "shared_start_mb": 29.5,
         "shared_max_mb": 129.7,
         "shared_rise_mb": 100.2,
+        "shared_median_mb": 129.6,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 687.6
       },
       {
@@ -8045,6 +9297,8 @@
         "shared_start_mb": 29.7,
         "shared_max_mb": 129.7,
         "shared_rise_mb": 100.0,
+        "shared_median_mb": 128.4,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1168.9
       },
       {
@@ -8053,6 +9307,8 @@
         "shared_start_mb": 28.5,
         "shared_max_mb": 130.6,
         "shared_rise_mb": 102.1,
+        "shared_median_mb": 130.1,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1658.9
       },
       {
@@ -8061,6 +9317,8 @@
         "shared_start_mb": 28.0,
         "shared_max_mb": 130.4,
         "shared_rise_mb": 102.4,
+        "shared_median_mb": 130.1,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1662.9
       },
       {
@@ -8069,6 +9327,8 @@
         "shared_start_mb": 28.1,
         "shared_max_mb": 128.5,
         "shared_rise_mb": 100.5,
+        "shared_median_mb": 128.2,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 687.6
       },
       {
@@ -8077,6 +9337,8 @@
         "shared_start_mb": 28.4,
         "shared_max_mb": 128.6,
         "shared_rise_mb": 100.2,
+        "shared_median_mb": 128.6,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1168.9
       },
       {
@@ -8085,6 +9347,8 @@
         "shared_start_mb": 28.6,
         "shared_max_mb": 130.7,
         "shared_rise_mb": 102.1,
+        "shared_median_mb": 130.5,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1658.9
       },
       {
@@ -8093,6 +9357,8 @@
         "shared_start_mb": 29.7,
         "shared_max_mb": 131.7,
         "shared_rise_mb": 102.0,
+        "shared_median_mb": 131.4,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1662.9
       },
       {
@@ -8101,6 +9367,8 @@
         "shared_start_mb": 29.1,
         "shared_max_mb": 129.3,
         "shared_rise_mb": 100.2,
+        "shared_median_mb": 128.2,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 687.6
       },
       {
@@ -8109,6 +9377,8 @@
         "shared_start_mb": 28.4,
         "shared_max_mb": 128.5,
         "shared_rise_mb": 100.1,
+        "shared_median_mb": 128.4,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1168.9
       },
       {
@@ -8117,6 +9387,8 @@
         "shared_start_mb": 28.3,
         "shared_max_mb": 130.6,
         "shared_rise_mb": 102.3,
+        "shared_median_mb": 130.4,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1658.9
       },
       {
@@ -8125,6 +9397,8 @@
         "shared_start_mb": 28.3,
         "shared_max_mb": 130.5,
         "shared_rise_mb": 102.2,
+        "shared_median_mb": 130.3,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1662.9
       },
       {
@@ -8133,6 +9407,8 @@
         "shared_start_mb": 28.3,
         "shared_max_mb": 128.5,
         "shared_rise_mb": 100.2,
+        "shared_median_mb": 128.3,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 686.9
       },
       {
@@ -8141,6 +9417,8 @@
         "shared_start_mb": 28.4,
         "shared_max_mb": 129.4,
         "shared_rise_mb": 101.0,
+        "shared_median_mb": 128.3,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1168.9
       },
       {
@@ -8149,6 +9427,8 @@
         "shared_start_mb": 29.4,
         "shared_max_mb": 131.4,
         "shared_rise_mb": 102.0,
+        "shared_median_mb": 130.9,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1658.9
       },
       {
@@ -8157,6 +9437,8 @@
         "shared_start_mb": 28.9,
         "shared_max_mb": 135.4,
         "shared_rise_mb": 106.5,
+        "shared_median_mb": 132.6,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 2659.3
       },
       {
@@ -8165,6 +9447,8 @@
         "shared_start_mb": 29.2,
         "shared_max_mb": 133.6,
         "shared_rise_mb": 104.3,
+        "shared_median_mb": 131.2,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 2644.2
       },
       {
@@ -8173,6 +9457,8 @@
         "shared_start_mb": 97.9,
         "shared_max_mb": 2509.7,
         "shared_rise_mb": 2411.8,
+        "shared_median_mb": 96.8,
+        "shared_over_200mb_pct": 19.43,
         "dedicated_max_mb": 3846.0
       },
       {
@@ -8181,6 +9467,8 @@
         "shared_start_mb": 27.4,
         "shared_max_mb": 129.8,
         "shared_rise_mb": 102.4,
+        "shared_median_mb": 126.4,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1705.3
       },
       {
@@ -8189,6 +9477,8 @@
         "shared_start_mb": 24.8,
         "shared_max_mb": 127.1,
         "shared_rise_mb": 102.3,
+        "shared_median_mb": 126.6,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1698.9
       },
       {
@@ -8197,6 +9487,8 @@
         "shared_start_mb": 24.5,
         "shared_max_mb": 209.2,
         "shared_rise_mb": 184.7,
+        "shared_median_mb": 126.8,
+        "shared_over_200mb_pct": 15.16,
         "dedicated_max_mb": 2037.6
       },
       {
@@ -8205,6 +9497,8 @@
         "shared_start_mb": 94.6,
         "shared_max_mb": 196.6,
         "shared_rise_mb": 102.0,
+        "shared_median_mb": 161.2,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 2011.4
       },
       {
@@ -8213,7 +9507,29 @@
         "shared_start_mb": 57.6,
         "shared_max_mb": 191.3,
         "shared_rise_mb": 133.7,
+        "shared_median_mb": 161.5,
+        "shared_over_200mb_pct": 0.0,
         "dedicated_max_mb": 1993.5
+      },
+      {
+        "step": "surya_local --stage 2 --fp32 --degraded",
+        "samples": 120,
+        "shared_start_mb": 29.4,
+        "shared_max_mb": 111.7,
+        "shared_rise_mb": 82.3,
+        "shared_median_mb": 106.8,
+        "shared_over_200mb_pct": 0.0,
+        "dedicated_max_mb": 3885.9
+      },
+      {
+        "step": "surya_local --stage 2 --det-fp32",
+        "samples": 1789,
+        "shared_start_mb": 105.7,
+        "shared_max_mb": 937.6,
+        "shared_rise_mb": 831.9,
+        "shared_median_mb": 85.1,
+        "shared_over_200mb_pct": 1.01,
+        "dedicated_max_mb": 3894.0
       }
     ]
   },

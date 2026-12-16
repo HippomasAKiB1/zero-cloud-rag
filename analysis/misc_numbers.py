@@ -46,6 +46,13 @@ same = [r["page_id"] for r in s if [x["text"] for x in r["lines"]] == [x["text"]
 out["surya_laptop"] = {"pages": len(s), "median_s": round(st.median(r["s"] for r in s), 2), "total_min": round((sum(r["s"] for r in s) + s[0]["env"]["load_s"]) / 60, 2),
                        "same_text": len(same), "same_text_khatian": sum(p.startswith("khatian") for p in same),
                        "probe_default_precision_lines": sum(len(r.get("lines", [])) for r in jl("results/rerun/surya_local_cuda_probe.jsonl"))}
+d = jl("results/rerun/surya_local_cuda_detfp32.jsonl")
+sl = {r["page_id"]: [x["text"] for x in r["lines"]] for r in s}
+same = [r["page_id"] for r in d if [x["text"] for x in r["lines"]] == sl[r["page_id"]]]
+out["surya_laptop_detfp32"] = {"pages": len(d), "median_s": round(st.median(r["s"] for r in d), 2), "total_min": round((sum(r["s"] for r in d) + d[0]["env"]["load_s"]) / 60, 2),
+                               "same_text_as_full_precision": len(same), "same_text_khatian": sum(p.startswith("khatian") for p in same)}
+steps = json.loads((RR / "analysis/exploratory.json").read_text(encoding="utf-8"))["gpu_memory_counters"]["steps"]  # needs rerun_analysis.py first
+out["surya_shared_mb"] = {x["step"].split("--stage 2 --")[1]: x for x in steps if x["step"].startswith("surya_local")}
 med = lambda f: round(st.median(r["lat_ms"]["e2e"] for r in jl(f"results/rerun/qa/{f}.jsonl")) / 1000, 2)  # noqa: E731
 out["e2e_median_s"] = {f: med(f) for f in ("t3_S_e5h_RES_1.5b_m48", "t3_S_e5h_RES_3b_m48", "t2_P5_e5h_RES_3b", "t2_P5_e5h_RES_1.5b")}
 

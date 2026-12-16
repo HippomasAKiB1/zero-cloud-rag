@@ -43,6 +43,45 @@
   "same_text_khatian": 15,
   "probe_default_precision_lines": 0
  },
+ "surya_laptop_detfp32": {
+  "pages": 75,
+  "median_s": 62.28,
+  "total_min": 88.9,
+  "same_text_as_full_precision": 68,
+  "same_text_khatian": 15
+ },
+ "surya_shared_mb": {
+  "fp32": {
+   "step": "surya_local --stage 2 --fp32",
+   "samples": 1153,
+   "shared_start_mb": 97.9,
+   "shared_max_mb": 2509.7,
+   "shared_rise_mb": 2411.8,
+   "shared_median_mb": 96.8,
+   "shared_over_200mb_pct": 19.43,
+   "dedicated_max_mb": 3846.0
+  },
+  "fp32 --degraded": {
+   "step": "surya_local --stage 2 --fp32 --degraded",
+   "samples": 120,
+   "shared_start_mb": 29.4,
+   "shared_max_mb": 111.7,
+   "shared_rise_mb": 82.3,
+   "shared_median_mb": 106.8,
+   "shared_over_200mb_pct": 0.0,
+   "dedicated_max_mb": 3885.9
+  },
+  "det-fp32": {
+   "step": "surya_local --stage 2 --det-fp32",
+   "samples": 1789,
+   "shared_start_mb": 105.7,
+   "shared_max_mb": 937.6,
+   "shared_rise_mb": 831.9,
+   "shared_median_mb": 85.1,
+   "shared_over_200mb_pct": 1.01,
+   "dedicated_max_mb": 3894.0
+  }
+ },
  "e2e_median_s": {
   "t3_S_e5h_RES_1.5b_m48": 5.03,
   "t3_S_e5h_RES_3b_m48": 9.77,
