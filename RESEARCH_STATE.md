@@ -86,9 +86,14 @@ Track-1 retrieval on Condition A (Tesseract), S4 per-query records, verifier lat
 - 2026-12-16 D30: D28 was wrong. Surya's shared-memory use comes in bursts (19 % of samples above 200 MiB), not during the whole run. Text corrected.
 - 2026-12-16 D31: Working title is now "Readable Cells and Table Structure: ...", because rows without cell marks do not help the 3B model. Confirm at Gate 2.
 - 2026-12-16 D32: Phase 6 round 1 started: three independent reviewers (methods, domain, reproducibility), then an area chair.
+- 2026-12-16 D33: Round 1 area chair: 52/100, not ready. Main causes: region detector cut off by its token limit, one page template, no baseline without a language model. All three are being tested.
+- 2026-12-16 D34: The replication (Track-4, 48 new pages, four layouts) becomes the main evidence of the paper if it runs through; the old 15 pages count as development data.
+- 2026-12-16 D35: Registration of the replication is a local commit only. A third-party deposit (OSF or Zenodo) would publish material, which the user has not allowed, so the paper says that no third party stamped the dates.
+- 2026-12-16 D36: Condition C keeps `ben+eng`; Bengali alone read 77 % instead of 78 % of the practice cells.
 
 ## Open questions for the user
 - (answered) Q1 Track-2 adjudication: human, all 300.
+- Is the earlier manuscript still under review at ACM TALLIP? It must be withdrawn or decided before this one is submitted.
 - Second native Bengali speaker for `data/s6_queries/iaa_sample_blind.csv`.
 - New questions on the real forms, checked by two native speakers. This is the largest remaining gap.
 - Title (Gate 2); target journal: VJAI is new and not Q1.

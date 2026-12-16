@@ -1,3 +1,14 @@
+> **Update 2026-12-16 21:13 (read this first; it replaces everything below).**
+> Review round 1 is done: area chair 52/100 (`reviews/round1/META_REVIEW.md`). Its ranked list is the work plan. Runs, one GPU job at a time, every step resumes:
+> 1. `bash scripts/rerun/run_bx.sh`, then `bash scripts/rerun/run_c.sh` (development pages).
+> 2. `bash scripts/rerun/run_rep.sh dev` (practice run of the replication; must end with `analysis exit 0`).
+> 3. `bash scripts/rerun/run_rep.sh test` (the replication, registered as Section R of the amendment in ff3ceae; 8 to 13 h). **Do not open anything under
+>    `data/s8_replication/test` or `results/replication/test` before its first `analysis` step has ended.** Add the SHA-256 of the test questions to Section R after it starts.
+> Then: score BX and apply its withdrawal rule; `analysis/retrieval_split.py`; `analysis/rerun_analysis.py` (also with `RERUN_DEDUP=1`), `misc_numbers.py`, `make_paper_assets.py`,
+> `fig_track3.py`; run the tests; rewrite abstract, introduction, results 5.1 to 5.4, discussion, conclusion and highlights around the replication; new rows in CLAIMS.tsv;
+> humanizer and `prose_guard.py` against `.before_humanizer/round2`; cover letter; `reviews/REBUTTAL.md`; review round 2 with new agents.
+> Sections 3, 4, 9 and the systems part of 5 are already revised (78275a8).
+
 > **Update 2026-12-16 20:18 (read this first; it replaces everything below).**
 > All experiments are finished, analysed and in the paper. No GPU job is left to run. CLAIMS.tsv passes, the PDF builds (23 pages).
 > Phase 6 is under way: reviews are in `reviews/roundN/` (kept out of git through `.git/info/exclude`). After each round: fix, `reviews/REBUTTAL.md`, `check_claims.py`, build, commit.
