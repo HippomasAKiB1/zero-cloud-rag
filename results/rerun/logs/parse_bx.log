@@ -1,0 +1,35 @@
+E:\Anaconda\envs\zerocloud\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+E:\Anaconda\envs\zerocloud\Lib\site-packages\transformers\generation\configuration_utils.py:638: UserWarning: `num_beams` is set to 1. However, `early_stopping` is set to `True` -- this flag is only used in beam-based generation modes. You should set `num_beams>1` or unset `early_stopping`.
+  warnings.warn(
+BX khatian_synthetic_01 1962 69
+BX khatian_synthetic_02 1850 63
+BX khatian_synthetic_03 1483 58
+BX khatian_synthetic_04 1246 53
+This is a friendly reminder - the current text generation call will exceed the model's predefined maximum length (4096). Depending on the model, you may observe exceptions, performance degradation, or nothing at all.
+BX khatian_synthetic_05 4097 25
+BX khatian_synthetic_06 2334 76
+BX khatian_synthetic_07 1190 52
+BX khatian_synthetic_08 2206 61
+BX khatian_synthetic_09 2253 78
+BX khatian_synthetic_10 1159 47
+BX khatian_synthetic_11 2828 114
+BX khatian_synthetic_12 1405 47
+BX khatian_synthetic_13 1509 55
+BX khatian_synthetic_14 1717 60
+BX khatian_synthetic_15 2041 63
+BXd khatian_synthetic_01 1637 61
+BXd khatian_synthetic_02 1645 56
+BXd khatian_synthetic_03 2449 98
+BXd khatian_synthetic_04 1202 58
+BXd khatian_synthetic_05 1591 60
+BXd khatian_synthetic_06 1820 53
+BXd khatian_synthetic_07 1511 67
+BXd khatian_synthetic_08 2643 75
+BXd khatian_synthetic_09 1026 50
+BXd khatian_synthetic_10 1277 51
+BXd khatian_synthetic_11 1247 53
+BXd khatian_synthetic_12 1116 55
+BXd khatian_synthetic_13 1576 71
+BXd khatian_synthetic_14 1100 38
+BXd khatian_synthetic_15 1323 45

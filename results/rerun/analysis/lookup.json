@@ -5093,6 +5093,1704 @@
    }
   ]
  },
+ "C": {
+  "n": 120,
+  "em": 0.7,
+  "correct": 84,
+  "right_page": 120,
+  "no_row": 0,
+  "records": [
+   {
+    "query_id": "t3_000",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "পতিত জমি",
+    "page": "khatian_synthetic_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_001",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "10 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_002",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "40 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_003",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "রেকডীয়",
+    "page": "khatian_synthetic_01",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_004",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "এ টাকা 75 পয়সা",
+    "page": "khatian_synthetic_01",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_005",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "দখলীয়",
+    "page": "khatian_synthetic_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_006",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "২ আনা ৫ গণ্ডা ০ কড়া ১ ত্রান্তি",
+    "page": "khatian_synthetic_01",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_007",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "ইজারাকৃত",
+    "page": "khatian_synthetic_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_008",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "৩ আনা ২ AG ১ কড়া",
+    "page": "khatian_synthetic_02",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_009",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "34 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_010",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "> আনা ৫ AT ২ কড়া ১ Ge",
+    "page": "khatian_synthetic_02",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_011",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "ইজারাকৃত",
+    "page": "khatian_synthetic_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_012",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "14 টাকা 00 পয়সা",
+    "page": "khatian_synthetic_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_013",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "ইজারাকৃত",
+    "page": "khatian_synthetic_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_014",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "৩ আনা ২ AG ১ কড়া",
+    "page": "khatian_synthetic_02",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_015",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "35 টাকা 00 পয়সা",
+    "page": "khatian_synthetic_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_016",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "21 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_017",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "বিক্রয় সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_018",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "১ আনা ১২ FG ৩ কড়া",
+    "page": "khatian_synthetic_03",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_019",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "12 টাকা 00 পয়সা",
+    "page": "khatian_synthetic_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_020",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "8 আনা ০ WE",
+    "page": "khatian_synthetic_03",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_021",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "19 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_022",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "বাড়ি",
+    "page": "khatian_synthetic_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_023",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "14 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_024",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "পতিত জমি",
+    "page": "khatian_synthetic_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_025",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "10 টাকা 00 পয়সা",
+    "page": "khatian_synthetic_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_026",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "বাগান",
+    "page": "khatian_synthetic_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_027",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "পৈতৃক সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_028",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "২ আনা ১০ VST",
+    "page": "khatian_synthetic_04",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_029",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "ধানী জমি",
+    "page": "khatian_synthetic_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_030",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "৩ আনা ২ AG ১ কড়া",
+    "page": "khatian_synthetic_04",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_031",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "বিক্রয় সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_032",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "34 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_033",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "পৈতৃক সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_034",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "পুকুর",
+    "page": "khatian_synthetic_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_035",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "23 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_036",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "5 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_037",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "রেকডীয়",
+    "page": "khatian_synthetic_05",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_038",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "৮ আনা ০ AST",
+    "page": "khatian_synthetic_05",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_039",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "22 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_040",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "৩ আনা ২ AG ১ কড়া",
+    "page": "khatian_synthetic_06",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_041",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "28 টাকা 50 পয়সা",
+    "page": "khatian_synthetic_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_042",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "চালা",
+    "page": "khatian_synthetic_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_043",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "পৈতৃক সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_044",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "fet",
+    "page": "khatian_synthetic_06",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_045",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "বিক্রয় সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_046",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "৬ আনা ৮ NI ২ কড়া",
+    "page": "khatian_synthetic_06",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_047",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "নাল",
+    "page": "khatian_synthetic_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_048",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "16 টাকা 00 পয়সা",
+    "page": "khatian_synthetic_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_049",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "খাস খতিয়ানভূক্ত",
+    "page": "khatian_synthetic_07",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_050",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "6 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_051",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "রেকডীয়",
+    "page": "khatian_synthetic_07",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_052",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "13 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_053",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "বিক্রয় সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_054",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "চালা",
+    "page": "khatian_synthetic_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_055",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "বিক্রয় সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_056",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "৮ আনা ০ AST",
+    "page": "khatian_synthetic_08",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_057",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "রেকডীয়",
+    "page": "khatian_synthetic_08",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_058",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "চালা",
+    "page": "khatian_synthetic_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_059",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "26 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_060",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "29 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_061",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "দখলীয়",
+    "page": "khatian_synthetic_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_062",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "চালা",
+    "page": "khatian_synthetic_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_063",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "বিক্রয় সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_064",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "16 টাকা 50 পয়সা",
+    "page": "khatian_synthetic_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_065",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "বিক্রয় সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_066",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "ধানী জমি",
+    "page": "khatian_synthetic_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_067",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "পৈতৃক সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_068",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "১৬ আনা ০ VT",
+    "page": "khatian_synthetic_09",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_069",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "বাগান",
+    "page": "khatian_synthetic_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_070",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "fet",
+    "page": "khatian_synthetic_09",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_071",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "45 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_072",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "পুকুর",
+    "page": "khatian_synthetic_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_073",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "খাস খতিয়ানভূক্ত",
+    "page": "khatian_synthetic_10",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_074",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "৫ আনা ৪ WE",
+    "page": "khatian_synthetic_10",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_075",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "ইজারাকৃত",
+    "page": "khatian_synthetic_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_076",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "বাড়ি",
+    "page": "khatian_synthetic_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_077",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "17 টাকা 00 পয়সা",
+    "page": "khatian_synthetic_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_078",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "২ আনা ৫ গণ্ডা ০ কড়া ১ ত্রান্তি",
+    "page": "khatian_synthetic_10",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_079",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "25 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_080",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "৬ আনা ৮ NI ২ কড়া",
+    "page": "khatian_synthetic_11",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_081",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "পৈতৃক সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_082",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "৭ আনা ০ NST ১ কড়া",
+    "page": "khatian_synthetic_11",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_083",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "দখলীয়",
+    "page": "khatian_synthetic_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_084",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "45 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_085",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "দখলীয়",
+    "page": "khatian_synthetic_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_086",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "৭ আনা ০ NST ১ কড়া",
+    "page": "khatian_synthetic_11",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_087",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "42 টাকা 50 পয়সা",
+    "page": "khatian_synthetic_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_088",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "২ আনা ৫ গণ্ডা ০ কড়া ১ ত্রান্তি",
+    "page": "khatian_synthetic_12",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_089",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "18 টাকা 50 পয়সা",
+    "page": "khatian_synthetic_12",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_090",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "6 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_12",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_091",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "রেকডীয়",
+    "page": "khatian_synthetic_12",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_092",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "৮ আনা ০ AST",
+    "page": "khatian_synthetic_12",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_093",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "17 টাকা 00 পয়সা",
+    "page": "khatian_synthetic_12",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_094",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "১৬ আনা ০ VT",
+    "page": "khatian_synthetic_12",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_095",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "ধানী জমি",
+    "page": "khatian_synthetic_12",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_096",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "নাল",
+    "page": "khatian_synthetic_13",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_097",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "36 টাকা 50 পয়সা",
+    "page": "khatian_synthetic_13",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_098",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "বাগান",
+    "page": "khatian_synthetic_13",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_099",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "দখলীয়",
+    "page": "khatian_synthetic_13",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_100",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "ধানী জমি",
+    "page": "khatian_synthetic_13",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_101",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "32 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_13",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_102",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "৭ আনা ০ NST ১ কড়া",
+    "page": "khatian_synthetic_13",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_103",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "9 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_13",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_104",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "18 টাকা 00 পয়সা",
+    "page": "khatian_synthetic_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_105",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "ইজারাকৃত",
+    "page": "khatian_synthetic_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_106",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "পুকুর",
+    "page": "khatian_synthetic_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_107",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "ইজারাকৃত",
+    "page": "khatian_synthetic_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_108",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "বাড়ি",
+    "page": "khatian_synthetic_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_109",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "31 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_110",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "চালা",
+    "page": "khatian_synthetic_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_111",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "পৈতৃক সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_112",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "৩ আনা ২ AG ১ কড়া",
+    "page": "khatian_synthetic_15",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_113",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "fet",
+    "page": "khatian_synthetic_15",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_114",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "২ আনা ৫ গণ্ডা ০ কড়া ১ ত্রান্তি",
+    "page": "khatian_synthetic_15",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_115",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "9 টাকা 50 পয়সা",
+    "page": "khatian_synthetic_15",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_116",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "8 আনা ০ WE",
+    "page": "khatian_synthetic_15",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_117",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "25 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_15",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_118",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "চালা",
+    "page": "khatian_synthetic_15",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_119",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "ইজারাকৃত",
+    "page": "khatian_synthetic_15",
+    "em": 1.0
+   }
+  ]
+ },
+ "Cd": {
+  "n": 120,
+  "em": 0.3,
+  "correct": 36,
+  "right_page": 82,
+  "no_row": 38,
+  "records": [
+   {
+    "query_id": "t3_000",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "পতিত জমি",
+    "page": "khatian_synthetic_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_001",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "10 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_002",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "40 টাকা 25 পয়সা!",
+    "page": "khatian_synthetic_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_003",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "",
+    "page": "khatian_synthetic_01",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_004",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_005",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_006",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_007",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_008",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "",
+    "page": "khatian_synthetic_02",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_009",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "34 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_010",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_011",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_012",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "14 টাকা 0০ পয়সা",
+    "page": "khatian_synthetic_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_013",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "",
+    "page": "khatian_synthetic_02",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_014",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "",
+    "page": "khatian_synthetic_02",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_015",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "35 টাকা 00 পয়সা",
+    "page": "khatian_synthetic_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_016",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_017",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_018",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "১ আনা ১২ গন্জা ৩ কড়া",
+    "page": "khatian_synthetic_03",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_019",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "12 টাকা ০০ পয়সা",
+    "page": "khatian_synthetic_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_020",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_021",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_022",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "বাড়ি",
+    "page": "khatian_synthetic_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_023",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "14 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_024",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "ofes জমি",
+    "page": "khatian_synthetic_04",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_025",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "10 টাকা ০0 পয়সা",
+    "page": "khatian_synthetic_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_026",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_027",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_028",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "২ আলা ১০ গঞ্জ",
+    "page": "khatian_synthetic_04",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_029",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "ধানী জমি",
+    "page": "khatian_synthetic_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_030",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "৩ আনা ২গণ্ডা১ কড়া",
+    "page": "khatian_synthetic_04",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_031",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "",
+    "page": "khatian_synthetic_04",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_032",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "34 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_033",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "Cres সৃত্ে প্রত",
+    "page": "khatian_synthetic_05",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_034",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "পুকুর",
+    "page": "khatian_synthetic_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_035",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "23 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_036",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "5 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_037",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "রেকর্তীয়",
+    "page": "khatian_synthetic_05",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_038",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_039",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_040",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "৩ আনা ২ 95> কড়া",
+    "page": "khatian_synthetic_06",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_041",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "28 টাকা 5০ পয়সা",
+    "page": "khatian_synthetic_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_042",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "",
+    "page": "khatian_synthetic_06",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_043",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "",
+    "page": "khatian_synthetic_06",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_044",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_045",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_046",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "৬ আনা ৮ 19 ২ কড়া",
+    "page": "khatian_synthetic_06",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_047",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "",
+    "page": "khatian_synthetic_06",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_048",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "15 টাকা ০০ পয়সা",
+    "page": "khatian_synthetic_07",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_049",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "",
+    "page": "khatian_synthetic_07",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_050",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "6 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_051",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "",
+    "page": "khatian_synthetic_07",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_052",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "13 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_053",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "",
+    "page": "khatian_synthetic_07",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_054",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_055",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_056",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "৮৬ আনা ০ গা",
+    "page": "khatian_synthetic_08",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_057",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "",
+    "page": "khatian_synthetic_08",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_058",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "",
+    "page": "khatian_synthetic_08",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_059",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "26 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_060",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "29 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_061",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "",
+    "page": "khatian_synthetic_08",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_062",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "",
+    "page": "khatian_synthetic_08",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_063",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "",
+    "page": "khatian_synthetic_08",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_064",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "16 টাকা 50 পয়সা",
+    "page": "khatian_synthetic_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_065",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "বিক্রয় সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_066",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "ধানী জমি",
+    "page": "khatian_synthetic_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_067",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "পৈতৃক সূতে রাজ",
+    "page": "khatian_synthetic_09",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_068",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "১৬ আনা ০ NE",
+    "page": "khatian_synthetic_09",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_069",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "",
+    "page": "khatian_synthetic_09",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_070",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "",
+    "page": "khatian_synthetic_09",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_071",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "45 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_072",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "পুকুর",
+    "page": "khatian_synthetic_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_073",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "খাস খতিয়ানভুক্",
+    "page": "khatian_synthetic_10",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_074",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_075",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_076",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "বাড়ি",
+    "page": "khatian_synthetic_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_077",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "17 টাকা ০০ পয়সা",
+    "page": "khatian_synthetic_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_078",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_079",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_080",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "৬ আনা ৮গণ্ডা কড়া",
+    "page": "khatian_synthetic_11",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_081",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "পৈতৃক সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_082",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "আনা ০ 1G > কড়া",
+    "page": "khatian_synthetic_11",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_083",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "দখলীয়",
+    "page": "khatian_synthetic_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_084",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_085",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_086",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "৭আনা ০ WS > কড়া",
+    "page": "khatian_synthetic_11",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_087",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "42 টাকা 50 পয়সা",
+    "page": "khatian_synthetic_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_088",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "২ আনা ৫ Wo কড়া ১ Bie",
+    "page": "khatian_synthetic_12",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_089",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "18 টাকা 50 পয়সা",
+    "page": "khatian_synthetic_12",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_090",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "6 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_12",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_091",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "",
+    "page": "khatian_synthetic_12",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_092",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_093",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_094",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_095",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_096",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_097",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_098",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_099",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_100",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "ধালী জমি",
+    "page": "khatian_synthetic_13",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_101",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "32 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_13",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_102",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "৭ আনা ০ গণ্ডা১ কড়া",
+    "page": "khatian_synthetic_13",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_103",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "ও টাকা 75 পয়সা",
+    "page": "khatian_synthetic_13",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_104",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "18 টাকা 00 পয়সা",
+    "page": "khatian_synthetic_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_105",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "",
+    "page": "khatian_synthetic_14",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_106",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_107",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_108",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "3",
+    "page": "khatian_synthetic_14",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_109",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "3) টাকা 75 পয়সা",
+    "page": "khatian_synthetic_14",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_110",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_111",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_112",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_113",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_114",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "",
+    "page": "khatian_synthetic_15",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_115",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "9 টাকা 50 পয়সা",
+    "page": "khatian_synthetic_15",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_116",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "",
+    "page": "khatian_synthetic_15",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_117",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "25 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_15",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_118",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "",
+    "page": "khatian_synthetic_15",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_119",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "",
+    "page": "khatian_synthetic_15",
+    "em": 0.0
+   }
+  ]
+ },
  "L": {
   "n": 120,
   "em": 0.0,
@@ -9335,6 +11033,855 @@
     "answer": "",
     "page": null,
     "em": 0.0
+   }
+  ]
+ },
+ "O": {
+  "n": 120,
+  "em": 1.0,
+  "correct": 120,
+  "right_page": 120,
+  "no_row": 0,
+  "records": [
+   {
+    "query_id": "t3_000",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "পতিত জমি",
+    "page": "khatian_synthetic_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_001",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "10 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_002",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "40 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_003",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "রেকর্ডীয়",
+    "page": "khatian_synthetic_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_004",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "4 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_005",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "দখলীয়",
+    "page": "khatian_synthetic_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_006",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "২ আনা ৫ গণ্ডা ০ কড়া ১ ক্রান্তি",
+    "page": "khatian_synthetic_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_007",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "ইজারাকৃত",
+    "page": "khatian_synthetic_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_008",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "৩ আনা ২ গণ্ডা ১ কড়া",
+    "page": "khatian_synthetic_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_009",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "34 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_010",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "১ আনা ৫ গণ্ডা ২ কড়া ১ ক্রান্তি",
+    "page": "khatian_synthetic_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_011",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "ইজারাকৃত",
+    "page": "khatian_synthetic_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_012",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "14 টাকা 00 পয়সা",
+    "page": "khatian_synthetic_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_013",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "ইজারাকৃত",
+    "page": "khatian_synthetic_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_014",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "৩ আনা ২ গণ্ডা ১ কড়া",
+    "page": "khatian_synthetic_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_015",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "35 টাকা 00 পয়সা",
+    "page": "khatian_synthetic_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_016",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "21 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_017",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "বিক্রয় সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_018",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "১ আনা ১২ গণ্ডা ৩ কড়া",
+    "page": "khatian_synthetic_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_019",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "12 টাকা 00 পয়সা",
+    "page": "khatian_synthetic_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_020",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "৪ আনা ০ গণ্ডা",
+    "page": "khatian_synthetic_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_021",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "19 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_022",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "বাড়ি",
+    "page": "khatian_synthetic_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_023",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "14 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_024",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "পতিত জমি",
+    "page": "khatian_synthetic_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_025",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "10 টাকা 00 পয়সা",
+    "page": "khatian_synthetic_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_026",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "বাগান",
+    "page": "khatian_synthetic_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_027",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "পৈতৃক সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_028",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "২ আনা ১০ গণ্ডা",
+    "page": "khatian_synthetic_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_029",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "ধানী জমি",
+    "page": "khatian_synthetic_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_030",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "৩ আনা ২ গণ্ডা ১ কড়া",
+    "page": "khatian_synthetic_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_031",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "বিক্রয় সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_032",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "34 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_033",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "পৈতৃক সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_034",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "পুকুর",
+    "page": "khatian_synthetic_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_035",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "23 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_036",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "5 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_037",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "রেকর্ডীয়",
+    "page": "khatian_synthetic_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_038",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "৮ আনা ০ গণ্ডা",
+    "page": "khatian_synthetic_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_039",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "22 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_040",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "৩ আনা ২ গণ্ডা ১ কড়া",
+    "page": "khatian_synthetic_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_041",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "28 টাকা 50 পয়সা",
+    "page": "khatian_synthetic_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_042",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "চালা",
+    "page": "khatian_synthetic_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_043",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "পৈতৃক সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_044",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "ভিটি",
+    "page": "khatian_synthetic_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_045",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "বিক্রয় সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_046",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "৬ আনা ৮ গণ্ডা ২ কড়া",
+    "page": "khatian_synthetic_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_047",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "নাল",
+    "page": "khatian_synthetic_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_048",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "16 টাকা 00 পয়সা",
+    "page": "khatian_synthetic_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_049",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "খাস খতিয়ানভুক্ত",
+    "page": "khatian_synthetic_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_050",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "6 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_051",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "রেকর্ডীয়",
+    "page": "khatian_synthetic_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_052",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "13 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_053",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "বিক্রয় সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_054",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "চালা",
+    "page": "khatian_synthetic_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_055",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "বিক্রয় সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_056",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "৮ আনা ০ গণ্ডা",
+    "page": "khatian_synthetic_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_057",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "রেকর্ডীয়",
+    "page": "khatian_synthetic_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_058",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "চালা",
+    "page": "khatian_synthetic_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_059",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "26 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_060",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "29 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_061",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "দখলীয়",
+    "page": "khatian_synthetic_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_062",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "চালা",
+    "page": "khatian_synthetic_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_063",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "বিক্রয় সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_064",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "16 টাকা 50 পয়সা",
+    "page": "khatian_synthetic_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_065",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "বিক্রয় সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_066",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "ধানী জমি",
+    "page": "khatian_synthetic_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_067",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "পৈতৃক সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_068",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "১৬ আনা ০ গণ্ডা",
+    "page": "khatian_synthetic_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_069",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "বাগান",
+    "page": "khatian_synthetic_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_070",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "ভিটি",
+    "page": "khatian_synthetic_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_071",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "45 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_072",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "পুকুর",
+    "page": "khatian_synthetic_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_073",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "খাস খতিয়ানভুক্ত",
+    "page": "khatian_synthetic_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_074",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "৫ আনা ৪ গণ্ডা",
+    "page": "khatian_synthetic_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_075",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "ইজারাকৃত",
+    "page": "khatian_synthetic_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_076",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "বাড়ি",
+    "page": "khatian_synthetic_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_077",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "17 টাকা 00 পয়সা",
+    "page": "khatian_synthetic_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_078",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "২ আনা ৫ গণ্ডা ০ কড়া ১ ক্রান্তি",
+    "page": "khatian_synthetic_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_079",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "25 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_080",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "৬ আনা ৮ গণ্ডা ২ কড়া",
+    "page": "khatian_synthetic_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_081",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "পৈতৃক সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_082",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "৭ আনা ০ গণ্ডা ১ কড়া",
+    "page": "khatian_synthetic_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_083",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "দখলীয়",
+    "page": "khatian_synthetic_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_084",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "45 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_085",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "দখলীয়",
+    "page": "khatian_synthetic_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_086",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "৭ আনা ০ গণ্ডা ১ কড়া",
+    "page": "khatian_synthetic_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_087",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "42 টাকা 50 পয়সা",
+    "page": "khatian_synthetic_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_088",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "২ আনা ৫ গণ্ডা ০ কড়া ১ ক্রান্তি",
+    "page": "khatian_synthetic_12",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_089",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "18 টাকা 50 পয়সা",
+    "page": "khatian_synthetic_12",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_090",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "6 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_12",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_091",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "রেকর্ডীয়",
+    "page": "khatian_synthetic_12",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_092",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "৮ আনা ০ গণ্ডা",
+    "page": "khatian_synthetic_12",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_093",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "17 টাকা 00 পয়সা",
+    "page": "khatian_synthetic_12",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_094",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "১৬ আনা ০ গণ্ডা",
+    "page": "khatian_synthetic_12",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_095",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "ধানী জমি",
+    "page": "khatian_synthetic_12",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_096",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "নাল",
+    "page": "khatian_synthetic_13",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_097",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "36 টাকা 50 পয়সা",
+    "page": "khatian_synthetic_13",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_098",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "বাগান",
+    "page": "khatian_synthetic_13",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_099",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "দখলীয়",
+    "page": "khatian_synthetic_13",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_100",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "ধানী জমি",
+    "page": "khatian_synthetic_13",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_101",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "32 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_13",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_102",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "৭ আনা ০ গণ্ডা ১ কড়া",
+    "page": "khatian_synthetic_13",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_103",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "9 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_13",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_104",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "18 টাকা 00 পয়সা",
+    "page": "khatian_synthetic_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_105",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "ইজারাকৃত",
+    "page": "khatian_synthetic_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_106",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "পুকুর",
+    "page": "khatian_synthetic_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_107",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "ইজারাকৃত",
+    "page": "khatian_synthetic_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_108",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "বাড়ি",
+    "page": "khatian_synthetic_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_109",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "31 টাকা 75 পয়সা",
+    "page": "khatian_synthetic_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_110",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "চালা",
+    "page": "khatian_synthetic_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_111",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "পৈতৃক সূত্রে প্রাপ্ত",
+    "page": "khatian_synthetic_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_112",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "৩ আনা ২ গণ্ডা ১ কড়া",
+    "page": "khatian_synthetic_15",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_113",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "ভিটি",
+    "page": "khatian_synthetic_15",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_114",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "২ আনা ৫ গণ্ডা ০ কড়া ১ ক্রান্তি",
+    "page": "khatian_synthetic_15",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_115",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "9 টাকা 50 পয়সা",
+    "page": "khatian_synthetic_15",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_116",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "৪ আনা ০ গণ্ডা",
+    "page": "khatian_synthetic_15",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_117",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "25 টাকা 25 পয়সা",
+    "page": "khatian_synthetic_15",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_118",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "চালা",
+    "page": "khatian_synthetic_15",
+    "em": 1.0
+   },
+   {
+    "query_id": "t3_119",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "ইজারাকৃত",
+    "page": "khatian_synthetic_15",
+    "em": 1.0
    }
   ]
  },
