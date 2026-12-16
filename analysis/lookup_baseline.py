@@ -44,3 +44,53 @@ def lookup(idx, keys, column):
 
 _T = "x\n| নং | দাগ | খাজনা |\n| --- | --- | --- |\n| 12 | 34 | ৫ টাকা |\n| 12 | 35 | 6 টাকা |\n"
 assert lookup(index({"p": _T}), ("12", "35"), "খাজনা") == ("6 টাকা", "p") and lookup(index({"p": _T}), ("1", "35"), "খাজনা") == ("", None)
+
+
+def answer(corpus, idx, keys, column):
+    """Both keys in one row; else, for forms that print the khatian number once in the heading, the plot number in a row of a page that shows the
+    khatian number anywhere."""
+    a, pid = lookup(idx, keys, column)
+    if pid is None:
+        has = {p for p, md in corpus.items() if norm(keys[0]) in re.split(r"[^\w]+", norm(md))}
+        a, pid = lookup([x for x in idx if x[0] in has], keys[1:], column)
+    return a, pid
+
+
+_H = "খতিয়ান নং: ৭৭\n\n| দাগ | খাজনা |\n| --- | --- |\n| 34 | ৫ টাকা |\n"
+assert answer({"q": _T, "p": _H}, index({"q": _T, "p": _H}), ("77", "34"), "খাজনা") == ("৫ টাকা", "p")
+
+
+def main():
+    """Scores every condition with a parse folder. REP=dev|test: the replication pages; unset: Track-3 (first rule only, as first run)."""
+    sys.path.insert(0, str(ROOT / "scripts/rerun"))
+    from common import OUT, PARSE_DIR, REP, REP_DATA, pages
+    from zerocloud.eval.qa_harness import compute_exact_match
+    load = lambda p: [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines()]  # noqa: E731
+    if REP:
+        rows = {p["page_id"]: p["cells"] for p in json.loads((REP_DATA / "pages.json").read_text(encoding="utf-8"))}
+        qs = [dict(q, keys=[rows[q["doc_id"]][c][q["row"]] for c in list(rows[q["doc_id"]])[:2]]) for q in load(REP_DATA / "questions.jsonl") if q["kind"] == "main"]
+    else:
+        rows = {p["page_id"]: p["row_data"] for p in json.loads((ROOT / "data/s2_corpus/khatian_synthetic/ground_truth.json").read_text(encoding="utf-8"))}
+        qs = [dict(q, keys=rows[q["doc_id"]][q["row"]][:2]) for q in load(ROOT / "data/s7_track3/track3.jsonl")]
+    out = {}
+    for d in sorted(x for x in PARSE_DIR.iterdir() if x.is_dir()):
+        files = {p["page_id"]: d / f"{p['page_id']}.md" for p in pages()}
+        if not all(f.exists() for f in files.values()):
+            continue
+        corpus = {k: unicodedata.normalize("NFC", f.read_text(encoding="utf-8")) for k, f in files.items()}
+        idx = index(corpus)
+        recs = []
+        for q in qs:
+            a, pid = answer(corpus, idx, q["keys"], q["column"]) if REP else lookup(idx, q["keys"], q["column"])
+            recs.append({"query_id": q["query_id"], "doc_id": q["doc_id"], "answer": a, "page": pid,
+                         "em": compute_exact_match(norm(a), norm(q["reference"])) / 100 if a else 0.0})
+        out[d.name] = {"n": len(recs), "em": round(sum(r["em"] for r in recs) / len(recs), 6), "correct": int(sum(r["em"] for r in recs)),
+                       "right_page": sum(r["page"] == r["doc_id"] for r in recs), "no_row": sum(r["page"] is None for r in recs), "records": recs}
+        print(d.name, {k: v for k, v in out[d.name].items() if k != "records"})
+    f = OUT / "analysis" / "lookup.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

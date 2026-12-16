@@ -12,7 +12,10 @@ import pynvml
 
 ROOT = Path(__file__).resolve().parents[2]
 CORPUS = ROOT / "data" / "s2_corpus"
-OUT = Path(os.environ.get("RERUN_OUT", ROOT / "results" / "rerun"))  # pilot runs write elsewhere
+REP = os.environ.get("REP")  # "dev" or "test": the replication pages (rep_build.py) take the place of the 15 Khatian pages
+assert REP in (None, "dev", "test"), REP
+REP_DATA = ROOT / "data" / "s8_replication" / str(REP)
+OUT = Path(os.environ.get("RERUN_OUT", ROOT / "results" / ("replication/" + REP if REP else "rerun")))  # pilot runs write elsewhere
 OUT.mkdir(parents=True, exist_ok=True)
 PARSE_DIR = OUT / "parse"
 THERMAL_LOG = OUT / "thermal_pauses.jsonl"
@@ -24,10 +27,14 @@ NLI = str(_LOCAL / "nli") if (_LOCAL / "nli").exists() else "MoritzLaurer/multil
 
 
 def pages() -> List[Dict[str, Any]]:
-    """The 75 pages: 60 BaFCo (selection.json) + 15 synthetic Khatian."""
+    """The 75 pages: 60 BaFCo (selection.json) + 15 synthetic Khatian; with REP set, 60 BaFCo + the replication pages."""
     sel = json.loads((CORPUS / "selection.json").read_text(encoding="utf-8"))
     out = [{"page_id": str(d["form_id"]), "path": CORPUS / d["relative_path"], "label": d["document_class"]}
            for d in sel["documents"]]
+    if REP:
+        new = json.loads((REP_DATA / "pages.json").read_text(encoding="utf-8"))
+        assert len(out) == 60 and len(new) == {"dev": 8, "test": 48}[REP]
+        return out + [{"page_id": p["page_id"], "path": REP_DATA / f"{p['page_id']}.png", "label": "khatian_synthetic"} for p in new]
     kh = json.loads((CORPUS / "khatian_synthetic" / "ground_truth.json").read_text(encoding="utf-8"))
     out += [{"page_id": k["page_id"], "path": CORPUS / k["relative_path"], "label": "khatian_synthetic"} for k in kh]
     assert len(out) == 75, len(out)

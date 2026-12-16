@@ -28,7 +28,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "src"))
 sys.path.insert(0, str(HERE.parents[1]))
 sys.path.insert(0, str(HERE))
-from common import E5, NLI, OUT, PARSE_DIR, NvmlPeak, append_jsonl, done_keys, is_oom, pages, read_jsonl, thermal_guard, write_json  # noqa: E402
+from common import E5, NLI, OUT, PARSE_DIR, REP, REP_DATA, NvmlPeak, append_jsonl, done_keys, is_oom, pages, read_jsonl, thermal_guard, write_json  # noqa: E402
 from zerocloud.eval.citation import process_citation_forced_answer  # noqa: E402
 from zerocloud.eval.qa_harness import compute_exact_match, compute_semantic_f1  # noqa: E402
 from zerocloud.eval.retrieval import compute_mrr, compute_ndcg_at_k, compute_recall_at_k  # noqa: E402
@@ -53,7 +53,7 @@ def prompt(query: str, context: str) -> str:
 
 
 def load_corpus(cond: str) -> dict:
-    if cond in ("A", "L", "B", "B4k", "S", "SF", "SR", "SL", "SLd", "SLFd", "A11", "L11", "L11x2", "Ld", "Bd", "A11d", "L11d", "BX", "BXd", "C", "Cd"):
+    if cond in ("A", "L", "B", "B4k", "S", "SF", "SR", "SL", "SLd", "SLFd", "A11", "L11", "L11x2", "Ld", "Bd", "A11d", "L11d", "BX", "BXd", "C", "Cd", "SK"):
         c = {p["page_id"]: (PARSE_DIR / cond / f"{p['page_id']}.md").read_text(encoding="utf-8") for p in pages()}
     elif cond == "G":  # exploratory X1: grid-rule pages -> B, others -> A (routes from x1_grid_routes.py)
         route = json.loads((OUT / "routes_grid.json").read_text(encoding="utf-8"))["route"]
@@ -71,7 +71,7 @@ def load_corpus(cond: str) -> dict:
         c = {str(k): v for k, v in c.items()}
     else:
         raise ValueError(cond)
-    assert len(c) == 75
+    assert len(c) == len(pages())
     return c
 
 
@@ -84,6 +84,10 @@ def load_queries(track: str):
         qs = [json.loads(l) for l in open("data/s7_track3/track3.jsonl", encoding="utf-8")]
         return [{"query_id": q["query_id"], "query": q["query"], "doc_id": q["doc_id"], "refs": [q["reference"]],
                  "answerable": True, "qtype": q["column"]} for q in qs]
+    if track in ("t4", "t4x"):  # replication: main questions | paraphrased and absent-key questions
+        qs = [json.loads(l) for l in open(REP_DATA / "questions.jsonl", encoding="utf-8")]
+        return [{"query_id": q["query_id"], "query": q["query"], "doc_id": q["doc_id"], "refs": [q["reference"]],
+                 "answerable": q["kind"] != "absent", "qtype": q["column"] if track == "t4" else q["kind"]} for q in qs if (q["kind"] == "main") == (track == "t4")]
     qs = [json.loads(l) for l in open("data/s6_queries/annotated_track2.jsonl", encoding="utf-8")]
     return [{"query_id": q["query_id"], "query": q["query_bn"], "doc_id": str(q["doc_id"]),
              "refs": [q["reference_answer_bn"]] + list(q.get("alternative_answers_bn") or []),
@@ -110,8 +114,8 @@ def clean(ans: str) -> str:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--track", choices=["t1", "t2", "t3"], required=True)
-    ap.add_argument("--corpus", choices=["A", "L", "B", "P5", "O", "G", "B4k", "S", "SF", "SR", "SL", "SLd", "SLFd", "A11", "L11", "L11x2", "Ld", "Bd", "A11d", "L11d", "BX", "BXd", "C", "Cd"], required=True)
+    ap.add_argument("--track", choices=["t1", "t2", "t3", "t4", "t4x"], required=True)
+    ap.add_argument("--corpus", choices=["A", "L", "B", "P5", "O", "G", "B4k", "S", "SF", "SR", "SL", "SLd", "SLFd", "A11", "L11", "L11x2", "Ld", "Bd", "A11d", "L11d", "BX", "BXd", "C", "Cd", "SK"], required=True)
     ap.add_argument("--retriever", choices=["e5h", "bm25", "gold"], required=True)
     ap.add_argument("--placement", choices=list(LAYERS), default="RES")
     ap.add_argument("--gen", choices=list(GGUF), default="1.5b")
@@ -126,6 +130,7 @@ def main():
     name += f"_m{a.max_tokens}" if a.max_tokens != 24 else ""
     name += "_nfc" if a.nfc else ""
     log = OUT / "qa" / f"{name}.jsonl"
+    assert (a.track in ("t4", "t4x")) == bool(REP), "t4 needs REP=dev|test, the other tracks need it unset"
     queries = load_queries(a.track)
     if a.subset == "lat20":
         queries = random.Random(13).sample(queries, 20)

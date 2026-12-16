@@ -7,13 +7,13 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "src")]
 from e1_parse import MAX_NEW_TOKENS, load_florence, parse_b  # noqa: E402  (imports torch first)
 from PIL import Image  # noqa: E402
-from common import OUT, PARSE_DIR, NvmlPeak, append_jsonl, done_keys, pages, read_jsonl, thermal_guard  # noqa: E402
+from common import OUT, PARSE_DIR, REP, NvmlPeak, append_jsonl, done_keys, pages, read_jsonl, thermal_guard  # noqa: E402
 
 assert MAX_NEW_TOKENS == 4096
 log = OUT / "ingest_BX.jsonl"
 todo = []
-for cond in ("BX", "BXd"):
-    (PARSE_DIR / cond).mkdir(exist_ok=True)
+for cond in ("BX",) if REP else ("BX", "BXd"):
+    (PARSE_DIR / cond).mkdir(parents=True, exist_ok=True)
     for p in pages():
         if p["label"] != "khatian_synthetic":
             shutil.copyfile(PARSE_DIR / "B" / f"{p['page_id']}.md", PARSE_DIR / cond / f"{p['page_id']}.md")
@@ -31,4 +31,4 @@ with NvmlPeak() as nv:
         (PARSE_DIR / cond / f"{pid}.md").write_text(md, encoding="utf-8")
         append_jsonl(log, {"key": f"{cond}/{pid}", "cond": cond, "page_id": pid, **info, "wall_s": round(time.perf_counter() - t, 2), "nvml_peak_mb_so_far": round(nv.peak_mb, 1)})
         print(cond, pid, info["n_tokens"], info["n_regions"], flush=True)
-assert len(read_jsonl(log)) == 30
+assert len(read_jsonl(log)) == len(todo)

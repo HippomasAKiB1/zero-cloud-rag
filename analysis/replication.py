@@ -1,0 +1,115 @@
+"""Replication (Track-4): the registered tests of docs/prereg_amendment_2026-12-13.md, section R. REP=dev|test python analysis/replication.py
+Raw answer, digits folded, exact match; pages are the unit of every test and interval. `--selftest` runs on made-up records."""
+import collections, json, os, random, re, statistics as st, sys, unicodedata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "analysis"), str(ROOT / "src")]
+from lookup_baseline import norm  # noqa: E402
+from rerun_analysis import cluster_ci, holm, mcnemar_exact, signflip_exact  # noqa: E402
+from zerocloud.eval.qa_harness import compute_exact_match  # noqa: E402
+
+ARMS = ("L", "A11", "L11", "S", "SF", "SK", "BX", "C")
+CONFIRM = {"R1": ("SF", "S"), "R2": ("A11", "L11"), "R3": ("L", "L11"), "R4": ("BX", "L11"), "R5": ("L11", "C")}  # first -> second, second expected higher
+SECONDARY = (("SK", "S"), ("SF", "SK"), ("C", "S"), ("L11", "S"), ("SF", "C"), ("BX", "C"))
+RENT, MIN_EFFECT, ALPHA = "বার্ষিক খাজনা", 5.0, 0.05
+
+
+def compare(x, y, qs, ids):
+    """y minus x in points over the question ids."""
+    d = [y[i] - x[i] for i in ids]
+    page = [qs[i]["doc_id"] for i in ids]
+    g, lose = sum(v == 1 for v in d), sum(v == -1 for v in d)
+    return {"n": len(ids), "pages": len(set(page)), "delta": round(100 * st.mean(d), 2), "ci": [round(100 * v, 2) for v in cluster_ci(d, page)],
+            "gained": g, "lost": lose, "page_p": signflip_exact(d, page), "mcnemar_p": mcnemar_exact(g, lose)}
+
+
+def verdicts(em, qs):
+    ids = list(qs)
+    fam = {h: compare(em[a], em[b], qs, ids) for h, (a, b) in CONFIRM.items() if a in em and b in em}
+    for h, p in holm({h: r["page_p"] for h, r in fam.items()}).items():
+        r = fam[h]
+        r.update(pair="%s vs %s" % CONFIRM[h][::-1], holm_p=p,
+                 verdict="supported" if r["delta"] >= MIN_EFFECT and p < ALPHA else "reversed" if r["delta"] <= -MIN_EFFECT and p < ALPHA else "not supported")
+    return fam
+
+
+def main():
+    from common import OUT, PARSE_DIR, REP, REP_DATA
+    read = lambda p: [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines()]  # noqa: E731
+    allq = {q["query_id"]: q for q in read(REP_DATA / "questions.jsonl")}
+    meta = {p["page_id"]: p for p in json.loads((REP_DATA / "pages.json").read_text(encoding="utf-8"))}
+    qs = {k: q for k, q in allq.items() if q["kind"] == "main"}
+    tight = lambda s: re.sub(r"\s+", "", norm(s))  # noqa: E731
+    em, loose, out = {}, {}, {"rep": REP, "summary": {}, "errors": {}}
+    look = json.loads((OUT / "analysis" / "lookup.json").read_text(encoding="utf-8"))
+    for gen in ("1.5b", "3b"):
+        for c in ARMS:
+            f = OUT / "qa" / f"t4_{c}_e5h_RES_{gen}_m48_nfc.jsonl"
+            if not f.exists():
+                continue
+            recs = {r["query_id"]: r for r in read(f)}
+            assert set(recs) == set(qs), (f.name, len(recs), len(qs))  # an unfinished run stops here
+            assert not any("error" in r for r in recs.values()), f.name
+            k = c if gen == "1.5b" else f"{c}_3b"
+            em[k] = {i: int(compute_exact_match(norm(recs[i]["raw"]), norm(qs[i]["reference"])) == 100) for i in qs}
+            loose[k] = {i: int(tight(recs[i]["raw"]).rstrip("।") == tight(qs[i]["reference"])) for i in qs}
+            out["summary"][k] = {"em": 100 * st.mean(em[k].values()), "correct": sum(em[k].values()), "em_spaces_ignored": 100 * st.mean(loose[k].values()),
+                                 "right_page_first": 100 * st.mean(recs[i]["retrieval"]["r1"] for i in qs), "right_page_top2": 100 * st.mean(qs[i]["doc_id"] in recs[i]["retrieval"]["top10"][:2] for i in qs),
+                                 "ci": [100 * v for v in cluster_ci(list(em[k].values()), [q["doc_id"] for q in qs.values()])]}
+            text = {d: unicodedata.normalize("NFC", (PARSE_DIR / c / f"{d}.md").read_text(encoding="utf-8")) for r in recs.values() for d in r["retrieval"]["top10"][:2]}
+            seen = collections.Counter()  # what the generator was shown: the first 3,500 characters of the two pages, as in e3_query.prompt
+            for i, q in qs.items():
+                shown = norm("\n\n---\n\n".join(f"[{d}]\n{text[d]}" for d in recs[i]["retrieval"]["top10"][:2])[:3500])
+                key, ref = norm(meta[q["doc_id"]]["cells"]["দাগ নং"][q["row"]]) in re.split(r"[^\w]+", shown), norm(q["reference"]) in shown
+                seen.update(plot_number=key, answer=ref, both=key and ref)
+            out["summary"][k]["shown_to_generator"] = dict(seen)
+            err = collections.Counter()
+            for i, q in qs.items():
+                raw, cells = norm(recs[i]["raw"]), meta[q["doc_id"]]["cells"]
+                err["correct" if em[k][i] else "other_row" if raw in map(norm, cells[q["column"]]) else
+                    "other_column" if raw in {norm(v) for vs in cells.values() for v in vs} else "other"] += 1
+            out["errors"][k] = dict(err)
+    for c, r in look.items():
+        em[f"lookup({c})"] = {x["query_id"]: int(x["em"]) for x in r["records"]}
+        out["summary"][f"lookup({c})"] = {"em": 100 * r["em"], "correct": r["correct"]}
+    for k, v in em.items():
+        for name, key in (("layout", "layout"), ("column", "column")):
+            out["summary"][k][name] = {g: round(100 * st.mean(v[i] for i, q in qs.items() if q[key] == g), 1) for g in sorted({q[key] for q in qs.values()})}
+    out["confirmatory"] = verdicts(em, qs)
+    not_rent = [i for i, q in qs.items() if q["column"] != RENT]
+    for name, a, b, ids in (("R6 S vs SF outside rent", "SF", "S", not_rent), ("R7 lookup(S) vs generator on S", "S", "lookup(S)", list(qs))):
+        if a in em and b in em:
+            r = out[name[:2]] = {"pair": name, **compare(em[a], em[b], qs, ids)}
+            r["verdict"] = "supported" if r["delta"] >= MIN_EFFECT and r["page_p"] < ALPHA else "reversed" if r["delta"] <= -MIN_EFFECT and r["page_p"] < ALPHA else "not supported"
+    pairs = list(CONFIRM.values()) + list(SECONDARY)
+    out["secondary"] = {f"{b} vs {a}": compare(em[a], em[b], qs, list(qs)) for a, b in SECONDARY if a in em and b in em}
+    out["secondary_3b"] = {f"{b} vs {a}": compare(em[a + "_3b"], em[b + "_3b"], qs, list(qs)) for a, b in pairs if a + "_3b" in em and b + "_3b" in em}
+    out["spaces_ignored"] = {f"{b} vs {a}": compare(loose[a], loose[b], qs, list(qs)) for a, b in pairs if a in loose and b in loose}
+    out["outside_rent"] = {f"{b} vs {a}": compare(em[a], em[b], qs, not_rent) for a, b in pairs if a in em and b in em}
+    out["by_layout"] = {f"{b} vs {a}": {t: compare(em[a], em[b], qs, [i for i, q in qs.items() if q["layout"] == t]) for t in ("T1", "T2", "T3", "T4")} for a, b in pairs if a in em and b in em}
+    f = OUT / "qa" / "t4x_S_e5h_RES_1.5b_m48_nfc.jsonl"
+    if f.exists():
+        x = read(f)
+        ok = [compute_exact_match(norm(r["raw"]), norm(allq[r["query_id"]]["reference"])) == 100 for r in x if r["qtype"] == "paraphrase"]
+        no = [r for r in x if r["qtype"] == "absent"]
+        out["extra_S"] = {"paraphrase_em": 100 * st.mean(ok), "n": len(ok), "absent_n": len(no), "absent_generator_refuses": sum(r["raw_refusal"] for r in no), "absent_withheld_by_gate": sum(r["abstained"] for r in no)}
+    (OUT / "analysis" / "replication.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    for k, s in out["summary"].items():
+        print(f"{k:14s} {s['em']:5.1f}", s.get("layout"))
+    for h, r in {**out["confirmatory"], **{k: out[k] for k in ("R6", "R7") if k in out}}.items():
+        print(h, r["pair"], r["delta"], r["ci"], f"{r['gained']}:{r['lost']}", "page p", round(r["page_p"], 5), "Holm", r.get("holm_p"), r["verdict"])
+
+
+def selftest():
+    rnd = random.Random(1)
+    qs = {f"q{i}": {"doc_id": f"p{i // 8}"} for i in range(384)}
+    base = {i: int(rnd.random() < 0.2) for i in qs}
+    up = {i: max(v, int(rnd.random() < 0.4)) for i, v in base.items()}
+    v = verdicts({"SF": base, "S": up, "A11": base, "L11": base, "L": up, "BX": base, "C": up}, qs)
+    assert [v[h]["verdict"] for h in CONFIRM] == ["supported", "not supported", "reversed", "not supported", "supported"], v
+    print("selftest ok")
+
+
+if __name__ == "__main__":
+    selftest() if "--selftest" in sys.argv else (sys.path.insert(0, str(ROOT / "scripts/rerun")), main())

@@ -35,6 +35,6 @@ for p in pages():
     append_jsonl(log, rec)
     print(rec, flush=True)
 recs = read_jsonl(log)
-assert len(recs) == 75
-write_json(OUT / "ingest_psm11_summary.json", {c: {"total_s": round(sum(r[f"{c}_s"] for r in recs), 1), "pages_per_min": round(60 * 75 / sum(r[f"{c}_s"] for r in recs), 2)}
+assert len(recs) == len(pages())
+write_json(OUT / "ingest_psm11_summary.json", {c: {"total_s": round(sum(r[f"{c}_s"] for r in recs), 1), "pages_per_min": round(60 * len(recs) / sum(r[f"{c}_s"] for r in recs), 2)}
                                                for c in ("A11", "L11", "L11x2")})
