@@ -5,7 +5,7 @@
 - **Hugging Face Hub:** [`Mausul/bafco`](https://huggingface.co/datasets/Mausul/bafco) (2024)
 - **Domain:** Bangladeshi government forms, official gazettes, administrative notices, and circulars across ministries (e.g., agriculture, revenue, education, land registration).
 - **Scale:** 200 multi-page government forms, 316 total pages, 16,000+ annotated structural entities.
-- **License:** CC BY-NC-SA 4.0 (Non-Commercial, Share-Alike with Attribution).
+- **License:** CC BY-NC 4.0 (Attribution-NonCommercial).
 - **Target File:** `data/s0_corpus/s0_test_10pp.pdf` (10-page slice featuring dense multi-column tables, seal stamps, complex Bengali conjuncts, and administrative header metadata).
 
 ## 2. Important Notice on `s0_test_10pp.pdf`

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this benchmark, codebase, or ACM TALLIP manuscript, please cite it as below."
+message: "If you use this benchmark, codebase, or paper, please cite it as below."
 authors:
   - family-names: "Pyil"
     given-names: "Akib Hasan"
@@ -9,15 +9,16 @@ authors:
     given-names: "Mahedy"
     email: "23-50855-1@student.aiub.edu"
     affiliation: "Department of Computer Science, American International University-Bangladesh (AIUB)"
-title: "Zero-Cloud RAG: Residency-Aware Multimodal Document Question Answering for Resource-Constrained Edge Devices"
-version: 1.0.0
-date-released: 2026-12-04
+title: "Readable Cells and Table Structure: OCR and Model Placement in Offline Bengali Form Question Answering on a 4 GB Laptop"
+version: 2.0.0
 license: Apache-2.0
 repository-code: "https://github.com/HippomasAKiB1/zero-cloud-rag"
 keywords:
-  - "multimodal-rag"
+  - "document-question-answering"
+  - "ocr"
+  - "table-structure"
+  - "retrieval-augmented-generation"
   - "bengali-nlp"
   - "edge-ai"
   - "low-resource-nlp"
-  - "residency-scheduling"
   - "abstention"

@@ -198,7 +198,7 @@ def select_and_hydrate_corpus() -> Dict[str, Any]:
     readme_content = f"""# S2 Benchmark Evaluation Corpus (BaFCo 60-Document Subset)
 
 - **Dataset Provenance:** Bangladeshi Government Forms & Gazettes (`{REPO_ID}`)
-- **License:** CC BY-NC-SA 4.0
+- **License:** CC BY-NC 4.0
 - **Selection Seed:** {SEED} (Deterministic Python `random.Random`)
 - **Total Primary Documents:** 60 real documents (30 table-dense, 30 text-dense)
 - **Secondary Land Record Corpus:** 15 synthetic RS Khatian pages (`khatian_synthetic/`)
