@@ -11,3 +11,13 @@ if [ -d $R/parse/SL ]; then  # SL exists only if the local probe passed
   step build_SLFd $PY scripts/rerun/build_flat_surya.py
   for c in SLd SLFd; do step t3_$c q --corpus $c; done
 fi
+# amendment row 2026-12-16, detector in FP32 and recogniser in half precision: does Surya fit without shared memory?
+SPY="E:/envs/surya0171/Scripts/python.exe -X utf8"
+step surya_detfp32_probe $SPY scripts/rerun/surya_local.py --stage 1 --det-fp32
+$PY -c "
+import json,statistics as st,sys
+r=[json.loads(l) for l in open('$R/surya_local_cuda_detfp32_probe.jsonl',encoding='utf-8')]
+print([(x['page_id'],len(x.get('lines',[])),x['s'],x['nvml_peak_mb_so_far'],x['oom']) for x in r])
+sys.exit(not (len(r)==3 and all(x.get('lines') and not x['oom'] for x in r) and st.median(x['s'] for x in r)<=180))" \
+  && step surya_detfp32 $SPY scripts/rerun/surya_local.py --stage 2 --det-fp32
+echo "queue6 done $(date +%H:%M)"

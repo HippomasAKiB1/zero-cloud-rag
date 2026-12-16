@@ -90,7 +90,7 @@ def table_structure():
         rows.append([nm, f3(kt["delta"]), ci3(kt["ci"]), f3(br["delta"]), ci3(br["ci"])])
     note = (f"Khatian: 15 synthetic pages, TEDS of the largest table against the reference. BaFCo: column-header recall on the "
             f"{s['bafco_header_recall']['B']['n']} table-dense pages with annotated headers. Brackets: 95\\,\\% paired bootstrap intervals. "
-            f"Florence-2 reached its 1{{,}}024-token cap on {cap.get('at_cap', '--')} of {cap.get('pages', '--')} pages. $^\\dagger$Exploratory; run on a hosted GPU.")
+            f"Florence-2 reached its 1{{,}}024-token cap on {cap.get('at_cap', '--')} of {cap.get('pages', '--')} pages. $^\\dagger$Exploratory; the run on the laptop gives the same scores.")
     write_table("table2_structure.tex", "Table structure recovered by each parsing condition. The region detector (B) beats Tesseract in its default mode on Khatian tables but not in its sparse-text mode.", "tab:structure",
                 "lcccc", "Condition & \\shortstack[r]{Khatian\\\\TEDS} & 95\\,\\% CI & \\shortstack[r]{BaFCo header\\\\recall} & 95\\,\\% CI", rows, note=note)
 
@@ -112,11 +112,19 @@ def table_ingestion():
         gp = sum(v for k, v in x["counts"].items() if k.endswith("->gpu"))
         rows.append(["G$^\\dagger$", "grid rule only (exploratory, composed)", str(gp), "1", f"{x['composed_total_wall_s']:.0f}",
                      f"{x['composed_throughput_ppm']:.2f}", "--", "--", "--"])
+    for v, d in (("fp32", "Surya, full precision (exploratory)"), ("detfp32", "Surya, recogniser in half precision (exploratory)")):
+        f = RR / f"surya_local_cuda_{v}.jsonl"
+        g = [json.loads(x) for x in f.read_text(encoding="utf-8").splitlines()] if f.exists() else []
+        if len(g) == 75:
+            t, sh = sum(x["s"] for x in g) + g[0]["env"]["load_s"], steps.get(f"surya_local --stage 2 --{'fp32' if v == 'fp32' else 'det-fp32'}", {}).get("shared_max_mb")
+            rows.append(["S$^\\ddagger$", d, "75", "1", f"{t:.0f}", f"{75 * 60 / t:.2f}", f"{max(x['nvml_peak_mb_so_far'] for x in g):.0f}",
+                         "--" if sh is None else f"{sh:.0f}", str(sum(x["oom"] for x in g))])
     write_table("table3_ingestion.tex", "Measured ingestion of the 75 pages under each policy.", "tab:ingestion",
                 "llrrrrrrr", "Policy & Pages parsed by & \\shortstack[r]{GPU\\\\pages} & Loads & Time (s) & \\shortstack[r]{Pages\\\\/min} & \\shortstack[r]{NVML peak\\\\(MiB)} & \\shortstack[r]{Shared max\\\\(MiB)} & OOM",
                 rows, star=True,
                 note="NVML peak: dedicated GPU memory, sampled every 50\\,ms. Shared max: largest Windows shared-memory usage on the GPU adapter during the step. "
-                     "$^\\dagger$G is not a single run: its time is composed from measured per-page P0 and P3 times, one measured Florence-2 load and the classifier times measured in P5.")
+                     "$^\\dagger$G is not a single run: its time is composed from measured per-page P0 and P3 times, one measured Florence-2 load and the classifier times measured in P5. "
+                     "$^\\ddagger$Sum of page times and one load, without pauses for cooling.")
 
 
 QA_ROWS = (("A", "A, flat OCR"), ("L", "L, OCR layout"), ("B", "B, VLM regions"), ("P5", "P5 (= B, all pages routed to GPU)"),

@@ -132,3 +132,8 @@ Every crash, rerun and deviation is logged here with date and reason.
   The gain from sparse text and rows is gone. Readability explains it: both keys 90 of 120, but the answer only 10 of 120 in A11d and L11d (clean: 79 and 78). No layout rule could have scored above 8.3 %.
 - 2026-12-16 08:30 SURYA ON THE LAPTOP: the FP32 probe passes the gate (3/3 pages with text, 57.6 / 29.8 / 27.1 s, NVML peak 3,997 of 4,096 MB, no OOM). Stage 2 (75 pages) is running.
 - 2026-12-16 08:30 Follow-ups registered (amendment row 08:29): 3B on SF, SR, B, A; SLd and SLFd. The text builder was checked: parse/SF, SR and S rebuild byte-identical.
+- 2026-12-16 09:46 SURYA ON THE LAPTOP (SL, exploratory, FP32): 75 of 75 pages, median 42.5 s per page (Khatian 32.4, BaFCo 46.7, max 149.3), 3,507 s of page time plus 11.9 s load, no OOM, 25 s of cooling pauses, NVML peak 4,002 MB.
+  IT DOES NOT FIT IN 4 GB: the Windows counters show up to 2,510 MiB of shared memory during the run (about 0.1 GB at rest). Text identical to the Kaggle run on 53 of 75 pages and on all 15 Khatian pages. TEDS .990 and header recall .564, as S.
+  Track-3 hybrid EM .525, the same questions correct as with S (0 discordant). The first pages were read while the analysis and a LaTeX build were also running.
+- 2026-12-16 09:46 FIX: counters_rise() followed one adapter id, but Windows gives the GPU a new id after a reboot. From commit 8346226 until now the shared-memory column of the ingestion table was empty. It now uses both ids. Largest shared usage in any other sampled step: 212 MiB.
+- 2026-12-16 09:46 Registered: recogniser in half precision with the detector in FP32 (does Surya fit?), last step of run_queue6.sh.

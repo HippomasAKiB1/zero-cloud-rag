@@ -32,6 +32,14 @@
         0.991
       ]
     },
+    "SL": {
+      "n": 15,
+      "mean": 0.9897,
+      "ci": [
+        0.9882,
+        0.991
+      ]
+    },
     "A11": {
       "n": 15,
       "mean": 0.0,
@@ -83,6 +91,14 @@
       ]
     },
     "S": {
+      "n": 26,
+      "mean": 0.5641,
+      "ci": [
+        0.443,
+        0.6825
+      ]
+    },
+    "SL": {
       "n": 26,
       "mean": 0.5641,
       "ci": [
@@ -938,6 +954,211 @@
     },
     {
       "page_id": "khatian_synthetic_01",
+      "cond": "SL",
+      "teds": 0.9941
+    },
+    {
+      "page_id": "khatian_synthetic_02",
+      "cond": "SL",
+      "teds": 0.9901
+    },
+    {
+      "page_id": "khatian_synthetic_03",
+      "cond": "SL",
+      "teds": 0.986
+    },
+    {
+      "page_id": "khatian_synthetic_04",
+      "cond": "SL",
+      "teds": 0.9932
+    },
+    {
+      "page_id": "khatian_synthetic_05",
+      "cond": "SL",
+      "teds": 0.9892
+    },
+    {
+      "page_id": "khatian_synthetic_06",
+      "cond": "SL",
+      "teds": 0.9898
+    },
+    {
+      "page_id": "khatian_synthetic_07",
+      "cond": "SL",
+      "teds": 0.9913
+    },
+    {
+      "page_id": "khatian_synthetic_08",
+      "cond": "SL",
+      "teds": 0.9864
+    },
+    {
+      "page_id": "khatian_synthetic_09",
+      "cond": "SL",
+      "teds": 0.9898
+    },
+    {
+      "page_id": "khatian_synthetic_10",
+      "cond": "SL",
+      "teds": 0.9878
+    },
+    {
+      "page_id": "khatian_synthetic_11",
+      "cond": "SL",
+      "teds": 0.9886
+    },
+    {
+      "page_id": "khatian_synthetic_12",
+      "cond": "SL",
+      "teds": 0.9932
+    },
+    {
+      "page_id": "khatian_synthetic_13",
+      "cond": "SL",
+      "teds": 0.9915
+    },
+    {
+      "page_id": "khatian_synthetic_14",
+      "cond": "SL",
+      "teds": 0.9837
+    },
+    {
+      "page_id": "khatian_synthetic_15",
+      "cond": "SL",
+      "teds": 0.9901
+    },
+    {
+      "page_id": "1918",
+      "cond": "SL",
+      "header_recall": 0.0
+    },
+    {
+      "page_id": "1347",
+      "cond": "SL",
+      "header_recall": 0.5
+    },
+    {
+      "page_id": "1361",
+      "cond": "SL",
+      "header_recall": 0.5
+    },
+    {
+      "page_id": "2242",
+      "cond": "SL",
+      "header_recall": 0.5
+    },
+    {
+      "page_id": "1793",
+      "cond": "SL",
+      "header_recall": 0.7857
+    },
+    {
+      "page_id": "1626",
+      "cond": "SL",
+      "header_recall": 0.6
+    },
+    {
+      "page_id": "1880",
+      "cond": "SL",
+      "header_recall": 0.9
+    },
+    {
+      "page_id": "1451",
+      "cond": "SL",
+      "header_recall": 0.3333
+    },
+    {
+      "page_id": "1850",
+      "cond": "SL",
+      "header_recall": 0.9286
+    },
+    {
+      "page_id": "1922",
+      "cond": "SL",
+      "header_recall": 0.8571
+    },
+    {
+      "page_id": "1905",
+      "cond": "SL",
+      "header_recall": 0.5294
+    },
+    {
+      "page_id": "1424",
+      "cond": "SL",
+      "header_recall": 0.1667
+    },
+    {
+      "page_id": "1466",
+      "cond": "SL",
+      "header_recall": 0.25
+    },
+    {
+      "page_id": "1801",
+      "cond": "SL",
+      "header_recall": 0.8333
+    },
+    {
+      "page_id": "1354",
+      "cond": "SL",
+      "header_recall": 0.0
+    },
+    {
+      "page_id": "1254",
+      "cond": "SL",
+      "header_recall": 0.0
+    },
+    {
+      "page_id": "1474",
+      "cond": "SL",
+      "header_recall": 0.4444
+    },
+    {
+      "page_id": "1693",
+      "cond": "SL",
+      "header_recall": 0.5385
+    },
+    {
+      "page_id": "1541",
+      "cond": "SL",
+      "header_recall": 0.4
+    },
+    {
+      "page_id": "1937",
+      "cond": "SL",
+      "header_recall": 0.5
+    },
+    {
+      "page_id": "1816",
+      "cond": "SL",
+      "header_recall": 0.8
+    },
+    {
+      "page_id": "1956",
+      "cond": "SL",
+      "header_recall": 1.0
+    },
+    {
+      "page_id": "1257",
+      "cond": "SL",
+      "header_recall": 0.5
+    },
+    {
+      "page_id": "2234",
+      "cond": "SL",
+      "header_recall": 0.8
+    },
+    {
+      "page_id": "1987",
+      "cond": "SL",
+      "header_recall": 1.0
+    },
+    {
+      "page_id": "1913",
+      "cond": "SL",
+      "header_recall": 1.0
+    },
+    {
+      "page_id": "khatian_synthetic_01",
       "cond": "A11",
       "teds": 0.0
     },
@@ -1694,6 +1915,22 @@
     "ci": [
       0.0588,
       0.2308
+    ]
+  },
+  "delta_khatian_teds_SL_minus_S": {
+    "n": 15,
+    "delta": 0.0,
+    "ci": [
+      0.0,
+      0.0
+    ]
+  },
+  "delta_bafco_header_recall_SL_minus_S": {
+    "n": 26,
+    "delta": 0.0,
+    "ci": [
+      0.0,
+      0.0
     ]
   }
 }

@@ -299,7 +299,7 @@ def sub_summary(recs):
 def counters_rise():
     """Max rise of shared / dedicated usage on the NVIDIA adapter per run step (Windows GPU Adapter Memory counters)."""
     import csv
-    from datetime import datetime
+    from datetime import datetime, timedelta
     f, g = RR / "gpu_mem_counters.csv", RR / "gpu_state.csv"
     if not f.exists() or not g.exists():
         return None
@@ -308,18 +308,22 @@ def counters_rise():
     for r in rows:
         if r["counter"] == "dedicated usage":
             ded.setdefault(r["adapter"], []).append(int(r["bytes"]))
-    nv = max(ded, key=lambda a: max(ded[a]))  # the adapter with dedicated memory in use is the NVIDIA GPU
+    nv = sorted(a for a in ded if max(ded[a]) > 500 * 2**20)  # the NVIDIA GPU; Windows gives it a new id after every reboot
     ser = {}
     for r in rows:
-        if r["adapter"] == nv:
+        if r["adapter"] in nv:
             ser.setdefault(r["counter"], []).append((datetime.fromisoformat(r["timestamp"]), int(r["bytes"]) / 2**20))
     steps = []
     for line in g.read_text(encoding="utf-8").splitlines():
         parts = [x.strip() for x in line.split(",")]
         steps.append((datetime.strptime(parts[0], "%Y/%m/%d %H:%M:%S.%f"), " ".join(parts[7:])))
+    # surya_local.py writes no snapshot; its stage-2 window is taken from the queue output (probe ended 08:23, stage 2 ended 09:22)
+    steps = sorted(steps + [(datetime(2026, 12, 16, 8, 24), "surya_local --stage 2 --fp32"), (datetime(2026, 12, 16, 9, 22), "end of surya_local")])
     out = {"adapter": nv, "idle_shared_mb_first_sample": round(ser["shared usage"][0][1], 1), "steps": []}
     for i, (t0, name) in enumerate(steps):
         t1 = steps[i + 1][0] if i + 1 < len(steps) else datetime.max
+        if t1 - t0 > timedelta(hours=3) or name.startswith("end of"):  # the queue was idle or stopped in between
+            continue
         sh = [v for t, v in ser["shared usage"] if t0 <= t < t1]
         de = [v for t, v in ser["dedicated usage"] if t0 <= t < t1]
         if sh:
