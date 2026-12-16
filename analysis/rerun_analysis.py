@@ -57,7 +57,7 @@ def boot_mean_ci(xs: Sequence[float], seed: int = SEED, reps: int = B):
     if n == 0:
         return (None, None)
     m = sorted(sum(xs[rnd.randrange(n)] for _ in range(n)) / n for _ in range(reps))
-    return (round(m[int(0.025 * reps)], 4), round(m[int(0.975 * reps) - 1], 4))
+    return (round(m[int(0.025 * reps)], 6), round(m[int(0.975 * reps) - 1], 6))
 
 
 def boot_stat_ci(n: int, stat: Callable[[List[int]], Optional[float]], seed: int = SEED, reps: int = B):
@@ -70,7 +70,7 @@ def boot_stat_ci(n: int, stat: Callable[[List[int]], Optional[float]], seed: int
     vals.sort()
     if not vals:
         return (None, None)
-    return (round(vals[int(0.025 * len(vals))], 4), round(vals[int(0.975 * len(vals)) - 1], 4))
+    return (round(vals[int(0.025 * len(vals))], 6), round(vals[int(0.975 * len(vals)) - 1], 6))
 
 
 def holm(ps: Dict[str, float]) -> Dict[str, float]:
@@ -105,8 +105,8 @@ def abst_metrics(recs, tau: Optional[float] = None):
     fn = sum(1 for r in recs if not abst(r) and not r["answerable"])
     p = tp / (tp + fp) if tp + fp else None
     rcl = tp / (tp + fn) if tp + fn else None
-    return {"tp": tp, "fp": fp, "fn": fn, "precision": None if p is None else round(p, 4),
-            "recall": None if rcl is None else round(rcl, 4), "f05": round(f_beta(p or 0, rcl or 0), 4)}
+    return {"tp": tp, "fp": fp, "fn": fn, "precision": None if p is None else round(p, 6),
+            "recall": None if rcl is None else round(rcl, 6), "f05": round(f_beta(p or 0, rcl or 0), 6)}
 
 
 # ---------------------------------------------------------------- loading
@@ -135,14 +135,14 @@ def summarize(name: str) -> Optional[dict]:
     f1 = [r["f1"] for r in ans]
     lat = [r["lat_ms"]["e2e"] for r in recs]
     out = {"run": name, "n": len(recs), "n_answerable": len(ans),
-           "em": round(st.mean(em), 4) if em else None, "em_ci": boot_mean_ci(em),
-           "f1": round(st.mean(f1), 4) if f1 else None, "f1_ci": boot_mean_ci(f1),
-           "em_raw": round(st.mean(r["em_raw"] for r in ans), 4) if ans else None,
+           "em": round(st.mean(em), 6) if em else None, "em_ci": boot_mean_ci(em),
+           "f1": round(st.mean(f1), 6) if f1 else None, "f1_ci": boot_mean_ci(f1),
+           "em_raw": round(st.mean(r["em_raw"] for r in ans), 6) if ans else None,
            # post hoc: exact match AND the cited (top-1) page is the gold page (synthetic Khatian pages share values)
-           "em_gold_page": round(st.mean(r["em"] * (r.get("citation_correct") or r["doc_id"] == r.get("cited_top1")) for r in ans), 4) if ans else None,
-           "false_refusal_rate": round(sum(r["abstained"] for r in ans) / len(ans), 4) if ans else None,
+           "em_gold_page": round(st.mean(r["em"] * (r.get("citation_correct") or r["doc_id"] == r.get("cited_top1")) for r in ans), 6) if ans else None,
+           "false_refusal_rate": round(sum(r["abstained"] for r in ans) / len(ans), 6) if ans else None,
            "placeholder_answers": sum(r.get("has_placeholder", False) for r in recs),
-           "citation_correct_rate": round(st.mean(r["citation_correct"] for r in recs if not r["abstained"]), 4)
+           "citation_correct_rate": round(st.mean(r["citation_correct"] for r in recs if not r["abstained"]), 6)
            if any(not r["abstained"] for r in recs) else None,
            "lat_median_ms": round(st.median(lat), 1), "lat_mean_ms": round(st.mean(lat), 1),
            "lat_q1_q3_ms": [round(x, 1) for x in st.quantiles(lat, n=4)[::2]] if len(lat) > 1 else None,
@@ -150,7 +150,7 @@ def summarize(name: str) -> Optional[dict]:
            "nvml_peak_mb": max(r["nvml_peak_mb_so_far"] for r in recs), "oom": sum(r.get("oom", False) for r in recs)}
     if recs[0].get("retrieval"):
         for sub, rs in (("all", recs), ("answerable", ans)):
-            out[f"retrieval_{sub}"] = {k: round(st.mean(r["retrieval"][k] for r in rs), 4) for k in ("ndcg10", "r1", "r5", "r10", "mrr")}
+            out[f"retrieval_{sub}"] = {k: round(st.mean(r["retrieval"][k] for r in rs), 6) for k in ("ndcg10", "r1", "r5", "r10", "mrr")}
             out[f"retrieval_{sub}"]["ndcg10_ci"] = boot_mean_ci([r["retrieval"]["ndcg10"] for r in rs])
     if any(not r["answerable"] for r in recs):
         n = len(recs)
@@ -172,8 +172,8 @@ def paired(a_name: str, b_name: str, key: str = "em"):
     xa = [a[i][key] for i in ids]
     xb = [b[i][key] for i in ids]
     d = [y - x for x, y in zip(xa, xb)]
-    res = {"a": a_name, "b": b_name, "key": key, "n": len(ids), "a_mean": round(st.mean(xa), 4),
-           "b_mean": round(st.mean(xb), 4), "delta": round(st.mean(d), 4), "delta_ci": boot_mean_ci(d)}
+    res = {"a": a_name, "b": b_name, "key": key, "n": len(ids), "a_mean": round(st.mean(xa), 6),
+           "b_mean": round(st.mean(xb), 6), "delta": round(st.mean(d), 6), "delta_ci": boot_mean_ci(d)}
     if key == "em":
         res["b_only"] = sum(1 for x, y in zip(xa, xb) if y == 1 and x == 0)
         res["a_only"] = sum(1 for x, y in zip(xa, xb) if x == 1 and y == 0)
@@ -220,7 +220,7 @@ def structure():
                 hyp = hyp.replace("|", " ")
             v = compute_teds(ref, hyp)
             tk.append(v)
-            out["per_page"].append({"page_id": k["page_id"], "cond": c, "teds": round(v, 4)})
+            out["per_page"].append({"page_id": k["page_id"], "cond": c, "teds": round(v, 6)})
         hr = []
         for d in sel["documents"]:
             if d["document_class"] != "table_dense":
@@ -234,11 +234,11 @@ def structure():
             us = units(md, c)
             found = sum(1 for col in cols if any(compute_ned(col, u) >= 0.6 for u in us))
             hr.append(found / len(cols))
-            out["per_page"].append({"page_id": str(d["form_id"]), "cond": c, "header_recall": round(found / len(cols), 4)})
+            out["per_page"].append({"page_id": str(d["form_id"]), "cond": c, "header_recall": round(found / len(cols), 6)})
         if tk:
-            out["khatian_teds"][c] = {"n": len(tk), "mean": round(st.mean(tk), 4), "ci": boot_mean_ci(tk)}
+            out["khatian_teds"][c] = {"n": len(tk), "mean": round(st.mean(tk), 6), "ci": boot_mean_ci(tk)}
         if hr:
-            out["bafco_header_recall"][c] = {"n": len(hr), "mean": round(st.mean(hr), 4), "ci": boot_mean_ci(hr)}
+            out["bafco_header_recall"][c] = {"n": len(hr), "mean": round(st.mean(hr), 6), "ci": boot_mean_ci(hr)}
     for a, b in (("A", "B"), ("L", "B"), ("A", "L"), ("A", "S"), ("L", "S"), ("B", "B4k"), ("L", "L11"), ("B", "L11"), ("A11", "L11"), ("L11", "S"), ("S", "SL")):
         for metric, key in (("khatian_teds", "teds"), ("bafco_header_recall", "header_recall")):
             pa = {p["page_id"]: p[key] for p in out["per_page"] if p["cond"] == a and key in p}
@@ -246,7 +246,7 @@ def structure():
             ids = sorted(set(pa) & set(pb))
             if ids:
                 d = [pb[i] - pa[i] for i in ids]
-                out[f"delta_{metric}_{b}_minus_{a}"] = {"n": len(ids), "delta": round(st.mean(d), 4), "ci": boot_mean_ci(d)}
+                out[f"delta_{metric}_{b}_minus_{a}"] = {"n": len(ids), "delta": round(st.mean(d), 6), "ci": boot_mean_ci(d)}
     return out
 
 
@@ -274,9 +274,9 @@ def crossfit_tau(recs, k=5, seeds=range(10)):
         m = abst_metrics(test)
         m["taus"] = sorted(set(pred.values()))
         res.append(m)
-    return {"per_seed": res, "precision_mean": round(st.mean(r["precision"] or 0 for r in res), 4),
+    return {"per_seed": res, "precision_mean": round(st.mean(r["precision"] or 0 for r in res), 6),
             "precision_range": [min(r["precision"] or 0 for r in res), max(r["precision"] or 0 for r in res)],
-            "f05_mean": round(st.mean(r["f05"] for r in res), 4)}
+            "f05_mean": round(st.mean(r["f05"] for r in res), 6)}
 
 
 # ---------------------------------------------------------------- exploratory (amendment §5 and X1; labelled exploratory)
@@ -284,13 +284,13 @@ def sub_summary(recs):
     ans = answerable(recs)
     out = {"n": len(recs), "n_answerable": len(ans)}
     if ans:
-        out.update({"em": round(st.mean(r["em"] for r in ans), 4), "em_ci": boot_mean_ci([r["em"] for r in ans]),
-                    "em_gold_page": round(st.mean(r["em"] * (r["doc_id"] == r.get("cited_top1")) for r in ans), 4),
-                    "f1": round(st.mean(r["f1"] for r in ans), 4), "em_raw": round(st.mean(r["em_raw"] for r in ans), 4),
-                    "false_refusal_rate": round(sum(r["abstained"] for r in ans) / len(ans), 4)})
+        out.update({"em": round(st.mean(r["em"] for r in ans), 6), "em_ci": boot_mean_ci([r["em"] for r in ans]),
+                    "em_gold_page": round(st.mean(r["em"] * (r["doc_id"] == r.get("cited_top1")) for r in ans), 6),
+                    "f1": round(st.mean(r["f1"] for r in ans), 6), "em_raw": round(st.mean(r["em_raw"] for r in ans), 6),
+                    "false_refusal_rate": round(sum(r["abstained"] for r in ans) / len(ans), 6)})
     if recs and recs[0].get("retrieval"):
-        out["r1"] = round(st.mean(r["retrieval"]["r1"] for r in recs), 4)
-        out["ndcg10"] = round(st.mean(r["retrieval"]["ndcg10"] for r in recs), 4)
+        out["r1"] = round(st.mean(r["retrieval"]["r1"] for r in recs), 6)
+        out["ndcg10"] = round(st.mean(r["retrieval"]["ndcg10"] for r in recs), 6)
     if any(not r["answerable"] for r in recs):
         out["abstention"] = abst_metrics(recs)
     return out
@@ -446,8 +446,8 @@ def attainability():
                     rs = [r for r in recs if cond(flags[r["query_id"]]) and src in ("all", flags[r["query_id"]]["src"])]
                     if rs:
                         out["subset_em_f1"][f"{c}_{arm}__{sub}__{src}"] = {
-                            "n": len(rs), "em": round(st.mean(r["em"] for r in rs), 4), "f1": round(st.mean(r["f1"] for r in rs), 4),
-                            "em_raw": round(st.mean(r["em_raw"] for r in rs), 4), "f1_raw": round(st.mean(r["f1_raw"] for r in rs), 4)}
+                            "n": len(rs), "em": round(st.mean(r["em"] for r in rs), 6), "f1": round(st.mean(r["f1"] for r in rs), 6),
+                            "em_raw": round(st.mean(r["em_raw"] for r in rs), 6), "f1_raw": round(st.mean(r["f1_raw"] for r in rs), 6)}
     for a, b in (("A", "B"), ("L", "B"), ("A", "S")):
         for key in ("em", "f1"):
             p = paired(f"t2_{a}_gold_RES_1.5b_m96", f"t2_{b}_gold_RES_1.5b_m96", key)
@@ -480,7 +480,7 @@ def split_counts(t):
     b, a = sum(y > x for x, y, _ in t), sum(x > y for x, y, _ in t)
     d = [y - x for x, y, _ in t]
     return {"n": len(t), "a_correct": round(sum(x for x, *_ in t)), "b_correct": round(sum(y for _, y, _ in t)), "b_only": b, "a_only": a,
-            "d_em": round(st.mean(d), 4), "d_em_ci_page": cluster_ci(d, [g for *_, g in t]), "mcnemar_p": round(mcnemar_exact(a, b), 6)}
+            "d_em": round(st.mean(d), 6), "d_em_ci_page": cluster_ci(d, [g for *_, g in t]), "mcnemar_p": round(mcnemar_exact(a, b), 6)}
 
 
 def track3(placement: str = "RES", suffix: str = "", gen: str = "1.5b"):
@@ -501,13 +501,13 @@ def track3(placement: str = "RES", suffix: str = "", gen: str = "1.5b"):
                 rows[r["query_id"]] = {"em": compute_exact_match(raw, g) / 100, "f1": compute_semantic_f1(raw, g) / 100,
                                        "abst": float(r["abstained"]), "r1": r["retrieval"]["r1"] if r["retrieval"] else None}
             arms[(c, ret)] = rows
-            s = {"n": len(rows), **{k: round(st.mean(v[k] for v in rows.values()), 4) for k in ("em", "f1", "abst")}}
+            s = {"n": len(rows), **{k: round(st.mean(v[k] for v in rows.values()), 6) for k in ("em", "f1", "abst")}}
             s["em_ci_page"] = cluster_ci([v["em"] for v in rows.values()], [ref[k]["doc_id"] for k in rows])
-            s["em_after_verifier"] = round(st.mean(v["em"] * (1 - v["abst"]) for v in rows.values()), 4)
+            s["em_after_verifier"] = round(st.mean(v["em"] * (1 - v["abst"]) for v in rows.values()), 6)
             if ret == "e5h":
-                s["r1"] = round(st.mean(v["r1"] for v in rows.values()), 4)
+                s["r1"] = round(st.mean(v["r1"] for v in rows.values()), 6)
             for col in sorted({q["column"] for q in ref.values()}):
-                s[f"em__{col}"] = round(st.mean(v["em"] for k, v in rows.items() if ref[k]["column"] == col), 4)
+                s[f"em__{col}"] = round(st.mean(v["em"] for k, v in rows.items() if ref[k]["column"] == col), 6)
             out["summary"][f"{c}_{ret}"] = s
     for ret in ("e5h", "gold"):
         for a, b in (("A", "B"), ("L", "B"), ("A", "L"), ("A", "S"), ("L", "S"), ("B", "O"), ("S", "SL"),
@@ -519,9 +519,9 @@ def track3(placement: str = "RES", suffix: str = "", gen: str = "1.5b"):
                 pages = [ref[i]["doc_id"] for i in ids]
                 for k in ("em", "f1"):
                     d = [y[i][k] - x[i][k] for i in ids]
-                    p[f"d_{k}"], p[f"d_{k}_ci_page"] = round(st.mean(d), 4), cluster_ci(d, pages)
+                    p[f"d_{k}"], p[f"d_{k}_ci_page"] = round(st.mean(d), 6), cluster_ci(d, pages)
                 rest = [i for i in ids if ref[i]["doc_id"] not in ("khatian_synthetic_01", "khatian_synthetic_09")]  # pages seen when --psm 11 was chosen
-                p["d_em_13_unseen_pages"] = round(st.mean(y[i]["em"] - x[i]["em"] for i in rest), 4)
+                p["d_em_13_unseen_pages"] = round(st.mean(y[i]["em"] - x[i]["em"] for i in rest), 6)
                 p["b_only"] = sum(y[i]["em"] > x[i]["em"] for i in ids)
                 p["a_only"] = sum(x[i]["em"] > y[i]["em"] for i in ids)
                 p["mcnemar_p"] = round(mcnemar_exact(p["a_only"], p["b_only"]), 6)
@@ -630,7 +630,7 @@ def exploratory(S):
                              for a, b in (("A", "A11"), ("L", "L11")) for k in ("em", "f1", "f1_raw")}
     # per-partition / per-language breakdowns for the main Track-2 runs
     for name in ("t2_A_e5h_RES_1.5b", "t2_L_e5h_RES_1.5b", "t2_B_e5h_RES_1.5b", "t2_O_e5h_RES_1.5b", "t2_G_e5h_RES_1.5b",
-                 "t2_S_e5h_RES_1.5b", "t2_S_gold_RES_1.5b", "t2_A11_e5h_RES_1.5b", "t2_L11_e5h_RES_1.5b", "t2_B4k_e5h_RES_1.5b", "t2_B4k_gold_RES_1.5b",
+                 "t2_S_e5h_RES_1.5b", "t2_S_gold_RES_1.5b", "t2_O_gold_RES_1.5b", "t2_A11_e5h_RES_1.5b", "t2_L11_e5h_RES_1.5b", "t2_B4k_e5h_RES_1.5b", "t2_B4k_gold_RES_1.5b",
                  "t2_P5_e5h_RES_3b", "t2_A_gold_RES_1.5b", "t2_L_gold_RES_1.5b", "t2_B_gold_RES_1.5b"):
         recs = load(name)
         if not recs:
@@ -706,7 +706,7 @@ def exploratory(S):
         if meds:
             rep[pl] = {"repeats": len(meds), "per_repeat_median_ms": [round(m, 1) for m in meds],
                        "median_of_medians_ms": round(st.median(meds), 1),
-                       "cv_of_medians": round(st.pstdev(meds) / st.mean(meds), 4) if len(meds) > 1 else None}
+                       "cv_of_medians": round(st.pstdev(meds) / st.mean(meds), 6) if len(meds) > 1 else None}
     if rep:
         E["latency_repeats_lat20"] = rep
     E["gpu_memory_counters"] = counters_rise()

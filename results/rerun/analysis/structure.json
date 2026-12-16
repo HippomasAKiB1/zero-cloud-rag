@@ -2,42 +2,42 @@
   "khatian_teds": {
     "A": {
       "n": 15,
-      "mean": 0.006,
+      "mean": 0.005968,
       "ci": [
         0.0,
-        0.0155
+        0.015547
       ]
     },
     "L": {
       "n": 15,
-      "mean": 0.1461,
+      "mean": 0.146108,
       "ci": [
-        0.1151,
-        0.1786
+        0.115074,
+        0.178609
       ]
     },
     "B": {
       "n": 15,
-      "mean": 0.2485,
+      "mean": 0.248548,
       "ci": [
-        0.1847,
-        0.3217
+        0.184727,
+        0.32165
       ]
     },
     "S": {
       "n": 15,
-      "mean": 0.9897,
+      "mean": 0.989663,
       "ci": [
-        0.9882,
-        0.991
+        0.988215,
+        0.991024
       ]
     },
     "SL": {
       "n": 15,
-      "mean": 0.9897,
+      "mean": 0.989663,
       "ci": [
-        0.9882,
-        0.991
+        0.988215,
+        0.991024
       ]
     },
     "A11": {
@@ -50,84 +50,84 @@
     },
     "L11": {
       "n": 15,
-      "mean": 0.5597,
+      "mean": 0.559662,
       "ci": [
-        0.5344,
-        0.5852
+        0.534353,
+        0.585245
       ]
     },
     "L11x2": {
       "n": 15,
-      "mean": 0.5631,
+      "mean": 0.56309,
       "ci": [
-        0.5479,
-        0.5786
+        0.547936,
+        0.578613
       ]
     }
   },
   "bafco_header_recall": {
     "A": {
       "n": 26,
-      "mean": 0.0338,
+      "mean": 0.033775,
       "ci": [
-        0.0055,
-        0.0694
+        0.005495,
+        0.069382
       ]
     },
     "L": {
       "n": 26,
-      "mean": 0.3831,
+      "mean": 0.383075,
       "ci": [
-        0.2486,
-        0.5228
+        0.248632,
+        0.522814
       ]
     },
     "B": {
       "n": 26,
-      "mean": 0.1714,
+      "mean": 0.171439,
       "ci": [
-        0.0753,
-        0.2854
+        0.075285,
+        0.285359
       ]
     },
     "S": {
       "n": 26,
-      "mean": 0.5641,
+      "mean": 0.564118,
       "ci": [
-        0.443,
-        0.6825
+        0.44304,
+        0.682525
       ]
     },
     "SL": {
       "n": 26,
-      "mean": 0.5641,
+      "mean": 0.564118,
       "ci": [
-        0.443,
-        0.6825
+        0.44304,
+        0.682525
       ]
     },
     "A11": {
       "n": 26,
-      "mean": 0.4346,
+      "mean": 0.434589,
       "ci": [
-        0.3299,
-        0.5416
+        0.32993,
+        0.541569
       ]
     },
     "L11": {
       "n": 26,
-      "mean": 0.4201,
+      "mean": 0.420071,
       "ci": [
-        0.3174,
-        0.521
+        0.31738,
+        0.521032
       ]
     },
     "L11x2": {
       "n": 26,
-      "mean": 0.2006,
+      "mean": 0.200576,
       "ci": [
-        0.1283,
-        0.2744
+        0.12829,
+        0.274355
       ]
     }
   },
@@ -160,7 +160,7 @@
     {
       "page_id": "khatian_synthetic_06",
       "cond": "A",
-      "teds": 0.0542
+      "teds": 0.054161
     },
     {
       "page_id": "khatian_synthetic_07",
@@ -170,7 +170,7 @@
     {
       "page_id": "khatian_synthetic_08",
       "cond": "A",
-      "teds": 0.0354
+      "teds": 0.03536
     },
     {
       "page_id": "khatian_synthetic_09",
@@ -260,7 +260,7 @@
     {
       "page_id": "1905",
       "cond": "A",
-      "header_recall": 0.2353
+      "header_recall": 0.235294
     },
     {
       "page_id": "1424",
@@ -320,7 +320,7 @@
     {
       "page_id": "1257",
       "cond": "A",
-      "header_recall": 0.1667
+      "header_recall": 0.166667
     },
     {
       "page_id": "2234",
@@ -330,82 +330,82 @@
     {
       "page_id": "1987",
       "cond": "A",
-      "header_recall": 0.3333
+      "header_recall": 0.333333
     },
     {
       "page_id": "1913",
       "cond": "A",
-      "header_recall": 0.1429
+      "header_recall": 0.142857
     },
     {
       "page_id": "khatian_synthetic_01",
       "cond": "L",
-      "teds": 0.1654
+      "teds": 0.165383
     },
     {
       "page_id": "khatian_synthetic_02",
       "cond": "L",
-      "teds": 0.1243
+      "teds": 0.124251
     },
     {
       "page_id": "khatian_synthetic_03",
       "cond": "L",
-      "teds": 0.0658
+      "teds": 0.065844
     },
     {
       "page_id": "khatian_synthetic_04",
       "cond": "L",
-      "teds": 0.2309
+      "teds": 0.230885
     },
     {
       "page_id": "khatian_synthetic_05",
       "cond": "L",
-      "teds": 0.2778
+      "teds": 0.277833
     },
     {
       "page_id": "khatian_synthetic_06",
       "cond": "L",
-      "teds": 0.0748
+      "teds": 0.074765
     },
     {
       "page_id": "khatian_synthetic_07",
       "cond": "L",
-      "teds": 0.0917
+      "teds": 0.091713
     },
     {
       "page_id": "khatian_synthetic_08",
       "cond": "L",
-      "teds": 0.2243
+      "teds": 0.224267
     },
     {
       "page_id": "khatian_synthetic_09",
       "cond": "L",
-      "teds": 0.1198
+      "teds": 0.119766
     },
     {
       "page_id": "khatian_synthetic_10",
       "cond": "L",
-      "teds": 0.0779
+      "teds": 0.07791
     },
     {
       "page_id": "khatian_synthetic_11",
       "cond": "L",
-      "teds": 0.1454
+      "teds": 0.145372
     },
     {
       "page_id": "khatian_synthetic_12",
       "cond": "L",
-      "teds": 0.1717
+      "teds": 0.171656
     },
     {
       "page_id": "khatian_synthetic_13",
       "cond": "L",
-      "teds": 0.0826
+      "teds": 0.082555
     },
     {
       "page_id": "khatian_synthetic_14",
       "cond": "L",
-      "teds": 0.1335
+      "teds": 0.133512
     },
     {
       "page_id": "khatian_synthetic_15",
@@ -435,7 +435,7 @@
     {
       "page_id": "1793",
       "cond": "L",
-      "header_recall": 0.7857
+      "header_recall": 0.785714
     },
     {
       "page_id": "1626",
@@ -450,22 +450,22 @@
     {
       "page_id": "1451",
       "cond": "L",
-      "header_recall": 0.2222
+      "header_recall": 0.222222
     },
     {
       "page_id": "1850",
       "cond": "L",
-      "header_recall": 0.9286
+      "header_recall": 0.928571
     },
     {
       "page_id": "1922",
       "cond": "L",
-      "header_recall": 0.5714
+      "header_recall": 0.571429
     },
     {
       "page_id": "1905",
       "cond": "L",
-      "header_recall": 0.2941
+      "header_recall": 0.294118
     },
     {
       "page_id": "1424",
@@ -485,7 +485,7 @@
     {
       "page_id": "1354",
       "cond": "L",
-      "header_recall": 0.3333
+      "header_recall": 0.333333
     },
     {
       "page_id": "1254",
@@ -495,12 +495,12 @@
     {
       "page_id": "1474",
       "cond": "L",
-      "header_recall": 0.7778
+      "header_recall": 0.777778
     },
     {
       "page_id": "1693",
       "cond": "L",
-      "header_recall": 0.5385
+      "header_recall": 0.538462
     },
     {
       "page_id": "1541",
@@ -525,7 +525,7 @@
     {
       "page_id": "1257",
       "cond": "L",
-      "header_recall": 0.6667
+      "header_recall": 0.666667
     },
     {
       "page_id": "2234",
@@ -535,7 +535,7 @@
     {
       "page_id": "1987",
       "cond": "L",
-      "header_recall": 0.6667
+      "header_recall": 0.666667
     },
     {
       "page_id": "1913",
@@ -545,77 +545,77 @@
     {
       "page_id": "khatian_synthetic_01",
       "cond": "B",
-      "teds": 0.2915
+      "teds": 0.291494
     },
     {
       "page_id": "khatian_synthetic_02",
       "cond": "B",
-      "teds": 0.0768
+      "teds": 0.076844
     },
     {
       "page_id": "khatian_synthetic_03",
       "cond": "B",
-      "teds": 0.424
+      "teds": 0.42398
     },
     {
       "page_id": "khatian_synthetic_04",
       "cond": "B",
-      "teds": 0.3463
+      "teds": 0.346251
     },
     {
       "page_id": "khatian_synthetic_05",
       "cond": "B",
-      "teds": 0.1172
+      "teds": 0.117168
     },
     {
       "page_id": "khatian_synthetic_06",
       "cond": "B",
-      "teds": 0.151
+      "teds": 0.15098
     },
     {
       "page_id": "khatian_synthetic_07",
       "cond": "B",
-      "teds": 0.2996
+      "teds": 0.299621
     },
     {
       "page_id": "khatian_synthetic_08",
       "cond": "B",
-      "teds": 0.2063
+      "teds": 0.20632
     },
     {
       "page_id": "khatian_synthetic_09",
       "cond": "B",
-      "teds": 0.1938
+      "teds": 0.193836
     },
     {
       "page_id": "khatian_synthetic_10",
       "cond": "B",
-      "teds": 0.5963
+      "teds": 0.596254
     },
     {
       "page_id": "khatian_synthetic_11",
       "cond": "B",
-      "teds": 0.1279
+      "teds": 0.12792
     },
     {
       "page_id": "khatian_synthetic_12",
       "cond": "B",
-      "teds": 0.1075
+      "teds": 0.107497
     },
     {
       "page_id": "khatian_synthetic_13",
       "cond": "B",
-      "teds": 0.3675
+      "teds": 0.36752
     },
     {
       "page_id": "khatian_synthetic_14",
       "cond": "B",
-      "teds": 0.1624
+      "teds": 0.162439
     },
     {
       "page_id": "khatian_synthetic_15",
       "cond": "B",
-      "teds": 0.2601
+      "teds": 0.260094
     },
     {
       "page_id": "1918",
@@ -630,7 +630,7 @@
     {
       "page_id": "1361",
       "cond": "B",
-      "header_recall": 0.6667
+      "header_recall": 0.666667
     },
     {
       "page_id": "2242",
@@ -640,7 +640,7 @@
     {
       "page_id": "1793",
       "cond": "B",
-      "header_recall": 0.7857
+      "header_recall": 0.785714
     },
     {
       "page_id": "1626",
@@ -665,12 +665,12 @@
     {
       "page_id": "1922",
       "cond": "B",
-      "header_recall": 0.7143
+      "header_recall": 0.714286
     },
     {
       "page_id": "1905",
       "cond": "B",
-      "header_recall": 0.1765
+      "header_recall": 0.176471
     },
     {
       "page_id": "1424",
@@ -745,82 +745,82 @@
     {
       "page_id": "1913",
       "cond": "B",
-      "header_recall": 0.7143
+      "header_recall": 0.714286
     },
     {
       "page_id": "khatian_synthetic_01",
       "cond": "S",
-      "teds": 0.9941
+      "teds": 0.994108
     },
     {
       "page_id": "khatian_synthetic_02",
       "cond": "S",
-      "teds": 0.9901
+      "teds": 0.990127
     },
     {
       "page_id": "khatian_synthetic_03",
       "cond": "S",
-      "teds": 0.986
+      "teds": 0.985975
     },
     {
       "page_id": "khatian_synthetic_04",
       "cond": "S",
-      "teds": 0.9932
+      "teds": 0.993229
     },
     {
       "page_id": "khatian_synthetic_05",
       "cond": "S",
-      "teds": 0.9892
+      "teds": 0.989155
     },
     {
       "page_id": "khatian_synthetic_06",
       "cond": "S",
-      "teds": 0.9898
+      "teds": 0.989777
     },
     {
       "page_id": "khatian_synthetic_07",
       "cond": "S",
-      "teds": 0.9913
+      "teds": 0.991276
     },
     {
       "page_id": "khatian_synthetic_08",
       "cond": "S",
-      "teds": 0.9864
+      "teds": 0.986411
     },
     {
       "page_id": "khatian_synthetic_09",
       "cond": "S",
-      "teds": 0.9898
+      "teds": 0.989837
     },
     {
       "page_id": "khatian_synthetic_10",
       "cond": "S",
-      "teds": 0.9878
+      "teds": 0.987828
     },
     {
       "page_id": "khatian_synthetic_11",
       "cond": "S",
-      "teds": 0.9886
+      "teds": 0.988618
     },
     {
       "page_id": "khatian_synthetic_12",
       "cond": "S",
-      "teds": 0.9932
+      "teds": 0.99323
     },
     {
       "page_id": "khatian_synthetic_13",
       "cond": "S",
-      "teds": 0.9915
+      "teds": 0.99152
     },
     {
       "page_id": "khatian_synthetic_14",
       "cond": "S",
-      "teds": 0.9837
+      "teds": 0.983708
     },
     {
       "page_id": "khatian_synthetic_15",
       "cond": "S",
-      "teds": 0.9901
+      "teds": 0.990142
     },
     {
       "page_id": "1918",
@@ -845,7 +845,7 @@
     {
       "page_id": "1793",
       "cond": "S",
-      "header_recall": 0.7857
+      "header_recall": 0.785714
     },
     {
       "page_id": "1626",
@@ -860,27 +860,27 @@
     {
       "page_id": "1451",
       "cond": "S",
-      "header_recall": 0.3333
+      "header_recall": 0.333333
     },
     {
       "page_id": "1850",
       "cond": "S",
-      "header_recall": 0.9286
+      "header_recall": 0.928571
     },
     {
       "page_id": "1922",
       "cond": "S",
-      "header_recall": 0.8571
+      "header_recall": 0.857143
     },
     {
       "page_id": "1905",
       "cond": "S",
-      "header_recall": 0.5294
+      "header_recall": 0.529412
     },
     {
       "page_id": "1424",
       "cond": "S",
-      "header_recall": 0.1667
+      "header_recall": 0.166667
     },
     {
       "page_id": "1466",
@@ -890,7 +890,7 @@
     {
       "page_id": "1801",
       "cond": "S",
-      "header_recall": 0.8333
+      "header_recall": 0.833333
     },
     {
       "page_id": "1354",
@@ -905,12 +905,12 @@
     {
       "page_id": "1474",
       "cond": "S",
-      "header_recall": 0.4444
+      "header_recall": 0.444444
     },
     {
       "page_id": "1693",
       "cond": "S",
-      "header_recall": 0.5385
+      "header_recall": 0.538462
     },
     {
       "page_id": "1541",
@@ -955,77 +955,77 @@
     {
       "page_id": "khatian_synthetic_01",
       "cond": "SL",
-      "teds": 0.9941
+      "teds": 0.994108
     },
     {
       "page_id": "khatian_synthetic_02",
       "cond": "SL",
-      "teds": 0.9901
+      "teds": 0.990127
     },
     {
       "page_id": "khatian_synthetic_03",
       "cond": "SL",
-      "teds": 0.986
+      "teds": 0.985975
     },
     {
       "page_id": "khatian_synthetic_04",
       "cond": "SL",
-      "teds": 0.9932
+      "teds": 0.993229
     },
     {
       "page_id": "khatian_synthetic_05",
       "cond": "SL",
-      "teds": 0.9892
+      "teds": 0.989155
     },
     {
       "page_id": "khatian_synthetic_06",
       "cond": "SL",
-      "teds": 0.9898
+      "teds": 0.989777
     },
     {
       "page_id": "khatian_synthetic_07",
       "cond": "SL",
-      "teds": 0.9913
+      "teds": 0.991276
     },
     {
       "page_id": "khatian_synthetic_08",
       "cond": "SL",
-      "teds": 0.9864
+      "teds": 0.986411
     },
     {
       "page_id": "khatian_synthetic_09",
       "cond": "SL",
-      "teds": 0.9898
+      "teds": 0.989837
     },
     {
       "page_id": "khatian_synthetic_10",
       "cond": "SL",
-      "teds": 0.9878
+      "teds": 0.987828
     },
     {
       "page_id": "khatian_synthetic_11",
       "cond": "SL",
-      "teds": 0.9886
+      "teds": 0.988618
     },
     {
       "page_id": "khatian_synthetic_12",
       "cond": "SL",
-      "teds": 0.9932
+      "teds": 0.99323
     },
     {
       "page_id": "khatian_synthetic_13",
       "cond": "SL",
-      "teds": 0.9915
+      "teds": 0.99152
     },
     {
       "page_id": "khatian_synthetic_14",
       "cond": "SL",
-      "teds": 0.9837
+      "teds": 0.983708
     },
     {
       "page_id": "khatian_synthetic_15",
       "cond": "SL",
-      "teds": 0.9901
+      "teds": 0.990142
     },
     {
       "page_id": "1918",
@@ -1050,7 +1050,7 @@
     {
       "page_id": "1793",
       "cond": "SL",
-      "header_recall": 0.7857
+      "header_recall": 0.785714
     },
     {
       "page_id": "1626",
@@ -1065,27 +1065,27 @@
     {
       "page_id": "1451",
       "cond": "SL",
-      "header_recall": 0.3333
+      "header_recall": 0.333333
     },
     {
       "page_id": "1850",
       "cond": "SL",
-      "header_recall": 0.9286
+      "header_recall": 0.928571
     },
     {
       "page_id": "1922",
       "cond": "SL",
-      "header_recall": 0.8571
+      "header_recall": 0.857143
     },
     {
       "page_id": "1905",
       "cond": "SL",
-      "header_recall": 0.5294
+      "header_recall": 0.529412
     },
     {
       "page_id": "1424",
       "cond": "SL",
-      "header_recall": 0.1667
+      "header_recall": 0.166667
     },
     {
       "page_id": "1466",
@@ -1095,7 +1095,7 @@
     {
       "page_id": "1801",
       "cond": "SL",
-      "header_recall": 0.8333
+      "header_recall": 0.833333
     },
     {
       "page_id": "1354",
@@ -1110,12 +1110,12 @@
     {
       "page_id": "1474",
       "cond": "SL",
-      "header_recall": 0.4444
+      "header_recall": 0.444444
     },
     {
       "page_id": "1693",
       "cond": "SL",
-      "header_recall": 0.5385
+      "header_recall": 0.538462
     },
     {
       "page_id": "1541",
@@ -1255,7 +1255,7 @@
     {
       "page_id": "1793",
       "cond": "A11",
-      "header_recall": 0.6429
+      "header_recall": 0.642857
     },
     {
       "page_id": "1626",
@@ -1270,27 +1270,27 @@
     {
       "page_id": "1451",
       "cond": "A11",
-      "header_recall": 0.5556
+      "header_recall": 0.555556
     },
     {
       "page_id": "1850",
       "cond": "A11",
-      "header_recall": 0.8571
+      "header_recall": 0.857143
     },
     {
       "page_id": "1922",
       "cond": "A11",
-      "header_recall": 0.5714
+      "header_recall": 0.571429
     },
     {
       "page_id": "1905",
       "cond": "A11",
-      "header_recall": 0.5882
+      "header_recall": 0.588235
     },
     {
       "page_id": "1424",
       "cond": "A11",
-      "header_recall": 0.1667
+      "header_recall": 0.166667
     },
     {
       "page_id": "1466",
@@ -1300,12 +1300,12 @@
     {
       "page_id": "1801",
       "cond": "A11",
-      "header_recall": 0.1667
+      "header_recall": 0.166667
     },
     {
       "page_id": "1354",
       "cond": "A11",
-      "header_recall": 0.3333
+      "header_recall": 0.333333
     },
     {
       "page_id": "1254",
@@ -1315,12 +1315,12 @@
     {
       "page_id": "1474",
       "cond": "A11",
-      "header_recall": 0.7778
+      "header_recall": 0.777778
     },
     {
       "page_id": "1693",
       "cond": "A11",
-      "header_recall": 0.5385
+      "header_recall": 0.538462
     },
     {
       "page_id": "1541",
@@ -1345,7 +1345,7 @@
     {
       "page_id": "1257",
       "cond": "A11",
-      "header_recall": 0.1667
+      "header_recall": 0.166667
     },
     {
       "page_id": "2234",
@@ -1355,87 +1355,87 @@
     {
       "page_id": "1987",
       "cond": "A11",
-      "header_recall": 0.6667
+      "header_recall": 0.666667
     },
     {
       "page_id": "1913",
       "cond": "A11",
-      "header_recall": 0.1429
+      "header_recall": 0.142857
     },
     {
       "page_id": "khatian_synthetic_01",
       "cond": "L11",
-      "teds": 0.6405
+      "teds": 0.64052
     },
     {
       "page_id": "khatian_synthetic_02",
       "cond": "L11",
-      "teds": 0.5084
+      "teds": 0.508434
     },
     {
       "page_id": "khatian_synthetic_03",
       "cond": "L11",
-      "teds": 0.5022
+      "teds": 0.502158
     },
     {
       "page_id": "khatian_synthetic_04",
       "cond": "L11",
-      "teds": 0.5437
+      "teds": 0.543661
     },
     {
       "page_id": "khatian_synthetic_05",
       "cond": "L11",
-      "teds": 0.6041
+      "teds": 0.604074
     },
     {
       "page_id": "khatian_synthetic_06",
       "cond": "L11",
-      "teds": 0.543
+      "teds": 0.54302
     },
     {
       "page_id": "khatian_synthetic_07",
       "cond": "L11",
-      "teds": 0.5467
+      "teds": 0.546669
     },
     {
       "page_id": "khatian_synthetic_08",
       "cond": "L11",
-      "teds": 0.5139
+      "teds": 0.513876
     },
     {
       "page_id": "khatian_synthetic_09",
       "cond": "L11",
-      "teds": 0.58
+      "teds": 0.580035
     },
     {
       "page_id": "khatian_synthetic_10",
       "cond": "L11",
-      "teds": 0.5622
+      "teds": 0.562167
     },
     {
       "page_id": "khatian_synthetic_11",
       "cond": "L11",
-      "teds": 0.6521
+      "teds": 0.652134
     },
     {
       "page_id": "khatian_synthetic_12",
       "cond": "L11",
-      "teds": 0.5822
+      "teds": 0.582165
     },
     {
       "page_id": "khatian_synthetic_13",
       "cond": "L11",
-      "teds": 0.5401
+      "teds": 0.540104
     },
     {
       "page_id": "khatian_synthetic_14",
       "cond": "L11",
-      "teds": 0.4669
+      "teds": 0.46692
     },
     {
       "page_id": "khatian_synthetic_15",
       "cond": "L11",
-      "teds": 0.609
+      "teds": 0.609001
     },
     {
       "page_id": "1918",
@@ -1460,7 +1460,7 @@
     {
       "page_id": "1793",
       "cond": "L11",
-      "header_recall": 0.6429
+      "header_recall": 0.642857
     },
     {
       "page_id": "1626",
@@ -1475,22 +1475,22 @@
     {
       "page_id": "1451",
       "cond": "L11",
-      "header_recall": 0.2222
+      "header_recall": 0.222222
     },
     {
       "page_id": "1850",
       "cond": "L11",
-      "header_recall": 0.8571
+      "header_recall": 0.857143
     },
     {
       "page_id": "1922",
       "cond": "L11",
-      "header_recall": 0.5714
+      "header_recall": 0.571429
     },
     {
       "page_id": "1905",
       "cond": "L11",
-      "header_recall": 0.5294
+      "header_recall": 0.529412
     },
     {
       "page_id": "1424",
@@ -1505,12 +1505,12 @@
     {
       "page_id": "1801",
       "cond": "L11",
-      "header_recall": 0.1667
+      "header_recall": 0.166667
     },
     {
       "page_id": "1354",
       "cond": "L11",
-      "header_recall": 0.3333
+      "header_recall": 0.333333
     },
     {
       "page_id": "1254",
@@ -1520,12 +1520,12 @@
     {
       "page_id": "1474",
       "cond": "L11",
-      "header_recall": 0.2222
+      "header_recall": 0.222222
     },
     {
       "page_id": "1693",
       "cond": "L11",
-      "header_recall": 0.5385
+      "header_recall": 0.538462
     },
     {
       "page_id": "1541",
@@ -1560,87 +1560,87 @@
     {
       "page_id": "1987",
       "cond": "L11",
-      "header_recall": 0.6667
+      "header_recall": 0.666667
     },
     {
       "page_id": "1913",
       "cond": "L11",
-      "header_recall": 0.5714
+      "header_recall": 0.571429
     },
     {
       "page_id": "khatian_synthetic_01",
       "cond": "L11x2",
-      "teds": 0.5653
+      "teds": 0.565297
     },
     {
       "page_id": "khatian_synthetic_02",
       "cond": "L11x2",
-      "teds": 0.5365
+      "teds": 0.536543
     },
     {
       "page_id": "khatian_synthetic_03",
       "cond": "L11x2",
-      "teds": 0.5664
+      "teds": 0.566404
     },
     {
       "page_id": "khatian_synthetic_04",
       "cond": "L11x2",
-      "teds": 0.5888
+      "teds": 0.588817
     },
     {
       "page_id": "khatian_synthetic_05",
       "cond": "L11x2",
-      "teds": 0.6175
+      "teds": 0.617497
     },
     {
       "page_id": "khatian_synthetic_06",
       "cond": "L11x2",
-      "teds": 0.5264
+      "teds": 0.526435
     },
     {
       "page_id": "khatian_synthetic_07",
       "cond": "L11x2",
-      "teds": 0.5047
+      "teds": 0.504679
     },
     {
       "page_id": "khatian_synthetic_08",
       "cond": "L11x2",
-      "teds": 0.5504
+      "teds": 0.550444
     },
     {
       "page_id": "khatian_synthetic_09",
       "cond": "L11x2",
-      "teds": 0.5627
+      "teds": 0.562733
     },
     {
       "page_id": "khatian_synthetic_10",
       "cond": "L11x2",
-      "teds": 0.5768
+      "teds": 0.576796
     },
     {
       "page_id": "khatian_synthetic_11",
       "cond": "L11x2",
-      "teds": 0.6169
+      "teds": 0.616886
     },
     {
       "page_id": "khatian_synthetic_12",
       "cond": "L11x2",
-      "teds": 0.5722
+      "teds": 0.572219
     },
     {
       "page_id": "khatian_synthetic_13",
       "cond": "L11x2",
-      "teds": 0.5424
+      "teds": 0.542441
     },
     {
       "page_id": "khatian_synthetic_14",
       "cond": "L11x2",
-      "teds": 0.5395
+      "teds": 0.539548
     },
     {
       "page_id": "khatian_synthetic_15",
       "cond": "L11x2",
-      "teds": 0.5796
+      "teds": 0.579605
     },
     {
       "page_id": "1918",
@@ -1665,7 +1665,7 @@
     {
       "page_id": "1793",
       "cond": "L11x2",
-      "header_recall": 0.2143
+      "header_recall": 0.214286
     },
     {
       "page_id": "1626",
@@ -1680,12 +1680,12 @@
     {
       "page_id": "1451",
       "cond": "L11x2",
-      "header_recall": 0.2222
+      "header_recall": 0.222222
     },
     {
       "page_id": "1850",
       "cond": "L11x2",
-      "header_recall": 0.4286
+      "header_recall": 0.428571
     },
     {
       "page_id": "1922",
@@ -1695,7 +1695,7 @@
     {
       "page_id": "1905",
       "cond": "L11x2",
-      "header_recall": 0.4706
+      "header_recall": 0.470588
     },
     {
       "page_id": "1424",
@@ -1710,12 +1710,12 @@
     {
       "page_id": "1801",
       "cond": "L11x2",
-      "header_recall": 0.1667
+      "header_recall": 0.166667
     },
     {
       "page_id": "1354",
       "cond": "L11x2",
-      "header_recall": 0.3333
+      "header_recall": 0.333333
     },
     {
       "page_id": "1254",
@@ -1725,12 +1725,12 @@
     {
       "page_id": "1474",
       "cond": "L11x2",
-      "header_recall": 0.3333
+      "header_recall": 0.333333
     },
     {
       "page_id": "1693",
       "cond": "L11x2",
-      "header_recall": 0.0769
+      "header_recall": 0.076923
     },
     {
       "page_id": "1541",
@@ -1765,156 +1765,156 @@
     {
       "page_id": "1987",
       "cond": "L11x2",
-      "header_recall": 0.3333
+      "header_recall": 0.333333
     },
     {
       "page_id": "1913",
       "cond": "L11x2",
-      "header_recall": 0.2857
+      "header_recall": 0.285714
     }
   ],
   "delta_khatian_teds_B_minus_A": {
     "n": 15,
-    "delta": 0.2426,
+    "delta": 0.24258,
     "ci": [
-      0.175,
-      0.3177
+      0.175043,
+      0.317733
     ]
   },
   "delta_bafco_header_recall_B_minus_A": {
     "n": 26,
-    "delta": 0.1377,
+    "delta": 0.137664,
     "ci": [
-      0.0321,
-      0.2531
+      0.032051,
+      0.253114
     ]
   },
   "delta_khatian_teds_B_minus_L": {
     "n": 15,
-    "delta": 0.1024,
+    "delta": 0.10244,
     "ci": [
-      0.0213,
-      0.1945
+      0.021313,
+      0.194456
     ]
   },
   "delta_bafco_header_recall_B_minus_L": {
     "n": 26,
-    "delta": -0.2116,
+    "delta": -0.211636,
     "ci": [
-      -0.3782,
-      -0.0497
+      -0.378241,
+      -0.04971
     ]
   },
   "delta_khatian_teds_L_minus_A": {
     "n": 15,
-    "delta": 0.1401,
+    "delta": 0.140139,
     "ci": [
-      0.1073,
-      0.174
+      0.107281,
+      0.173952
     ]
   },
   "delta_bafco_header_recall_L_minus_A": {
     "n": 26,
     "delta": 0.3493,
     "ci": [
-      0.2185,
-      0.484
+      0.218531,
+      0.484049
     ]
   },
   "delta_khatian_teds_S_minus_A": {
     "n": 15,
-    "delta": 0.9837,
+    "delta": 0.983695,
     "ci": [
-      0.9741,
-      0.9905
+      0.974141,
+      0.990505
     ]
   },
   "delta_bafco_header_recall_S_minus_A": {
     "n": 26,
-    "delta": 0.5303,
+    "delta": 0.530343,
     "ci": [
-      0.4138,
-      0.6399
+      0.413774,
+      0.63988
     ]
   },
   "delta_khatian_teds_S_minus_L": {
     "n": 15,
-    "delta": 0.8435,
+    "delta": 0.843555,
     "ci": [
-      0.8113,
-      0.8743
+      0.81131,
+      0.874381
     ]
   },
   "delta_bafco_header_recall_S_minus_L": {
     "n": 26,
-    "delta": 0.181,
+    "delta": 0.181043,
     "ci": [
-      0.0562,
-      0.3144
+      0.056181,
+      0.314423
     ]
   },
   "delta_khatian_teds_L11_minus_L": {
     "n": 15,
-    "delta": 0.4135,
+    "delta": 0.413555,
     "ci": [
-      0.3791,
-      0.4462
+      0.37913,
+      0.446227
     ]
   },
   "delta_bafco_header_recall_L11_minus_L": {
     "n": 26,
-    "delta": 0.037,
+    "delta": 0.036995,
     "ci": [
-      -0.0732,
-      0.1598
+      -0.073154,
+      0.159765
     ]
   },
   "delta_khatian_teds_L11_minus_B": {
     "n": 15,
-    "delta": 0.3111,
+    "delta": 0.311115,
     "ci": [
-      0.2316,
-      0.3829
+      0.231588,
+      0.382938
     ]
   },
   "delta_bafco_header_recall_L11_minus_B": {
     "n": 26,
-    "delta": 0.2486,
+    "delta": 0.248632,
     "ci": [
-      0.1052,
-      0.3932
+      0.105189,
+      0.393231
     ]
   },
   "delta_khatian_teds_L11_minus_A11": {
     "n": 15,
-    "delta": 0.5597,
+    "delta": 0.559663,
     "ci": [
-      0.5344,
-      0.5852
+      0.534353,
+      0.585245
     ]
   },
   "delta_bafco_header_recall_L11_minus_A11": {
     "n": 26,
-    "delta": -0.0145,
+    "delta": -0.014518,
     "ci": [
-      -0.1139,
-      0.0738
+      -0.113896,
+      0.07381
     ]
   },
   "delta_khatian_teds_S_minus_L11": {
     "n": 15,
     "delta": 0.43,
     "ci": [
-      0.4049,
-      0.4545
+      0.404886,
+      0.454504
     ]
   },
   "delta_bafco_header_recall_S_minus_L11": {
     "n": 26,
-    "delta": 0.144,
+    "delta": 0.144048,
     "ci": [
-      0.0588,
-      0.2308
+      0.058761,
+      0.230769
     ]
   },
   "delta_khatian_teds_SL_minus_S": {

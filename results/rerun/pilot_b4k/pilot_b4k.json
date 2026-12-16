@@ -1,0 +1,50 @@
+{
+  "pages": [
+    {
+      "label": "table_dense",
+      "page_id": "1918",
+      "vlm_s": 213.604,
+      "crop_ocr_s": 14.903,
+      "n_regions": 37,
+      "n_tokens": 4097,
+      "ended_eos": true,
+      "dup_quads": 0,
+      "max_line_repeat": 1,
+      "page_s": 229.1,
+      "chars_B1k": 553,
+      "chars_B4k": 586,
+      "pass": false
+    },
+    {
+      "label": "text_dense",
+      "page_id": "2035",
+      "vlm_s": 42.634,
+      "crop_ocr_s": 19.04,
+      "n_regions": 60,
+      "n_tokens": 1128,
+      "ended_eos": true,
+      "dup_quads": 0,
+      "max_line_repeat": 1,
+      "page_s": 62.0,
+      "chars_B1k": 347,
+      "chars_B4k": 349,
+      "pass": true
+    },
+    {
+      "label": "khatian_synthetic",
+      "page_id": "khatian_synthetic_01",
+      "vlm_s": 78.169,
+      "crop_ocr_s": 21.647,
+      "n_regions": 69,
+      "n_tokens": 1962,
+      "ended_eos": true,
+      "dup_quads": 0,
+      "max_line_repeat": 1,
+      "page_s": 100.0,
+      "chars_B1k": 659,
+      "chars_B4k": 861,
+      "pass": true
+    }
+  ],
+  "pass": false
+}

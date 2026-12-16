@@ -1,7 +1,7 @@
 {
   "H1": {
     "rule": "dTEDS(Khatian) >= 0.15 and dEM >= +3.0 pts and Holm McNemar p < .05 (B vs A)",
-    "dTEDS": 0.2426,
+    "dTEDS": 0.24258,
     "dEM_pts": -2.78,
     "dEM_ci_pts": [
       -6.48,
@@ -13,7 +13,7 @@
   },
   "H1b": {
     "rule": "dTEDS(Khatian) >= 0.15 and dEM >= +3.0 pts and Holm McNemar p < .05 (B vs L)",
-    "dTEDS": 0.1024,
+    "dTEDS": 0.10244,
     "dEM_pts": -4.63,
     "dEM_ci_pts": [
       -9.26,
@@ -67,10 +67,10 @@
     "verdict": "supported"
   },
   "H4": {
-    "precision": 0.7059,
+    "precision": 0.705882,
     "ci": [
-      0.5932,
-      0.8095
+      0.59322,
+      0.809524
     ],
     "threshold": 0.85,
     "verdict": "not supported"

@@ -1,0 +1,729 @@
+E:\Anaconda\envs\zerocloud\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_000 7979.5 'খতিয়ান (স্বত্বলিপি)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_001 6867.6 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_002 6105.2 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_003 10720.5 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_004 6371.7 '১ আনা ১২ ১G ৩ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_005 10104.2 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_006 6436.3 '১ আনা ১২ ১G ৩ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_007 10116.9 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_008 6011.0 '৭ আনা ০ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_009 5542.7 '17 টাকা 00 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_010 5941.5 '৭ আনা ০ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_011 10729.7 'নির্দিষ্ট সময় অন্তর অন্তর নিরাপত্তা যাচ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_012 5294.2 '27 টাকা 00 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_013 10033.9 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_014 6238.1 '৭ আনা ০ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_015 5920.4 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_016 5348.0 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_017 9783.9 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_018 5768.0 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_019 6461.7 '17 টাকা 00 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_020 6523.9 '২ আনা ৫ গণ্ডা ০ কড়া ১ ত্রান্তি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_021 6543.7 '১ আনা ১২ ১G ৩ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_022 5945.1 'কনকসার'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_023 6027.5 '24 টাকা 50 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_024 6402.4 'খতিয়ান (স্বত্বলিপি)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_025 6166.0 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_026 5882.7 'খতিয়ান (স্বত্বলিপি)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_027 10865.3 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_028 5997.2 'OWNER_14_01'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_029 5706.0 'খতিয়ান (স্বত্বলিপি)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_030 6157.9 '১ আনা ১২ ১G ৩ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_031 8277.0 'বাংলাদেশ ফরম নং ৫৪৬৩ / খতিয়ান (স্বত্বলি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_032 5665.8 '25 টাকা 25 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_033 8859.5 'বাংলাদেশ ফরম নং ৫৪৬৩ / খতিয়ান (স্বত্বলি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_034 6892.8 'খতিয়ান (স্বত্বলিপি)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_035 6844.4 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_036 6763.0 '3 আনা ১২ ১G ৩ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_037 12064.4 'প্রতিষ্ঠার সাল ও রেজিস্ট্রেশন নং (প্রযোজ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_038 7621.3 '১ আনা ১২ ১G ৩ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_039 8074.7 '১ আনা ১২ ১G ৩ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_040 7613.8 '৩ আনা ২ গণ্ডা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_041 7160.6 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_042 6802.2 'খতিয়ান (স্বত্বলিপি)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_043 11938.6 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_044 6736.2 'খতিয়ান (স্বত্বলিপি)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_045 11408.2 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_046 7009.8 '৭ আনা ০ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_047 6952.7 'খতিয়ান (স্বত্বলিপি)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_048 7210.2 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_049 9523.4 'বাংলাদেশ ফরম নং ৫৪৬৩ / খতিয়ান (স্বত্বলি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_050 6172.6 '25 টাকা 25 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_051 12313.3 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_052 7557.2 '২ আনা ৫ গণ্ডা ০ কড়া ১ ত্রান্তি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_053 9312.4 'বাংলাদেশ ফরম নং ৫৪৬৩ / খতিয়ান Grafs) - '
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_054 6133.9 'কনকসার'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_055 10927.2 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_056 6407.0 '১ আনা ১২ ১G ৩ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_057 12129.5 'প্রতিষ্ঠার সাল ও রেজিস্ট্রেশন নং (প্রযোজ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_058 6858.8 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_059 6120.9 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_060 6656.0 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_061 11815.8 'প্রতিষ্ঠার সাল ও রেজিস্ট্রেশন নং (প্রযোজ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_062 6354.9 'খতিয়ান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_063 11726.5 'প্রতিষ্ঠার সাল ও রেজিস্ট্রেশন নং (প্রযোজ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_064 6039.4 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_065 11392.7 'নির্দিষ্ট সময় অন্তর অন্তর নিরাপত্তা যাচ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_066 5404.5 'কনকসার'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_067 8265.3 'বাংলাদেশ ফরম নং ৫৪৬৩ / খতিয়ান (স্বত্বলি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_068 5790.6 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_069 5561.7 'খতিয়ান (স্বত্বলিপি)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_070 5038.5 'কনকসার'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_071 5784.4 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_072 5566.9 'খতিয়ান (স্বত্বলিপি)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_073 9929.8 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_074 5654.4 '৭ আনা ০ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_075 9805.0 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_076 5298.7 'কনকসার'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_077 6144.3 '৩ আনা ১২ ১G ৩ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_078 6759.5 '১ আনা ১২ ১G ৩ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+E:\Anaconda\envs\zerocloud\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_079 8562.4 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_080 6550.3 '১ আনা ১২ ১G ৩ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_081 10238.7 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_082 6659.3 '১ আনা ১২ ১G ৩ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_083 10992.1 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_084 5976.2 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_085 10132.8 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_086 5622.6 'OWNER_14_01'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_087 5303.0 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_088 5818.3 '৭ আনা ০ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_089 6084.5 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_090 5300.1 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_091 10152.8 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_092 5824.8 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_093 5518.3 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_094 6780.9 '২ আনা ৫ গণ্ডা ০ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_095 5384.9 'কনকসার'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_096 5622.8 'খতিয়ান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_097 5790.5 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_098 5236.4 'খতিয়ান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_099 8586.4 'বাংলাদেশ ফরম নং ৫৪৬৩ / খতিয়ান (স্বত্বলি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_100 6189.3 'খতিয়ান (স্বত্বলিপি)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_101 5231.0 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_102 5758.1 '১ আনা ১২ ১G ৩ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_103 6215.4 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_104 6022.5 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_105 7992.1 'বাংলাদেশ ফরম নং ৫৪৬৩ / খতিয়ান (স্বত্বলি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_106 5448.4 'খতিয়ান (স্বত্বলিপি)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_107 10212.6 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_108 5786.5 'খতিয়ান (স্বত্বলিপি)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_109 5705.4 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_110 5971.0 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_111 9788.1 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_112 6171.6 '২ আনা ৫ গণ্ডা ০ কড়া ১ ত্রান্তি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_113 5437.9 'খতিয়ান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_114 5678.8 '২ আনা ৫ গণ্ডা ০ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_115 5509.3 '25 টাকা 25 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_116 5837.8 '৭ আনা ০ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_117 5618.6 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_118 5283.1 'কনকসার'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_A_e5h_P2_1.5b_m48 t3_119 9984.0 'খামারের মোট আয়তন (হেক্টর)'
+E:\Anaconda\envs\zerocloud\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_000 8150.4 'জমির শ্রেণী: গণ্ডা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_001 5888.3 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_002 5308.0 '২৫ টাকা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_003 10819.6 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_004 5633.0 '34 টাকা 25 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_005 10924.6 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_006 5861.0 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_007 10762.1 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_008 6575.4 '২ আনা ৫ গণ্ডা ০ কড়া ১ ত্রান্তি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_009 5280.2 '২ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_010 5833.9 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_011 10709.3 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_012 5430.5 '২ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_013 10951.0 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_014 5828.3 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_015 5506.5 '২ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_016 6596.3 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_017 10895.8 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_018 6678.2 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_019 6465.3 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_020 5886.8 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_021 5135.4 '25 টাকা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_022 6173.5 'জমির শ্রেণী: গণ্ডা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_023 5505.6 '২৫ টাকা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_024 6704.5 'শ্রেণী ১১২৩'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_025 6382.2 '২ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_026 6398.7 'জমির শ্রেণী: গণ্ডা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_027 11011.6 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_028 6481.9 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_029 6888.6 'শ্রেণী ১১২৫'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_030 6635.0 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_031 10644.9 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_032 6138.0 '২৫ টাকা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_033 12294.5 'নির্দিষ্ট সময় অন্তর অন্তর নিরাপত্তা যাচ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_034 6341.8 'শ্রেণী ১১২৩'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_035 6080.5 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_036 6965.1 '34 টাকা 25 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_037 11078.7 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_038 6909.8 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_039 7069.5 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_040 6680.9 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_041 6605.9 '34 টাকা 25 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_042 6651.5 'জমির শ্রেণী: গণ্ডা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_043 12575.2 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_044 7119.1 'জমির শ্রেণী: বার্ষিক'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_045 12345.5 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_046 6498.6 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_047 7473.5 'জমির শ্রেণী: গণ্ডা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_048 5776.7 '২ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_049 11630.8 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_050 6089.8 '২৫ টাকা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_051 11454.0 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_052 5045.4 '25 টাকা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_053 11030.7 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_054 5899.9 'শ্রেণী ১১২৫'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_055 11187.5 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_056 6507.4 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_057 13371.8 'নির্দিষ্ট সময় অন্তর অন্তর নিরাপত্তা যাচ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_058 6398.7 'জমির শ্রেণী: গণ্ডা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_059 6595.8 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_060 6483.0 '২ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_061 11492.8 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_062 6232.6 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_063 12048.0 'নির্দিষ্ট সময় অন্তর অন্তর নিরাপত্তা যাচ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_064 5330.3 '২ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_065 10556.4 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_066 5991.1 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_067 10847.2 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_068 6166.1 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_069 5904.3 'জমির শ্রেণী: গণ্ডা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_070 5392.1 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_071 6163.3 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_072 5290.9 'শ্রেণী'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_073 10292.6 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_074 5612.7 '১ আনা ১২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_075 10581.3 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_076 5457.6 'শ্রেণী ১১২৩'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_077 5082.6 '২৫ টাকা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_078 5648.1 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_079 5179.6 '২৫ টাকা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_080 5481.1 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_081 10521.3 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_082 5780.9 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_083 10731.2 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_084 5458.6 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_085 10592.1 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_086 5481.2 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_087 5495.4 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_088 5605.0 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_089 4988.2 '২ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_090 5794.3 '১১ টাকা ০০ পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_091 10567.9 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_092 5486.8 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_093 5055.7 '২ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_094 5571.0 '১ আনা ১২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_095 5457.2 'জমির শ্রেণী: গণ্ডা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_096 5411.9 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_097 4897.2 '২ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_098 5650.8 'শ্রেণী ১৭৫৪'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_099 10429.0 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_100 5188.1 'শ্রেণী'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_101 4915.4 '২ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_102 5540.1 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_103 5599.5 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_104 5667.4 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_105 10296.5 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_106 5171.5 'শ্রেণী'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_107 10319.6 'খামারের মোট আয়তন (হেক্টর)'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_108 5516.9 'জমির শ্রেণী: গণ্ডা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_109 5562.1 '11 টাকা 00 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_110 5194.3 'শ্রেণী'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_111 10411.7 'খ) মালিকানার ধরণ (একক/যৌথ):'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_112 5454.7 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_113 5437.6 'শ্রেণী ১৭৫২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_114 5734.5 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_115 5162.0 '২৫ টাকা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_116 6052.9 '৩ আনা ২ গণ্তা ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_117 5364.2 '34 টাকা 25 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_118 5315.5 'জমির শ্রেণী: ৩৩'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_L_e5h_P2_1.5b_m48 t3_119 10269.2 'খামারের মোট আয়তন (হেক্টর)'
+E:\Anaconda\envs\zerocloud\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_000 7726.3 'পতিত জমি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_001 8002.0 '14 টাকা 00 পয়সা 14 টাকা 00 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_002 6472.6 '৩ আনা ২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_003 6333.7 'বাড়ি বাড়ি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_004 6620.6 '৩ আনা ২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_005 6081.5 'বিক্রয় বিক্রয়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_006 5921.3 'OWNER_06_01'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_007 5918.4 'বিক্রয় বিক্রয়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_008 6053.9 '৩ আনা ২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_009 6659.5 '৩ আনা ২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_010 6158.3 'OWNER_06_01'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_011 5750.6 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_012 6435.5 '৩ আনা ২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_013 5587.4 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_014 6078.8 'OWNER_03_04'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_015 6606.2 '৩ আনা ২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_016 6456.6 '8 আনা ০ গঞ্জ Bt'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_017 6013.0 'সিলমোহর'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_018 5901.4 'OWNER_03_04'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_019 5935.6 '12'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_020 6262.7 'OWNER_06_01'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_021 6387.7 '৩৭৬'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_022 6271.3 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_023 7209.9 '11 টাকা 25 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_024 7795.3 'ঢাকা / থানা/উপজেলা: শ্রীনগর / মৌজা: তারা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_025 6649.0 '11 টাকা 25 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_026 6449.3 'বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_027 6493.6 'পতিত জমি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_028 7075.6 'OWNER_04_03'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_029 7006.0 'ধানী জমি ধানী জমি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_030 6410.1 'OWNER_04_04'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_031 6974.3 'বিক্রয় সত্রে প্রাপ্ত'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_032 7399.8 '11 টাকা 25 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_033 6392.0 'পতিত জমি পতিত জমি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_034 6300.7 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_035 6457.1 '৩৬৮'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_036 7589.7 '১০ টাকা ০০ পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_037 5946.6 'বিক্রয় বিক্রয়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_038 5883.2 'OWNER_06_01'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_039 7211.0 '11 টাকা 25 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_040 5933.8 'OWNER_06_01'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_041 7230.5 '10 টাকা 00 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_042 7314.4 'বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_043 6801.3 'পতিত জমি পতিত জমি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_044 6025.8 'বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_045 6620.7 'পতিত জমি পতিত জমি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_046 6678.6 'OWNER_09_02'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_047 6202.7 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_048 6599.9 '১৬ আনা ০ AST'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_049 6036.6 'পুকুর'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_050 6838.6 '৩ আনা ২ AS ১ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_051 6154.7 'পুকুর'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_052 6733.1 '৩ আনা ২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_053 5711.1 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_054 6165.3 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_055 5886.0 'বিক্রয় বিক্রয়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_056 5891.6 'OWNER_06_01'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_057 5553.0 'সিলমোহর'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_058 6314.5 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_059 7335.5 '14 টাকা 00 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_060 6512.7 '৩ আনা ২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_061 6443.2 'পতিত জমি পতিত জমি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_062 6352.9 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_063 6421.2 'পতিত জমি পতিত জমি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_064 6686.3 '16 টাকা 16 টাকা 50 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_065 7309.3 'বিক্রয় বিক্রয় বিক্রয় বিক্রয়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_066 6140.5 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_067 6608.3 'পতিত জমি পতিত জমি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_068 5963.9 'OWNER_06_01'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_069 6144.6 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_070 6149.8 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_071 7094.1 '৬ আনা ৮ WG ২ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_072 7034.0 '৮ আনা ০ গঞ্তা ৮ আনা ০ গঞ্তা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_073 6105.5 'পুকুর'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_074 6480.8 'চাল'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_075 6247.1 'ইজারাকৃত'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_076 6003.3 'বাড়ি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_077 7249.3 '৪ আনা ০ গঞ্জ ৪ আনা ০ গঞ্ডা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_078 6304.0 'OWNER_10_04'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_079 6678.0 '25'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_080 6410.2 '৬ আনা ৮ WG ২ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_081 6516.7 '৬ আনা ৮ WG ২ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_082 6019.2 'OWNER_06_01'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_083 5609.8 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_084 6710.7 '৩ আনা ২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_085 5602.5 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_086 6124.5 'OWNER_06_01'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_087 6668.9 '৩৬৮'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_088 6610.1 'OWNER_12_01'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_089 7379.8 '৩ টাকা ৫০ পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_090 6697.7 '৬ আনা ৮ WG ২ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_091 7133.1 'পতিত জমি পতিত জমি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_092 6791.2 'OWNER_06_01'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_093 7757.3 '37 টাকা 00 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_094 6865.6 'OWNER_06_01'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_095 6426.8 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_096 6169.6 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_097 6522.5 '৩ আনা ২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_098 6346.3 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_099 6358.4 'পতিত জমি পতিত জমি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_100 6404.2 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_101 6651.4 '৩ আনা ২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_102 6038.1 'OWNER_06_01'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_103 6968.0 '৩ আনা ২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_104 6625.3 '৩ আনা ২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_105 6399.9 'পুকুর পুকুর'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_106 6309.5 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_107 6190.1 'বাড়ি বাড়ি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_108 6163.2 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_109 7254.1 '11 টাকা 25 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_110 6381.8 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_111 5606.7 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_112 6173.0 'OWNER_15_01'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_113 6557.5 '৩ আনা ২ AST > কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_114 6341.9 'OWNER_06_01'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_115 6640.2 '৩ আনা ২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_116 5749.5 'OWNER_06_01'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_117 6544.4 '৩ আনা ২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_118 6180.1 'বাগান বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t3_B_e5h_P2_1.5b_m48 t3_119 6372.2 'পতিত জমি পতিত জমি'

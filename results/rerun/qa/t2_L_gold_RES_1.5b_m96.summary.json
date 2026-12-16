@@ -1,0 +1,10 @@
+{
+  "run": "t2_L_gold_RES_1.5b_m96",
+  "n": 300,
+  "baseline_mb_at_start": 295.6,
+  "nvml_peak_mb": 1862.0,
+  "initial_load_s": 1.25,
+  "oom": 0,
+  "errors": 0,
+  "note": "em/f1 None = unanswerable; abstained answerable scored 0"
+}

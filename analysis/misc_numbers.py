@@ -49,6 +49,29 @@ out["surya_laptop"] = {"pages": len(s), "median_s": round(st.median(r["s"] for r
 med = lambda f: round(st.median(r["lat_ms"]["e2e"] for r in jl(f"results/rerun/qa/{f}.jsonl")) / 1000, 2)  # noqa: E731
 out["e2e_median_s"] = {f: med(f) for f in ("t3_S_e5h_RES_1.5b_m48", "t3_S_e5h_RES_3b_m48", "t2_P5_e5h_RES_3b", "t2_P5_e5h_RES_1.5b")}
 
+# Track-2 answerable queries split into real (BaFCo) and synthetic (Khatian) pages: correct answers, F1, paired counts
+import sys  # noqa: E402
+sys.path.insert(0, str(ROOT / "analysis"))
+from rerun_analysis import boot_mean_ci, mcnemar_exact  # noqa: E402
+real = lambda r: "bafco" if not str(r["doc_id"]).startswith("khatian") else "khatian"  # noqa: E731
+T = {f"{c}_{a}": {r["query_id"]: r for r in jl(f"results/rerun/qa/t2_{c}_{a}.jsonl") if r["answerable"]}
+     for c in "ALBOSG" for a in ("e5h_RES_1.5b", "gold_RES_1.5b", "gold_RES_1.5b_m96") if (RR / f"qa/t2_{c}_{a}.jsonl").exists()}
+out["t2_by_page_type"] = {}
+for k, rs in T.items():
+    for g in ("bafco", "khatian"):
+        x = [r for r in rs.values() if real(r) == g]
+        out["t2_by_page_type"].setdefault(k, {})[g] = {"n": len(x), "correct": sum(r["em"] for r in x), "f1": st.mean(r["f1"] for r in x),
+                                                      **({"top1": sum(r["retrieval"]["r1"] for r in x)} if x[0]["retrieval"] else {})}
+out["t2_pairs"] = {}
+for a, b, arm2 in [("A", "S", "gold_RES_1.5b"), ("L", "S", "gold_RES_1.5b"), ("A", "B", "gold_RES_1.5b"), ("L", "B", "gold_RES_1.5b"),
+                   ("A", "S", "gold_RES_1.5b_m96"), ("L", "S", "gold_RES_1.5b_m96"), ("A", "B", "gold_RES_1.5b_m96"), ("L", "B", "gold_RES_1.5b_m96"),
+                   ("A", "S", "e5h_RES_1.5b"), ("L", "S", "e5h_RES_1.5b"), ("A", "G", "e5h_RES_1.5b")]:
+    x, y = T[f"{a}_{arm2}"], T[f"{b}_{arm2}"]
+    for g in ("all", "bafco", "khatian"):
+        q = [i for i in x if g in ("all", real(x[i]))]
+        w, l, d = sum(y[i]["em"] > x[i]["em"] for i in q), sum(y[i]["em"] < x[i]["em"] for i in q), [y[i]["f1"] - x[i]["f1"] for i in q]
+        out["t2_pairs"][f"{b}-{a}/{arm2}/{g}".replace("/", "__")] = {"gained": w, "lost": l, "p": mcnemar_exact(l, w), "d_f1": st.mean(d), "d_f1_ci": boot_mean_ci(d)}
+
 assert out["share_questions"]["n"] and len(pages) == 75 and len(t1) == 100 and len(t2) == 300
 (RR / "analysis/misc.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 print(json.dumps(out, ensure_ascii=False, indent=1))

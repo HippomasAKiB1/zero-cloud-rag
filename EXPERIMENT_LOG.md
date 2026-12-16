@@ -137,3 +137,11 @@ Every crash, rerun and deviation is logged here with date and reason.
   Track-3 hybrid EM .525, the same questions correct as with S (0 discordant). The first pages were read while the analysis and a LaTeX build were also running.
 - 2026-12-16 09:46 FIX: counters_rise() followed one adapter id, but Windows gives the GPU a new id after a reboot. From commit 8346226 until now the shared-memory column of the ingestion table was empty. It now uses both ids. Largest shared usage in any other sampled step: 212 MiB.
 - 2026-12-16 09:46 Registered: recogniser in half precision with the detector in FP32 (does Surya fit?), last step of run_queue6.sh.
+- 2026-12-16 16:30 queue5 finished, all steps exit 0 (results in results/rerun/qa and analysis/misc.json, keys t2_by_page_type and t2_pairs).
+  Fresh generator (P2) on Track-3: L 0, A 0.8, B 3.3, A11 5.8, L11 19.2 %. L11-L 23:0, L11-A11 19:3, B-A 4:1 (p=.375), B-L 4:0 (p=.125).
+  G (grid-routed): Track-2 EM 0, F1 -.100 vs A [-.157, -.048]; Track-1 4 vs 2 %. S: Track-2 hybrid EM 0 (Khatian top-1 10/62 vs 32/62 for A), Track-1 13 vs 2 % (12:1, p=.003).
+  Gold page, 96 tokens (M96): S 22, L 15, A 9, B 4 of 108; S-A 14:1 (p=.001), B-L 3:14 (p=.013). Split by page type after the results were seen: the S gain is all synthetic (Khatian 12:0);
+  on the 46 real-form questions A 6, L 7, B 4, S 7 and no pair separates.
+  B4k pilot FAILED its gate: the dense table page reached the 4,096-token cap (214 s). Arm dropped, truncation reported as a limitation.
+  time_psm11: L11 199 s against 169 s the first time. The laptop was hot, so it is not the clean timing it was meant to be; a rotated-order timing is registered (16:19).
+  ROUNDING fixed: rerun_analysis.py rounded to 4 decimals and the tables rounded again (2/108 printed as 1.8 %, now 1.9 %). Now 6 decimals. No verdict changed.
