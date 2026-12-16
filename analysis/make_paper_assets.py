@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,9 +81,14 @@ def table_structure():
         return
     cap = ex.get("florence_token_cap", {})
     rows = []
-    for c, nm in (("A", "A, flat OCR"), ("L", "L, OCR layout"), ("B", "B, VLM regions"), ("A11", "A11, sparse-text OCR, flat"),
-                  ("L11", "L11, sparse-text OCR, layout"), ("S", "S, Surya OCR, layout$^\\dagger$")):
+    for c, nm in (("A", "A, flat OCR"), ("L", "L, OCR layout"), ("B", "B, VLM regions"), ("BX", "BX, as B, 4{,}096 tokens$^\\dagger$"), ("A11", "A11, sparse-text OCR, flat"),
+                  ("L11", "L11, sparse-text OCR, layout"), ("C", "C, ruled-cell crops$^\\dagger$"), ("S", "S, Surya OCR, layout$^\\dagger$")):
         kt, br = s["khatian_teds"].get(c), s["bafco_header_recall"].get(c)
+        if not kt:
+            continue
+        if c == "BX":  # its BaFCo pages are copies of B
+            rows.append([nm, f3(kt["mean"]), ci3(kt["ci"]), "--", "--"])
+            continue
         rows.append([nm, f3(kt["mean"]), ci3(kt["ci"]), f3(br["mean"]), ci3(br["ci"])])
     for d, nm in (("B_minus_A", "B $-$ A"), ("B_minus_L", "B $-$ L"), ("L_minus_A", "L $-$ A"),
                   ("L11_minus_L", "L11 $-$ L"), ("L11_minus_B", "L11 $-$ B"), ("L11_minus_A11", "L11 $-$ A11")):
@@ -182,7 +188,7 @@ def table_placement():
     h3 = (V.get("H3") or {}).get("comparisons", {})
     rep = E.get("latency_repeats_lat20", {})
     rows = []
-    for pl, nm in (("RES", "RES, resident on GPU"), ("P1", "P1, 14 of 28 layers on GPU"), ("P0", "P0, CPU only"), ("P2", "P2, load and free per query")):
+    for pl, nm in (("RES", "RES, resident on GPU"), ("P1", "SPLIT, 14 of 28 layers on GPU"), ("P0", "CPU, all layers on the CPU"), ("P2", "RELOAD, load and free per query")):
         s = S.get(f"t1_P5_e5h_{pl}_1.5b")
         if not s:
             continue
@@ -231,14 +237,15 @@ def table_verdicts():
             p = p["by_column"]["not_rent"]
         if v:
             rows.append([h, f"$\\Delta$EM {100 * p['d_em']:+.1f} pts {ci_pct(p['d_em_ci_page'])} (pages resampled), {p['b_only']} vs {p['a_only']} questions; {'McNemar' if h == 'H9' else 'Holm'} $p$ " +
-                         (pval(v["p_holm"]) if v["p_holm"] < 0.001 else f"= {v['p_holm']:.4f}"), "supported" if v["supported"] else "opposite" if v["opposite"] else "not supported", "n/a"])
+                         (pval(v["p_holm"]) if v["p_holm"] < 0.001 else f"= {v['p_holm']:.4f}") + f"; page-level $p$ {pval(p['page_p'])}", "supported" if v["supported"] else "opposite" if v["opposite"] else "not supported", "n/a"])
     write_table("table7_verdicts.tex", "Verdicts on the pre-registered hypotheses, applied as written.", "tab:verdicts",
                 "lp{9.6cm}ll", "ID & Evidence & Verdict & Dedup.", rows, star=True,
-                note="Dedup.: the same rule applied after removing duplicate Track-2 queries (post-hoc sensitivity analysis); Track-3 has no duplicates.")
+                note="Dedup.: the same rule applied after removing duplicate Track-2 queries (post-hoc sensitivity analysis); Track-3 has no duplicates. "
+                     "Page-level $p$: exact sign-flip test on page totals, added after the results were known; the verdicts use the registered test.")
 
 
-T3_ROWS = (("A", "A, flat OCR"), ("L", "L, OCR layout"), ("B", "B, VLM regions"), ("A11", "A11, sparse-text, flat"),
-           ("L11", "L11, sparse-text, layout"), ("L11x2", "L11, image enlarged twice$^\\dagger$"), ("S", "S, Surya OCR, layout$^\\dagger$"), ("SF", "SF, Surya OCR, flat"), ("SR", "SR, Surya OCR, rows, no marks$^\\dagger$"),
+T3_ROWS = (("A", "A, flat OCR"), ("L", "L, OCR layout"), ("B", "B, VLM regions"), ("BX", "BX, as B, 4{,}096 tokens$^\\dagger$"), ("A11", "A11, sparse-text, flat"),
+           ("L11", "L11, sparse-text, layout"), ("L11x2", "L11, image enlarged twice$^\\dagger$"), ("C", "C, ruled-cell crops$^\\dagger$"), ("S", "S, Surya OCR, layout$^\\dagger$"), ("SF", "SF, Surya OCR, flat"), ("SR", "SR, Surya OCR, rows, no marks$^\\dagger$"),
            ("O", "O, partial oracle$^\\dagger$"))
 
 
@@ -252,6 +259,7 @@ def table_track3():
     if not t:
         return
     rows, big = [], (E.get("track3_3b") or {}).get("summary", {})
+    look = J(AN / "lookup.json") or {}
     worn = {"A": None, "S": "SLd", "SF": "SLFd"}  # scan-like copies; A has none, S was read on the laptop
     em = lambda s: pct(s["em"]) if s else "--"  # noqa: E731
     for c, nm in T3_ROWS:
@@ -259,34 +267,35 @@ def table_track3():
         if not h or not p:
             continue
         e = er[f"t3_{c}_e5h_RES_1.5b_m48"]
-        rows.append([nm, str(p["both_keys"]), str(p["answer"]), f3(h["r1"], 2), pct(h["em"]), pct(h["f1"]), em(g), em(big.get(f"{c}_e5h")), em(t["summary"].get(f"{worn.get(c, c + 'd')}_e5h")),
+        rows.append([nm, str(p["both_keys"]), str(p["answer"]), f3(h["r1"], 2), pct(h["em"]), em(g), em(look.get(c)), em(big.get(f"{c}_e5h")), em(t["summary"].get(f"{worn.get(c, c + 'd')}_e5h")),
                      str(e["other_row"]), str(e["other_column"]), str(e["other"])])
     n, e = (E.get("nfc_arm") or {}).get("track3", {}).get("summary", {}), er.get("t3_O_e5h_RES_1.5b_m48_nfc")
     if "O_e5h" in n and "O_gold" in n and e:  # NFC changes the prompt text, not what is on the page
         h, p = n["O_e5h"], pr["O"]
-        rows.append(["O, normalised to NFC$^\\dagger$", str(p["both_keys"]), str(p["answer"]), f3(h["r1"], 2), pct(h["em"]), pct(h["f1"]), pct(n["O_gold"]["em"]), "--", "--",
+        rows.append(["O, normalised to NFC$^\\dagger$", str(p["both_keys"]), str(p["answer"]), f3(h["r1"], 2), pct(h["em"]), pct(n["O_gold"]["em"]), "--", "--", "--",
                      str(e["other_row"]), str(e["other_column"]), str(e["other"])])
     write_table("table8_track3.tex", "Track-3, 120 cell-lookup questions on the synthetic Khatian pages. With the 1.5B generator, accuracy is above a few points only when the lookup numbers are readable and the table structure is kept.",
                 "tab:track3", "lrrrrrrrrrrr",
-                "Condition & \\shortstack[r]{Both\\\\keys} & Answer & R@1 & EM & F1 & \\shortstack[r]{EM, gold\\\\page} & \\shortstack[r]{EM,\\\\3B$^\\dagger$} & \\shortstack[r]{EM, scan-\\\\like$^\\dagger$} & \\shortstack[r]{Other\\\\row} & \\shortstack[r]{Other\\\\column} & Other", rows, star=True,
-                note="Both keys, Answer: questions (of 120) whose two lookup numbers, or whose answer, occur anywhere in the parsed gold page. EM and F1 in \\%, raw answer with digits folded. EM, 3B: the larger generator with hybrid retrieval. EM, scan-like: damaged copies of the pages (for S and SF read by Surya on the laptop). "
+                "Condition & \\shortstack[r]{Both\\\\keys} & Answer & R@1 & EM & \\shortstack[r]{EM, gold\\\\page} & \\shortstack[r]{Key\\\\lookup$^\\dagger$} & \\shortstack[r]{EM,\\\\3B$^\\dagger$} & \\shortstack[r]{EM, scan-\\\\like$^\\dagger$} & \\shortstack[r]{Other\\\\row} & \\shortstack[r]{Other\\\\column} & Other", rows, star=True,
+                note="Both keys, Answer: questions (of 120) whose two lookup numbers, or whose answer, occur anywhere in the parsed gold page. EM in \\%, raw answer with digits folded, hybrid retrieval unless stated. Key lookup: EM of a program without a language model. EM, 3B: the larger generator with hybrid retrieval. EM, scan-like: damaged copies of the pages (for S and SF read by Surya on the laptop). "
                      "Last three columns: wrong answers with hybrid retrieval that equal the asked column in another row of the gold page, another cell of its table, or neither (post hoc). $^\\dagger$Exploratory.")
     table_columns(t)
     runs = (("hybrid", t, "e5h", ""), ("gold page", t, "gold", ""), ("fresh generator", E.get("track3_fresh_generator"), "e5h", ""),
             ("3B generator", E.get("track3_3b"), "e5h", ""), ("scan-like pages", t, "e5h", "d"))
     rows = []
-    for b, a, h in (("L11", "L", "H8"), ("L11", "A11", "H8b"), ("B", "A", "H7"), ("B", "L", "H7b"), ("L11", "B", "--"), ("S", "L11", "--"), ("S", "SF", "H9$^a$"), ("SR", "SF", "--"), ("S", "SR", "--")):
+    for b, a, h in (("L11", "L", "H8"), ("L11", "A11", "H8b"), ("B", "A", "H7"), ("B", "L", "H7b"), ("L11", "B", "--"), ("L11", "BX", "--"), ("C", "L11", "--"), ("S", "L11", "--"), ("S", "SF", "H9$^a$"), ("SR", "SF", "--"), ("S", "SR", "--")):
         row = [f"{b} $-$ {a}", h]
         for _, src, ret, d in runs:
             x, y = ({"S": "SLd", "SF": "SLFd"}.get(c, c + d) if d else c for c in (b, a))
             p = ((src or {}).get("pairs") or {}).get(f"{x}_vs_{y}_{ret}")
             row.append("--" if not p else f"\\begin{{tabular}}[t]{{@{{}}c@{{}}}}{100 * p['d_em']:+.1f} {ci_pct(p['d_em_ci_page'], 0)}\\\\{p['b_only']} : {p['a_only']}\\end{{tabular}}")
-        rows.append(row)
+        q = t["pairs"].get(f"{b}_vs_{a}_e5h")
+        rows.append(row + ["--" if not q else pval(q["page_p"])])
     rows = [r[:-1] + [r[-1] + "\\rule[-16pt]{0pt}{0pt}"] for r in rows]
     write_table("table9_track3_pairs.tex", "Differences in exact match on Track-3 (points), under the registered run and four robustness checks.", "tab:track3pairs",
-                "llccccc", "Comparison & Tests & " + " & ".join(n for n, *_ in runs), rows, star=True,
+                "llcccccr", "Comparison & Tests & " + " & ".join(n for n, *_ in runs) + " & \\shortstack[r]{Page-level\\\\$p$, hybrid}", rows, star=True,
                 note="Each cell: difference, 95\\,\\% interval from resampling whole pages, and the numbers of questions that only the first and only the second condition answers. "
-                     "The registered tests use the hybrid column; the other columns are unadjusted robustness checks. ``--'': not run. $^a$H9 was registered for the 83 questions outside the rent column (Table~\\ref{tab:columns}); all 120 are shown here.")
+                     "Page-level $p$: exact sign-flip test on the 15 page totals, unadjusted. Rows without a hypothesis are exploratory. The registered tests use the hybrid column; the other columns are unadjusted robustness checks. ``--'': not run. $^a$H9 was registered for the 83 questions outside the rent column (Table~\\ref{tab:columns}); all 120 are shown here.")
 
 
 def table_columns(t):
@@ -300,6 +309,33 @@ def table_columns(t):
                 "Column & $n$ & " + " & ".join(f"\\shortstack{{{b} / {a}\\\\{'hybrid' if r == 'e5h' else 'gold page'}}}" for b, a, r in use), rows, star=True,
                 note="Each cell: questions answered correctly by the first / the second condition, then (only the first : only the second). The split was made after the results "
                      "were known, except for S / SF with hybrid retrieval, where the row ``All but rent'' is the registered test of H9.")
+
+
+REP_ROWS = (("L", "L, Tesseract, default mode"), ("A11", "A11, sparse-text, flat"), ("L11", "L11, sparse-text, layout"), ("BX", "BX, Florence-2 regions, 4{,}096 tokens"),
+            ("C", "C, ruled-cell crops"), ("SF", "SF, Surya, flat"), ("SK", "SK, Surya, name--value lines"), ("S", "S, Surya, Markdown table"))
+
+
+def table_replication(rep="test"):
+    r = J(ROOT / "results" / "replication" / rep / "analysis" / "replication.json")
+    if not r:
+        return
+    s, n = r["summary"], r["confirmatory"]["R1"]["n"]
+    one = lambda k: f"{s[k]['em']:.1f}" if k in s else "--"  # noqa: E731
+    rows = [[nm, one(c), f"[{s[c]['ci'][0]:.0f}, {s[c]['ci'][1]:.0f}]"] + [f"{s[c]['layout'][t]:.0f}" for t in ("T1", "T2", "T3", "T4")] +
+            [one(f"lookup({c})"), one(f"{c}_3b"), str(s[c]["shown_to_generator"].get("plot_number", 0)), str(s[c]["shown_to_generator"].get("both", 0))] for c, nm in REP_ROWS if c in s]
+    write_table("table12_replication.tex", f"Replication on {r['confirmatory']['R1']['pages']} new pages in four layouts: exact match on {n} cell-lookup questions (\\%).", "tab:replication",
+                "lrcrrrrrrrr", "Condition & EM & 95\\,\\% CI & T1 & T2 & T3 & T4 & \\shortstack[r]{Key\\\\lookup} & \\shortstack[r]{EM,\\\\3B} & \\shortstack[r]{Key\\\\shown} & \\shortstack[r]{Key and\\\\answer}", rows, star=True,
+                note="Hybrid retrieval, 1.5B generator unless stated. Brackets: pages resampled. T1: the layout of Track-3; T2: other column order; T3: khatian number in the page heading only; T4: no inner rules. "
+                     f"Last two columns: questions (of {n}) whose plot number, or plot number and answer, are in the text shown to the generator.")
+    nm = {"R1": "S $-$ SF", "R2": "L11 $-$ A11", "R3": "L11 $-$ L", "R4": "L11 $-$ BX", "R5": "C $-$ L11", "R6": "S $-$ SF, outside rent", "R7": "lookup on S $-$ generator on S"}
+    rows = []
+    for h in nm:
+        x = r["confirmatory"].get(h) or r.get(h)
+        if x:
+            rows.append([h, nm[h], str(x["n"]), f"{x['delta']:+.1f}", f"[{x['ci'][0]:.1f}, {x['ci'][1]:.1f}]", f"{x['gained']} : {x['lost']}", pval(x.get("holm_p", x["page_p"])), x["verdict"]])
+    write_table("table13_replication_tests.tex", "Registered tests of the replication.", "tab:reptests", "llrrcrrl",
+                "ID & Comparison & $n$ & $\\Delta$EM & 95\\,\\% CI & Questions & $p$ & Verdict", rows, star=True,
+                note="Two-sided exact sign-flip test on page totals; R1 to R5 with Holm correction, R6 and R7 unadjusted. Supported: at least 5 points and $p<0.05$. Questions: answered only by the first : only by the second.")
 
 
 def table_attain():
@@ -364,9 +400,10 @@ def main():
     TAB.mkdir(parents=True, exist_ok=True)
     FIG.mkdir(parents=True, exist_ok=True)
     table_hardware()
-    for f in (table_structure, table_ingestion, table_qa, table_abstention, table_placement, table_verdicts, table_track3, table_attain):
+    for f in (table_structure, table_ingestion, table_qa, table_abstention, table_placement, table_verdicts, table_track3, table_replication, table_attain):
         f()
-    fig_qualitative()
+    if "--qualitative" in sys.argv:  # not used in the paper; needs XeLaTeX and the font Nirmala UI
+        fig_qualitative()
     print("tables written to", TAB)
 
 
