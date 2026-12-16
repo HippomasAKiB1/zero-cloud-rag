@@ -197,6 +197,10 @@ def paired(a_name: str, b_name: str, key: str = "em"):
         res["b_only"] = sum(1 for x, y in zip(xa, xb) if y == 1 and x == 0)
         res["a_only"] = sum(1 for x, y in zip(xa, xb) if x == 1 and y == 0)
         res["mcnemar_p"] = round(mcnemar_exact(res["a_only"], res["b_only"]), 6)
+    page = [str(a[i]["doc_id"]) for i in ids]  # post hoc: several queries share a page
+    res["pages"], res["delta_ci_page"] = len(set(page)), cluster_ci(d, page)
+    if key == "em":
+        res["page_p"] = round(signflip_exact(d, page), 6)
     return res
 
 
@@ -226,7 +230,7 @@ def structure():
         return cells + lines
 
     out = {"khatian_teds": {}, "bafco_header_recall": {}, "per_page": []}
-    for c in ("A", "L", "B", "B4k", "S", "SL", "A11", "L11", "L11x2", "BX"):
+    for c in ("A", "L", "B", "B4k", "S", "SL", "A11", "L11", "L11x2", "BX", "C"):
         tk = []
         for k in kh:
             md = read(c, k["page_id"])
@@ -383,6 +387,13 @@ def approx_substring(ref: str, text: str):
     return 1 - prev[j] / m, j
 
 
+def oracle_pages() -> Dict[str, str]:
+    """Condition O as saved by build_full_corpora(); reading the files keeps Table 10 independent of the OCR cache, which is not released."""
+    d = {f.stem: f.read_text(encoding="utf-8") for f in (RR / "parse" / "O").glob("*.md")}
+    assert len(d) == 75, f"results/rerun/parse/O has {len(d)} of 75 pages"
+    return d
+
+
 def failure_breakdown(corpus: str, thr: float = 0.8, budget: int = 3500):
     """Post-hoc diagnostic (amendment row 20:10): first failing stage per answerable Track-2 query."""
     recs = answerable(load(f"t2_{corpus}_e5h_RES_1.5b"))
@@ -390,9 +401,7 @@ def failure_breakdown(corpus: str, thr: float = 0.8, budget: int = 3500):
         return None
     qs = {json.loads(l)["query_id"]: json.loads(l) for l in (ROOT / "data/s6_queries/annotated_track2.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()}
     if corpus == "O":
-        sys.path.insert(0, str(ROOT))
-        from scripts.run_s3_p5_followup import build_full_corpora
-        pages = {str(k): v for k, v in build_full_corpora()[2].items()}
+        pages = oracle_pages()
     elif corpus in ("P5", "G"):
         return None
     else:
@@ -433,10 +442,9 @@ def index_token(query: str, page: str) -> bool:
 def attainability():
     """Post-hoc (amendment 2026-12-15 18:13): can EM be reached at all, whatever the parser? Plus the M96 arm."""
     sys.path[:0] = [str(ROOT), str(ROOT / "src")]
-    from scripts.run_s3_p5_followup import build_full_corpora
     from zerocloud.eval.qa_harness import normalize_answer as na
     toks = json.loads((RR / "ref_tokens.json").read_text(encoding="utf-8"))
-    texts = {"O": {str(k): v for k, v in build_full_corpora()[2].items()}}
+    texts = {"O": oracle_pages()}
     for c in ("A", "L", "B", "S"):
         d = {f.stem: f.read_text(encoding="utf-8") for f in (RR / "parse" / c).glob("*.md")}
         if len(d) == 75:
@@ -492,7 +500,7 @@ def cluster_ci(d: Sequence[float], groups: Sequence[str], seed: int = SEED, reps
     return boot_stat_ci(len(gs), lambda idx: sum(sum(gs[i]) for i in idx) / sum(len(gs[i]) for i in idx), seed, reps)
 
 
-T3_CONDS = ("A", "L", "B", "A11", "L11", "L11x2", "S", "SF", "SR", "SL", "O", "Ld", "Bd", "A11d", "L11d", "SLd", "SLFd", "BX", "BXd")
+T3_CONDS = ("A", "L", "B", "A11", "L11", "L11x2", "S", "SF", "SR", "SL", "O", "Ld", "Bd", "A11d", "L11d", "SLd", "SLFd", "BX", "BXd", "C", "Cd")
 
 
 RENT = "বার্ষিক খাজনা"
@@ -512,7 +520,10 @@ def track3(placement: str = "RES", suffix: str = "", gen: str = "1.5b"):
     sys.path.insert(0, str(ROOT / "src"))
     from zerocloud.eval.qa_harness import compute_exact_match, compute_semantic_f1
     ref = {q["query_id"]: q for q in (json.loads(l) for l in (ROOT / "data/s7_track3/track3.jsonl").read_text(encoding="utf-8").splitlines())}
-    arms, out = {}, {"summary": {}, "pairs": {}, "verdicts": {}}
+    gt = {p["page_id"]: p for p in json.loads((ROOT / "data/s2_corpus/khatian_synthetic/ground_truth.json").read_text(encoding="utf-8"))}
+    values = lambda q: [r[gt[q["doc_id"]]["columns"].index(q["column"])] for r in gt[q["doc_id"]]["row_data"]]  # noqa: E731
+    unique = {k for k, q in ref.items() if values(q).count(q["reference"]) == 1}  # post hoc: a wrong row cannot be scored as correct
+    arms, out = {}, {"summary": {}, "pairs": {}, "verdicts": {}, "n_unique_answer": len(unique)}
     for ret in ("e5h", "gold"):
         for c in T3_CONDS:
             recs = load(f"t3_{c}_{ret}_{placement}_{gen}_m48{suffix}")
@@ -532,12 +543,14 @@ def track3(placement: str = "RES", suffix: str = "", gen: str = "1.5b"):
                 s["r1"] = round(st.mean(v["r1"] for v in rows.values()), 6)
             for col in sorted({q["column"] for q in ref.values()}):
                 s[f"em__{col}"] = round(st.mean(v["em"] for k, v in rows.items() if ref[k]["column"] == col), 6)
+            s["correct_unique_answer"] = round(sum(v["em"] for k, v in rows.items() if k in unique))
             out["summary"][f"{c}_{ret}"] = s
     for ret in ("e5h", "gold"):
         for a, b in (("A", "B"), ("L", "B"), ("A", "L"), ("A", "S"), ("L", "S"), ("B", "O"), ("S", "SL"),
                      ("L", "L11"), ("A11", "L11"), ("B", "L11"), ("L11", "S"), ("SF", "S"), ("SF", "SR"), ("SR", "S"), ("L11", "L11x2"),
                      ("Ld", "L11d"), ("A11d", "L11d"), ("Bd", "L11d"), ("Ld", "Bd"), ("L11d", "SLd"), ("SLFd", "SLd"), ("SLd", "SL"),
-                     ("BX", "L11"), ("B", "BX"), ("A", "BX"), ("L", "BX"), ("A11", "BX"), ("BX", "S"), ("BXd", "L11d"), ("BXd", "SLd")):
+                     ("BX", "L11"), ("B", "BX"), ("A", "BX"), ("L", "BX"), ("A11", "BX"), ("BX", "S"), ("BXd", "L11d"), ("BXd", "SLd"),
+                     ("L11", "C"), ("C", "S"), ("SF", "C"), ("BX", "C"), ("L11d", "Cd"), ("Cd", "SLd")):
             if (a, ret) in arms and (b, ret) in arms:
                 x, y = arms[(a, ret)], arms[(b, ret)]
                 ids, p = sorted(x), {}
@@ -553,7 +566,8 @@ def track3(placement: str = "RES", suffix: str = "", gen: str = "1.5b"):
                 p["page_p"] = round(signflip_exact([y[i]["em"] - x[i]["em"] for i in ids], pages), 6)
                 # post hoc for every pair except S vs SF, where the split was registered (H9)
                 groups = {**{c: [i for i in ids if ref[i]["column"] == c] for c in sorted({q["column"] for q in ref.values()})},
-                          "not_rent": [i for i in ids if ref[i]["column"] != RENT]}
+                          "not_rent": [i for i in ids if ref[i]["column"] != RENT], "unique_answer": [i for i in ids if i in unique],
+                          "unique_answer_not_rent": [i for i in ids if i in unique and ref[i]["column"] != RENT]}
                 p["by_column"] = {g: split_counts([(x[i]["em"], y[i]["em"], ref[i]["doc_id"]) for i in v]) for g, v in groups.items()}
                 out["pairs"][f"{b}_vs_{a}_{ret}"] = p
     for fam in ({"H7": "B_vs_A_e5h", "H7b": "B_vs_L_e5h"}, {"H8": "L11_vs_L_e5h", "H8b": "L11_vs_A11_e5h"}):
@@ -573,12 +587,10 @@ def track3(placement: str = "RES", suffix: str = "", gen: str = "1.5b"):
 
 def track3_presence():
     """Post hoc: how many Track-3 questions have both lookup numbers, and the answer, anywhere in the parsed gold page."""
-    sys.path[:0] = [str(ROOT), str(ROOT / "src")]
-    from scripts.run_s3_p5_followup import build_full_corpora
     norm = lambda t: re.sub(r"\s+", " ", fold_digits(unicodedata.normalize("NFC", t)))  # noqa: E731
     qs = [json.loads(l) for l in (ROOT / "data/s7_track3/track3.jsonl").read_text(encoding="utf-8").splitlines()]
     gt = {p["page_id"]: p for p in json.loads((ROOT / "data/s2_corpus/khatian_synthetic/ground_truth.json").read_text(encoding="utf-8"))}
-    o, out = build_full_corpora()[2], {}
+    o, out = oracle_pages(), {}
     for c in T3_CONDS:
         if c != "O" and not (RR / "parse" / c).exists():
             continue

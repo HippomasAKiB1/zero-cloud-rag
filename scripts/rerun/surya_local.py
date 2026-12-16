@@ -1,6 +1,6 @@
 """Feasibility probe of Surya OCR 0.17.1 on the target laptop (amendment row 2026-12-15, arm SL). Resumes by page.
 Run with the separate Surya environment:  python scripts/rerun/surya_local.py --stage 1|2 [--device cuda|cpu] [--fp32]"""
-import argparse, json, os, sys, time
+import argparse, os, sys, time
 from pathlib import Path
 
 ap = argparse.ArgumentParser()

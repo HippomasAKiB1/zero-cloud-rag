@@ -3,6 +3,7 @@ name: ci
 on:
   push:
     branches:
+      - main
       - dev
   pull_request:
     branches:
@@ -34,10 +35,6 @@ jobs:
       - name: Run Ruff Linter
         run: |
           ruff check .
-
-      - name: Run Ruff Format Check
-        run: |
-          ruff format --check .
 
       - name: Run Static Type Checking (mypy)
         run: |

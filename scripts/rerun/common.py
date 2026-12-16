@@ -19,11 +19,9 @@ OUT = Path(os.environ.get("RERUN_OUT", ROOT / "results" / ("replication/" + REP 
 OUT.mkdir(parents=True, exist_ok=True)
 PARSE_DIR = OUT / "parse"
 THERMAL_LOG = OUT / "thermal_pauses.jsonl"
-# Model locations: local snapshot folders if present (Windows without symlink privilege), else hub ids.
-_LOCAL = Path("E:/hf_models")
-FLORENCE = str(_LOCAL / "florence2large") if (_LOCAL / "florence2large").exists() else "microsoft/Florence-2-large"
-E5 = str(_LOCAL / "e5base") if (_LOCAL / "e5base").exists() else "intfloat/multilingual-e5-base"
-NLI = str(_LOCAL / "nli") if (_LOCAL / "nli").exists() else "MoritzLaurer/multilingual-MiniLMv2-L6-mnli-xnli"
+# Models are read from $HF_MODELS/<name>, downloaded at the pinned revisions with the commands in models/README.md.
+_LOCAL = Path(os.environ.get("HF_MODELS", "E:/hf_models"))
+FLORENCE, E5, NLI = (str(_LOCAL / n) for n in ("florence2large", "e5base", "nli"))
 
 
 def pages() -> List[Dict[str, Any]]:

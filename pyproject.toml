@@ -79,6 +79,9 @@ target-version = "py311"
 select = ["E", "F", "W", "I"]
 ignore = ["E501"]
 
+[tool.ruff.lint.per-file-ignores]
+"{analysis,scripts,tests,tools}/**" = ["E401", "E402", "E702", "E731", "E741", "I001"]
+
 [tool.mypy]
 python_version = "3.11"
 ignore_missing_imports = true

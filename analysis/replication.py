@@ -1,6 +1,6 @@
 """Replication (Track-4): the registered tests of docs/prereg_amendment_2026-12-13.md, section R. REP=dev|test python analysis/replication.py
 Raw answer, digits folded, exact match; pages are the unit of every test and interval. `--selftest` runs on made-up records."""
-import collections, json, os, random, re, statistics as st, sys, unicodedata
+import collections, json, random, re, statistics as st, sys, unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]

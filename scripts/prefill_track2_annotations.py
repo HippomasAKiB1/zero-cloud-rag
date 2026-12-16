@@ -19,11 +19,10 @@ from __future__ import annotations
 import argparse
 import json
 import logging
-import re
 import sys
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List
 
 import numpy as np
 
@@ -35,8 +34,7 @@ if str(REPO_ROOT) not in sys.path:
 import torch
 
 from scripts.run_s3_p5_followup import build_full_corpora
-from zerocloud.eval.citation import process_citation_forced_answer
-from zerocloud.eval.qa_harness import make_qwen_generator, normalize_answer
+from zerocloud.eval.qa_harness import normalize_answer
 from zerocloud.eval.verifier import OptionBCPUNLIVerifier
 from zerocloud.retrieval.bm25 import BM25Index
 from zerocloud.retrieval.embedder import DenseRetrievalIndex, MultilingualE5Embedder
@@ -222,7 +220,7 @@ def run_prefill(
 
         # Relevance Grade Prediction based on retrieval and evidence
         target_rank = next((r_idx for r_idx, (did, _) in enumerate(ranking) if did == target_doc), 999)
-        target_score = next((score for did, score in ranking if did == target_doc), 0.0)
+        next((score for did, score in ranking if did == target_doc), 0.0)
 
         # Build Context for Qwen: include target document so Qwen answers from the scan the adjudicator reviews
         context_doc_ids = [target_doc] if target_doc in corpus_p5 else []

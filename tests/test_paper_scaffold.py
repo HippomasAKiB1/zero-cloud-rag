@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+import pytest
+
 from scripts.generate_paper_tables import (
     generate_table1_hardware,
     generate_table2_parser,
@@ -34,6 +36,7 @@ def test_dynamic_tables_generation():
         assert "\\end{table" in content
 
 
+@pytest.mark.skipif(not Path("paper/tallip_main.tex").exists(), reason="the earlier manuscript is not part of the release")
 def test_paper_scaffold_integrity():
     tex_file = Path("paper/tallip_main.tex")
     bib_file = Path("paper/references.bib")

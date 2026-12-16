@@ -25,8 +25,13 @@ models/*
 
 # Corpus Document Artifacts (Allow JSON/JSONL benchmarks, exclude raw binary scans)
 data/s0_corpus/*.pdf
+!data/s0_corpus/s0_mixed_page1.pdf
+!data/s0_corpus/s0_mixed_page2.pdf
+!data/s0_corpus/s0_test_10pp.pdf
 data/s0_corpus/bafco_raw/
 !data/s0_corpus/README.md
+paper_vjai_v2/figures/*.aux
+paper_vjai_v2/figures/*.log
 data/s2_corpus/tesseract_cache/
 data/s2_corpus/bafco_table/*.jpg
 data/s2_corpus/bafco_text/*.jpg

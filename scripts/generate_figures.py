@@ -16,9 +16,6 @@ import tempfile
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import matplotlib.patches as patches
-from matplotlib import font_manager
-import numpy as np
 from PIL import Image
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
