@@ -125,3 +125,10 @@ Every crash, rerun and deviation is logged here with date and reason.
 - 2026-12-16 05:57 SR (exploratory): hybrid .200, gold .375. SR vs SF +15.0 (22:4, p = .0005) and +28.3 with the gold page (40:6); S vs SR +32.5 (45:6, p < .001) and +25.0 (40:10). Rows on one line help, and
   marked cell boundaries help again. SR errors (hybrid): no cell of the table 67, another column 20, another row 9. Outside rent, hybrid: SR vs SF 8:4, S vs SR 32:1.
   The claim is therefore about table structure (rows and marked cells), not about rows alone.
+- 2026-12-16 08:30 3B GENERATOR (exploratory, hybrid, 4 x 120, no errors or OOM): EM L .008, A11 .258, L11 .442, S .808. L11 - A11 +18.3 [10.8, 25.8], 25:3, p < .001 (outside rent 9:1, p = .021, post hoc);
+  L11 - L +43.3 (52:0); S - L11 +36.7 [30.0, 43.3], 46:2. The directions of H8 and H8b hold. NEW LIMIT: "readable cells without rows score 5 % or less" is a statement about the 1.5B generator. The 3B model gets 25.8 % from flat A11
+  (rent 54 %, land class 31 %, remark 9 %, share 0). Title, abstract and discussion must say so.
+- 2026-12-16 08:30 DAMAGED PAGES (exploratory, hybrid, 1.5B): EM Ld 0, A11d .033, L11d .042, Bd .033. L11d - A11d +0.8 (2:1), L11d - Ld +4.2 (5:0, p = .0625), L11d - Bd +0.8 (4:3) and F1 -11.9 [-17.0, -6.0].
+  The gain from sparse text and rows is gone. Readability explains it: both keys 90 of 120, but the answer only 10 of 120 in A11d and L11d (clean: 79 and 78). No layout rule could have scored above 8.3 %.
+- 2026-12-16 08:30 SURYA ON THE LAPTOP: the FP32 probe passes the gate (3/3 pages with text, 57.6 / 29.8 / 27.1 s, NVML peak 3,997 of 4,096 MB, no OOM). Stage 2 (75 pages) is running.
+- 2026-12-16 08:30 Follow-ups registered (amendment row 08:29): 3B on SF, SR, B, A; SLd and SLFd. The text builder was checked: parse/SF, SR and S rebuild byte-identical.

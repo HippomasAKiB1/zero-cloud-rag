@@ -8,6 +8,7 @@ ap.add_argument("--stage", type=int, choices=[1, 2], required=True)
 ap.add_argument("--device", default="cuda")
 ap.add_argument("--fp32", action="store_true")
 ap.add_argument("--det-fp32", action="store_true", help="FP32 text detector, recogniser in the library default precision")
+ap.add_argument("--degraded", action="store_true", help="the 15 damaged Khatian pages written by parse_degraded.py (amendment row 2026-12-16, SLd)")
 a = ap.parse_args()
 os.environ.update(TORCH_DEVICE=a.device, DETECTOR_BATCH_SIZE="1", RECOGNITION_BATCH_SIZE="8", MODEL_CACHE_DIR="E:/hf_models/surya")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -19,10 +20,12 @@ from surya.detection import DetectionPredictor  # noqa: E402
 from surya.foundation import FoundationPredictor  # noqa: E402
 from surya.recognition import RecognitionPredictor  # noqa: E402
 
-tag = f"surya_local_{a.device}" + ("_fp32" if a.fp32 else "_detfp32" if a.det_fp32 else "") + ("_probe" if a.stage == 1 else "")
+tag = f"surya_local_{a.device}" + ("_fp32" if a.fp32 else "_detfp32" if a.det_fp32 else "") + ("_probe" if a.stage == 1 else "") + ("_degraded" if a.degraded else "")
 log = OUT / f"{tag}.jsonl"
 done = {r["page_id"] for r in read_jsonl(log)} if log.exists() else set()
 todo = [p for p in pages() if p["page_id"] not in done and (a.stage == 2 or p["page_id"] in ("1254", "1918", "khatian_synthetic_01"))]
+if a.degraded:
+    todo = [{**p, "path": OUT / "degraded_pages" / f"{p['page_id']}.png"} for p in todo if p["label"] == "khatian_synthetic"]
 with NvmlPeak() as nv:
     base = nv.base_mb
     t = time.perf_counter()

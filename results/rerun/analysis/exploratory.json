@@ -643,6 +643,70 @@
         "em__বার্ষিক খাজনা": 0.0,
         "em__মন্তব্য": 0.3125
       },
+      "Ld_e5h": {
+        "n": 120,
+        "em": 0.0,
+        "f1": 0.0194,
+        "abst": 0.775,
+        "em_ci_page": [
+          0.0,
+          0.0
+        ],
+        "em_after_verifier": 0.0,
+        "r1": 0.0083,
+        "em__অংশ / হিস্যা": 0.0,
+        "em__জমির শ্রেণী": 0.0,
+        "em__বার্ষিক খাজনা": 0.0,
+        "em__মন্তব্য": 0.0
+      },
+      "Bd_e5h": {
+        "n": 120,
+        "em": 0.0333,
+        "f1": 0.2542,
+        "abst": 0.3917,
+        "em_ci_page": [
+          0.0,
+          0.075
+        ],
+        "em_after_verifier": 0.0333,
+        "r1": 0.1333,
+        "em__অংশ / হিস্যা": 0.12,
+        "em__জমির শ্রেণী": 0.0385,
+        "em__বার্ষিক খাজনা": 0.0,
+        "em__মন্তব্য": 0.0
+      },
+      "A11d_e5h": {
+        "n": 120,
+        "em": 0.0333,
+        "f1": 0.1032,
+        "abst": 0.5583,
+        "em_ci_page": [
+          0.0,
+          0.075
+        ],
+        "em_after_verifier": 0.0333,
+        "r1": 0.875,
+        "em__অংশ / হিস্যা": 0.16,
+        "em__জমির শ্রেণী": 0.0,
+        "em__বার্ষিক খাজনা": 0.0,
+        "em__মন্তব্য": 0.0
+      },
+      "L11d_e5h": {
+        "n": 120,
+        "em": 0.0417,
+        "f1": 0.1353,
+        "abst": 0.45,
+        "em_ci_page": [
+          0.0167,
+          0.075
+        ],
+        "em_after_verifier": 0.0333,
+        "r1": 0.725,
+        "em__অংশ / হিস্যা": 0.16,
+        "em__জমির শ্রেণী": 0.0385,
+        "em__বার্ষিক খাজনা": 0.0,
+        "em__মন্তব্য": 0.0
+      },
       "A_gold": {
         "n": 120,
         "em": 0.0167,
@@ -1942,6 +2006,338 @@
           }
         }
       },
+      "L11d_vs_Ld_e5h": {
+        "d_em": 0.0417,
+        "d_em_ci_page": [
+          0.0167,
+          0.075
+        ],
+        "d_f1": 0.1159,
+        "d_f1_ci_page": [
+          0.0679,
+          0.1672
+        ],
+        "d_em_13_unseen_pages": 0.0481,
+        "b_only": 5,
+        "a_only": 0,
+        "mcnemar_p": 0.0625,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 0,
+            "b_correct": 4,
+            "b_only": 4,
+            "a_only": 0,
+            "d_em": 0.16,
+            "d_em_ci_page": [
+              0.0455,
+              0.2667
+            ],
+            "mcnemar_p": 0.125
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 0,
+            "b_correct": 1,
+            "b_only": 1,
+            "a_only": 0,
+            "d_em": 0.0385,
+            "d_em_ci_page": [
+              0.0,
+              0.1429
+            ],
+            "mcnemar_p": 1.0
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 0,
+            "b_correct": 0,
+            "b_only": 0,
+            "a_only": 0,
+            "d_em": 0.0,
+            "d_em_ci_page": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 0,
+            "b_correct": 0,
+            "b_only": 0,
+            "a_only": 0,
+            "d_em": 0.0,
+            "d_em_ci_page": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 0,
+            "b_correct": 5,
+            "b_only": 5,
+            "a_only": 0,
+            "d_em": 0.0602,
+            "d_em_ci_page": [
+              0.0233,
+              0.1059
+            ],
+            "mcnemar_p": 0.0625
+          }
+        }
+      },
+      "L11d_vs_A11d_e5h": {
+        "d_em": 0.0083,
+        "d_em_ci_page": [
+          -0.0167,
+          0.0333
+        ],
+        "d_f1": 0.0321,
+        "d_f1_ci_page": [
+          -0.0147,
+          0.089
+        ],
+        "d_em_13_unseen_pages": 0.0096,
+        "b_only": 2,
+        "a_only": 1,
+        "mcnemar_p": 1.0,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 4,
+            "b_correct": 4,
+            "b_only": 1,
+            "a_only": 1,
+            "d_em": 0.0,
+            "d_em_ci_page": [
+              -0.1071,
+              0.1111
+            ],
+            "mcnemar_p": 1.0
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 0,
+            "b_correct": 1,
+            "b_only": 1,
+            "a_only": 0,
+            "d_em": 0.0385,
+            "d_em_ci_page": [
+              0.0,
+              0.1429
+            ],
+            "mcnemar_p": 1.0
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 0,
+            "b_correct": 0,
+            "b_only": 0,
+            "a_only": 0,
+            "d_em": 0.0,
+            "d_em_ci_page": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 0,
+            "b_correct": 0,
+            "b_only": 0,
+            "a_only": 0,
+            "d_em": 0.0,
+            "d_em_ci_page": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 4,
+            "b_correct": 5,
+            "b_only": 2,
+            "a_only": 1,
+            "d_em": 0.012,
+            "d_em_ci_page": [
+              -0.0247,
+              0.0519
+            ],
+            "mcnemar_p": 1.0
+          }
+        }
+      },
+      "L11d_vs_Bd_e5h": {
+        "d_em": 0.0083,
+        "d_em_ci_page": [
+          -0.025,
+          0.0417
+        ],
+        "d_f1": -0.1189,
+        "d_f1_ci_page": [
+          -0.1701,
+          -0.06
+        ],
+        "d_em_13_unseen_pages": 0.0096,
+        "b_only": 4,
+        "a_only": 3,
+        "mcnemar_p": 1.0,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 3,
+            "b_correct": 4,
+            "b_only": 3,
+            "a_only": 2,
+            "d_em": 0.04,
+            "d_em_ci_page": [
+              -0.087,
+              0.1739
+            ],
+            "mcnemar_p": 1.0
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 1,
+            "b_correct": 1,
+            "b_only": 1,
+            "a_only": 1,
+            "d_em": 0.0,
+            "d_em_ci_page": [
+              -0.1111,
+              0.125
+            ],
+            "mcnemar_p": 1.0
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 0,
+            "b_correct": 0,
+            "b_only": 0,
+            "a_only": 0,
+            "d_em": 0.0,
+            "d_em_ci_page": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 0,
+            "b_correct": 0,
+            "b_only": 0,
+            "a_only": 0,
+            "d_em": 0.0,
+            "d_em_ci_page": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 4,
+            "b_correct": 5,
+            "b_only": 4,
+            "a_only": 3,
+            "d_em": 0.012,
+            "d_em_ci_page": [
+              -0.039,
+              0.0625
+            ],
+            "mcnemar_p": 1.0
+          }
+        }
+      },
+      "Bd_vs_Ld_e5h": {
+        "d_em": 0.0333,
+        "d_em_ci_page": [
+          0.0,
+          0.075
+        ],
+        "d_f1": 0.2348,
+        "d_f1_ci_page": [
+          0.1824,
+          0.2824
+        ],
+        "d_em_13_unseen_pages": 0.0385,
+        "b_only": 4,
+        "a_only": 0,
+        "mcnemar_p": 0.125,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 0,
+            "b_correct": 3,
+            "b_only": 3,
+            "a_only": 0,
+            "d_em": 0.12,
+            "d_em_ci_page": [
+              0.0,
+              0.2759
+            ],
+            "mcnemar_p": 0.25
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 0,
+            "b_correct": 1,
+            "b_only": 1,
+            "a_only": 0,
+            "d_em": 0.0385,
+            "d_em_ci_page": [
+              0.0,
+              0.125
+            ],
+            "mcnemar_p": 1.0
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 0,
+            "b_correct": 0,
+            "b_only": 0,
+            "a_only": 0,
+            "d_em": 0.0,
+            "d_em_ci_page": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 0,
+            "b_correct": 0,
+            "b_only": 0,
+            "a_only": 0,
+            "d_em": 0.0,
+            "d_em_ci_page": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 0,
+            "b_correct": 4,
+            "b_only": 4,
+            "a_only": 0,
+            "d_em": 0.0482,
+            "d_em_ci_page": [
+              0.0,
+              0.1071
+            ],
+            "mcnemar_p": 0.125
+          }
+        }
+      },
       "B_vs_A_gold": {
         "d_em": 0.0667,
         "d_em_ci_page": [
@@ -3178,9 +3574,420 @@
     "verdicts": {}
   },
   "track3_3b": {
-    "summary": {},
-    "pairs": {},
-    "verdicts": {}
+    "summary": {
+      "L_e5h": {
+        "n": 120,
+        "em": 0.0083,
+        "f1": 0.1784,
+        "abst": 0.5167,
+        "em_ci_page": [
+          0.0,
+          0.025
+        ],
+        "em_after_verifier": 0.0,
+        "r1": 0.075,
+        "em__অংশ / হিস্যা": 0.0,
+        "em__জমির শ্রেণী": 0.0,
+        "em__বার্ষিক খাজনা": 0.027,
+        "em__মন্তব্য": 0.0
+      },
+      "A11_e5h": {
+        "n": 120,
+        "em": 0.2583,
+        "f1": 0.3104,
+        "abst": 0.3667,
+        "em_ci_page": [
+          0.1667,
+          0.35
+        ],
+        "em_after_verifier": 0.2167,
+        "r1": 0.7583,
+        "em__অংশ / হিস্যা": 0.0,
+        "em__জমির শ্রেণী": 0.3077,
+        "em__বার্ষিক খাজনা": 0.5405,
+        "em__মন্তব্য": 0.0938
+      },
+      "L11_e5h": {
+        "n": 120,
+        "em": 0.4417,
+        "f1": 0.5767,
+        "abst": 0.15,
+        "em_ci_page": [
+          0.375,
+          0.5
+        ],
+        "em_after_verifier": 0.4333,
+        "r1": 0.8,
+        "em__অংশ / হিস্যা": 0.16,
+        "em__জমির শ্রেণী": 0.4231,
+        "em__বার্ষিক খাজনা": 0.9189,
+        "em__মন্তব্য": 0.125
+      },
+      "S_e5h": {
+        "n": 120,
+        "em": 0.8083,
+        "f1": 0.8775,
+        "abst": 0.05,
+        "em_ci_page": [
+          0.7417,
+          0.875
+        ],
+        "em_after_verifier": 0.7833,
+        "r1": 0.825,
+        "em__অংশ / হিস্যা": 0.56,
+        "em__জমির শ্রেণী": 0.8077,
+        "em__বার্ষিক খাজনা": 1.0,
+        "em__মন্তব্য": 0.7812
+      }
+    },
+    "pairs": {
+      "S_vs_L_e5h": {
+        "d_em": 0.8,
+        "d_em_ci_page": [
+          0.725,
+          0.8667
+        ],
+        "d_f1": 0.699,
+        "d_f1_ci_page": [
+          0.6407,
+          0.7599
+        ],
+        "d_em_13_unseen_pages": 0.8077,
+        "b_only": 96,
+        "a_only": 0,
+        "mcnemar_p": 0.0,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 0,
+            "b_correct": 14,
+            "b_only": 14,
+            "a_only": 0,
+            "d_em": 0.56,
+            "d_em_ci_page": [
+              0.36,
+              0.7391
+            ],
+            "mcnemar_p": 0.000122
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 0,
+            "b_correct": 21,
+            "b_only": 21,
+            "a_only": 0,
+            "d_em": 0.8077,
+            "d_em_ci_page": [
+              0.625,
+              0.9583
+            ],
+            "mcnemar_p": 1e-06
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 1,
+            "b_correct": 37,
+            "b_only": 36,
+            "a_only": 0,
+            "d_em": 0.973,
+            "d_em_ci_page": [
+              0.9211,
+              1.0
+            ],
+            "mcnemar_p": 0.0
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 0,
+            "b_correct": 25,
+            "b_only": 25,
+            "a_only": 0,
+            "d_em": 0.7812,
+            "d_em_ci_page": [
+              0.6757,
+              0.8929
+            ],
+            "mcnemar_p": 0.0
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 0,
+            "b_correct": 60,
+            "b_only": 60,
+            "a_only": 0,
+            "d_em": 0.7229,
+            "d_em_ci_page": [
+              0.619,
+              0.8235
+            ],
+            "mcnemar_p": 0.0
+          }
+        }
+      },
+      "L11_vs_L_e5h": {
+        "d_em": 0.4333,
+        "d_em_ci_page": [
+          0.375,
+          0.4917
+        ],
+        "d_f1": 0.3983,
+        "d_f1_ci_page": [
+          0.3218,
+          0.4801
+        ],
+        "d_em_13_unseen_pages": 0.4231,
+        "b_only": 52,
+        "a_only": 0,
+        "mcnemar_p": 0.0,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 0,
+            "b_correct": 4,
+            "b_only": 4,
+            "a_only": 0,
+            "d_em": 0.16,
+            "d_em_ci_page": [
+              0.04,
+              0.2917
+            ],
+            "mcnemar_p": 0.125
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 0,
+            "b_correct": 11,
+            "b_only": 11,
+            "a_only": 0,
+            "d_em": 0.4231,
+            "d_em_ci_page": [
+              0.1538,
+              0.6667
+            ],
+            "mcnemar_p": 0.000977
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 1,
+            "b_correct": 34,
+            "b_only": 33,
+            "a_only": 0,
+            "d_em": 0.8919,
+            "d_em_ci_page": [
+              0.8049,
+              0.973
+            ],
+            "mcnemar_p": 0.0
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 0,
+            "b_correct": 4,
+            "b_only": 4,
+            "a_only": 0,
+            "d_em": 0.125,
+            "d_em_ci_page": [
+              0.0294,
+              0.2414
+            ],
+            "mcnemar_p": 0.125
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 0,
+            "b_correct": 19,
+            "b_only": 19,
+            "a_only": 0,
+            "d_em": 0.2289,
+            "d_em_ci_page": [
+              0.1358,
+              0.3294
+            ],
+            "mcnemar_p": 4e-06
+          }
+        }
+      },
+      "L11_vs_A11_e5h": {
+        "d_em": 0.1833,
+        "d_em_ci_page": [
+          0.1083,
+          0.2583
+        ],
+        "d_f1": 0.2663,
+        "d_f1_ci_page": [
+          0.1784,
+          0.3601
+        ],
+        "d_em_13_unseen_pages": 0.1827,
+        "b_only": 25,
+        "a_only": 3,
+        "mcnemar_p": 2.7e-05,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 0,
+            "b_correct": 4,
+            "b_only": 4,
+            "a_only": 0,
+            "d_em": 0.16,
+            "d_em_ci_page": [
+              0.04,
+              0.2917
+            ],
+            "mcnemar_p": 0.125
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 8,
+            "b_correct": 11,
+            "b_only": 3,
+            "a_only": 0,
+            "d_em": 0.1154,
+            "d_em_ci_page": [
+              0.0,
+              0.24
+            ],
+            "mcnemar_p": 0.25
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 20,
+            "b_correct": 34,
+            "b_only": 16,
+            "a_only": 2,
+            "d_em": 0.3784,
+            "d_em_ci_page": [
+              0.2105,
+              0.5588
+            ],
+            "mcnemar_p": 0.001312
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 3,
+            "b_correct": 4,
+            "b_only": 2,
+            "a_only": 1,
+            "d_em": 0.0312,
+            "d_em_ci_page": [
+              -0.0645,
+              0.1429
+            ],
+            "mcnemar_p": 1.0
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 11,
+            "b_correct": 19,
+            "b_only": 9,
+            "a_only": 1,
+            "d_em": 0.0964,
+            "d_em_ci_page": [
+              0.0455,
+              0.1548
+            ],
+            "mcnemar_p": 0.021484
+          }
+        }
+      },
+      "S_vs_L11_e5h": {
+        "d_em": 0.3667,
+        "d_em_ci_page": [
+          0.3,
+          0.4333
+        ],
+        "d_f1": 0.3008,
+        "d_f1_ci_page": [
+          0.2442,
+          0.3663
+        ],
+        "d_em_13_unseen_pages": 0.3846,
+        "b_only": 46,
+        "a_only": 2,
+        "mcnemar_p": 0.0,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 4,
+            "b_correct": 14,
+            "b_only": 11,
+            "a_only": 1,
+            "d_em": 0.4,
+            "d_em_ci_page": [
+              0.1379,
+              0.6429
+            ],
+            "mcnemar_p": 0.006348
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 11,
+            "b_correct": 21,
+            "b_only": 11,
+            "a_only": 1,
+            "d_em": 0.3846,
+            "d_em_ci_page": [
+              0.1613,
+              0.6667
+            ],
+            "mcnemar_p": 0.006348
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 34,
+            "b_correct": 37,
+            "b_only": 3,
+            "a_only": 0,
+            "d_em": 0.0811,
+            "d_em_ci_page": [
+              0.0,
+              0.1714
+            ],
+            "mcnemar_p": 0.25
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 4,
+            "b_correct": 25,
+            "b_only": 21,
+            "a_only": 0,
+            "d_em": 0.6562,
+            "d_em_ci_page": [
+              0.5667,
+              0.7419
+            ],
+            "mcnemar_p": 1e-06
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 19,
+            "b_correct": 60,
+            "b_only": 43,
+            "a_only": 2,
+            "d_em": 0.494,
+            "d_em_ci_page": [
+              0.3974,
+              0.5976
+            ],
+            "mcnemar_p": 0.0
+          }
+        }
+      }
+    },
+    "verdicts": {
+      "H8": {
+        "delta_em": 0.4333,
+        "p_holm": 0.0,
+        "supported": true,
+        "opposite": false
+      },
+      "H8b": {
+        "delta_em": 0.1833,
+        "p_holm": 2.7e-05,
+        "supported": true,
+        "opposite": false
+      }
+    }
   },
   "track3_presence": {
     "A": {
@@ -3242,6 +4049,30 @@
       "both_keys": 120,
       "answer": 120,
       "keys_and_answer": 120
+    },
+    "Ld": {
+      "n": 120,
+      "both_keys": 0,
+      "answer": 1,
+      "keys_and_answer": 0
+    },
+    "Bd": {
+      "n": 120,
+      "both_keys": 16,
+      "answer": 20,
+      "keys_and_answer": 5
+    },
+    "A11d": {
+      "n": 120,
+      "both_keys": 90,
+      "answer": 10,
+      "keys_and_answer": 10
+    },
+    "L11d": {
+      "n": 120,
+      "both_keys": 90,
+      "answer": 10,
+      "keys_and_answer": 10
     }
   },
   "track3_errors": {
@@ -3261,6 +4092,14 @@
       "other": 54,
       "echoes_key": 24
     },
+    "t3_A11_e5h_RES_3b_m48": {
+      "correct": 31,
+      "refusal": 0,
+      "other_row": 18,
+      "other_column": 46,
+      "other": 25,
+      "echoes_key": 20
+    },
     "t3_A11_gold_RES_1.5b_m48": {
       "correct": 9,
       "refusal": 0,
@@ -3268,6 +4107,14 @@
       "other_column": 50,
       "other": 40,
       "echoes_key": 18
+    },
+    "t3_A11d_e5h_RES_1.5b_m48": {
+      "correct": 4,
+      "refusal": 0,
+      "other_row": 5,
+      "other_column": 40,
+      "other": 71,
+      "echoes_key": 26
     },
     "t3_A_e5h_RES_1.5b_m48": {
       "correct": 0,
@@ -3301,6 +4148,14 @@
       "other": 64,
       "echoes_key": 2
     },
+    "t3_Bd_e5h_RES_1.5b_m48": {
+      "correct": 4,
+      "refusal": 0,
+      "other_row": 14,
+      "other_column": 6,
+      "other": 96,
+      "echoes_key": 1
+    },
     "t3_L11_e5h_P2_1.5b_m48": {
       "correct": 23,
       "refusal": 0,
@@ -3317,6 +4172,14 @@
       "other": 59,
       "echoes_key": 0
     },
+    "t3_L11_e5h_RES_3b_m48": {
+      "correct": 52,
+      "refusal": 0,
+      "other_row": 10,
+      "other_column": 9,
+      "other": 49,
+      "echoes_key": 0
+    },
     "t3_L11_gold_RES_1.5b_m48": {
       "correct": 26,
       "refusal": 0,
@@ -3324,6 +4187,14 @@
       "other_column": 20,
       "other": 51,
       "echoes_key": 0
+    },
+    "t3_L11d_e5h_RES_1.5b_m48": {
+      "correct": 5,
+      "refusal": 0,
+      "other_row": 2,
+      "other_column": 12,
+      "other": 101,
+      "echoes_key": 4
     },
     "t3_L11x2_e5h_RES_1.5b_m48": {
       "correct": 6,
@@ -3341,6 +4212,14 @@
       "other": 120,
       "echoes_key": 0
     },
+    "t3_L_e5h_RES_3b_m48": {
+      "correct": 1,
+      "refusal": 0,
+      "other_row": 4,
+      "other_column": 1,
+      "other": 114,
+      "echoes_key": 0
+    },
     "t3_L_gold_RES_1.5b_m48": {
       "correct": 4,
       "refusal": 0,
@@ -3348,6 +4227,14 @@
       "other_column": 12,
       "other": 88,
       "echoes_key": 0
+    },
+    "t3_Ld_e5h_RES_1.5b_m48": {
+      "correct": 0,
+      "refusal": 0,
+      "other_row": 0,
+      "other_column": 20,
+      "other": 100,
+      "echoes_key": 20
     },
     "t3_O_e5h_RES_1.5b_m48": {
       "correct": 33,
@@ -3387,6 +4274,14 @@
       "other_row": 36,
       "other_column": 6,
       "other": 15,
+      "echoes_key": 0
+    },
+    "t3_S_e5h_RES_3b_m48": {
+      "correct": 97,
+      "refusal": 0,
+      "other_row": 5,
+      "other_column": 1,
+      "other": 17,
       "echoes_key": 0
     },
     "t3_S_gold_RES_1.5b_m48": {
@@ -5256,8 +6151,8 @@
     "pages": 75,
     "at_cap": 67,
     "at_cap_by_label": {
-      "text_dense": 28,
       "khatian_synthetic": 15,
+      "text_dense": 28,
       "table_dense": 24
     },
     "vlm_s_median": 31.67,
@@ -5314,144 +6209,256 @@
     }
   },
   "gpu_memory_counters": {
-    "adapter": "luid_0x00000000_0x00018101_phys_0",
-    "idle_shared_mb_first_sample": 124.4,
+    "adapter": "luid_0x00000000_0x000185d1_phys_0",
+    "idle_shared_mb_first_sample": 32.1,
     "steps": [
       {
-        "step": "e1 --policy P3",
-        "samples": 848,
-        "shared_start_mb": 124.4,
-        "shared_max_mb": 125.5,
-        "shared_rise_mb": 1.1,
-        "dedicated_max_mb": 2215.6
-      },
-      {
-        "step": "e1 --policy P5",
-        "samples": 863,
-        "shared_start_mb": 41.4,
-        "shared_max_mb": 124.6,
-        "shared_rise_mb": 83.3,
-        "dedicated_max_mb": 2166.3
-      },
-      {
-        "step": "e1 --policy P2",
-        "samples": 1013,
-        "shared_start_mb": 41.5,
-        "shared_max_mb": 124.5,
-        "shared_rise_mb": 83.0,
-        "dedicated_max_mb": 2142.6
-      },
-      {
-        "step": "e1 --probe",
-        "samples": 28,
-        "shared_start_mb": 40.8,
-        "shared_max_mb": 143.9,
-        "shared_rise_mb": 103.1,
-        "dedicated_max_mb": 3577.7
-      },
-      {
-        "step": "e3 --track t2 --corpus P5 --retriever e5h",
-        "samples": 492,
-        "shared_start_mb": 41.9,
-        "shared_max_mb": 143.9,
-        "shared_rise_mb": 102.0,
-        "dedicated_max_mb": 1654.8
-      },
-      {
-        "step": "e3 --track t2 --corpus A --retriever e5h",
-        "samples": 914,
-        "shared_start_mb": 25.8,
-        "shared_max_mb": 143.7,
-        "shared_rise_mb": 118.0,
-        "dedicated_max_mb": 1747.6
-      },
-      {
-        "step": "e3 --track t2 --corpus B --retriever e5h",
-        "samples": 508,
-        "shared_start_mb": 41.8,
-        "shared_max_mb": 143.8,
-        "shared_rise_mb": 102.0,
-        "dedicated_max_mb": 1649.5
-      },
-      {
-        "step": "e3 --track t2 --corpus L --retriever e5h",
-        "samples": 958,
-        "shared_start_mb": 25.0,
-        "shared_max_mb": 146.3,
-        "shared_rise_mb": 121.3,
-        "dedicated_max_mb": 1771.0
-      },
-      {
-        "step": "e3 --track t2 --corpus O --retriever e5h",
-        "samples": 1265,
-        "shared_start_mb": 21.4,
-        "shared_max_mb": 145.4,
-        "shared_rise_mb": 123.9,
-        "dedicated_max_mb": 1787.0
-      },
-      {
-        "step": "e3 --track t1 --corpus P5 --retriever e5h",
-        "samples": 139,
-        "shared_start_mb": 40.5,
-        "shared_max_mb": 144.4,
-        "shared_rise_mb": 103.9,
-        "dedicated_max_mb": 1714.7
-      },
-      {
-        "step": "e3 --track t1 --corpus A --retriever e5h",
-        "samples": 190,
-        "shared_start_mb": 40.7,
-        "shared_max_mb": 144.0,
-        "shared_rise_mb": 103.3,
-        "dedicated_max_mb": 1738.7
-      },
-      {
-        "step": "e3 --track t1 --corpus B --retriever e5h",
-        "samples": 136,
-        "shared_start_mb": 41.6,
-        "shared_max_mb": 143.8,
-        "shared_rise_mb": 102.2,
-        "dedicated_max_mb": 1714.7
-      },
-      {
-        "step": "e3 --track t1 --corpus O --retriever e5h",
-        "samples": 307,
-        "shared_start_mb": 41.7,
-        "shared_max_mb": 145.8,
-        "shared_rise_mb": 104.0,
-        "dedicated_max_mb": 1726.2
-      },
-      {
-        "step": "e3 --track t1 --corpus L --retriever e5h",
-        "samples": 278,
-        "shared_start_mb": 43.3,
-        "shared_max_mb": 146.4,
-        "shared_rise_mb": 103.1,
-        "dedicated_max_mb": 1702.9
-      },
-      {
-        "step": "e3 --track t2 --corpus P5 --retriever bm25",
-        "samples": 431,
-        "shared_start_mb": 27.3,
-        "shared_max_mb": 144.7,
-        "shared_rise_mb": 117.4,
-        "dedicated_max_mb": 1696.7
-      },
-      {
-        "step": "e3 --track t2 --corpus A --retriever bm25",
-        "samples": 907,
-        "shared_start_mb": 22.5,
-        "shared_max_mb": 144.4,
-        "shared_rise_mb": 121.9,
-        "dedicated_max_mb": 1791.9
-      },
-      {
         "step": "e3 --track t2 --corpus P5 --retriever gold",
+        "samples": 1,
+        "shared_start_mb": 32.1,
+        "shared_max_mb": 32.1,
+        "shared_rise_mb": 0.0,
+        "dedicated_max_mb": 139.5
+      },
+      {
+        "step": "resume e3 --track t2 --corpus P5 --retriever gold",
+        "samples": 202,
+        "shared_start_mb": 32.1,
+        "shared_max_mb": 211.7,
+        "shared_rise_mb": 179.5,
+        "dedicated_max_mb": 1715.9
+      },
+      {
+        "step": "resume e3 --track t2 --corpus A --retriever gold",
+        "samples": 540,
+        "shared_start_mb": 30.6,
+        "shared_max_mb": 139.5,
+        "shared_rise_mb": 108.9,
+        "dedicated_max_mb": 1827.4
+      },
+      {
+        "step": "resume e3 --track t2 --corpus B --retriever gold",
+        "samples": 243,
+        "shared_start_mb": 29.5,
+        "shared_max_mb": 131.9,
+        "shared_rise_mb": 102.4,
+        "dedicated_max_mb": 1664.0
+      },
+      {
+        "step": "resume e3 --track t2 --corpus L --retriever gold",
+        "samples": 573,
+        "shared_start_mb": 28.6,
+        "shared_max_mb": 131.9,
+        "shared_rise_mb": 103.3,
+        "dedicated_max_mb": 1694.0
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement P0",
+        "samples": 160,
+        "shared_start_mb": 28.3,
+        "shared_max_mb": 129.3,
+        "shared_rise_mb": 101.0,
+        "dedicated_max_mb": 691.6
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement P1",
+        "samples": 144,
+        "shared_start_mb": 29.3,
+        "shared_max_mb": 129.6,
+        "shared_rise_mb": 100.3,
+        "dedicated_max_mb": 1171.6
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement P2",
+        "samples": 192,
+        "shared_start_mb": 28.5,
+        "shared_max_mb": 131.6,
+        "shared_rise_mb": 103.1,
+        "dedicated_max_mb": 1662.9
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement RES --subset lat20 --repeat 1",
+        "samples": 31,
+        "shared_start_mb": 28.4,
+        "shared_max_mb": 130.5,
+        "shared_rise_mb": 102.1,
+        "dedicated_max_mb": 1662.9
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement P0 --subset lat20 --repeat 1",
+        "samples": 34,
+        "shared_start_mb": 28.2,
+        "shared_max_mb": 128.6,
+        "shared_rise_mb": 100.4,
+        "dedicated_max_mb": 687.6
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement P1 --subset lat20 --repeat 1",
+        "samples": 34,
+        "shared_start_mb": 28.6,
+        "shared_max_mb": 128.6,
+        "shared_rise_mb": 100.0,
+        "dedicated_max_mb": 1168.9
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement P2 --subset lat20 --repeat 1",
+        "samples": 43,
+        "shared_start_mb": 28.4,
+        "shared_max_mb": 130.6,
+        "shared_rise_mb": 102.2,
+        "dedicated_max_mb": 1658.9
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement RES --subset lat20 --repeat 2",
+        "samples": 32,
+        "shared_start_mb": 28.4,
+        "shared_max_mb": 131.5,
+        "shared_rise_mb": 103.1,
+        "dedicated_max_mb": 1662.9
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement P0 --subset lat20 --repeat 2",
+        "samples": 34,
+        "shared_start_mb": 29.5,
+        "shared_max_mb": 129.7,
+        "shared_rise_mb": 100.2,
+        "dedicated_max_mb": 687.6
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement P1 --subset lat20 --repeat 2",
+        "samples": 33,
+        "shared_start_mb": 29.7,
+        "shared_max_mb": 129.7,
+        "shared_rise_mb": 100.0,
+        "dedicated_max_mb": 1168.9
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement P2 --subset lat20 --repeat 2",
+        "samples": 42,
+        "shared_start_mb": 28.5,
+        "shared_max_mb": 130.6,
+        "shared_rise_mb": 102.1,
+        "dedicated_max_mb": 1658.9
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement RES --subset lat20 --repeat 3",
+        "samples": 30,
+        "shared_start_mb": 28.0,
+        "shared_max_mb": 130.4,
+        "shared_rise_mb": 102.4,
+        "dedicated_max_mb": 1662.9
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement P0 --subset lat20 --repeat 3",
+        "samples": 35,
+        "shared_start_mb": 28.1,
+        "shared_max_mb": 128.5,
+        "shared_rise_mb": 100.5,
+        "dedicated_max_mb": 687.6
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement P1 --subset lat20 --repeat 3",
+        "samples": 33,
+        "shared_start_mb": 28.4,
+        "shared_max_mb": 128.6,
+        "shared_rise_mb": 100.2,
+        "dedicated_max_mb": 1168.9
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement P2 --subset lat20 --repeat 3",
+        "samples": 39,
+        "shared_start_mb": 28.6,
+        "shared_max_mb": 130.7,
+        "shared_rise_mb": 102.1,
+        "dedicated_max_mb": 1658.9
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement RES --subset lat20 --repeat 4",
         "samples": 45,
-        "shared_start_mb": 41.1,
-        "shared_max_mb": 144.3,
-        "shared_rise_mb": 103.2,
-        "dedicated_max_mb": 1740.9
+        "shared_start_mb": 29.7,
+        "shared_max_mb": 131.7,
+        "shared_rise_mb": 102.0,
+        "dedicated_max_mb": 1662.9
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement P0 --subset lat20 --repeat 4",
+        "samples": 42,
+        "shared_start_mb": 29.1,
+        "shared_max_mb": 129.3,
+        "shared_rise_mb": 100.2,
+        "dedicated_max_mb": 687.6
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement P1 --subset lat20 --repeat 4",
+        "samples": 38,
+        "shared_start_mb": 28.4,
+        "shared_max_mb": 128.5,
+        "shared_rise_mb": 100.1,
+        "dedicated_max_mb": 1168.9
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement P2 --subset lat20 --repeat 4",
+        "samples": 38,
+        "shared_start_mb": 28.3,
+        "shared_max_mb": 130.6,
+        "shared_rise_mb": 102.3,
+        "dedicated_max_mb": 1658.9
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement RES --subset lat20 --repeat 5",
+        "samples": 36,
+        "shared_start_mb": 28.3,
+        "shared_max_mb": 130.5,
+        "shared_rise_mb": 102.2,
+        "dedicated_max_mb": 1662.9
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement P0 --subset lat20 --repeat 5",
+        "samples": 34,
+        "shared_start_mb": 28.3,
+        "shared_max_mb": 128.5,
+        "shared_rise_mb": 100.2,
+        "dedicated_max_mb": 686.9
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement P1 --subset lat20 --repeat 5",
+        "samples": 33,
+        "shared_start_mb": 28.4,
+        "shared_max_mb": 129.4,
+        "shared_rise_mb": 101.0,
+        "dedicated_max_mb": 1168.9
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --placement P2 --subset lat20 --repeat 5",
+        "samples": 45,
+        "shared_start_mb": 29.4,
+        "shared_max_mb": 131.4,
+        "shared_rise_mb": 102.0,
+        "dedicated_max_mb": 1658.9
+      },
+      {
+        "step": "resume e3 --track t2 --corpus P5 --retriever e5h --gen 3b",
+        "samples": 767,
+        "shared_start_mb": 28.9,
+        "shared_max_mb": 135.4,
+        "shared_rise_mb": 106.5,
+        "dedicated_max_mb": 2659.3
+      },
+      {
+        "step": "resume e3 --track t1 --corpus P5 --retriever e5h --gen 3b",
+        "samples": 1486,
+        "shared_start_mb": 29.2,
+        "shared_max_mb": 133.6,
+        "shared_rise_mb": 104.3,
+        "dedicated_max_mb": 2644.2
+      },
+      {
+        "step": "e3 --track t2 --corpus G --retriever e5h",
+        "samples": 12084,
+        "shared_start_mb": 29.8,
+        "shared_max_mb": 2421.2,
+        "shared_rise_mb": 2391.4,
+        "dedicated_max_mb": 3846.0
       }
     ]
   },
