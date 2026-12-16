@@ -251,39 +251,42 @@ def table_track3():
     t, pr, er = E.get("track3"), E.get("track3_presence", {}), E.get("track3_errors", {})
     if not t:
         return
-    rows = []
+    rows, big = [], (E.get("track3_3b") or {}).get("summary", {})
+    worn = {"A": None, "S": "SLd", "SF": "SLFd"}  # scan-like copies; A has none, S was read on the laptop
+    em = lambda s: pct(s["em"]) if s else "--"  # noqa: E731
     for c, nm in T3_ROWS:
         h, g, p = t["summary"].get(f"{c}_e5h"), t["summary"].get(f"{c}_gold"), pr.get(c)
         if not h or not p:
             continue
         e = er[f"t3_{c}_e5h_RES_1.5b_m48"]
-        rows.append([nm, str(p["both_keys"]), str(p["answer"]), f3(h["r1"], 2), pct(h["em"]), pct(h["f1"]), pct(g["em"]) if g else "--",
+        rows.append([nm, str(p["both_keys"]), str(p["answer"]), f3(h["r1"], 2), pct(h["em"]), pct(h["f1"]), em(g), em(big.get(f"{c}_e5h")), em(t["summary"].get(f"{worn.get(c, c + 'd')}_e5h")),
                      str(e["other_row"]), str(e["other_column"]), str(e["other"])])
     n, e = (E.get("nfc_arm") or {}).get("track3", {}).get("summary", {}), er.get("t3_O_e5h_RES_1.5b_m48_nfc")
     if "O_e5h" in n and "O_gold" in n and e:  # NFC changes the prompt text, not what is on the page
         h, p = n["O_e5h"], pr["O"]
-        rows.append(["O, normalised to NFC$^\\dagger$", str(p["both_keys"]), str(p["answer"]), f3(h["r1"], 2), pct(h["em"]), pct(h["f1"]), pct(n["O_gold"]["em"]),
+        rows.append(["O, normalised to NFC$^\\dagger$", str(p["both_keys"]), str(p["answer"]), f3(h["r1"], 2), pct(h["em"]), pct(h["f1"]), pct(n["O_gold"]["em"]), "--", "--",
                      str(e["other_row"]), str(e["other_column"]), str(e["other"])])
     write_table("table8_track3.tex", "Track-3, 120 cell-lookup questions on the synthetic Khatian pages. Accuracy is above a few points only when the lookup numbers are readable and the rows are kept together.",
-                "tab:track3", "lrrrrrrrrr",
-                "Condition & \\shortstack[r]{Both\\\\keys} & Answer & R@1 & EM & F1 & \\shortstack[r]{EM, gold\\\\page} & \\shortstack[r]{Other\\\\row} & \\shortstack[r]{Other\\\\column} & Other", rows, star=True,
-                note="Both keys, Answer: questions (of 120) whose two lookup numbers, or whose answer, occur anywhere in the parsed gold page. EM and F1 in \\%, raw answer with digits folded. "
+                "tab:track3", "lrrrrrrrrrrr",
+                "Condition & \\shortstack[r]{Both\\\\keys} & Answer & R@1 & EM & F1 & \\shortstack[r]{EM, gold\\\\page} & \\shortstack[r]{EM,\\\\3B$^\\dagger$} & \\shortstack[r]{EM, scan-\\\\like$^\\dagger$} & \\shortstack[r]{Other\\\\row} & \\shortstack[r]{Other\\\\column} & Other", rows, star=True,
+                note="Both keys, Answer: questions (of 120) whose two lookup numbers, or whose answer, occur anywhere in the parsed gold page. EM and F1 in \\%, raw answer with digits folded. EM, 3B: the larger generator with hybrid retrieval. EM, scan-like: damaged copies of the pages (for S and SF read by Surya on the laptop). "
                      "Last three columns: wrong answers with hybrid retrieval that equal the asked column in another row of the gold page, another cell of its table, or neither (post hoc). $^\\dagger$Exploratory.")
     table_columns(t)
     runs = (("hybrid", t, "e5h", ""), ("gold page", t, "gold", ""), ("fresh generator", E.get("track3_fresh_generator"), "e5h", ""),
-            ("3B generator", E.get("track3_3b"), "e5h", ""), ("degraded pages", t, "e5h", "d"))
+            ("3B generator", E.get("track3_3b"), "e5h", ""), ("scan-like pages", t, "e5h", "d"))
     rows = []
-    for b, a, h in (("L11", "L", "H8"), ("L11", "A11", "H8b"), ("B", "A", "H7"), ("B", "L", "H7b"), ("L11", "B", "--"), ("S", "L11", "--")):
+    for b, a, h in (("L11", "L", "H8"), ("L11", "A11", "H8b"), ("B", "A", "H7"), ("B", "L", "H7b"), ("L11", "B", "--"), ("S", "L11", "--"), ("S", "SF", "H9$^a$"), ("SR", "SF", "--"), ("S", "SR", "--")):
         row = [f"{b} $-$ {a}", h]
         for _, src, ret, d in runs:
-            p = ((src or {}).get("pairs") or {}).get(f"{b}{d}_vs_{a}{d}_{ret}")
+            x, y = ({"S": "SLd", "SF": "SLFd"}.get(c, c + d) if d else c for c in (b, a))
+            p = ((src or {}).get("pairs") or {}).get(f"{x}_vs_{y}_{ret}")
             row.append("--" if not p else f"\\begin{{tabular}}[t]{{@{{}}c@{{}}}}{100 * p['d_em']:+.1f} {ci_pct(p['d_em_ci_page'], 0)}\\\\{p['b_only']} : {p['a_only']}\\end{{tabular}}")
         rows.append(row)
     rows = [r[:-1] + [r[-1] + "\\rule[-16pt]{0pt}{0pt}"] for r in rows]
     write_table("table9_track3_pairs.tex", "Differences in exact match on Track-3 (points), under the registered run and four robustness checks.", "tab:track3pairs",
                 "llccccc", "Comparison & Tests & " + " & ".join(n for n, *_ in runs), rows, star=True,
                 note="Each cell: difference, 95\\,\\% interval from resampling whole pages, and the numbers of questions that only the first and only the second condition answers. "
-                     "The registered tests use the hybrid column; the other columns are unadjusted robustness checks. ``--'': not run.")
+                     "The registered tests use the hybrid column; the other columns are unadjusted robustness checks. ``--'': not run. $^a$H9 was registered for the 83 questions outside the rent column (Table~\\ref{tab:columns}); all 120 are shown here.")
 
 
 def table_columns(t):

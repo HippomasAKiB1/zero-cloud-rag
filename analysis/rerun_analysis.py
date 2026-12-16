@@ -317,8 +317,11 @@ def counters_rise():
     for line in g.read_text(encoding="utf-8").splitlines():
         parts = [x.strip() for x in line.split(",")]
         steps.append((datetime.strptime(parts[0], "%Y/%m/%d %H:%M:%S.%f"), " ".join(parts[7:])))
-    # surya_local.py writes no snapshot; its stage-2 window is taken from the queue output (probe ended 08:23, stage 2 ended 09:22)
-    steps = sorted(steps + [(datetime(2026, 12, 16, 8, 24), "surya_local --stage 2 --fp32"), (datetime(2026, 12, 16, 9, 22), "end of surya_local")])
+    # surya_local.py writes no snapshot; its windows are taken from the exit times in the queue outputs, all on 2026-12-16
+    day = lambda h, m: datetime(2026, 12, 16, h, m)  # noqa: E731
+    steps = sorted(steps + [(day(8, 24), "surya_local --stage 2 --fp32"), (day(9, 22), "end of surya_local"),
+                            (day(17, 35), "surya_local --stage 2 --fp32 --degraded"), (day(17, 41), "end of surya_local degraded"),
+                            (day(18, 7), "end of queue6 queries"), (day(18, 11), "surya_local --stage 2 --det-fp32"), (day(19, 41), "end of surya_local det-fp32")])
     out = {"adapter": nv, "idle_shared_mb_first_sample": round(ser["shared usage"][0][1], 1), "steps": []}
     for i, (t0, name) in enumerate(steps):
         t1 = steps[i + 1][0] if i + 1 < len(steps) else datetime.max
@@ -329,6 +332,7 @@ def counters_rise():
         if sh:
             out["steps"].append({"step": name, "samples": len(sh), "shared_start_mb": round(sh[0], 1),
                                  "shared_max_mb": round(max(sh), 1), "shared_rise_mb": round(max(sh) - sh[0], 1),
+                                 "shared_median_mb": round(st.median(sh), 1), "shared_over_200mb_pct": round(100 * sum(v > 200 for v in sh) / len(sh), 2),
                                  "dedicated_max_mb": round(max(de), 1) if de else None})
     return out
 

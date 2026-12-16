@@ -1,0 +1,10 @@
+{
+  "run": "t3_SLFd_e5h_RES_1.5b_m48",
+  "n": 120,
+  "baseline_mb_at_start": 230.0,
+  "nvml_peak_mb": 1782.0,
+  "initial_load_s": 2.44,
+  "oom": 0,
+  "errors": 0,
+  "note": "em/f1 None = unanswerable; abstained answerable scored 0"
+}
