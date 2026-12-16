@@ -72,6 +72,15 @@ for a, b, arm2 in [("A", "S", "gold_RES_1.5b"), ("L", "S", "gold_RES_1.5b"), ("A
         w, l, d = sum(y[i]["em"] > x[i]["em"] for i in q), sum(y[i]["em"] < x[i]["em"] for i in q), [y[i]["f1"] - x[i]["f1"] for i in q]
         out["t2_pairs"][f"{b}-{a}/{arm2}/{g}".replace("/", "__")] = {"gained": w, "lost": l, "p": mcnemar_exact(l, w), "d_f1": st.mean(d), "d_f1_ci": boot_mean_ci(d)}
 
+# Track-1 (hybrid): correct answers on real and synthetic pages, with and without questions that contain their own answer
+D = {c: {r["query_id"]: r for r in jl(f"results/rerun/qa/t1_{c}_e5h_RES_1.5b.jsonl")} for c in "ALBSOG"}
+sel = {"all": lambda r: True, "answer_in_question": lambda r: r["answer_in_query"], "bafco_clean": lambda r: real(r) == "bafco" and not r["answer_in_query"],
+       "bafco": lambda r: real(r) == "bafco", "khatian": lambda r: real(r) == "khatian"}
+out["t1_by_page_type"] = {g: {"n": sum(map(f, D["A"].values())), **{c: sum(r["em"] for r in d.values() if f(r)) for c, d in D.items()}} for g, f in sel.items()}
+k = [i for i, r in D["A"].items() if real(r) == "khatian"]
+w, l = sum(D["S"][i]["em"] > D["A"][i]["em"] for i in k), sum(D["S"][i]["em"] < D["A"][i]["em"] for i in k)
+out["t1_by_page_type"]["S-A_khatian"] = {"gained": w, "lost": l, "p": mcnemar_exact(l, w)}
+
 assert out["share_questions"]["n"] and len(pages) == 75 and len(t1) == 100 and len(t2) == 300
 (RR / "analysis/misc.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 print(json.dumps(out, ensure_ascii=False, indent=1))
