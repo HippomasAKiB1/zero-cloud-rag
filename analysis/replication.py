@@ -9,9 +9,9 @@ from lookup_baseline import norm  # noqa: E402
 from rerun_analysis import cluster_ci, holm, mcnemar_exact, signflip_exact  # noqa: E402
 from zerocloud.eval.qa_harness import compute_exact_match  # noqa: E402
 
-ARMS = ("L", "A11", "L11", "S", "SF", "SK", "BX", "C")
+ARMS = ("L", "A11", "L11", "S", "SF", "SK", "BX", "C", "CK")
 CONFIRM = {"R1": ("SF", "S"), "R2": ("A11", "L11"), "R3": ("L", "L11"), "R4": ("BX", "L11"), "R5": ("L11", "C")}  # first -> second, second expected higher
-SECONDARY = (("SK", "S"), ("SF", "SK"), ("C", "S"), ("L11", "S"), ("SF", "C"), ("BX", "C"))
+SECONDARY = (("C", "CK"), ("CK", "SK"), ("SF", "SK"), ("C", "S"), ("L11", "S"), ("SF", "C"), ("BX", "C"), ("L", "S"), ("L", "C"), ("L", "BX"))
 RENT, MIN_EFFECT, ALPHA = "বার্ষিক খাজনা", 5.0, 0.05
 
 
@@ -43,24 +43,25 @@ def main():
     tight = lambda s: re.sub(r"\s+", "", norm(s))  # noqa: E731
     em, loose, out = {}, {}, {"rep": REP, "summary": {}, "errors": {}}
     look = json.loads((OUT / "analysis" / "lookup.json").read_text(encoding="utf-8"))
-    for gen in ("1.5b", "3b"):
+    for gen, ret, tag in (("1.5b", "e5h", ""), ("1.5b", "gold", "_gold"), ("3b", "e5h", "_3b")):
         for c in ARMS:
-            f = OUT / "qa" / f"t4_{c}_e5h_RES_{gen}_m48_nfc.jsonl"
+            f = OUT / "qa" / f"t4_{c}_{ret}_RES_{gen}_m48_nfc.jsonl"
             if not f.exists():
                 continue
             recs = {r["query_id"]: r for r in read(f)}
             assert set(recs) == set(qs), (f.name, len(recs), len(qs))  # an unfinished run stops here
             assert not any("error" in r for r in recs.values()), f.name
-            k = c if gen == "1.5b" else f"{c}_3b"
+            k = c + tag
+            pages2 = {i: recs[i]["retrieval"]["top10"][:2] if ret == "e5h" else [qs[i]["doc_id"]] for i in qs}
             em[k] = {i: int(compute_exact_match(norm(recs[i]["raw"]), norm(qs[i]["reference"])) == 100) for i in qs}
             loose[k] = {i: int(tight(recs[i]["raw"]).rstrip("।") == tight(qs[i]["reference"])) for i in qs}
             out["summary"][k] = {"em": 100 * st.mean(em[k].values()), "correct": sum(em[k].values()), "em_spaces_ignored": 100 * st.mean(loose[k].values()),
-                                 "right_page_first": 100 * st.mean(recs[i]["retrieval"]["r1"] for i in qs), "right_page_top2": 100 * st.mean(qs[i]["doc_id"] in recs[i]["retrieval"]["top10"][:2] for i in qs),
+                                 "right_page_first": 100 * st.mean(pages2[i][0] == qs[i]["doc_id"] for i in qs), "right_page_top2": 100 * st.mean(qs[i]["doc_id"] in pages2[i] for i in qs),
                                  "ci": [100 * v for v in cluster_ci(list(em[k].values()), [q["doc_id"] for q in qs.values()])]}
-            text = {d: unicodedata.normalize("NFC", (PARSE_DIR / c / f"{d}.md").read_text(encoding="utf-8")) for r in recs.values() for d in r["retrieval"]["top10"][:2]}
+            text = {d: unicodedata.normalize("NFC", (PARSE_DIR / c / f"{d}.md").read_text(encoding="utf-8")) for v in pages2.values() for d in v}
             seen = collections.Counter()  # what the generator was shown: the first 3,500 characters of the two pages, as in e3_query.prompt
             for i, q in qs.items():
-                shown = norm("\n\n---\n\n".join(f"[{d}]\n{text[d]}" for d in recs[i]["retrieval"]["top10"][:2])[:3500])
+                shown = norm("\n\n---\n\n".join(f"[{d}]\n{text[d]}" for d in pages2[i])[:3500])
                 key, ref = norm(meta[q["doc_id"]]["cells"]["দাগ নং"][q["row"]]) in re.split(r"[^\w]+", shown), norm(q["reference"]) in shown
                 seen.update(plot_number=key, answer=ref, both=key and ref)
             out["summary"][k]["shown_to_generator"] = dict(seen)
@@ -78,13 +79,14 @@ def main():
             out["summary"][k][name] = {g: round(100 * st.mean(v[i] for i, q in qs.items() if q[key] == g), 1) for g in sorted({q[key] for q in qs.values()})}
     out["confirmatory"] = verdicts(em, qs)
     not_rent = [i for i, q in qs.items() if q["column"] != RENT]
-    for name, a, b, ids in (("R6 S vs SF outside rent", "SF", "S", not_rent), ("R7 lookup(S) vs generator on S", "S", "lookup(S)", list(qs))):
+    for name, a, b, ids in (("R6 S vs SF outside rent", "SF", "S", not_rent), ("R7 lookup(S) vs generator on S", "S", "lookup(S)", list(qs)), ("R8 SK vs S", "S", "SK", list(qs))):
         if a in em and b in em:
             r = out[name[:2]] = {"pair": name, **compare(em[a], em[b], qs, ids)}
             r["verdict"] = "supported" if r["delta"] >= MIN_EFFECT and r["page_p"] < ALPHA else "reversed" if r["delta"] <= -MIN_EFFECT and r["page_p"] < ALPHA else "not supported"
     pairs = list(CONFIRM.values()) + list(SECONDARY)
     out["secondary"] = {f"{b} vs {a}": compare(em[a], em[b], qs, list(qs)) for a, b in SECONDARY if a in em and b in em}
-    out["secondary_3b"] = {f"{b} vs {a}": compare(em[a + "_3b"], em[b + "_3b"], qs, list(qs)) for a, b in pairs if a + "_3b" in em and b + "_3b" in em}
+    for tag in ("_3b", "_gold"):
+        out["secondary" + tag] = {f"{b} vs {a}": compare(em[a + tag], em[b + tag], qs, list(qs)) for a, b in pairs if a + tag in em and b + tag in em}
     out["spaces_ignored"] = {f"{b} vs {a}": compare(loose[a], loose[b], qs, list(qs)) for a, b in pairs if a in loose and b in loose}
     out["outside_rent"] = {f"{b} vs {a}": compare(em[a], em[b], qs, not_rent) for a, b in pairs if a in em and b in em}
     out["by_layout"] = {f"{b} vs {a}": {t: compare(em[a], em[b], qs, [i for i, q in qs.items() if q["layout"] == t]) for t in ("T1", "T2", "T3", "T4")} for a, b in pairs if a in em and b in em}
@@ -97,7 +99,7 @@ def main():
     (OUT / "analysis" / "replication.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     for k, s in out["summary"].items():
         print(f"{k:14s} {s['em']:5.1f}", s.get("layout"))
-    for h, r in {**out["confirmatory"], **{k: out[k] for k in ("R6", "R7") if k in out}}.items():
+    for h, r in {**out["confirmatory"], **{k: out[k] for k in ("R6", "R7", "R8") if k in out}}.items():
         print(h, r["pair"], r["delta"], r["ci"], f"{r['gained']}:{r['lost']}", "page p", round(r["page_p"], 5), "Holm", r.get("holm_p"), r["verdict"])
 
 

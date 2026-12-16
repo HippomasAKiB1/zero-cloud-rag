@@ -116,3 +116,13 @@ E1 parse B ≈ 75 × ~35 s ≈ 45 min; E2 ingestion P2/P3/P5 ≈ 2 h; E3 placeme
 **Tried on development material and not used.** Condition C with the Bengali model alone instead of Bengali and English: 77.4 % against 78.4 % of 287 cells read exactly on six practice pages (share column 42 against 30 %, rent 70 against 81 %), and about three times faster. C keeps both languages. Its code is frozen as committed here.
 
 **Known limits.** The commit times are local; no third party has stamped them. Surya and Florence-2 seconds per page from these runs are not reported as timings, because other programs ran at the same time. Code: `scripts/rerun/run_rep.sh`, `analysis/replication.py`, `analysis/lookup_baseline.py`. The SHA-256 of the test questions is added below after they are generated.
+
+### R.1 Changes after the practice run, written 2026-12-17 00:23, before the test pages exist
+
+The practice run (8 pages, 64 questions) ended at 00:05. Its scores are development results: L 20.3, A11 0, L11 10.9, BX 12.5, C 23.4, SF 1.6, S 37.5 %; lookup on S 79.7, on C 45.3 %. On these layouts Tesseract's default mode reads the key columns, so H8 may not hold outside the old template. The confirmatory family R1 to R5 and its rule stay as written.
+
+1. **Bug in SK.** The frozen layout routine can put the page heading into the first row of the table, and SK took that row for the column names. SK now uses the first row without an empty cell. Corrected score on the practice pages 56.2 % (12 of 64 before). S and every other condition are unchanged.
+2. **New registered comparison R8: SK above S**, tested separately and unadjusted with the rule of R6 and R7 (at least 5 points, page-level p < .05, two-sided). Reason: on the practice pages SK answered 16 questions that S did not and S 4 that SK did not. If supported, the paper recommends name--value lines over Markdown tables for this generator.
+3. **New descriptive condition CK:** C written as name--value lines (practice score 21.9 %).
+4. **New descriptive runs** after the registered part: the correct page given (S, SF, SK, C, L11, A11, L), and SK added to the 3B list. The comparisons of S, C and BX with L, of CK with C, and of SK with CK are added to the descriptive list.
+5. **Consequence of one more outcome.** If R3 is reversed or not supported, the advice to switch Tesseract to sparse mode is withdrawn from the abstract, highlights and conclusion and reported as specific to the old template, where the default mode drops the key columns.

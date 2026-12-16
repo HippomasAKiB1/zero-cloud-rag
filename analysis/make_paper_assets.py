@@ -312,7 +312,7 @@ def table_columns(t):
 
 
 REP_ROWS = (("L", "L, Tesseract, default mode"), ("A11", "A11, sparse-text, flat"), ("L11", "L11, sparse-text, layout"), ("BX", "BX, Florence-2 regions, 4{,}096 tokens"),
-            ("C", "C, ruled-cell crops"), ("SF", "SF, Surya, flat"), ("SK", "SK, Surya, name--value lines"), ("S", "S, Surya, Markdown table"))
+            ("C", "C, ruled-cell crops"), ("CK", "CK, as C, name--value lines"), ("SF", "SF, Surya, flat"), ("SK", "SK, Surya, name--value lines"), ("S", "S, Surya, Markdown table"))
 
 
 def table_replication(rep="test"):
@@ -327,7 +327,7 @@ def table_replication(rep="test"):
                 "lrcrrrrrrrr", "Condition & EM & 95\\,\\% CI & T1 & T2 & T3 & T4 & \\shortstack[r]{Key\\\\lookup} & \\shortstack[r]{EM,\\\\3B} & \\shortstack[r]{Key\\\\shown} & \\shortstack[r]{Key and\\\\answer}", rows, star=True,
                 note="Hybrid retrieval, 1.5B generator unless stated. Brackets: pages resampled. T1: the layout of Track-3; T2: other column order; T3: khatian number in the page heading only; T4: no inner rules. "
                      f"Last two columns: questions (of {n}) whose plot number, or plot number and answer, are in the text shown to the generator.")
-    nm = {"R1": "S $-$ SF", "R2": "L11 $-$ A11", "R3": "L11 $-$ L", "R4": "L11 $-$ BX", "R5": "C $-$ L11", "R6": "S $-$ SF, outside rent", "R7": "lookup on S $-$ generator on S"}
+    nm = {"R1": "S $-$ SF", "R2": "L11 $-$ A11", "R3": "L11 $-$ L", "R4": "L11 $-$ BX", "R5": "C $-$ L11", "R6": "S $-$ SF, outside rent", "R7": "lookup on S $-$ generator on S", "R8": "SK $-$ S"}
     rows = []
     for h in nm:
         x = r["confirmatory"].get(h) or r.get(h)
@@ -335,7 +335,7 @@ def table_replication(rep="test"):
             rows.append([h, nm[h], str(x["n"]), f"{x['delta']:+.1f}", f"[{x['ci'][0]:.1f}, {x['ci'][1]:.1f}]", f"{x['gained']} : {x['lost']}", pval(x.get("holm_p", x["page_p"])), x["verdict"]])
     write_table("table13_replication_tests.tex", "Registered tests of the replication.", "tab:reptests", "llrrcrrl",
                 "ID & Comparison & $n$ & $\\Delta$EM & 95\\,\\% CI & Questions & $p$ & Verdict", rows, star=True,
-                note="Two-sided exact sign-flip test on page totals; R1 to R5 with Holm correction, R6 and R7 unadjusted. Supported: at least 5 points and $p<0.05$. Questions: answered only by the first : only by the second.")
+                note="Two-sided exact sign-flip test on page totals; R1 to R5 with Holm correction, R6 to R8 unadjusted. Supported: at least 5 points and $p<0.05$. Questions: answered only by the first : only by the second.")
 
 
 def table_attain():

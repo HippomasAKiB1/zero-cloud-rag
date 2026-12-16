@@ -1,0 +1,8 @@
+{"key": "BX/repdev_01", "cond": "BX", "page_id": "repdev_01", "vlm_s": 44.59, "crop_ocr_s": 12.499, "n_regions": 51, "n_tokens": 1411, "ended_eos": true, "dup_quads": 0, "wall_s": 57.4, "nvml_peak_mb_so_far": 2208.0}
+{"key": "BX/repdev_02", "cond": "BX", "page_id": "repdev_02", "vlm_s": 88.996, "crop_ocr_s": 22.942, "n_regions": 96, "n_tokens": 2478, "ended_eos": true, "dup_quads": 0, "wall_s": 112.04, "nvml_peak_mb_so_far": 2208.0}
+{"key": "BX/repdev_03", "cond": "BX", "page_id": "repdev_03", "vlm_s": 30.6, "crop_ocr_s": 9.078, "n_regions": 37, "n_tokens": 1034, "ended_eos": true, "dup_quads": 0, "wall_s": 39.76, "nvml_peak_mb_so_far": 2208.0}
+{"key": "BX/repdev_04", "cond": "BX", "page_id": "repdev_04", "vlm_s": 188.567, "crop_ocr_s": 19.014, "n_regions": 76, "n_tokens": 4097, "ended_eos": true, "dup_quads": 0, "wall_s": 207.66, "nvml_peak_mb_so_far": 2383.5}
+{"key": "BX/repdev_05", "cond": "BX", "page_id": "repdev_05", "vlm_s": 42.811, "crop_ocr_s": 10.208, "n_regions": 44, "n_tokens": 1399, "ended_eos": true, "dup_quads": 0, "wall_s": 53.14, "nvml_peak_mb_so_far": 2383.5}
+{"key": "BX/repdev_06", "cond": "BX", "page_id": "repdev_06", "vlm_s": 23.668, "crop_ocr_s": 7.243, "n_regions": 31, "n_tokens": 786, "ended_eos": true, "dup_quads": 0, "wall_s": 31.0, "nvml_peak_mb_so_far": 2383.5}
+{"key": "BX/repdev_07", "cond": "BX", "page_id": "repdev_07", "vlm_s": 39.035, "crop_ocr_s": 10.286, "n_regions": 43, "n_tokens": 1303, "ended_eos": true, "dup_quads": 0, "wall_s": 49.39, "nvml_peak_mb_so_far": 2383.5}
+{"key": "BX/repdev_08", "cond": "BX", "page_id": "repdev_08", "vlm_s": 39.907, "crop_ocr_s": 10.53, "n_regions": 45, "n_tokens": 1330, "ended_eos": true, "dup_quads": 0, "wall_s": 50.51, "nvml_peak_mb_so_far": 2383.5}

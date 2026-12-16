@@ -1,0 +1,13 @@
+E:\Anaconda\envs\zerocloud\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+E:\Anaconda\envs\zerocloud\Lib\site-packages\transformers\generation\configuration_utils.py:638: UserWarning: `num_beams` is set to 1. However, `early_stopping` is set to `True` -- this flag is only used in beam-based generation modes. You should set `num_beams>1` or unset `early_stopping`.
+  warnings.warn(
+BX repdev_01 1411 51
+BX repdev_02 2478 96
+BX repdev_03 1034 37
+This is a friendly reminder - the current text generation call will exceed the model's predefined maximum length (4096). Depending on the model, you may observe exceptions, performance degradation, or nothing at all.
+BX repdev_04 4097 76
+BX repdev_05 1399 44
+BX repdev_06 786 31
+BX repdev_07 1303 43
+BX repdev_08 1330 45

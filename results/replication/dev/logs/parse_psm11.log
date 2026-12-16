@@ -1,0 +1,10 @@
+E:\AIUB\Research\zero-cloud-rag\scripts\rerun\common.py:11: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml
+{'page_id': 'repdev_01', 'label': 'khatian_synthetic', 'A11_s': 2.913, 'L11_s': 3.02, 'L11x2_s': 4.306}
+{'page_id': 'repdev_02', 'label': 'khatian_synthetic', 'A11_s': 4.02, 'L11_s': 4.298, 'L11x2_s': 6.064}
+{'page_id': 'repdev_03', 'label': 'khatian_synthetic', 'A11_s': 2.539, 'L11_s': 2.46, 'L11x2_s': 3.358}
+{'page_id': 'repdev_04', 'label': 'khatian_synthetic', 'A11_s': 4.306, 'L11_s': 4.224, 'L11x2_s': 5.277}
+{'page_id': 'repdev_05', 'label': 'khatian_synthetic', 'A11_s': 2.973, 'L11_s': 3.053, 'L11x2_s': 4.102}
+{'page_id': 'repdev_06', 'label': 'khatian_synthetic', 'A11_s': 1.901, 'L11_s': 2.026, 'L11x2_s': 3.014}
+{'page_id': 'repdev_07', 'label': 'khatian_synthetic', 'A11_s': 3.232, 'L11_s': 3.324, 'L11x2_s': 5.196}
+{'page_id': 'repdev_08', 'label': 'khatian_synthetic', 'A11_s': 2.644, 'L11_s': 2.672, 'L11x2_s': 3.911}

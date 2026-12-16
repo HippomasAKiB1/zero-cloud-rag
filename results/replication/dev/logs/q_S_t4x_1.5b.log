@@ -1,0 +1,19 @@
+E:\Anaconda\envs\zerocloud\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4x_S_e5h_RES_1.5b_m48_nfc t4_008 8881.6 'দান সূত্রে প্রাপ্ত'
+t4x_S_e5h_RES_1.5b_m48_nfc t4_009 7463.4 'বাঁশঝাড়'
+t4x_S_e5h_RES_1.5b_m48_nfc t4_018 8846.9 '13 আনা 15 গণা 2 কড়া'
+t4x_S_e5h_RES_1.5b_m48_nfc t4_019 8161.9 'চর জমি'
+t4x_S_e5h_RES_1.5b_m48_nfc t4_028 6687.3 '১৪ আনা ১৪ গণ্ডা ৩ কড়া'
+t4x_S_e5h_RES_1.5b_m48_nfc t4_029 7695.2 'বৰ্গা চাষকৃত'
+t4x_S_e5h_RES_1.5b_m48_nfc t4_038 10412.2 'বিক্রয় সূত্রে প্রাপ্ত'
+t4x_S_e5h_RES_1.5b_m48_nfc t4_039 7639.5 'নাসির মোল্লা'
+t4x_S_e5h_RES_1.5b_m48_nfc t4_048 5066.4 'খাস খতিয়ানভুক্ত'
+t4x_S_e5h_RES_1.5b_m48_nfc t4_049 4413.8 'বাগান'
+t4x_S_e5h_RES_1.5b_m48_nfc t4_058 6807.2 '৪২৭৬'
+t4x_S_e5h_RES_1.5b_m48_nfc t4_059 8307.6 '53 টাকা 25 পয়সা'
+t4x_S_e5h_RES_1.5b_m48_nfc t4_068 9674.4 '53 টাকা 25 পয়সা'
+t4x_S_e5h_RES_1.5b_m48_nfc t4_069 3976.9 'নাল'
+t4x_S_e5h_RES_1.5b_m48_nfc t4_078 7323.8 '4 আনা 3 গণ্ডা'
+t4x_S_e5h_RES_1.5b_m48_nfc t4_079 4754.5 'নাসির মোল্লা'

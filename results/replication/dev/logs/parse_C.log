@@ -1,0 +1,10 @@
+E:\AIUB\Research\zero-cloud-rag\scripts\rerun\common.py:11: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml
+C repdev_01 56
+C repdev_02 91
+C repdev_03 42
+C repdev_04 0
+C repdev_05 0
+C repdev_06 35
+C repdev_07 54
+C repdev_08 49
