@@ -126,3 +126,5 @@ The practice run (8 pages, 64 questions) ended at 00:05. Its scores are developm
 3. **New descriptive condition CK:** C written as name--value lines (practice score 21.9 %).
 4. **New descriptive runs** after the registered part: the correct page given (S, SF, SK, C, L11, A11, L), and SK added to the 3B list. The comparisons of S, C and BX with L, of CK with C, and of SK with CK are added to the descriptive list.
 5. **Consequence of one more outcome.** If R3 is reversed or not supported, the advice to switch Tesseract to sparse mode is withdrawn from the abstract, highlights and conclusion and reported as specific to the old template, where the default mode drops the key columns.
+
+**Fingerprints, added 2026-12-17 00:23** after the pages were generated and without opening them (R and R.1 were committed as ff3ceae and e4df7e9; the clock time in the heading of R.1 is rounded up by less than a minute): `questions.jsonl` SHA-256 279965e041c984808c0ab3ed15bee3b8cad153c546f22cb1b3ed911a76d6532d; `pages.json` SHA-256 18cb732ce9b13bac5b47e78231e397044f0eca96524352325df304f423f21b1e (it holds the SHA-256 of every image).
