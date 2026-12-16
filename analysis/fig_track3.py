@@ -14,9 +14,9 @@ def fig_track3():
     """Exact match on Track-3 by recognition (groups) and row structure (bars). Values and intervals from exploratory.json."""
     plt.rcParams.update({"font.family": "Times New Roman", "font.size": 9, "pdf.fonttype": 42})
     s = json.loads((AN / "exploratory.json").read_text(encoding="utf-8"))["track3"]["summary"]
-    groups = (("Tesseract, default", "A", None, "L"), ("Tesseract, sparse text", "A11", None, "L11"), ("Surya", "SF", "SR", "S"))
+    groups = (("Tesseract,\ndefault", "A", None, "L"), ("Tesseract,\nsparse text", "A11", None, "L11"), ("Surya", "SF", "SR", "S"))
     bars = (("Flat text", "#f47230"), ("One table row per line", "#00b894"), ("One table row per line, Markdown marks", "#257de0"))
-    fig, axes = plt.subplots(1, 2, figsize=(6.7, 2.5), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(6.7, 2.65), sharey=True)
     for ax, ret, title in zip(axes, ("e5h", "gold"), ("Hybrid retrieval", "Correct page given")):
         for g, (_, *conds) in enumerate(groups):
             have = [(k, c) for k, c in enumerate(conds) if c and f"{c}_{ret}" in s]

@@ -611,6 +611,22 @@
         "em__বার্ষিক খাজনা": 0.0,
         "em__মন্তব্য": 0.0625
       },
+      "SR_e5h": {
+        "n": 120,
+        "em": 0.2,
+        "f1": 0.3249,
+        "abst": 0.225,
+        "em_ci_page": [
+          0.1417,
+          0.25
+        ],
+        "em_after_verifier": 0.1833,
+        "r1": 0.7417,
+        "em__অংশ / হিস্যা": 0.08,
+        "em__জমির শ্রেণী": 0.2692,
+        "em__বার্ষিক খাজনা": 0.3784,
+        "em__মন্তব্য": 0.0312
+      },
       "O_e5h": {
         "n": 120,
         "em": 0.275,
@@ -731,6 +747,21 @@
         "em__জমির শ্রেণী": 0.1154,
         "em__বার্ষিক খাজনা": 0.0,
         "em__মন্তব্য": 0.1875
+      },
+      "SR_gold": {
+        "n": 120,
+        "em": 0.375,
+        "f1": 0.5294,
+        "abst": 0.1083,
+        "em_ci_page": [
+          0.2667,
+          0.4917
+        ],
+        "em_after_verifier": 0.3417,
+        "em__অংশ / হিস্যা": 0.2,
+        "em__জমির শ্রেণী": 0.2308,
+        "em__বার্ষিক খাজনা": 0.4865,
+        "em__মন্তব্য": 0.5
       },
       "O_gold": {
         "n": 120,
@@ -1657,6 +1688,172 @@
             "d_em_ci_page": [
               0.3038,
               0.5287
+            ],
+            "mcnemar_p": 0.0
+          }
+        }
+      },
+      "SR_vs_SF_e5h": {
+        "d_em": 0.15,
+        "d_em_ci_page": [
+          0.0917,
+          0.2083
+        ],
+        "d_f1": 0.2627,
+        "d_f1_ci_page": [
+          0.1905,
+          0.3364
+        ],
+        "d_em_13_unseen_pages": 0.1635,
+        "b_only": 22,
+        "a_only": 4,
+        "mcnemar_p": 0.000534,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 1,
+            "b_correct": 2,
+            "b_only": 2,
+            "a_only": 1,
+            "d_em": 0.04,
+            "d_em_ci_page": [
+              0.0,
+              0.1304
+            ],
+            "mcnemar_p": 1.0
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 3,
+            "b_correct": 7,
+            "b_only": 5,
+            "a_only": 1,
+            "d_em": 0.1538,
+            "d_em_ci_page": [
+              0.0,
+              0.3462
+            ],
+            "mcnemar_p": 0.21875
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 0,
+            "b_correct": 14,
+            "b_only": 14,
+            "a_only": 0,
+            "d_em": 0.3784,
+            "d_em_ci_page": [
+              0.2381,
+              0.5484
+            ],
+            "mcnemar_p": 0.000122
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 2,
+            "b_correct": 1,
+            "b_only": 1,
+            "a_only": 2,
+            "d_em": -0.0312,
+            "d_em_ci_page": [
+              -0.1429,
+              0.0667
+            ],
+            "mcnemar_p": 1.0
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 6,
+            "b_correct": 10,
+            "b_only": 8,
+            "a_only": 4,
+            "d_em": 0.0482,
+            "d_em_ci_page": [
+              -0.0125,
+              0.1098
+            ],
+            "mcnemar_p": 0.387695
+          }
+        }
+      },
+      "S_vs_SR_e5h": {
+        "d_em": 0.325,
+        "d_em_ci_page": [
+          0.2333,
+          0.4167
+        ],
+        "d_f1": 0.3299,
+        "d_f1_ci_page": [
+          0.2475,
+          0.4113
+        ],
+        "d_em_13_unseen_pages": 0.3173,
+        "b_only": 45,
+        "a_only": 6,
+        "mcnemar_p": 0.0,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 2,
+            "b_correct": 12,
+            "b_only": 10,
+            "a_only": 0,
+            "d_em": 0.4,
+            "d_em_ci_page": [
+              0.2273,
+              0.5667
+            ],
+            "mcnemar_p": 0.001953
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 7,
+            "b_correct": 15,
+            "b_only": 8,
+            "a_only": 0,
+            "d_em": 0.3077,
+            "d_em_ci_page": [
+              0.1304,
+              0.4815
+            ],
+            "mcnemar_p": 0.007812
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 14,
+            "b_correct": 22,
+            "b_only": 13,
+            "a_only": 5,
+            "d_em": 0.2162,
+            "d_em_ci_page": [
+              0.027,
+              0.4118
+            ],
+            "mcnemar_p": 0.096252
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 1,
+            "b_correct": 14,
+            "b_only": 14,
+            "a_only": 1,
+            "d_em": 0.4062,
+            "d_em_ci_page": [
+              0.2581,
+              0.5833
+            ],
+            "mcnemar_p": 0.000977
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 10,
+            "b_correct": 41,
+            "b_only": 32,
+            "a_only": 1,
+            "d_em": 0.3735,
+            "d_em_ci_page": [
+              0.2658,
+              0.4713
             ],
             "mcnemar_p": 0.0
           }
@@ -2657,6 +2854,172 @@
             "mcnemar_p": 0.0
           }
         }
+      },
+      "SR_vs_SF_gold": {
+        "d_em": 0.2833,
+        "d_em_ci_page": [
+          0.1583,
+          0.4167
+        ],
+        "d_f1": 0.4169,
+        "d_f1_ci_page": [
+          0.2899,
+          0.5368
+        ],
+        "d_em_13_unseen_pages": 0.3269,
+        "b_only": 40,
+        "a_only": 6,
+        "mcnemar_p": 0.0,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 2,
+            "b_correct": 5,
+            "b_only": 4,
+            "a_only": 1,
+            "d_em": 0.12,
+            "d_em_ci_page": [
+              -0.0417,
+              0.2917
+            ],
+            "mcnemar_p": 0.375
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 3,
+            "b_correct": 6,
+            "b_only": 5,
+            "a_only": 2,
+            "d_em": 0.1154,
+            "d_em_ci_page": [
+              -0.0714,
+              0.35
+            ],
+            "mcnemar_p": 0.453125
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 0,
+            "b_correct": 18,
+            "b_only": 18,
+            "a_only": 0,
+            "d_em": 0.4865,
+            "d_em_ci_page": [
+              0.3158,
+              0.6667
+            ],
+            "mcnemar_p": 8e-06
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 6,
+            "b_correct": 16,
+            "b_only": 13,
+            "a_only": 3,
+            "d_em": 0.3125,
+            "d_em_ci_page": [
+              0.0357,
+              0.5517
+            ],
+            "mcnemar_p": 0.021271
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 11,
+            "b_correct": 27,
+            "b_only": 22,
+            "a_only": 6,
+            "d_em": 0.1928,
+            "d_em_ci_page": [
+              0.0602,
+              0.325
+            ],
+            "mcnemar_p": 0.003719
+          }
+        }
+      },
+      "S_vs_SR_gold": {
+        "d_em": 0.25,
+        "d_em_ci_page": [
+          0.1167,
+          0.3833
+        ],
+        "d_f1": 0.2134,
+        "d_f1_ci_page": [
+          0.1116,
+          0.3214
+        ],
+        "d_em_13_unseen_pages": 0.2212,
+        "b_only": 40,
+        "a_only": 10,
+        "mcnemar_p": 2.4e-05,
+        "by_column": {
+          "অংশ / হিস্যা": {
+            "n": 25,
+            "a_correct": 5,
+            "b_correct": 17,
+            "b_only": 12,
+            "a_only": 0,
+            "d_em": 0.48,
+            "d_em_ci_page": [
+              0.36,
+              0.6
+            ],
+            "mcnemar_p": 0.000488
+          },
+          "জমির শ্রেণী": {
+            "n": 26,
+            "a_correct": 6,
+            "b_correct": 13,
+            "b_only": 8,
+            "a_only": 1,
+            "d_em": 0.2692,
+            "d_em_ci_page": [
+              0.0833,
+              0.4643
+            ],
+            "mcnemar_p": 0.039062
+          },
+          "বার্ষিক খাজনা": {
+            "n": 37,
+            "a_correct": 18,
+            "b_correct": 21,
+            "b_only": 12,
+            "a_only": 9,
+            "d_em": 0.0811,
+            "d_em_ci_page": [
+              -0.1892,
+              0.3529
+            ],
+            "mcnemar_p": 0.663624
+          },
+          "মন্তব্য": {
+            "n": 32,
+            "a_correct": 16,
+            "b_correct": 24,
+            "b_only": 8,
+            "a_only": 0,
+            "d_em": 0.25,
+            "d_em_ci_page": [
+              0.1143,
+              0.4
+            ],
+            "mcnemar_p": 0.007812
+          },
+          "not_rent": {
+            "n": 83,
+            "a_correct": 27,
+            "b_correct": 54,
+            "b_only": 28,
+            "a_only": 1,
+            "d_em": 0.3253,
+            "d_em_ci_page": [
+              0.2346,
+              0.4198
+            ],
+            "mcnemar_p": 0.0
+          }
+        }
       }
     },
     "verdicts": {
@@ -3049,6 +3412,22 @@
       "other_column": 65,
       "other": 17,
       "echoes_key": 22
+    },
+    "t3_SR_e5h_RES_1.5b_m48": {
+      "correct": 24,
+      "refusal": 0,
+      "other_row": 9,
+      "other_column": 20,
+      "other": 67,
+      "echoes_key": 3
+    },
+    "t3_SR_gold_RES_1.5b_m48": {
+      "correct": 45,
+      "refusal": 0,
+      "other_row": 10,
+      "other_column": 12,
+      "other": 53,
+      "echoes_key": 0
     }
   },
   "nfc_arm": {

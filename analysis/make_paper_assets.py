@@ -269,9 +269,9 @@ def table_track3():
         row = [f"{b} $-$ {a}", h]
         for _, src, ret, d in runs:
             p = ((src or {}).get("pairs") or {}).get(f"{b}{d}_vs_{a}{d}_{ret}")
-            row.append("--" if not p else f"\\shortstack{{{100 * p['d_em']:+.1f} {ci_pct(p['d_em_ci_page'], 0)}\\\\{p['b_only']} : {p['a_only']}}}")
+            row.append("--" if not p else f"\\begin{{tabular}}[t]{{@{{}}c@{{}}}}{100 * p['d_em']:+.1f} {ci_pct(p['d_em_ci_page'], 0)}\\\\{p['b_only']} : {p['a_only']}\\end{{tabular}}")
         rows.append(row)
-    rows = [r[:-1] + [r[-1] + "\\rule[-5pt]{0pt}{0pt}"] for r in rows]
+    rows = [r[:-1] + [r[-1] + "\\rule[-16pt]{0pt}{0pt}"] for r in rows]
     write_table("table9_track3_pairs.tex", "Differences in exact match on Track-3 (points), under the registered run and four robustness checks.", "tab:track3pairs",
                 "llccccc", "Comparison & Tests & " + " & ".join(n for n, *_ in runs), rows, star=True,
                 note="Each cell: difference, 95\\,\\% interval from resampling whole pages, and the numbers of questions that only the first and only the second condition answers. "
