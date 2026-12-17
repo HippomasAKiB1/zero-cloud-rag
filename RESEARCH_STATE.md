@@ -90,6 +90,7 @@ Track-1 retrieval on Condition A (Tesseract), S4 per-query records, verifier lat
 - 2026-12-16 D34: The replication (Track-4, 48 new pages, four layouts) becomes the main evidence of the paper if it runs through; the old 15 pages count as development data.
 - 2026-12-16 D35: Registration of the replication is a local commit only. A third-party deposit (OSF or Zenodo) would publish material, which the user has not allowed, so the paper says that no third party stamped the dates.
 - 2026-12-16 D36: Condition C keeps `ben+eng`; Bengali alone read 77 % instead of 78 % of the practice cells.
+- 2026-12-17 D37: Replication outcomes applied as registered: R1, R2, R5, R6, R7 supported; R3, R4, R8 not. The paper leads with keeping a row's cells together (R1, R2, R6), cell crops (R5) and lookup (R7); the sparse-mode and detector-against-Tesseract claims are withdrawn.
 
 ## Open questions for the user
 - (answered) Q1 Track-2 adjudication: human, all 300.

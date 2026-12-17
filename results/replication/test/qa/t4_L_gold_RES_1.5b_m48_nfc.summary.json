@@ -1,0 +1,10 @@
+{
+  "run": "t4_L_gold_RES_1.5b_m48_nfc",
+  "n": 384,
+  "baseline_mb_at_start": 279.6,
+  "nvml_peak_mb": 1828.0,
+  "initial_load_s": 2.71,
+  "oom": 0,
+  "errors": 0,
+  "note": "em/f1 None = unanswerable; abstained answerable scored 0"
+}

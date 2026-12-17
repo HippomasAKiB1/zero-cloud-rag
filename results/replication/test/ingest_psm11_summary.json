@@ -1,0 +1,14 @@
+{
+  "A11": {
+    "total_s": 200.1,
+    "pages_per_min": 32.39
+  },
+  "L11": {
+    "total_s": 202.1,
+    "pages_per_min": 32.06
+  },
+  "L11x2": {
+    "total_s": 460.3,
+    "pages_per_min": 14.08
+  }
+}
