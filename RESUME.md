@@ -1,3 +1,11 @@
+# RESUME (state of 2026-12-19 13:14)
+
+Done: replication (registered part, gold page, 3B), all analyses, paper rewritten around it, cover letter, reviews/REBUTTAL.md, tests and claims pass.
+Next: round 2 with fresh reviewers and area chair on the committed draft; fix; Gate 2 (title, changed claims, private notes in the history); Phase 7 and 8 without pushing.
+Waiting on the user: is the old version still under review at ACM TALLIP; can two native speakers check 60 to 100 real-form questions.
+
+---
+
 > **Update 2026-12-16 21:13 (read this first; it replaces everything below).**
 > Review round 1 is done: area chair 52/100 (`reviews/round1/META_REVIEW.md`). Its ranked list is the work plan. Runs, one GPU job at a time, every step resumes:
 > 1. `bash scripts/rerun/run_bx.sh`, then `bash scripts/rerun/run_c.sh` (development pages).

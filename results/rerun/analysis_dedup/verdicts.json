@@ -90,10 +90,16 @@
     "b_only": 0,
     "a_only": 0,
     "mcnemar_p": 1.0,
+    "pages": 59,
+    "delta_ci_page": [
+      0.0,
+      0.0
+    ],
+    "page_p": 1.0,
     "verdict": "not supported"
   },
   "H6": {
-    "max_peak_mb": 2830.8,
+    "max_peak_mb": 2841.6,
     "ooms": 0,
     "probe": {
       "probe": "co_residency",

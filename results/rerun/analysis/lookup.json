@@ -5093,6 +5093,855 @@
    }
   ]
  },
+ "BXd": {
+  "n": 120,
+  "em": 0.0,
+  "correct": 0,
+  "right_page": 16,
+  "no_row": 104,
+  "records": [
+   {
+    "query_id": "t3_000",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "OWNER_01_01",
+    "page": "khatian_synthetic_01",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_001",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "",
+    "page": "khatian_synthetic_01",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_002",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_003",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_004",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_005",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_006",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_007",
+    "doc_id": "khatian_synthetic_01",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_008",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_009",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_010",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_011",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_012",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_013",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_014",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_015",
+    "doc_id": "khatian_synthetic_02",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_016",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_017",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_018",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "607 607",
+    "page": "khatian_synthetic_03",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_019",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "",
+    "page": "khatian_synthetic_03",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_020",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_021",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_022",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_023",
+    "doc_id": "khatian_synthetic_03",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_024",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_025",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_026",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "OWNER_04_02",
+    "page": "khatian_synthetic_04",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_027",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "=",
+    "page": "khatian_synthetic_04",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_028",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "3326",
+    "page": "khatian_synthetic_04",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_029",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "OWNER_04_03",
+    "page": "khatian_synthetic_04",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_030",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_031",
+    "doc_id": "khatian_synthetic_04",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_032",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "",
+    "page": "khatian_synthetic_05",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_033",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "",
+    "page": "khatian_synthetic_05",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_034",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_035",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_036",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_037",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_038",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_039",
+    "doc_id": "khatian_synthetic_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_040",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_041",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_042",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_043",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_044",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "09474580804",
+    "page": "khatian_synthetic_06",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_045",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "",
+    "page": "khatian_synthetic_06",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_046",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_047",
+    "doc_id": "khatian_synthetic_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_048",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_049",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_050",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_051",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_052",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_053",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_054",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_055",
+    "doc_id": "khatian_synthetic_07",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_056",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_057",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_058",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_059",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_060",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_061",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_062",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_063",
+    "doc_id": "khatian_synthetic_08",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_064",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_065",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_066",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "OWNER_09_04",
+    "page": "khatian_synthetic_09",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_067",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "wok",
+    "page": "khatian_synthetic_09",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_068",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_069",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_070",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_071",
+    "doc_id": "khatian_synthetic_09",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_072",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_073",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_074",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_075",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_076",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_077",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_078",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_079",
+    "doc_id": "khatian_synthetic_10",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_080",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "",
+    "page": "khatian_synthetic_11",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_081",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "",
+    "page": "khatian_synthetic_11",
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_082",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_083",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_084",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_085",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_086",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_087",
+    "doc_id": "khatian_synthetic_11",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_088",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_089",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_090",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_091",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_092",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_093",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_094",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_095",
+    "doc_id": "khatian_synthetic_12",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_096",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_097",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_098",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_099",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_100",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_101",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_102",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_103",
+    "doc_id": "khatian_synthetic_13",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_104",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_105",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_106",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_107",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_108",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_109",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_110",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_111",
+    "doc_id": "khatian_synthetic_14",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_112",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_113",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_114",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_115",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_116",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_117",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_118",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t3_119",
+    "doc_id": "khatian_synthetic_15",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   }
+  ]
+ },
  "C": {
   "n": 120,
   "em": 0.7,

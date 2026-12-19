@@ -1,0 +1,151 @@
+{
+ "old": {
+  "pages": {
+   "khatian_synthetic_01": {
+    "n": 8,
+    "as_drawn": 0,
+    "changed": 8
+   },
+   "khatian_synthetic_02": {
+    "n": 8,
+    "as_drawn": 0,
+    "changed": 8
+   },
+   "khatian_synthetic_03": {
+    "n": 8,
+    "as_drawn": 0,
+    "changed": 8
+   },
+   "khatian_synthetic_04": {
+    "n": 8,
+    "as_drawn": 0,
+    "changed": 8
+   },
+   "khatian_synthetic_05": {
+    "n": 8,
+    "as_drawn": 0,
+    "changed": 8
+   },
+   "khatian_synthetic_06": {
+    "n": 8,
+    "as_drawn": 0,
+    "changed": 8
+   },
+   "khatian_synthetic_07": {
+    "n": 8,
+    "as_drawn": 0,
+    "changed": 8
+   },
+   "khatian_synthetic_08": {
+    "n": 8,
+    "as_drawn": 0,
+    "changed": 8
+   },
+   "khatian_synthetic_09": {
+    "n": 8,
+    "as_drawn": 0,
+    "changed": 4
+   },
+   "khatian_synthetic_10": {
+    "n": 8,
+    "as_drawn": 0,
+    "changed": 8
+   },
+   "khatian_synthetic_11": {
+    "n": 8,
+    "as_drawn": 0,
+    "changed": 8
+   },
+   "khatian_synthetic_12": {
+    "n": 8,
+    "as_drawn": 0,
+    "changed": 8
+   },
+   "khatian_synthetic_13": {
+    "n": 8,
+    "as_drawn": 0,
+    "changed": 6
+   },
+   "khatian_synthetic_14": {
+    "n": 8,
+    "as_drawn": 0,
+    "changed": 8
+   },
+   "khatian_synthetic_15": {
+    "n": 8,
+    "as_drawn": 0,
+    "changed": 8
+   }
+  },
+  "n": 120,
+  "as_drawn": 0,
+  "changed": 114
+ },
+ "new_T1": {
+  "pages": {
+   "rep_02": {
+    "n": 8,
+    "as_drawn": 8,
+    "changed": 0
+   },
+   "rep_03": {
+    "n": 8,
+    "as_drawn": 8,
+    "changed": 0
+   },
+   "rep_06": {
+    "n": 8,
+    "as_drawn": 8,
+    "changed": 0
+   },
+   "rep_10": {
+    "n": 8,
+    "as_drawn": 8,
+    "changed": 0
+   },
+   "rep_12": {
+    "n": 8,
+    "as_drawn": 8,
+    "changed": 0
+   },
+   "rep_15": {
+    "n": 8,
+    "as_drawn": 8,
+    "changed": 0
+   },
+   "rep_17": {
+    "n": 8,
+    "as_drawn": 8,
+    "changed": 0
+   },
+   "rep_22": {
+    "n": 8,
+    "as_drawn": 8,
+    "changed": 0
+   },
+   "rep_31": {
+    "n": 8,
+    "as_drawn": 8,
+    "changed": 0
+   },
+   "rep_38": {
+    "n": 8,
+    "as_drawn": 8,
+    "changed": 0
+   },
+   "rep_40": {
+    "n": 8,
+    "as_drawn": 7,
+    "changed": 0
+   },
+   "rep_48": {
+    "n": 8,
+    "as_drawn": 8,
+    "changed": 0
+   }
+  },
+  "n": 96,
+  "as_drawn": 95,
+  "changed": 0
+ }
+}

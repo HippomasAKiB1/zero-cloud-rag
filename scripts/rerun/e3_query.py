@@ -53,7 +53,7 @@ def prompt(query: str, context: str) -> str:
 
 
 def load_corpus(cond: str) -> dict:
-    if cond in ("A", "L", "B", "B4k", "S", "SF", "SR", "SL", "SLd", "SLFd", "A11", "L11", "L11x2", "Ld", "Bd", "A11d", "L11d", "BX", "BXd", "C", "Cd", "SK", "CK"):
+    if cond in ("A", "L", "B", "O", "B4k", "S", "SF", "SR", "SL", "SLd", "SLFd", "A11", "L11", "L11x2", "Ld", "Bd", "A11d", "L11d", "BX", "BXd", "C", "Cd", "SK", "CK"):
         c = {p["page_id"]: (PARSE_DIR / cond / f"{p['page_id']}.md").read_text(encoding="utf-8") for p in pages()}
     elif cond == "G":  # exploratory X1: grid-rule pages -> B, others -> A (routes from x1_grid_routes.py)
         route = json.loads((OUT / "routes_grid.json").read_text(encoding="utf-8"))["route"]
@@ -65,10 +65,6 @@ def load_corpus(cond: str) -> dict:
         assert len(route) == 75, "run e1_parse.py --policy P5 first"
         c = {p["page_id"]: (PARSE_DIR / ("B" if route[p["page_id"]] == "gpu" else "A") / f"{p['page_id']}.md").read_text(encoding="utf-8")
              for p in pages()}
-    elif cond == "O":
-        from scripts.run_s3_p5_followup import build_full_corpora
-        _, _, c = build_full_corpora()
-        c = {str(k): v for k, v in c.items()}
     else:
         raise ValueError(cond)
     assert len(c) == len(pages())
