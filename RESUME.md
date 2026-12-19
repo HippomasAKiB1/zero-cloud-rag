@@ -1,8 +1,13 @@
-# RESUME (state of 2026-12-19 13:14)
+# RESUME (state of 2026-12-19 13:55)
 
-Done: replication (registered part, gold page, 3B), all analyses, paper rewritten around it, cover letter, reviews/REBUTTAL.md, tests and claims pass.
-Next: round 2 with fresh reviewers and area chair on the committed draft; fix; Gate 2 (title, changed claims, private notes in the history); Phase 7 and 8 without pushing.
-Waiting on the user: is the old version still under review at ACM TALLIP; can two native speakers check 60 to 100 real-form questions.
+Review round 2 is done: area chair 63/100 (`reviews/round2/META_REVIEW.md`), about 80 expected after all fixes. Text and analysis fixes are committed (1715611); responses in `reviews/REBUTTAL.md`.
+Running: `bash scripts/rerun/run_rep_extra.sh` (R.3: SR 1.5B, SR gold page, L 3B, SR 3B, then the analysis). It resumes; start it again if the laptop was off.
+Then, one GPU job at a time:
+1. Apply the R.3 rules; write the SR and L-3B results into 5.1, 6.1 and Section 7. The title stays only if SR does not contradict it.
+2. `bash scripts/rerun/run_st.sh dev` (practice; if the table model returns no rows, delete nothing, set `ST_FLAGS=--fp32` and log it), then `bash scripts/rerun/run_st.sh test`; apply the R.4 rule.
+3. `analysis/make_paper_assets.py`, `analysis/fig_track3.py`, `analysis/check_claims.py`, build, word count (at most 10,000; now about 9,880), abstract at most 300.
+4. Commit, then round 3 with new reviewers. Then Gate 2, Phase 7 and 8 without pushing. Leave stale files (`sections/08_future_work.tex`, old tables) out of the source package.
+Waiting on the authors: Mahedy's question sheet (`handoff/coauthor_mahedy_work.zip`), how the tag `Chat_Adjudicator` arose, how to handle private details in the unpushed history, an archive for the editors.
 
 ---
 
