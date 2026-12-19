@@ -9,7 +9,7 @@ authors:
     given-names: "Mahedy"
     email: "23-50855-1@student.aiub.edu"
     affiliation: "Department of Computer Science, American International University-Bangladesh (AIUB)"
-title: "Rows Kept Together: OCR Text, Table Lookup and Offline Question Answering over Synthetic Bengali Land-Record Tables on a 4 GB Laptop"
+title: "What a Table Loses When Its Words Survive: OCR Arrangement and Small Language Models on Synthetic Bengali Land Records"
 version: 2.0.0
 license: Apache-2.0
 repository-code: "https://github.com/HippomasAKiB1/zero-cloud-rag"

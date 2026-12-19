@@ -94,6 +94,9 @@ Track-1 retrieval on Condition A (Tesseract), S4 per-query records, verifier lat
 - 2026-12-19 D38: The failed R3 is explained by the double frame around the first 15 pages (R.2); reported as a post hoc finding.
 - 2026-12-19 D39: New working title "Rows Kept Together: ..." with "Synthetic" in it; to be confirmed by the user at Gate 2.
 - 2026-12-19 D40: The per-column table of Track-3 and the old factorial figure left the paper for length; scripts still produce them.
+- 2026-12-19 D41: The user confirmed that the earlier version was never submitted anywhere (ACM TALLIP included) and that both authors have reviewed the code and text and will review everything again before submission.
+- 2026-12-19 D42: Title chosen after the user asked for a less typical one: "What a Table Loses When Its Words Survive: ...".
+- 2026-12-19 D43: Real-form questions: Mahedy writes about 100 questions by hand on the 60 BaFCo pages (handoff/Mahedy_form_questions.zip, not tracked). A second native speaker answers them blind. The tests are registered after the questions are fixed and before any system run on them.
 
 ## Open questions for the user
 - (answered) Q1 Track-2 adjudication: human, all 300.

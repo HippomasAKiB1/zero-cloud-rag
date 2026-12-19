@@ -1,4 +1,6 @@
-# Rows Kept Together: offline question answering over Bengali table forms on a 4 GB laptop
+# What a Table Loses When Its Words Survive
+
+OCR arrangement and small language models on synthetic Bengali land records, measured offline on a 4 GB laptop.
 
 Code, questions, dated registration and per-query records for a study of an offline question-answering pipeline on Bengali
 forms: page parsing, hybrid retrieval, a quantised 1.5B or 3B generator and an entailment check, all on one GTX 1650 laptop.
