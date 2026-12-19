@@ -1,2 +1,4 @@
 data/s7_track3/*.jsonl -text
 *.sh text eol=lf
+data/s8_replication/**/*.jsonl -text
+data/s8_replication/**/*.json -text
