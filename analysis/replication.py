@@ -41,7 +41,7 @@ def main():
     meta = {p["page_id"]: p for p in json.loads((REP_DATA / "pages.json").read_text(encoding="utf-8"))}
     qs = {k: q for k, q in allq.items() if q["kind"] == "main"}
     tight = lambda s: re.sub(r"\s+", "", norm(s))  # noqa: E731
-    em, loose, shown_both, out = {}, {}, {}, {"rep": REP, "summary": {}, "errors": {}}
+    em, loose, contains, shown_both, out = {}, {}, {}, {}, {"rep": REP, "summary": {}, "errors": {}}
     look = json.loads((OUT / "analysis" / "lookup.json").read_text(encoding="utf-8"))
     for gen, ret, tag in (("1.5b", "e5h", ""), ("1.5b", "gold", "_gold"), ("3b", "e5h", "_3b")):
         for c in ARMS:
@@ -54,6 +54,7 @@ def main():
             k = c + tag
             pages2 = {i: recs[i]["retrieval"]["top10"][:2] if ret == "e5h" else [qs[i]["doc_id"]] for i in qs}
             em[k] = {i: int(compute_exact_match(norm(recs[i]["raw"]), norm(qs[i]["reference"])) == 100) for i in qs}
+            contains[k] = {i: int(f" {norm(qs[i]['reference'])} " in f" {norm(recs[i]['raw'])} ") for i in qs}  # post hoc: right value inside a longer answer
             loose[k] = {i: int(tight(recs[i]["raw"]).rstrip("।") == tight(qs[i]["reference"])) for i in qs}
             out["summary"][k] = {"em": 100 * st.mean(em[k].values()), "correct": sum(em[k].values()), "em_spaces_ignored": 100 * st.mean(loose[k].values()),
                                  "right_page_first": 100 * st.mean(pages2[i][0] == qs[i]["doc_id"] for i in qs), "right_page_top2": 100 * st.mean(qs[i]["doc_id"] in pages2[i] for i in qs),
@@ -105,6 +106,7 @@ def main():
     if "lookup(ST)" in em:
         out["lookup_pairs"]["lookup(ST) vs lookup(S)"] = compare(em["lookup(S)"], em["lookup(ST)"], qs, list(qs))
     out["lookup_pairs"].update({f"lookup(S) vs SK{t}": compare(em["SK" + t], em["lookup(S)"], qs, list(qs)) for t in ("", "_3b") if "SK" + t in em})
+    out["contains"] = {f"{b}{t} vs {a}{t}": compare(contains[a + t], contains[b + t], qs, list(qs)) for t in ("", "_3b") for a, b in pairs if a + t in contains and b + t in contains}
     out["both_shown"] = {}  # post hoc: only questions whose plot number and answer are in the text shown under both conditions
     for a, b in pairs:
         ids = [i for i in qs if i in shown_both.get(a, ()) and i in shown_both.get(b, ())]
