@@ -312,7 +312,7 @@ def table_columns(t):
 
 
 REP_ROWS = (("L", "L, Tesseract, default mode"), ("A11", "A11, sparse-text, flat"), ("L11", "L11, sparse-text, layout"), ("BX", "BX, Florence-2 regions, 4{,}096 tokens"),
-            ("C", "C, ruled-cell crops"), ("CK", "CK, as C, name--value lines"), ("SF", "SF, Surya, flat"), ("SK", "SK, Surya, name--value lines"), ("S", "S, Surya, Markdown table"))
+            ("C", "C, ruled-cell crops"), ("CK", "CK, as C, name--value lines"), ("SF", "SF, Surya, flat"), ("SR", "SR, Surya, rows without marks"), ("SK", "SK, Surya, name--value lines"), ("ST", "ST, Surya, its own table model"), ("S", "S, Surya, Markdown table"))
 
 
 def table_replication(rep="test"):
@@ -321,12 +321,12 @@ def table_replication(rep="test"):
         return
     s, n = r["summary"], r["confirmatory"]["R1"]["n"]
     one = lambda k: f"{s[k]['em']:.1f}" if k in s else "--"  # noqa: E731
-    rows = [[nm, one(c), f"[{s[c]['ci'][0]:.0f}, {s[c]['ci'][1]:.0f}]"] + [f"{s[c]['layout'][t]:.0f}" for t in ("T1", "T2", "T3", "T4")] +
-            [one(f"lookup({c})") if c in ("L", "L11", "BX", "C", "S") else "--", one(f"{c}_3b"), str(s[c]["shown_to_generator"].get("plot_number", 0)), str(s[c]["shown_to_generator"].get("both", 0))] for c, nm in REP_ROWS if c in s]
+    rows = [[nm, one(c), f"[{s[c]['ci'][0]:.0f}, {s[c]['ci'][1]:.0f}]"] + [f"{s[c]['layout'][t]:.0f}" for t in ("T1", "T2", "T3", "T4")] + [f"{r['by_digits'][g]['em'][c]:.0f}" for g in ("ascii", "bengali")] +
+            [one(f"lookup({c})") if c in ("L", "L11", "BX", "C", "S", "ST") else "--", one(f"{c}_3b"), str(s[c]["shown_to_generator"].get("both", 0))] for c, nm in REP_ROWS if c in s]
     write_table("table12_replication.tex", f"Replication on {r['confirmatory']['R1']['pages']} new pages in four layouts: exact match on {n} cell-lookup questions (\\%).", "tab:replication",
-                "lrcrrrrrrrr", "Condition & EM & 95\\,\\% CI & T1 & T2 & T3 & T4 & \\shortstack[r]{Key\\\\lookup} & \\shortstack[r]{EM,\\\\3B} & \\shortstack[r]{Key\\\\shown} & \\shortstack[r]{Key and\\\\answer}", rows, star=True,
+                "lrcrrrrrrrrr", "Condition & EM & 95\\,\\% CI & T1 & T2 & T3 & T4 & \\shortstack[r]{ASCII\\\\digits} & \\shortstack[r]{Bengali\\\\digits} & \\shortstack[r]{Key\\\\lookup} & \\shortstack[r]{EM,\\\\3B} & \\shortstack[r]{Key and\\\\answer}", rows, star=True,
                 note="Hybrid retrieval, 1.5B generator unless stated. Brackets: pages resampled. T1: the layout of Track-3; T2: other column order; T3: khatian number in the page heading only; T4: no inner rules. "
-                     f"Last two columns: questions (of {n}) whose plot number, or plot number and answer, are in the text shown to the generator. --: not run, or no table for the key lookup to read.")
+                     f"SR, ST, the 3B run of L and the split by digits were added after the registered results were known. Last column: questions (of {n}) whose plot number and answer are both in the text shown to the generator; the rest were lost in recognition or retrieval. --: not run, or no table for the key lookup to read.")
     nm = {"R1": "S $-$ SF", "R2": "L11 $-$ A11", "R3": "L11 $-$ L", "R4": "L11 $-$ BX", "R5": "C $-$ L11", "R6": "S $-$ SF, outside rent", "R7": "lookup on S $-$ generator on S", "R8": "SK $-$ S"}
     rows = []
     for h in nm:

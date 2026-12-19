@@ -41,7 +41,7 @@ def main():
     meta = {p["page_id"]: p for p in json.loads((REP_DATA / "pages.json").read_text(encoding="utf-8"))}
     qs = {k: q for k, q in allq.items() if q["kind"] == "main"}
     tight = lambda s: re.sub(r"\s+", "", norm(s))  # noqa: E731
-    em, loose, out = {}, {}, {"rep": REP, "summary": {}, "errors": {}}
+    em, loose, shown_both, out = {}, {}, {}, {"rep": REP, "summary": {}, "errors": {}}
     look = json.loads((OUT / "analysis" / "lookup.json").read_text(encoding="utf-8"))
     for gen, ret, tag in (("1.5b", "e5h", ""), ("1.5b", "gold", "_gold"), ("3b", "e5h", "_3b")):
         for c in ARMS:
@@ -64,6 +64,7 @@ def main():
                 shown = norm("\n\n---\n\n".join(f"[{d}]\n{text[d]}" for d in pages2[i])[:3500])
                 key, ref = norm(meta[q["doc_id"]]["cells"]["দাগ নং"][q["row"]]) in re.split(r"[^\w]+", shown), norm(q["reference"]) in shown
                 seen.update(plot_number=key, answer=ref, both=key and ref)
+                shown_both.setdefault(k, set()).update([i] if key and ref else [])
             out["summary"][k]["shown_to_generator"] = dict(seen)
             err = collections.Counter()
             for i, q in qs.items():
@@ -103,6 +104,17 @@ def main():
     if "lookup(ST)" in em:
         out["lookup_pairs"]["lookup(ST) vs lookup(S)"] = compare(em["lookup(S)"], em["lookup(ST)"], qs, list(qs))
     out["lookup_pairs"].update({f"lookup(S) vs SK{t}": compare(em["SK" + t], em["lookup(S)"], qs, list(qs)) for t in ("", "_3b") if "SK" + t in em})
+    out["both_shown"] = {}  # post hoc: only questions whose plot number and answer are in the text shown under both conditions
+    for a, b in pairs:
+        ids = [i for i in qs if i in shown_both.get(a, ()) and i in shown_both.get(b, ())]
+        if ids:
+            out["both_shown"][f"{b} vs {a}"] = compare(em[a], em[b], qs, ids)
+    out["plot_number_in_parse_by_digits"] = {}
+    for c in ("L", "S", "C"):
+        page = {d: set(re.split(r"[^\w]+", norm((PARSE_DIR / c / f"{d}.md").read_text(encoding="utf-8")))) for d in meta}
+        for g, b in (("ascii", False), ("bengali", True)):
+            ok = [norm(v) in page[d] for d, m in meta.items() if m["bengali_digits"] == b for v in m["cells"]["দাগ নং"]]
+            out["plot_number_in_parse_by_digits"][f"{c}_{g}"] = {"read": sum(ok), "n": len(ok)}
     f = OUT / "qa" / "t4x_S_e5h_RES_1.5b_m48_nfc.jsonl"
     if f.exists():
         x = read(f)
