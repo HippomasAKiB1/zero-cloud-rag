@@ -97,7 +97,8 @@ def main():
     out["without_T1"] = {f"{b}{t} vs {a}{t}": compare(em[a + t], em[b + t], qs, new) for t in ("", "_3b") for a, b in pairs if a + t in em and b + t in em}
     out["without_T1"]["lookup(S) vs S"] = compare(em["S"], em["lookup(S)"], qs, new)
     out["lookup_pairs"] = {f"lookup({c}) vs {c}{t}": compare(em[c + t], em[f"lookup({c})"], qs, list(qs)) for t in ("", "_3b") for c in ("S", "C", "L11", "L") if c + t in em}
-    digits = {g: [i for i, q in qs.items() if meta[q["doc_id"]]["bengali_digits"] == b] for g, b in (("ascii", False), ("bengali", True))}  # post hoc (R.3)
+    digits = {g: [i for i, q in qs.items() if meta[q["doc_id"]]["bengali_digits"] == b and not (t and q["layout"] == "T1")]  # post hoc (R.3); every T1 page has ASCII digits
+              for g, b, t in (("ascii", False, 0), ("ascii_T2-T4", False, 1), ("bengali", True, 0))}
     out["by_digits"] = {g: {"n": len(ids), "pages": len({qs[i]["doc_id"] for i in ids}), "em": {k: round(100 * st.mean(v[i] for i in ids), 1) for k, v in em.items()},
                             "pairs": {f"{b}{t} vs {a}{t}": compare(em[a + t], em[b + t], qs, ids) for t in ("", "_3b") for a, b in pairs if a + t in em and b + t in em}} for g, ids in digits.items()}
     out["by_digits_lookup_3b"] = {g: compare(em["S_3b"], em["lookup(S)"], qs, ids) for g, ids in digits.items() if "S_3b" in em}
