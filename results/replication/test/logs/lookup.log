@@ -1,0 +1,12 @@
+E:\AIUB\Research\zero-cloud-rag\scripts\rerun\common.py:11: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml
+A11 {'n': 384, 'em': 0.0, 'correct': 0, 'right_page': 0, 'no_row': 384}
+BX {'n': 384, 'em': 0.075521, 'correct': 29, 'right_page': 166, 'no_row': 218}
+C {'n': 384, 'em': 0.544271, 'correct': 209, 'right_page': 361, 'no_row': 23}
+CK {'n': 384, 'em': 0.0, 'correct': 0, 'right_page': 0, 'no_row': 384}
+L {'n': 384, 'em': 0.257812, 'correct': 99, 'right_page': 366, 'no_row': 18}
+L11 {'n': 384, 'em': 0.270833, 'correct': 104, 'right_page': 363, 'no_row': 21}
+S {'n': 384, 'em': 0.765625, 'correct': 294, 'right_page': 327, 'no_row': 57}
+SF {'n': 384, 'em': 0.0, 'correct': 0, 'right_page': 0, 'no_row': 384}
+SK {'n': 384, 'em': 0.0, 'correct': 0, 'right_page': 0, 'no_row': 384}
+SR {'n': 384, 'em': 0.0, 'correct': 0, 'right_page': 0, 'no_row': 384}

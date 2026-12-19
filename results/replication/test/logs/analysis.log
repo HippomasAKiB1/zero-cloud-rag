@@ -1,0 +1,107 @@
+E:\AIUB\Research\zero-cloud-rag\scripts\rerun\common.py:11: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml
+L               19.5 {'T1': 21.9, 'T2': 13.5, 'T3': 16.7, 'T4': 26.0}
+A11              1.0 {'T1': 0, 'T2': 3.1, 'T3': 1.0, 'T4': 0}
+L11             15.1 {'T1': 13.5, 'T2': 9.4, 'T3': 16.7, 'T4': 20.8}
+S               38.5 {'T1': 56.2, 'T2': 30.2, 'T3': 30.2, 'T4': 37.5}
+SF               3.4 {'T1': 4.2, 'T2': 7.3, 'T3': 1.0, 'T4': 1.0}
+SK              41.1 {'T1': 57.3, 'T2': 35.4, 'T3': 34.4, 'T4': 37.5}
+BX              12.2 {'T1': 14.6, 'T2': 10.4, 'T3': 12.5, 'T4': 11.5}
+C               26.8 {'T1': 45.8, 'T2': 19.8, 'T3': 20.8, 'T4': 20.8}
+CK              29.4 {'T1': 45.8, 'T2': 33.3, 'T3': 27.1, 'T4': 11.5}
+lookup(A11)      0.0 {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0}
+lookup(BX)       7.6 {'T1': 3.1, 'T2': 15.6, 'T3': 10.4, 'T4': 1.0}
+lookup(C)       54.4 {'T1': 67.7, 'T2': 61.5, 'T3': 58.3, 'T4': 30.2}
+lookup(CK)       0.0 {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0}
+lookup(L)       25.8 {'T1': 21.9, 'T2': 20.8, 'T3': 21.9, 'T4': 38.5}
+lookup(L11)     27.1 {'T1': 16.7, 'T2': 30.2, 'T3': 31.2, 'T4': 30.2}
+lookup(S)       76.6 {'T1': 90.6, 'T2': 74.0, 'T3': 84.4, 'T4': 57.3}
+lookup(SF)       0.0 {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0}
+lookup(SK)       0.0 {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0}
+lookup(SR)       0.0 {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0}
+R1 S vs SF 35.16 [30.21, 40.36] 138:3 page p 0.0 Holm 0.0 supported
+R2 L11 vs A11 14.06 [10.42, 17.97] 56:2 page p 0.0 Holm 0.0 supported
+R3 L11 vs L -4.43 [-9.38, 0.78] 31:48 page p 0.1226 Holm 0.245192 not supported
+R4 L11 vs BX 2.86 [-1.56, 7.29] 37:26 page p 0.25229 Holm 0.252288 not supported
+R5 C vs L11 11.72 [7.03, 16.67] 60:15 page p 2e-05 Holm 6.9e-05 supported
+R6 R6 S vs SF outside rent 29.86 [24.65, 35.42] 89:3 page p 0.0 Holm None supported
+R7 R7 lookup(S) vs generator on S 38.02 [31.25, 44.79] 159:13 page p 0.0 Holm None supported
+R8 R8 SK vs S 2.6 [-2.34, 7.55] 67:57 page p 0.36687 Holm None not supported
+E:\AIUB\Research\zero-cloud-rag\scripts\rerun\common.py:11: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml
+L               19.5 {'T1': 21.9, 'T2': 13.5, 'T3': 16.7, 'T4': 26.0}
+A11              1.0 {'T1': 0, 'T2': 3.1, 'T3': 1.0, 'T4': 0}
+L11             15.1 {'T1': 13.5, 'T2': 9.4, 'T3': 16.7, 'T4': 20.8}
+S               38.5 {'T1': 56.2, 'T2': 30.2, 'T3': 30.2, 'T4': 37.5}
+SF               3.4 {'T1': 4.2, 'T2': 7.3, 'T3': 1.0, 'T4': 1.0}
+SK              41.1 {'T1': 57.3, 'T2': 35.4, 'T3': 34.4, 'T4': 37.5}
+BX              12.2 {'T1': 14.6, 'T2': 10.4, 'T3': 12.5, 'T4': 11.5}
+C               26.8 {'T1': 45.8, 'T2': 19.8, 'T3': 20.8, 'T4': 20.8}
+CK              29.4 {'T1': 45.8, 'T2': 33.3, 'T3': 27.1, 'T4': 11.5}
+L_gold          21.4 {'T1': 18.8, 'T2': 15.6, 'T3': 19.8, 'T4': 31.2}
+A11_gold         3.1 {'T1': 1.0, 'T2': 7.3, 'T3': 2.1, 'T4': 2.1}
+L11_gold        19.0 {'T1': 13.5, 'T2': 17.7, 'T3': 15.6, 'T4': 29.2}
+S_gold          39.3 {'T1': 46.9, 'T2': 39.6, 'T3': 33.3, 'T4': 37.5}
+SF_gold          3.6 {'T1': 2.1, 'T2': 11.5, 'T3': 1.0, 'T4': 0}
+SK_gold         53.4 {'T1': 68.8, 'T2': 47.9, 'T3': 45.8, 'T4': 51.0}
+C_gold          31.8 {'T1': 46.9, 'T2': 24.0, 'T3': 27.1, 'T4': 29.2}
+lookup(A11)      0.0 {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0}
+lookup(BX)       7.6 {'T1': 3.1, 'T2': 15.6, 'T3': 10.4, 'T4': 1.0}
+lookup(C)       54.4 {'T1': 67.7, 'T2': 61.5, 'T3': 58.3, 'T4': 30.2}
+lookup(CK)       0.0 {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0}
+lookup(L)       25.8 {'T1': 21.9, 'T2': 20.8, 'T3': 21.9, 'T4': 38.5}
+lookup(L11)     27.1 {'T1': 16.7, 'T2': 30.2, 'T3': 31.2, 'T4': 30.2}
+lookup(S)       76.6 {'T1': 90.6, 'T2': 74.0, 'T3': 84.4, 'T4': 57.3}
+lookup(SF)       0.0 {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0}
+lookup(SK)       0.0 {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0}
+lookup(SR)       0.0 {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0}
+R1 S vs SF 35.16 [30.21, 40.36] 138:3 page p 0.0 Holm 0.0 supported
+R2 L11 vs A11 14.06 [10.42, 17.97] 56:2 page p 0.0 Holm 0.0 supported
+R3 L11 vs L -4.43 [-9.38, 0.78] 31:48 page p 0.1226 Holm 0.245192 not supported
+R4 L11 vs BX 2.86 [-1.56, 7.29] 37:26 page p 0.25229 Holm 0.252288 not supported
+R5 C vs L11 11.72 [7.03, 16.67] 60:15 page p 2e-05 Holm 6.9e-05 supported
+R6 R6 S vs SF outside rent 29.86 [24.65, 35.42] 89:3 page p 0.0 Holm None supported
+R7 R7 lookup(S) vs generator on S 38.02 [31.25, 44.79] 159:13 page p 0.0 Holm None supported
+R8 R8 SK vs S 2.6 [-2.34, 7.55] 67:57 page p 0.36687 Holm None not supported
+E:\AIUB\Research\zero-cloud-rag\scripts\rerun\common.py:11: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml
+L               19.5 {'T1': 21.9, 'T2': 13.5, 'T3': 16.7, 'T4': 26.0}
+A11              1.0 {'T1': 0, 'T2': 3.1, 'T3': 1.0, 'T4': 0}
+L11             15.1 {'T1': 13.5, 'T2': 9.4, 'T3': 16.7, 'T4': 20.8}
+S               38.5 {'T1': 56.2, 'T2': 30.2, 'T3': 30.2, 'T4': 37.5}
+SF               3.4 {'T1': 4.2, 'T2': 7.3, 'T3': 1.0, 'T4': 1.0}
+SK              41.1 {'T1': 57.3, 'T2': 35.4, 'T3': 34.4, 'T4': 37.5}
+BX              12.2 {'T1': 14.6, 'T2': 10.4, 'T3': 12.5, 'T4': 11.5}
+C               26.8 {'T1': 45.8, 'T2': 19.8, 'T3': 20.8, 'T4': 20.8}
+CK              29.4 {'T1': 45.8, 'T2': 33.3, 'T3': 27.1, 'T4': 11.5}
+L_gold          21.4 {'T1': 18.8, 'T2': 15.6, 'T3': 19.8, 'T4': 31.2}
+A11_gold         3.1 {'T1': 1.0, 'T2': 7.3, 'T3': 2.1, 'T4': 2.1}
+L11_gold        19.0 {'T1': 13.5, 'T2': 17.7, 'T3': 15.6, 'T4': 29.2}
+S_gold          39.3 {'T1': 46.9, 'T2': 39.6, 'T3': 33.3, 'T4': 37.5}
+SF_gold          3.6 {'T1': 2.1, 'T2': 11.5, 'T3': 1.0, 'T4': 0}
+SK_gold         53.4 {'T1': 68.8, 'T2': 47.9, 'T3': 45.8, 'T4': 51.0}
+C_gold          31.8 {'T1': 46.9, 'T2': 24.0, 'T3': 27.1, 'T4': 29.2}
+A11_3b          13.3 {'T1': 13.5, 'T2': 25.0, 'T3': 5.2, 'T4': 9.4}
+L11_3b          35.9 {'T1': 31.2, 'T2': 39.6, 'T3': 31.2, 'T4': 41.7}
+S_3b            68.5 {'T1': 81.2, 'T2': 63.5, 'T3': 60.4, 'T4': 68.8}
+SF_3b           19.3 {'T1': 18.8, 'T2': 33.3, 'T3': 9.4, 'T4': 15.6}
+SK_3b           73.7 {'T1': 83.3, 'T2': 77.1, 'T3': 67.7, 'T4': 66.7}
+C_3b            52.9 {'T1': 60.4, 'T2': 56.2, 'T3': 54.2, 'T4': 40.6}
+lookup(A11)      0.0 {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0}
+lookup(BX)       7.6 {'T1': 3.1, 'T2': 15.6, 'T3': 10.4, 'T4': 1.0}
+lookup(C)       54.4 {'T1': 67.7, 'T2': 61.5, 'T3': 58.3, 'T4': 30.2}
+lookup(CK)       0.0 {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0}
+lookup(L)       25.8 {'T1': 21.9, 'T2': 20.8, 'T3': 21.9, 'T4': 38.5}
+lookup(L11)     27.1 {'T1': 16.7, 'T2': 30.2, 'T3': 31.2, 'T4': 30.2}
+lookup(S)       76.6 {'T1': 90.6, 'T2': 74.0, 'T3': 84.4, 'T4': 57.3}
+lookup(SF)       0.0 {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0}
+lookup(SK)       0.0 {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0}
+lookup(SR)       0.0 {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0}
+R1 S vs SF 35.16 [30.21, 40.36] 138:3 page p 0.0 Holm 0.0 supported
+R2 L11 vs A11 14.06 [10.42, 17.97] 56:2 page p 0.0 Holm 0.0 supported
+R3 L11 vs L -4.43 [-9.38, 0.78] 31:48 page p 0.1226 Holm 0.245192 not supported
+R4 L11 vs BX 2.86 [-1.56, 7.29] 37:26 page p 0.25229 Holm 0.252288 not supported
+R5 C vs L11 11.72 [7.03, 16.67] 60:15 page p 2e-05 Holm 6.9e-05 supported
+R6 R6 S vs SF outside rent 29.86 [24.65, 35.42] 89:3 page p 0.0 Holm None supported
+R7 R7 lookup(S) vs generator on S 38.02 [31.25, 44.79] 159:13 page p 0.0 Holm None supported
+R8 R8 SK vs S 2.6 [-2.34, 7.55] 67:57 page p 0.36687 Holm None not supported
