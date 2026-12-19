@@ -15,7 +15,7 @@ Upstream Licences and Acknowledgements:
      https://huggingface.co/datasets/Mausul/bafco (checked 16 December 2026).
    - Upstream authors: Azad et al.
    - The 60 page images and the annotations in data/s2_corpus/, and all text derived from them (data/s6_queries/,
-     results/rerun/), stay under that licence and not under Apache 2.0.
+     results/rerun/, results/replication/), stay under that licence and not under Apache 2.0.
 
 3. KhatianDoc (Certified Land Records):
    - Licenced under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).

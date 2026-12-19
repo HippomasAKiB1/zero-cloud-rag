@@ -1,5 +1,5 @@
 {
-  "id": "teammate-kaggle/zcr-surya-ocr",
+  "id": "ACCOUNT/zcr-surya-ocr",
   "title": "zcr-surya-ocr",
   "code_file": "surya_ocr_kernel.py",
   "language": "python",
@@ -8,7 +8,7 @@
   "enable_gpu": true,
   "enable_internet": true,
   "machine_shape": "NvidiaTeslaT4",
-  "dataset_sources": ["teammate-kaggle/zcr-rerun-pages"],
+  "dataset_sources": ["ACCOUNT/zcr-rerun-pages"],
   "competition_sources": [],
   "kernel_sources": []
 }

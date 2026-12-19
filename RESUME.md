@@ -81,7 +81,7 @@ The task is still the `/rigorpaper` run: make `paper_vjai_v2/` publishable, with
 - The GPU memory sampler (`gpu_mem_counters.csv` covers everything up to 22:47).
 - The Kaggle watcher.
 
-**Kaggle Surya v2** (`teammate-kaggle/zcr-surya-ocr`, a teammate's account, transformers pinned to 4.56.2):
+**Kaggle Surya v2** (`ACCOUNT/zcr-surya-ocr`, a teammate's account, transformers pinned to 4.56.2):
 - It was QUEUED on Kaggle at the pause and runs on Kaggle's side.
 - The files now in `results/rerun/kaggle_surya/` are from the **failed v1** (`pad_token_id` error, no `surya_lines.json`). Do not use them.
 
@@ -101,9 +101,9 @@ The task is still the `/rigorpaper` run: make `paper_vjai_v2/` publishable, with
    - Log in `EXPERIMENT_LOG.md` that the P5 gold arm was split across two sessions at query 54. The arm is exploratory; its latencies are not comparable across the break.
 3. **Check Kaggle v2**:
    ```
-   export KAGGLE_CONFIG_DIR="C:/Users/AKiB/.kaggle/acc_teammate" PYTHONUTF8=1 PYTHONIOENCODING=utf-8
-   /e/Anaconda/Scripts/kaggle kernels status teammate-kaggle/zcr-surya-ocr
-   /e/Anaconda/Scripts/kaggle kernels output teammate-kaggle/zcr-surya-ocr -p results/rerun/kaggle_surya --force
+   export KAGGLE_CONFIG_DIR="<teammate credentials folder>" PYTHONUTF8=1 PYTHONIOENCODING=utf-8
+   /e/Anaconda/Scripts/kaggle kernels status ACCOUNT/zcr-surya-ocr
+   /e/Anaconda/Scripts/kaggle kernels output ACCOUNT/zcr-surya-ocr -p results/rerun/kaggle_surya --force
    ```
    - On COMPLETE: check that `surya_lines.json` has 75 pages and that `env.json` shows transformers 4.56.2 on a T4. Commit and log.
    - On ERROR: make one more minimal fix. If it fails again, report the S arm as "not run" in the paper.
@@ -142,7 +142,7 @@ The task is still the `/rigorpaper` run: make `paper_vjai_v2/` publishable, with
   - the failures are at retrieval and parsing.
 - **What the user said** (2026-12-13):
   - Make the negative paper Q1-grade the rigorpaper way.
-  - Kaggle is allowed only through a teammate's account (`C:\Users\AKiB\.kaggle\acc_teammate`), with consent. Never use the user's own account.
+  - Kaggle is allowed only through a teammate's account (`<teammate credentials folder>`), with consent. Never use the user's own account.
 
 ## 4. Waiting on the user
 

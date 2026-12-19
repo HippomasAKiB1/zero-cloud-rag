@@ -11,3 +11,6 @@ The frozen pre-registration of this study and every amendment, in order. Earlier
 
 ## Amendments (dated, appended)
 - 2026-12-13 — A-2026-12-13: re-runs after internal audit (`AUDIT.md`) — affected runs not yet started: yes.
+- 2026-12-15 and 2026-12-16 — H7 to H9 on Track-3, rows of the same document (tags `v3.7-prereg-h7` to `v3.9-prereg-h9`).
+- 2026-12-16 and 2026-12-17 — Sections R and R.1, the replication with R1 to R8 (commits `ff3ceae`, `e4df7e9`), before the test pages existed.
+- 2026-12-19 — Sections R.2, R.3 and R.4, exploratory checks after the replication results (commits `16af55b`, `322ebc5`, `65a1839`).
