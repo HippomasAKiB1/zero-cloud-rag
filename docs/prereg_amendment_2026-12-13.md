@@ -128,3 +128,9 @@ The practice run (8 pages, 64 questions) ended at 00:05. Its scores are developm
 5. **Consequence of one more outcome.** If R3 is reversed or not supported, the advice to switch Tesseract to sparse mode is withdrawn from the abstract, highlights and conclusion and reported as specific to the old template, where the default mode drops the key columns.
 
 **Fingerprints, added 2026-12-17 00:23** after the pages were generated and without opening them (R and R.1 were committed as ff3ceae and e4df7e9; the clock time in the heading of R.1 is rounded up by less than a minute): `questions.jsonl` SHA-256 279965e041c984808c0ab3ed15bee3b8cad153c546f22cb1b3ed911a76d6532d; `pages.json` SHA-256 18cb732ce9b13bac5b47e78231e397044f0eca96524352325df304f423f21b1e (it holds the SHA-256 of every image).
+
+### R.2 Post hoc check of why R3 failed, written 2026-12-19 13:08, after the replication results and before this check is run
+
+The first 15 Khatian pages have a double frame around the whole page; the new pages, T1 included, do not. The frame may be why Tesseract's default mode dropped the two key columns of the first 15 pages. `scripts/rerun/border_check.py` reads, with condition L, the 15 old pages as drawn and with the frame painted over, and the 12 new T1 pages as drawn and with the same frame added. Measure: questions whose khatian and plot numbers both occur as words in the parsed page (old n = 120, new T1 n = 96). No generator is run.
+
+Rule: the paper names the frame as the cause if removing it makes both numbers readable for at least 60 of the 120 old questions **and** adding it lowers the count on the new T1 pages by at least a third. If only one of the two holds, the paper reports both counts and says that the frame is part of the explanation at most. Otherwise it says that the cause is not known. This is exploratory and changes no verdict.

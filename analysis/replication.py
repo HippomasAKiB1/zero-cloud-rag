@@ -71,6 +71,8 @@ def main():
                 err["correct" if em[k][i] else "other_row" if raw in map(norm, cells[q["column"]]) else
                     "other_column" if raw in {norm(v) for vs in cells.values() for v in vs} else "other"] += 1
             out["errors"][k] = dict(err)
+            out["summary"][k]["post_hoc"] = {"withheld": sum(bool(r["abstained"]) for r in recs.values()), "withheld_correct": sum(bool(recs[i]["abstained"]) and em[k][i] for i in qs),
+                                             "blank": sum(not recs[i]["raw"].strip() for i in qs), "median_e2e_s": round(st.median(r["lat_ms"]["e2e"] for r in recs.values()) / 1000, 2)}
     for c, r in look.items():
         em[f"lookup({c})"] = {x["query_id"]: int(x["em"]) for x in r["records"]}
         out["summary"][f"lookup({c})"] = {"em": 100 * r["em"], "correct": r["correct"]}
@@ -86,10 +88,14 @@ def main():
     pairs = list(CONFIRM.values()) + list(SECONDARY)
     out["secondary"] = {f"{b} vs {a}": compare(em[a], em[b], qs, list(qs)) for a, b in SECONDARY if a in em and b in em}
     for tag in ("_3b", "_gold"):
-        out["secondary" + tag] = {f"{b} vs {a}": compare(em[a + tag], em[b + tag], qs, list(qs)) for a, b in pairs if a + tag in em and b + tag in em}
+        out["secondary" + tag] = {f"{b} vs {a}": compare(em[a + tag], em[b + tag], qs, list(qs)) for a, b in [*pairs, ("S", "SK")] if a + tag in em and b + tag in em}
     out["spaces_ignored"] = {f"{b} vs {a}": compare(loose[a], loose[b], qs, list(qs)) for a, b in pairs if a in loose and b in loose}
     out["outside_rent"] = {f"{b} vs {a}": compare(em[a], em[b], qs, not_rent) for a, b in pairs if a in em and b in em}
     out["by_layout"] = {f"{b} vs {a}": {t: compare(em[a], em[b], qs, [i for i, q in qs.items() if q["layout"] == t]) for t in ("T1", "T2", "T3", "T4")} for a, b in pairs if a in em and b in em}
+    new = [i for i, q in qs.items() if q["layout"] != "T1"]  # post hoc: does an effect stand without the layout it was found on?
+    out["without_T1"] = {f"{b}{t} vs {a}{t}": compare(em[a + t], em[b + t], qs, new) for t in ("", "_3b") for a, b in pairs if a + t in em and b + t in em}
+    out["without_T1"]["lookup(S) vs S"] = compare(em["S"], em["lookup(S)"], qs, new)
+    out["lookup_pairs"] = {f"lookup({c}) vs {c}{t}": compare(em[c + t], em[f"lookup({c})"], qs, list(qs)) for t in ("", "_3b") for c in ("S", "C", "L11", "L") if c + t in em}
     f = OUT / "qa" / "t4x_S_e5h_RES_1.5b_m48_nfc.jsonl"
     if f.exists():
         x = read(f)
