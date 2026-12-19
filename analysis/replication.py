@@ -9,9 +9,9 @@ from lookup_baseline import norm  # noqa: E402
 from rerun_analysis import cluster_ci, holm, mcnemar_exact, signflip_exact  # noqa: E402
 from zerocloud.eval.qa_harness import compute_exact_match  # noqa: E402
 
-ARMS = ("L", "A11", "L11", "S", "SF", "SK", "BX", "C", "CK")
+ARMS = ("L", "A11", "L11", "S", "SF", "SK", "BX", "C", "CK", "SR")
 CONFIRM = {"R1": ("SF", "S"), "R2": ("A11", "L11"), "R3": ("L", "L11"), "R4": ("BX", "L11"), "R5": ("L11", "C")}  # first -> second, second expected higher
-SECONDARY = (("C", "CK"), ("CK", "SK"), ("SF", "SK"), ("C", "S"), ("L11", "S"), ("SF", "C"), ("BX", "C"), ("L", "S"), ("L", "C"), ("L", "BX"))
+SECONDARY = (("C", "CK"), ("CK", "SK"), ("SF", "SK"), ("C", "S"), ("L11", "S"), ("SF", "C"), ("BX", "C"), ("L", "S"), ("L", "C"), ("L", "BX"), ("SF", "SR"), ("SR", "S"), ("SR", "SK"))
 RENT, MIN_EFFECT, ALPHA = "বার্ষিক খাজনা", 5.0, 0.05
 
 
@@ -96,6 +96,11 @@ def main():
     out["without_T1"] = {f"{b}{t} vs {a}{t}": compare(em[a + t], em[b + t], qs, new) for t in ("", "_3b") for a, b in pairs if a + t in em and b + t in em}
     out["without_T1"]["lookup(S) vs S"] = compare(em["S"], em["lookup(S)"], qs, new)
     out["lookup_pairs"] = {f"lookup({c}) vs {c}{t}": compare(em[c + t], em[f"lookup({c})"], qs, list(qs)) for t in ("", "_3b") for c in ("S", "C", "L11", "L") if c + t in em}
+    digits = {g: [i for i, q in qs.items() if meta[q["doc_id"]]["bengali_digits"] == b] for g, b in (("ascii", False), ("bengali", True))}  # post hoc (R.3)
+    out["by_digits"] = {g: {"n": len(ids), "pages": len({qs[i]["doc_id"] for i in ids}), "em": {k: round(100 * st.mean(v[i] for i in ids), 1) for k, v in em.items()},
+                            "pairs": {f"{b}{t} vs {a}{t}": compare(em[a + t], em[b + t], qs, ids) for t in ("", "_3b") for a, b in pairs if a + t in em and b + t in em}} for g, ids in digits.items()}
+    out["by_digits_lookup_3b"] = {g: compare(em["S_3b"], em["lookup(S)"], qs, ids) for g, ids in digits.items() if "S_3b" in em}
+    out["lookup_pairs"].update({f"lookup(S) vs SK{t}": compare(em["SK" + t], em["lookup(S)"], qs, list(qs)) for t in ("", "_3b") if "SK" + t in em})
     f = OUT / "qa" / "t4x_S_e5h_RES_1.5b_m48_nfc.jsonl"
     if f.exists():
         x = read(f)
