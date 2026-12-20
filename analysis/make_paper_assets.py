@@ -173,7 +173,7 @@ def table_abstention():
         d = (SD.get(f"t2_{c}_e5h_RES_1.5b") or {}).get("abstention", {})
         rows.append([nm, f"{a['tp']}/{a['tp'] + a['fp']}", f3(a["precision"], 2), ci3(a["precision_ci"]), f3(a["recall"], 2), f3(a["f05"], 2),
                      f3(d.get("precision"), 2)])
-    note = "Threshold $\\tau=0.58$ fixed before the test set. Precision: share of abstentions that are on unanswerable queries (pre-registered bar 0.85). Dedup.: precision after removing duplicate queries (post hoc)."
+    note = "Threshold $\\tau=0.58$ fixed before the test set. Precision: share of abstentions that are on unanswerable queries (pre-registered bar 0.85). Dedup.: precision after removing duplicate queries (post hoc). The generator itself never refused, so every abstention comes from the gate."
     if cf:
         note += (f" Cross-fitted $\\tau$ on Track-2 (5 folds, 10 fold assignments, P5 run): mean precision {cf['precision_mean']:.2f} "
                  f"(range {cf['precision_range'][0]:.2f}--{cf['precision_range'][1]:.2f}), mean $F_{{0.5}}$ {cf['f05_mean']:.2f}.")
@@ -305,7 +305,7 @@ def table_columns(t):
     for k, nm in cols:
         g = [t["pairs"][f"{b}_vs_{a}_{r}"]["by_column"][k] for b, a, r in use]
         rows.append([nm, str(g[0]["n"])] + [f"{x['b_correct']} / {x['a_correct']} ({x['b_only']} : {x['a_only']})" for x in g])
-    write_table("table11_columns.tex", "Where the layout effect occurs: correct Track-3 answers by the column asked for.", "tab:columns", "lr" + "c" * len(use),
+    write_table("table11_columns.tex", "Correct Track-3 answers by the column asked for. For Surya's text (S against SF) the table helps in every column; for Tesseract's (L11 against A11) the gain lies mostly in the rent column.", "tab:columns", "lr" + "c" * len(use),
                 "Column & $n$ & " + " & ".join(f"\\shortstack{{{b} / {a}\\\\{'hybrid' if r == 'e5h' else 'gold page'}}}" for b, a, r in use), rows, star=True,
                 note="Each cell: questions answered correctly by the first / the second condition, then (only the first : only the second). The split was made after the results "
                      "were known, except for S / SF with hybrid retrieval, where the row ``All but rent'' is the registered test of H9.")
@@ -323,10 +323,10 @@ def table_replication(rep="test"):
     one = lambda k: f"{s[k]['em']:.1f}" if k in s else "--"  # noqa: E731
     rows = [[nm, one(c), f"[{s[c]['ci'][0]:.0f}, {s[c]['ci'][1]:.0f}]"] + [f"{s[c]['layout'][t]:.0f}" for t in ("T1", "T2", "T3", "T4")] + [f"{r['by_digits'][g]['em'][c]:.0f}" for g in ("ascii_T2-T4", "bengali")] +
             [one(f"lookup({c})") if c in ("L", "L11", "BX", "C", "S", "ST") else "--", one(f"{c}_3b"), str(s[c]["shown_to_generator"].get("both", 0))] for c, nm in REP_ROWS if c in s]
-    write_table("table12_replication.tex", f"Replication on {r['confirmatory']['R1']['pages']} new pages in four layouts: exact match on {n} cell-lookup questions (\\%).", "tab:replication",
+    write_table("table12_replication.tex", f"Replication on {r['confirmatory']['R1']['pages']} new pages in four layouts: exact match on {n} cell-lookup questions (\\%). With the same words, every form that marks off or names the cells (S, SK) scores far above the forms that do not (SF, SR).", "tab:replication",
                 "lrcrrrrrrrrr", "Condition & EM & 95\\,\\% CI & T1 & T2 & T3 & T4 & \\shortstack[r]{ASCII\\\\digits} & \\shortstack[r]{Bengali\\\\digits} & \\shortstack[r]{Key\\\\lookup} & \\shortstack[r]{EM,\\\\3B} & \\shortstack[r]{Key and\\\\answer}", rows, star=True,
                 note="Hybrid retrieval, 1.5B generator unless stated. Brackets: pages resampled. T1: the layout of Track-3; T2: other column order; T3: khatian number in the page heading only; T4: no inner rules. "
-                     f"SR, ST, the 3B run of L and the split by digits (pages of T2 to T4 only, because every T1 page has ASCII digits) were added after the registered results were known. Last column: questions (of {n}) whose plot number and answer are both in the text shown to the generator; the rest were lost in recognition or retrieval. --: not run, or no table for the key lookup to read.")
+                     f"Raw answers before the entailment gate; Bengali and ASCII digits count as equal. SR, ST, the 3B run of L and the split by digits (pages of T2 to T4 only, because every T1 page has ASCII digits) were added after the registered results were known. Last column: questions (of {n}) whose plot number and answer are both in the text shown to the generator; the rest were lost in recognition or retrieval. --: not run, or no table for the key lookup to read.")
     nm = {"R1": "S $-$ SF", "R2": "L11 $-$ A11", "R3": "L11 $-$ L", "R4": "L11 $-$ BX", "R5": "C $-$ L11", "R6": "S $-$ SF, outside rent", "R7": "lookup on S $-$ generator on S", "R8": "SK $-$ S"}
     rows = []
     for h in nm:

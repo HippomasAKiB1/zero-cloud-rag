@@ -50,7 +50,7 @@ def fig_replication():
     plt.rcParams.update({"font.family": "Times New Roman", "font.size": 9, "pdf.fonttype": 42})
     s = json.loads((ROOT / "results/replication/test/analysis/replication.json").read_text(encoding="utf-8"))["summary"]
     groups = (("Tesseract,\ndefault", None, "L", None), ("Tesseract,\nsparse text", "A11", "L11", None), ("Tesseract,\ncell crops", None, "C", "CK"), ("Surya", "SF", "S", "SK"))
-    bars = (("One cell per line", "#f47230"), ("Markdown table", "#257de0"), ("\u201ccolumn name: value\u201d lines", "#00b894"))
+    bars = (("One cell per line", "#f47230", ""), ("Markdown table", "#257de0", ""), ("\u201ccolumn name: value\u201d lines", "#00b894", "////"))  # hatch: blue and green look alike in grey
     fig, axes = plt.subplots(1, 2, figsize=(6.7, 2.65), sharey=True)
     for ax, tag, title in zip(axes, ("", "_3b"), ("Qwen2.5-1.5B", "Qwen2.5-3B")):
         for g, (_, *conds) in enumerate(groups):
@@ -59,7 +59,7 @@ def fig_replication():
                 ax.text(g, 1.5, "not run", ha="center", va="bottom", fontsize=8, color="#666666")
             for n, (k, c) in enumerate(have):
                 x, v = g + (n - (len(have) - 1) / 2) * 0.27, s[c + tag]
-                ax.bar(x, v["em"], 0.25, color=bars[k][1], label=bars[k][0] if ax is axes[0] else None)
+                ax.bar(x, v["em"], 0.25, color=bars[k][1], hatch=bars[k][2], edgecolor="white", lw=0, label=bars[k][0] if ax is axes[0] else None)
                 ax.plot([x, x], v["ci"], color="#191919", lw=0.9)
                 ax.text(x, v["ci"][1] + 1.5, f"{v['em']:.1f}", ha="center", va="bottom", fontsize=7.5, color="#191919")
         ax.set_xticks(range(len(groups)), [g[0] for g in groups])
@@ -72,7 +72,7 @@ def fig_replication():
             ax.spines[e].set_visible(False)
     axes[0].set_ylabel("Exact match (%)")
     h = {lb: p for p, lb in zip(*axes[0].get_legend_handles_labels())}
-    fig.legend([h[b] for b, _ in bars], [b for b, _ in bars], loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.02), fontsize=8.5)
+    fig.legend([h[b] for b, *_ in bars], [b for b, *_ in bars], loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.02), fontsize=8.5)
     fig.tight_layout(rect=(0, 0.07, 1, 1))
     fig.savefig(FIG / "replication.pdf")
     fig.savefig(ROOT / "results/replication/test/analysis/replication.png", dpi=170)

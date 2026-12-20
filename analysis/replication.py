@@ -93,7 +93,7 @@ def main():
         out["secondary" + tag] = {f"{b} vs {a}": compare(em[a + tag], em[b + tag], qs, list(qs)) for a, b in [*pairs, ("S", "SK")] if a + tag in em and b + tag in em}
     out["spaces_ignored"] = {f"{b} vs {a}": compare(loose[a], loose[b], qs, list(qs)) for a, b in pairs if a in loose and b in loose}
     out["outside_rent"] = {f"{b} vs {a}": compare(em[a], em[b], qs, not_rent) for a, b in pairs if a in em and b in em}
-    out["by_layout"] = {f"{b} vs {a}": {t: compare(em[a], em[b], qs, [i for i, q in qs.items() if q["layout"] == t]) for t in ("T1", "T2", "T3", "T4")} for a, b in pairs if a in em and b in em}
+    out["by_layout"] = {f"{b} vs {a}": {t: compare(em[a], em[b], qs, [i for i, q in qs.items() if q["layout"] in t.split("+")]) for t in ("T1", "T2", "T3", "T4", "T2+T3")} for a, b in pairs if a in em and b in em}
     new = [i for i, q in qs.items() if q["layout"] != "T1"]  # post hoc: does an effect stand without the layout it was found on?
     out["without_T1"] = {f"{b}{t} vs {a}{t}": compare(em[a + t], em[b + t], qs, new) for t in ("", "_3b") for a, b in pairs if a + t in em and b + t in em}
     out["without_T1"]["lookup(S) vs S"] = compare(em["S"], em["lookup(S)"], qs, new)
@@ -105,6 +105,8 @@ def main():
     out["by_digits_lookup_3b"] = {g: compare(em["S_3b"], em["lookup(S)"], qs, ids) for g, ids in digits.items() if "S_3b" in em}
     if "lookup(ST)" in em:
         out["lookup_pairs"]["lookup(ST) vs lookup(S)"] = compare(em["lookup(S)"], em["lookup(ST)"], qs, list(qs))
+    if "S_3b" in em:
+        out["without_T1"]["lookup(S) vs S_3b"] = compare(em["S_3b"], em["lookup(S)"], qs, new)
     out["lookup_pairs"].update({f"lookup(S) vs SK{t}": compare(em["SK" + t], em["lookup(S)"], qs, list(qs)) for t in ("", "_3b") if "SK" + t in em})
     out["contains"] = {f"{b}{t} vs {a}{t}": compare(contains[a + t], contains[b + t], qs, list(qs)) for t in ("", "_3b") for a, b in pairs if a + t in contains and b + t in contains}
     out["both_shown"] = {}  # post hoc: only questions whose plot number and answer are in the text shown under both conditions

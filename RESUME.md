@@ -1,3 +1,12 @@
+# RESUME (state of 2026-12-21 00:55)
+
+Review round 3 (area chair 64/100) is answered in the text and in `reviews/REBUTTAL.md`; main text 9,822 words, ledger 510 rows, 24 pages plus a 3-page supplement.
+1. Running since 00:36: `run_r6.sh dev`, `run_fresh.sh`, then `run_r6.sh test` only if the practice run ended well. Every step resumes. `analysis/replication.py` stops on unfinished files, so run it with REP=test only when all test runs are done.
+2. Then: apply the rules of R.5 and R.6 in `docs/prereg_amendment_2026-12-13.md`, write the results into the paper whichever way they turn out, ledger, build, commit; pytest and mypy with the GPU idle.
+3. Cover letter, humanizer on changed paragraphs, round 4 with new reviewers, then phases 7 and 8 without pushing.
+
+---
+
 # RESUME (state of 2026-12-21 00:08)
 
 Review round 2 is answered in `reviews/REBUTTAL.md` (area chair 63/100, `reviews/round2/META_REVIEW.md`). R.3 and R.4 are complete and in the paper (24 pages, ledger 472 rows). No run is pending.
