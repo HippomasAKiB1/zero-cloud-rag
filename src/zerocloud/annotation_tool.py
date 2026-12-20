@@ -448,7 +448,7 @@ def build_annotation_app(
             for i in range(len(manager.queries)):
                 check_i = (idx + 1 + i) % len(manager.queries)
                 q = manager.queries[check_i]
-                qid = q.get("query_id")
+                qid = q.get("query_id", "")
                 ann = manager.annotations.get(qid)
                 if not ann or ann.get("annotator_id") == "AI_Prefill_v1":
                     return check_i

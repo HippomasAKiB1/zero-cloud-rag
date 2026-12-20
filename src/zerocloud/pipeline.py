@@ -287,8 +287,7 @@ class ZeroCloudPipeline:
             scored = self.bm25_index.query(query_text, top_k=top_k)
             retrieved = [(cid, score) for cid, score in scored if cid in candidate_docs]
             if not retrieved:
-                retrieved = list(candidate_docs.items())[:top_k]
-                retrieved = [(k, 1.0) for k, _ in retrieved]
+                retrieved = [(k, 1.0) for k in list(candidate_docs)[:top_k]]
         else:
             retrieved = [(k, 1.0) for k in list(candidate_docs.keys())[:top_k]]
 

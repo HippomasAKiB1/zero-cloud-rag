@@ -194,7 +194,7 @@ def make_qwen_generator(
             f"<|im_start|>assistant\n"
         )
         res = llm(prompt, max_tokens=24, temperature=0.0, stop=["<|im_end|>", "\n", "Question:"])
-        return res["choices"][0]["text"].strip()
+        return res["choices"][0]["text"].strip()  # type: ignore[index]  # no stream, so never an iterator
 
     return qwen_generate
 
