@@ -16,6 +16,7 @@ python -X utf8 analysis/make_paper_assets.py                 # LaTeX tables in p
 pip install matplotlib==3.10.6                               # not part of the environment the runs used
 python analysis/fig_track3.py                                # replication and development figures
 python -X utf8 analysis/check_claims.py                      # the ledger of numbers against the records
+bash scripts/package_paper.sh OUTDIR                           # PDFs, journal source and arXiv source, built in a new folder (needs XeLaTeX)
 ```
 
 `git diff --stat paper_vjai_v2/tables` should then be empty. `paper_vjai_v2/CLAIMS.tsv` lists the main numbers in the text with the
