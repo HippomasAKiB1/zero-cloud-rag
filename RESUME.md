@@ -1,4 +1,4 @@
-# RESUME (state of 2026-12-21 00:55)
+# RESUME (state of 2026-12-21 00:53)
 
 Review round 3 (area chair 64/100) is answered in the text and in `reviews/REBUTTAL.md`; main text 9,822 words, ledger 510 rows, 24 pages plus a 3-page supplement.
 1. Running since 00:36: `run_r6.sh dev`, `run_fresh.sh`, then `run_r6.sh test` only if the practice run ended well. Every step resumes. `analysis/replication.py` stops on unfinished files, so run it with REP=test only when all test runs are done.
