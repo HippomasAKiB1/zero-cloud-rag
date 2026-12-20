@@ -112,6 +112,19 @@ def main():
         ids = [i for i in qs if i in shown_both.get(a, ()) and i in shown_both.get(b, ())]
         if ids:
             out["both_shown"][f"{b} vs {a}"] = compare(em[a], em[b], qs, ids)
+    out["eight_read_as_four"] = {}  # post hoc: ASCII pages, share and rent cells with an 8 in rows whose printed plot number is found once
+    for c in ("L", "S", "C"):
+        n = collections.Counter()
+        for d, m in meta.items():
+            text = unicodedata.normalize("NFC", (PARSE_DIR / c / f"{d}.md").read_text(encoding="utf-8"))
+            rows = [[x.strip() for x in ln.strip().strip("|").split("|")] for ln in text.splitlines() if ln.strip().startswith("|")]
+            for i, plot in enumerate([] if m["bengali_digits"] else m["cells"]["দাগ নং"]):
+                hit = [r for r in rows if plot in r]
+                for col in ("অংশ / হিস্যা", RENT):
+                    v = unicodedata.normalize("NFC", m["cells"][col][i])
+                    if "8" in v and len(hit) == 1:
+                        n.update(cells=1, exact=v in hit[0], only_error=v not in hit[0] and any(x.replace("৪", "8") == v for x in hit[0]))
+        out["eight_read_as_four"][c] = dict(n)
     out["plot_number_in_parse_by_digits"] = {}
     for c in ("L", "S", "C"):
         page = {d: set(re.split(r"[^\w]+", norm((PARSE_DIR / c / f"{d}.md").read_text(encoding="utf-8")))) for d in meta}
