@@ -9,9 +9,9 @@ from lookup_baseline import norm  # noqa: E402
 from rerun_analysis import cluster_ci, holm, mcnemar_exact, signflip_exact  # noqa: E402
 from zerocloud.eval.qa_harness import compute_exact_match  # noqa: E402
 
-ARMS = ("L", "A11", "L11", "S", "SF", "SK", "BX", "C", "CK", "SR", "ST")
+ARMS = ("L", "A11", "L11", "S", "SF", "SK", "BX", "C", "CK", "SR", "ST", "A")
 CONFIRM = {"R1": ("SF", "S"), "R2": ("A11", "L11"), "R3": ("L", "L11"), "R4": ("BX", "L11"), "R5": ("L11", "C")}  # first -> second, second expected higher
-SECONDARY = (("C", "CK"), ("CK", "SK"), ("SF", "SK"), ("C", "S"), ("L11", "S"), ("SF", "C"), ("BX", "C"), ("L", "S"), ("L", "C"), ("L", "BX"), ("SF", "SR"), ("SR", "S"), ("SR", "SK"), ("SF", "ST"), ("S", "ST"))
+SECONDARY = (("C", "CK"), ("CK", "SK"), ("SF", "SK"), ("C", "S"), ("L11", "S"), ("SF", "C"), ("BX", "C"), ("L", "S"), ("L", "C"), ("L", "BX"), ("SF", "SR"), ("SR", "S"), ("SR", "SK"), ("SF", "ST"), ("S", "ST"), ("A", "L"))
 RENT, MIN_EFFECT, ALPHA = "বার্ষিক খাজনা", 5.0, 0.05
 
 
@@ -43,9 +43,9 @@ def main():
     tight = lambda s: re.sub(r"\s+", "", norm(s))  # noqa: E731
     em, loose, contains, shown_both, out = {}, {}, {}, {}, {"rep": REP, "summary": {}, "errors": {}}
     look = json.loads((OUT / "analysis" / "lookup.json").read_text(encoding="utf-8"))
-    for gen, ret, tag in (("1.5b", "e5h", ""), ("1.5b", "gold", "_gold"), ("3b", "e5h", "_3b")):
+    for gen, ret, tag in (("1.5b", "e5h", ""), ("1.5b", "gold", "_gold"), ("3b", "e5h", "_3b"), ("gemma2b", "e5h", "_gemma"), ("1.5b", "e5h", "_w2")):  # last two: R.6
         for c in ARMS:
-            f = OUT / "qa" / f"t4_{c}_{ret}_RES_{gen}_m48_nfc.jsonl"
+            f = OUT / "qa" / f"t4_{c}_{ret}_RES_{gen}_m48_nfc{'_w2' if tag == '_w2' else ''}.jsonl"
             if not f.exists():
                 continue
             recs = {r["query_id"]: r for r in read(f)}
@@ -74,7 +74,7 @@ def main():
                     "other_column" if raw in {norm(v) for vs in cells.values() for v in vs} else "other"] += 1
             out["errors"][k] = dict(err)
             out["summary"][k]["post_hoc"] = {"withheld": sum(bool(r["abstained"]) for r in recs.values()), "withheld_correct": sum(bool(recs[i]["abstained"]) and em[k][i] for i in qs),
-                                             "blank": sum(not recs[i]["raw"].strip() for i in qs), "median_e2e_s": round(st.median(r["lat_ms"]["e2e"] for r in recs.values()) / 1000, 2)}
+                                             "blank": sum(not recs[i]["raw"].strip() for i in qs), "declined": sum(r["raw_refusal"] for r in recs.values()), "median_e2e_s": round(st.median(r["lat_ms"]["e2e"] for r in recs.values()) / 1000, 2)}
     for c, r in look.items():
         em[f"lookup({c})"] = {x["query_id"]: int(x["em"]) for x in r["records"]}
         out["summary"][f"lookup({c})"] = {"em": 100 * r["em"], "correct": r["correct"]}
@@ -89,7 +89,7 @@ def main():
             r["verdict"] = "supported" if r["delta"] >= MIN_EFFECT and r["page_p"] < ALPHA else "reversed" if r["delta"] <= -MIN_EFFECT and r["page_p"] < ALPHA else "not supported"
     pairs = list(CONFIRM.values()) + list(SECONDARY)
     out["secondary"] = {f"{b} vs {a}": compare(em[a], em[b], qs, list(qs)) for a, b in SECONDARY if a in em and b in em}
-    for tag in ("_3b", "_gold"):
+    for tag in ("_3b", "_gold", "_gemma", "_w2"):
         out["secondary" + tag] = {f"{b} vs {a}": compare(em[a + tag], em[b + tag], qs, list(qs)) for a, b in [*pairs, ("S", "SK")] if a + tag in em and b + tag in em}
     out["spaces_ignored"] = {f"{b} vs {a}": compare(loose[a], loose[b], qs, list(qs)) for a, b in pairs if a in loose and b in loose}
     out["outside_rent"] = {f"{b} vs {a}": compare(em[a], em[b], qs, not_rent) for a, b in pairs if a in em and b in em}
@@ -118,12 +118,25 @@ def main():
         for g, b in (("ascii", False), ("bengali", True)):
             ok = [norm(v) in page[d] for d, m in meta.items() if m["bengali_digits"] == b for v in m["cells"]["দাগ নং"]]
             out["plot_number_in_parse_by_digits"][f"{c}_{g}"] = {"read": sum(ok), "n": len(ok)}
-    f = OUT / "qa" / "t4x_S_e5h_RES_1.5b_m48_nfc.jsonl"
-    if f.exists():
+    for key, f in (("extra_S", OUT / "qa" / "t4x_S_e5h_RES_1.5b_m48_nfc.jsonl"), ("extra_S_w2", OUT / "qa" / "t4x_S_e5h_RES_1.5b_m48_nfc_w2.jsonl")):
+        if not f.exists():
+            continue
         x = read(f)
         ok = [compute_exact_match(norm(r["raw"]), norm(allq[r["query_id"]]["reference"])) == 100 for r in x if r["qtype"] == "paraphrase"]
         no = [r for r in x if r["qtype"] == "absent"]
-        out["extra_S"] = {"paraphrase_em": 100 * st.mean(ok), "n": len(ok), "absent_n": len(no), "absent_generator_refuses": sum(r["raw_refusal"] for r in no), "absent_withheld_by_gate": sum(r["abstained"] for r in no)}
+        out[key] = {"paraphrase_em": 100 * st.mean(ok), "n": len(ok), "absent_n": len(no), "absent_generator_refuses": sum(r["raw_refusal"] for r in no), "absent_withheld_by_gate": sum(r["abstained"] for r in no)}
+    out["by_layout_3b"] = {f"{b} vs {a}": {g: compare(em[a + "_3b"], em[b + "_3b"], qs, [i for i, q in qs.items() if q["layout"] in g.split("+")]) for g in ("T1", "T2", "T3", "T4", "T2+T3")}
+                           for a, b in pairs if a + "_3b" in em and b + "_3b" in em}  # post hoc (R.5)
+    if "L_3b" in em and "C_3b" in em:  # post hoc (R.5): (C - L with 3B) minus (C - L with 1.5B); gained and lost have no meaning here
+        low, high = ({i: em[x][i] + em[y][i] for i in qs} for x, y in (("L_3b", "C"), ("C_3b", "L")))
+        out["gain_C_over_L_3b_minus_1.5b"] = {n: {k: v for k, v in compare(low, high, qs, ids).items() if k in ("n", "pages", "delta", "ci", "page_p")} for n, ids in (("all", list(qs)), ("without_T1", new))}
+    fresh = {c: OUT / "qa" / f"t4_{c}_e5h_P2_1.5b_m48_nfc.jsonl" for c in ("S", "SF")}
+    if all(f.exists() for f in fresh.values()):  # R.5: generator loaded for every question
+        rec = {c: {r["query_id"]: r for r in read(f)} for c, f in fresh.items()}
+        assert all(set(r) == set(qs) and not any("error" in x for x in r.values()) for r in rec.values()), "fresh run unfinished"
+        first = {c: {r["query_id"]: r["raw"] for r in read(OUT / "qa" / f"t4_{c}_e5h_RES_1.5b_m48_nfc.jsonl")} for c in rec}
+        em2 = {c: {i: int(compute_exact_match(norm(r[i]["raw"]), norm(qs[i]["reference"])) == 100) for i in qs} for c, r in rec.items()}
+        out["fresh"] = {"S vs SF": compare(em2["SF"], em2["S"], qs, list(qs)), **{c: {"em": 100 * st.mean(em2[c].values()), "correct": sum(em2[c].values()), "answers_changed": sum(rec[c][i]["raw"] != first[c][i] for i in qs), **{k: v for k, v in compare(em[c], em2[c], qs, list(qs)).items() if k in ("gained", "lost")}} for c in rec}}
     (OUT / "analysis" / "replication.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     for k, s in out["summary"].items():
         print(f"{k:14s} {s['em']:5.1f}", s.get("layout"))

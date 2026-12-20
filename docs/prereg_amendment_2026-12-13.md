@@ -152,3 +152,21 @@ Practice on the 8 practice pages only. The table model runs in the library's def
 Runs on the 48 test pages: hybrid retrieval with the 1.5B and the 3B generator, and the key lookup. Reported whatever they show, with every layout and digit script: ST against S and SF, and lookup on ST against lookup on S. The paper says that the table recogniser is a better (worse) source of structure than our routine only if the difference in exact match is at least 5 points with a page-level p < .05 for the 1.5B generator; otherwise that no such difference was shown. Runner: `scripts/rerun/run_st.sh`.
 
 **Note on the fingerprints, 2026-12-19 13:42.** The two files named in the fingerprint row were hashed with CRLF line ends, as they stand on the laptop, but Git had stored them with LF, so the hashes failed on other systems. Commit 9eab162 stores them byte for byte. Only line ends changed; the diff touches every line for that reason.
+
+### R.5 Fresh generator for S and SF, written 2026-12-21 00:19, before the run
+
+A reviewer of the third internal round noted that llama.cpp's prompt cache changes some answers (Section 5.7 of the paper), that the Track-3 check with a fresh generator left out S and SF, and that Track-4 was never repeated in this way. S and SF are therefore run once more on the 384 questions with the 1.5B generator loaded and freed for every question (placement P2); retrieval, prompt, token limit and scoring are unchanged. Runner: `scripts/rerun/run_fresh.sh`.
+
+Reported whatever it shows: S - SF with a fresh generator, and for each condition the number of questions whose raw answer and whose exact-match outcome differ from the first run. The paper says that the main difference does not depend on the cache only if S - SF is at least 5 points with a page-level p < .05; otherwise R1 is qualified wherever it is stated. The verdict of R1 itself rests on the registered run and is not recomputed. Exploratory.
+
+Analyses added at the same time on existing records, all post hoc and unadjusted: C against L with the 3B generator by layout and on the ruled new layouts (T2, T3), and the difference between the two generators in the gain of C over L. Their values were already known from the reviewer's report when this was written.
+
+### R.6 Second model family, plain default text, second prompt wording, written 2026-12-21 00:21, before any of them is run
+
+Reasons: two reviewers of the third internal round noted that both generators are Qwen2.5 models, that Tesseract's plain default text (A) was not run on the new pages, that only one prompt wording was used, and that this wording gives the generator no way to decline. All other results on these pages are known, so everything here is exploratory and no verdict of R1 to R8 can change. Retrieval, context limit, token limit, greedy decoding and scoring stay as frozen. Runner: `scripts/rerun/run_r6.sh`.
+
+1. **Gemma 2 2B instruct** (Q4_K_M, `bartowski/gemma-2-2b-it-GGUF` at 855f67c, SHA-256 e0aee850...8a7787), chosen because the installed runtime supports it, it fits in 4 GB, and it is not a Qwen model; no other family was tried. Conditions S, SF, SR and L. Gemma has no system role, so the same instruction opens the user turn. The paper says that the gap between S and SF holds for a second model family only if S - SF is at least 5 points with a page-level p < .05; otherwise it says that it was not shown there.
+2. **Second wording** (`SYSTEM_W2`) with the 1.5B Qwen generator on S, SF and SR: it names the table, asks for one cell and gives a phrase for declining. The paper says that the S - SF gap does not depend on our wording only under the same rule. On the 48 questions about a plot that does not exist (S), the number of declined answers is reported, together with the number of answerable questions declined on S.
+3. **A, Tesseract's plain default text**, with both Qwen generators. L - A shows what the layout routine adds to the same Tesseract run. Reported with its interval, whatever it shows.
+
+Practice on the 8 practice pages first; only faults of the programs may be repaired there, not the wording or the choice of model, and any change is logged before the test pages are run.

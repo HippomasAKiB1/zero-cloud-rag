@@ -14,6 +14,7 @@ import argparse
 import gc
 import hashlib
 import json
+import os
 import random
 import re
 import sys
@@ -38,17 +39,24 @@ from zerocloud.retrieval.embedder import DenseRetrievalIndex, MultilingualE5Embe
 from zerocloud.retrieval.fusion import weighted_linear_fusion  # noqa: E402
 
 TAU = 0.58
-GGUF = {"1.5b": "models/qwen2.5-1.5b-instruct-q4_k_m.gguf", "3b": "models/qwen2.5-3b-instruct-q4_k_m.gguf"}
+GGUF = {"1.5b": "models/qwen2.5-1.5b-instruct-q4_k_m.gguf", "3b": "models/qwen2.5-3b-instruct-q4_k_m.gguf",
+        "gemma2b": os.environ.get("GEMMA_GGUF", "models/gemma-2-2b-it-Q4_K_M.gguf")}  # R.6: second model family
 LAYERS = {"RES": -1, "P0": 0, "P1": 14, "P2": -1}
 REFUSAL_MARKERS = ("তথ্য নেই", "তথ্য অপর্যাপ্ত")
 SYSTEM = ("You are an extractive reading comprehension model. Extract ONLY the exact answer phrase from the context that "
           "answers the question. Do not include full sentences, filler words, or punctuation. Answer in Bengali.")
 
 
-def prompt(query: str, context: str) -> str:
-    """Verbatim copy of zerocloud.eval.qa_harness.make_qwen_generator's prompt and 3,500-char context cut."""
+SYSTEM_W2 = ("Answer the question from the table in the context. Reply with the value of one cell only, in Bengali, exactly as it is written. "
+             "If the context has no such row, reply: তথ্য নেই")  # R.6: second wording, with a way to decline
+
+
+def prompt(query: str, context: str, gen: str = "1.5b", system: str = SYSTEM) -> str:
+    """Verbatim copy of zerocloud.eval.qa_harness.make_qwen_generator's prompt and 3,500-char context cut. Gemma has no system role."""
     ctx = context[:3500]
-    return (f"<|im_start|>system\n{SYSTEM}<|im_end|>\n<|im_start|>user\nContext:\n{ctx}\n\n"
+    if gen == "gemma2b":
+        return (f"<start_of_turn>user\n{system}\n\nContext:\n{ctx}\n\nQuestion: {query}\nAnswer:<end_of_turn>\n<start_of_turn>model\n")
+    return (f"<|im_start|>system\n{system}<|im_end|>\n<|im_start|>user\nContext:\n{ctx}\n\n"
             f"Question: {query}\nAnswer:<|im_end|>\n<|im_start|>assistant\n")
 
 
@@ -118,6 +126,7 @@ def main():
     ap.add_argument("--subset", choices=["all", "lat20"], default="all")
     ap.add_argument("--repeat", type=int, default=0)
     ap.add_argument("--max-tokens", type=int, default=24)  # 96 = post-hoc arm M96
+    ap.add_argument("--w2", action="store_true")  # second prompt wording (R.6)
     ap.add_argument("--nfc", action="store_true")  # post-hoc arm NFC: normalise page texts and queries
     a = ap.parse_args()
 
@@ -125,6 +134,7 @@ def main():
     name = f"{a.track}_{a.corpus}_{a.retriever}_{a.placement}_{a.gen}" + (f"_{a.subset}_r{a.repeat}" if a.subset != "all" else "")
     name += f"_m{a.max_tokens}" if a.max_tokens != 24 else ""
     name += "_nfc" if a.nfc else ""
+    name += "_w2" if a.w2 else ""
     log = OUT / "qa" / f"{name}.jsonl"
     assert (a.track in ("t4", "t4x")) == bool(REP), "t4 needs REP=dev|test, the other tracks need it unset"
     queries = load_queries(a.track)
@@ -179,7 +189,7 @@ def main():
                 llm = Llama(model_path=GGUF[a.gen], n_ctx=8192, n_gpu_layers=-1, verbose=False)
             t_load = time.perf_counter() - tl
             tg = time.perf_counter()
-            out = llm(prompt(q["query"], context), max_tokens=a.max_tokens, temperature=0.0, stop=["<|im_end|>", "\n", "Question:"])
+            out = llm(prompt(q["query"], context, a.gen, SYSTEM_W2 if a.w2 else SYSTEM), max_tokens=a.max_tokens, temperature=0.0, stop=["<|im_end|>", "<end_of_turn>", "\n", "Question:"])
             raw = out["choices"][0]["text"].strip()
             t_gen = time.perf_counter() - tg
             te = time.perf_counter()
