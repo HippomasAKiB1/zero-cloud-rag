@@ -111,7 +111,7 @@ See the first block of RESUME.md.
 - D21 (2026-12-15 18:17): Track-2 is kept and its verdicts stand, but it is not used as evidence that parsers do or do not differ, because its
   questions cannot show it. Track-3 (registered before running) carries the parser comparison. M96 and the attainability table are exploratory.
 
-- 2026-12-21 04:30 D50: Authors' statements received. Track-2 pre-fill and the tag `Chat_Adjudicator` came from an Antigravity session; the first author checked every label. The co-author wrote the real-form questions by hand and used an AI tool only to tidy the sheet. Both are now stated in 4.3, Supplement S2 and the declarations.
-- 2026-12-21 04:30 D51: R.5 passes its rule (fresh generator: S-SF +35.9, 31.0 to 41.2, page p < .001); written into 5.1.
-- 2026-12-21 04:30 D52: Real-form test registered as R.7 (a9e15e7) before any run and before blind second answers: 120 questions, 60 BaFCo pages, token F1 primary because many answers are lists, 96 tokens, rule T5-1 on S-SF with 1.5B. Blind sheet in `handoff/akib_blind_check.zip`.
-- 2026-12-21 04:30 D53: Unpushed history will be rewritten to remove the teammate's account name and paths, as the authors decided ("do what's best"); done last, after round 4 and with the GPU idle, in a fresh clone, keeping dates; an old-to-new hash table goes into the repository.
+- 2026-12-21 04:28 D50: Authors' statements received. Track-2 pre-fill and the tag `Chat_Adjudicator` came from an Antigravity session; the first author checked every label. The co-author wrote the real-form questions by hand and used an AI tool only to tidy the sheet. Both are now stated in 4.3, Supplement S2 and the declarations.
+- 2026-12-21 04:28 D51: R.5 passes its rule (fresh generator: S-SF +35.9, 31.0 to 41.2, page p < .001); written into 5.1.
+- 2026-12-21 04:28 D52: Real-form test registered as R.7 (a9e15e7) before any run and before blind second answers: 120 questions, 60 BaFCo pages, token F1 primary because many answers are lists, 96 tokens, rule T5-1 on S-SF with 1.5B. Blind sheet in `handoff/akib_blind_check.zip`.
+- 2026-12-21 04:28 D53: Unpushed history will be rewritten to remove the teammate's account name and paths, as the authors decided ("do what's best"); done last, after round 4 and with the GPU idle, in a fresh clone, keeping dates; an old-to-new hash table goes into the repository.
