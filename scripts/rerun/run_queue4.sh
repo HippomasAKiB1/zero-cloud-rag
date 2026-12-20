@@ -2,7 +2,7 @@
 # Surya on the laptop after the half-precision probe returned no lines (amendment row of 2026-12-16). Runs after run_queue3.sh.
 cd "$(dirname "$0")/../.."
 L=results/rerun/logs/surya_local_stage2.log
-SPY="E:/envs/surya0171/Scripts/python.exe -X utf8"; PY="E:/Anaconda/envs/zerocloud/python.exe -X utf8"
+SPY="${SPY:-E:/envs/surya0171/Scripts/python.exe} -X utf8"; PY="${PY:-E:/Anaconda/envs/zerocloud/python.exe} -X utf8"
 while powershell -NoProfile -Command "if (Get-CimInstance Win32_Process | Where-Object { \$_.Name -eq 'bash.exe' -and \$_.CommandLine -match 'run_queue[23]' }) { exit 0 } else { exit 1 }"; do sleep 60; done
 gate() { $PY -c "
 import json,statistics as st,sys

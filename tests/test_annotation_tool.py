@@ -2,7 +2,9 @@
 
 import json
 
-import gradio as gr
+import pytest
+
+gr = pytest.importorskip("gradio")  # optional extra "ui"
 
 from zerocloud.annotation_tool import AnnotationManager, build_annotation_app
 

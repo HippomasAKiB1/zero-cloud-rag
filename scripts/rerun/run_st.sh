@@ -2,7 +2,7 @@
 # Condition ST, Surya's own table recogniser (amendment, section R.4). usage: run_st.sh dev|test. Every step resumes.
 cd "$(dirname "$0")/../.."
 export REP=$1; [ "$REP" = dev ] || [ "$REP" = test ] || exit 1
-PY="E:/Anaconda/envs/zerocloud/python.exe -X utf8"; SURYA="E:/envs/surya0171/Scripts/python.exe -X utf8"; L=results/replication/$REP/logs
+PY="${PY:-E:/Anaconda/envs/zerocloud/python.exe} -X utf8"; SURYA="${SURYA:-E:/envs/surya0171/Scripts/python.exe} -X utf8"; L=results/replication/$REP/logs
 step() { n=$1; shift; "$@" >> "$L/$n.log" 2>&1; r=$?; echo "$n exit $r $(date +%H:%M)"; return $r; }
 step parse_ST $SURYA scripts/rerun/surya_table.py $ST_FLAGS || exit 1
 step lookup $PY analysis/lookup_baseline.py || exit 1

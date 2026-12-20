@@ -19,7 +19,7 @@ python -X utf8 analysis/check_claims.py                      # the ledger of num
 ```
 
 `git diff --stat paper_vjai_v2/tables` should then be empty. `paper_vjai_v2/CLAIMS.tsv` lists the main numbers in the text with the
-JSON file and key that hold it. In PowerShell, set the variable first: `$env:RERUN_DEDUP = 1`.
+JSON file and key that hold it; the check compares the ledger with the records and does not read the manuscript. In PowerShell, set the variable first: `$env:RERUN_DEDUP = 1`.
 
 The manuscript builds with `xelatex main.tex; bibtex main; xelatex main.tex; xelatex main.tex` in `paper_vjai_v2/`.
 
@@ -28,8 +28,9 @@ The manuscript builds with `xelatex main.tex; bibtex main; xelatex main.tex; xel
 1. Install Tesseract 5.4 with the `ben` and `eng` models, and put the two GGUF files in `models/` (hashes in `models/README.md`).
 2. Parsing and ingestion: `python -X utf8 scripts/rerun/e1_parse.py --policy P0` (also `P2`, `P3`, `P5`, and `--probe`).
 3. Queries: `python -X utf8 scripts/rerun/e3_query.py --track t3 --corpus L11 --retriever e5h --max-tokens 48`. Every run resumes.
-4. The shell scripts in `scripts/rerun/` hold the exact run order. Set `PY` or edit the interpreter path at the top of each one.
-5. The replication: `bash scripts/rerun/run_rep.sh test` (pages are rebuilt from the seed, which needs the fonts Kalpurush and Nirmala UI; the images are also in the repository; about 15 hours). `scripts/rerun/border_check.py` repeats the
+4. The shell scripts in `scripts/rerun/` hold the exact run order. Set `PY` (and `SURYA` or `SPY` for the Surya environment, `MODEL_CACHE_DIR` for its checkpoints) to your own paths.
+5. The replication: `bash scripts/rerun/run_rep.sh test` (pages are rebuilt from the seed, which needs the fonts Kalpurush and Nirmala UI; the images are also in the repository; about 15 hours), then `run_rep_extra.sh` (SR, and L with the 3B generator), `run_st.sh test` (ST), `run_fresh.sh` (S and SF with the generator
+   loaded for every question) and `GEMMA_GGUF=<file> run_r6.sh test` (Gemma 2, second prompt wording, condition A). `scripts/rerun/border_check.py` repeats the
    check of the page frame (CPU, under a minute).
 6. Surya OCR runs in its own environment, `environment-surya.yml` (`scripts/rerun/surya_local.py`).
 
@@ -48,5 +49,6 @@ machine. The paper's laptop ran under a 30 W GPU power limit.
 | page-frame check (post hoc) | same file, section R.2 | commit `16af55b` |
 | SR, L with 3B, digit split (exploratory) | same file, section R.3 | commit `322ebc5` |
 | ST, Surya's table recogniser (exploratory) | same file, section R.4 | commit `65a1839` |
+| fresh generator, Gemma 2, second wording, condition A (exploratory) | same file, sections R.5 and R.6 | commit `8924258` |
 
 The dates are those of local commits. They were not deposited with a third party before the runs.

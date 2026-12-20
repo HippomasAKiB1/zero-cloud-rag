@@ -10,7 +10,7 @@ ap.add_argument("--fp32", action="store_true")
 ap.add_argument("--det-fp32", action="store_true", help="FP32 text detector, recogniser in the library default precision")
 ap.add_argument("--degraded", action="store_true", help="the 15 damaged Khatian pages written by parse_degraded.py (amendment row 2026-12-16, SLd)")
 a = ap.parse_args()
-os.environ.update(TORCH_DEVICE=a.device, DETECTOR_BATCH_SIZE="1", RECOGNITION_BATCH_SIZE="8", MODEL_CACHE_DIR="E:/hf_models/surya")
+os.environ.update(TORCH_DEVICE=a.device, DETECTOR_BATCH_SIZE="1", RECOGNITION_BATCH_SIZE="8", MODEL_CACHE_DIR=os.environ.get("MODEL_CACHE_DIR", "E:/hf_models/surya"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import torch  # noqa: E402
 import transformers  # noqa: E402

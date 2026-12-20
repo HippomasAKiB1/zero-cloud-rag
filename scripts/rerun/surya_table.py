@@ -6,7 +6,7 @@ Run with the Surya environment and REP set:  REP=dev|test python scripts/rerun/s
 import argparse, os, sys, time
 from pathlib import Path
 
-os.environ.update(TORCH_DEVICE="cuda", LAYOUT_BATCH_SIZE="1", TABLE_REC_BATCH_SIZE="4", MODEL_CACHE_DIR="E:/hf_models/surya")
+os.environ.update(TORCH_DEVICE="cuda", LAYOUT_BATCH_SIZE="1", TABLE_REC_BATCH_SIZE="4", MODEL_CACHE_DIR=os.environ.get("MODEL_CACHE_DIR", "E:/hf_models/surya"))
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "src")]
 from zerocloud.parsing.layout_md import Box, boxes_to_markdown  # noqa: E402

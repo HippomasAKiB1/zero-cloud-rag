@@ -2,7 +2,7 @@
 # Replication, Track-4 (amendment 2026-12-16, section R). usage: run_rep.sh dev|test. Every step resumes; nobody opens the test pages before the end.
 cd "$(dirname "$0")/../.."
 export REP=$1; [ "$REP" = dev ] || [ "$REP" = test ] || exit 1
-PY="E:/Anaconda/envs/zerocloud/python.exe -X utf8"; SURYA="E:/envs/surya0171/Scripts/python.exe -X utf8"
+PY="${PY:-E:/Anaconda/envs/zerocloud/python.exe} -X utf8"; SURYA="${SURYA:-E:/envs/surya0171/Scripts/python.exe} -X utf8"
 O=results/replication/$REP; L=$O/logs; mkdir -p "$L"
 step() { n=$1; shift; "$@" >> "$L/$n.log" 2>&1; r=$?; echo "$n exit $r $(date +%H:%M)"; return $r; }
 q() { step "q_$1_$2_$3_${4:-e5h}" $PY scripts/rerun/e3_query.py --track "$2" --corpus "$1" --gen "$3" --retriever "${4:-e5h}" --max-tokens 48 --nfc; }

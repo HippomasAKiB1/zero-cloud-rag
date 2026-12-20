@@ -1,6 +1,8 @@
 """Unit tests for the Gradio UI interface and tri-state rendering."""
 
-import gradio as gr
+import pytest
+
+gr = pytest.importorskip("gradio")  # optional extra "ui"
 
 from zerocloud.pipeline import ZeroCloudPipeline
 from zerocloud.ui import (

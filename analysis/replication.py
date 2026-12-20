@@ -80,7 +80,7 @@ def main():
         out["summary"][f"lookup({c})"] = {"em": 100 * r["em"], "correct": r["correct"]}
     for k, v in em.items():
         for name, key in (("layout", "layout"), ("column", "column")):
-            out["summary"][k][name] = {g: round(100 * st.mean(v[i] for i, q in qs.items() if q[key] == g), 1) for g in sorted({q[key] for q in qs.values()})}
+            out["summary"][k][name] = {g: round(100 * st.mean(v[i] for i, q in qs.items() if q[key] == g), 4) for g in sorted({q[key] for q in qs.values()})}
     out["confirmatory"] = verdicts(em, qs)
     not_rent = [i for i, q in qs.items() if q["column"] != RENT]
     for name, a, b, ids in (("R6 S vs SF outside rent", "SF", "S", not_rent), ("R7 lookup(S) vs generator on S", "S", "lookup(S)", list(qs)), ("R8 SK vs S", "S", "SK", list(qs))):
@@ -100,7 +100,7 @@ def main():
     out["lookup_pairs"] = {f"lookup({c}) vs {c}{t}": compare(em[c + t], em[f"lookup({c})"], qs, list(qs)) for t in ("", "_3b") for c in ("S", "C", "L11", "L") if c + t in em}
     digits = {g: [i for i, q in qs.items() if meta[q["doc_id"]]["bengali_digits"] == b and not (t and q["layout"] == "T1")]  # post hoc (R.3); every T1 page has ASCII digits
               for g, b, t in (("ascii", False, 0), ("ascii_T2-T4", False, 1), ("bengali", True, 0))}
-    out["by_digits"] = {g: {"n": len(ids), "pages": len({qs[i]["doc_id"] for i in ids}), "em": {k: round(100 * st.mean(v[i] for i in ids), 1) for k, v in em.items()},
+    out["by_digits"] = {g: {"n": len(ids), "pages": len({qs[i]["doc_id"] for i in ids}), "em": {k: round(100 * st.mean(v[i] for i in ids), 4) for k, v in em.items()},
                             "pairs": {f"{b}{t} vs {a}{t}": compare(em[a + t], em[b + t], qs, ids) for t in ("", "_3b") for a, b in pairs if a + t in em and b + t in em}} for g, ids in digits.items()}
     out["by_digits_lookup_3b"] = {g: compare(em["S_3b"], em["lookup(S)"], qs, ids) for g, ids in digits.items() if "S_3b" in em}
     if "lookup(ST)" in em:
