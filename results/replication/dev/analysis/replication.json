@@ -307,6 +307,40 @@
     "মন্তব্য": 25.0
    }
   },
+  "ST": {
+   "em": 48.4375,
+   "correct": 31,
+   "em_spaces_ignored": 48.4375,
+   "right_page_first": 85.9375,
+   "right_page_top2": 95.3125,
+   "ci": [
+    39.0625,
+    59.375
+   ],
+   "shown_to_generator": {
+    "plot_number": 55,
+    "answer": 59,
+    "both": 52
+   },
+   "post_hoc": {
+    "withheld": 7,
+    "withheld_correct": 2,
+    "blank": 0,
+    "median_e2e_s": 4.31
+   },
+   "layout": {
+    "T1": 56.2,
+    "T2": 50.0,
+    "T3": 37.5,
+    "T4": 50.0
+   },
+   "column": {
+    "অংশ / হিস্যা": 18.8,
+    "জমির শ্রেণী": 75.0,
+    "বার্ষিক খাজনা": 50.0,
+    "মন্তব্য": 50.0
+   }
+  },
   "S_gold": {
    "em": 59.375,
    "correct": 38,
@@ -387,6 +421,22 @@
     "জমির শ্রেণী": 56.2,
     "বার্ষিক খাজনা": 50.0,
     "মন্তব্য": 43.8
+   }
+  },
+  "lookup(CK)": {
+   "em": 0.0,
+   "correct": 0,
+   "layout": {
+    "T1": 0,
+    "T2": 0,
+    "T3": 0,
+    "T4": 0
+   },
+   "column": {
+    "অংশ / হিস্যা": 0,
+    "জমির শ্রেণী": 0,
+    "বার্ষিক খাজনা": 0,
+    "মন্তব্য": 0
    }
   },
   "lookup(L)": {
@@ -484,6 +534,22 @@
     "বার্ষিক খাজনা": 0,
     "মন্তব্য": 0
    }
+  },
+  "lookup(ST)": {
+   "em": 79.6875,
+   "correct": 51,
+   "layout": {
+    "T1": 93.8,
+    "T2": 56.2,
+    "T3": 100,
+    "T4": 68.8
+   },
+   "column": {
+    "অংশ / হিস্যা": 87.5,
+    "জমির শ্রেণী": 81.2,
+    "বার্ষিক খাজনা": 68.8,
+    "মন্তব্য": 81.2
+   }
   }
  },
  "errors": {
@@ -538,6 +604,12 @@
    "correct": 14,
    "other_row": 20,
    "other_column": 4
+  },
+  "ST": {
+   "other_column": 16,
+   "correct": 31,
+   "other_row": 11,
+   "other": 6
   },
   "S_gold": {
    "other_column": 12,
@@ -803,6 +875,32 @@
    "lost": 9,
    "page_p": 0.375,
    "mcnemar_p": 0.266845703125
+  },
+  "ST vs SF": {
+   "n": 64,
+   "pages": 8,
+   "delta": 46.88,
+   "ci": [
+    39.06,
+    54.69
+   ],
+   "gained": 30,
+   "lost": 0,
+   "page_p": 0.0078125,
+   "mcnemar_p": 1.862645149230957e-09
+  },
+  "ST vs S": {
+   "n": 64,
+   "pages": 8,
+   "delta": 10.94,
+   "ci": [
+    4.69,
+    20.31
+   ],
+   "gained": 9,
+   "lost": 2,
+   "page_p": 0.0625,
+   "mcnemar_p": 0.0654296875
   }
  },
  "secondary_3b": {},
@@ -1002,6 +1100,32 @@
    "lost": 10,
    "page_p": 0.3125,
    "mcnemar_p": 0.1795654296875
+  },
+  "ST vs SF": {
+   "n": 64,
+   "pages": 8,
+   "delta": 46.88,
+   "ci": [
+    39.06,
+    54.69
+   ],
+   "gained": 30,
+   "lost": 0,
+   "page_p": 0.0078125,
+   "mcnemar_p": 1.862645149230957e-09
+  },
+  "ST vs S": {
+   "n": 64,
+   "pages": 8,
+   "delta": 10.94,
+   "ci": [
+    4.69,
+    20.31
+   ],
+   "gained": 9,
+   "lost": 2,
+   "page_p": 0.0625,
+   "mcnemar_p": 0.0654296875
   }
  },
  "outside_rent": {
@@ -1199,6 +1323,32 @@
    "lost": 7,
    "page_p": 0.5,
    "mcnemar_p": 0.34375
+  },
+  "ST vs SF": {
+   "n": 48,
+   "pages": 8,
+   "delta": 45.83,
+   "ci": [
+    37.5,
+    56.25
+   ],
+   "gained": 22,
+   "lost": 0,
+   "page_p": 0.0078125,
+   "mcnemar_p": 4.76837158203125e-07
+  },
+  "ST vs S": {
+   "n": 48,
+   "pages": 8,
+   "delta": 12.5,
+   "ci": [
+    4.17,
+    22.92
+   ],
+   "gained": 7,
+   "lost": 1,
+   "page_p": 0.125,
+   "mcnemar_p": 0.0703125
   }
  },
  "by_layout": {
@@ -2011,6 +2161,114 @@
     "page_p": 0.5,
     "mcnemar_p": 0.125
    }
+  },
+  "ST vs SF": {
+   "T1": {
+    "n": 16,
+    "pages": 2,
+    "delta": 56.25,
+    "ci": [
+     50.0,
+     62.5
+    ],
+    "gained": 9,
+    "lost": 0,
+    "page_p": 0.5,
+    "mcnemar_p": 0.00390625
+   },
+   "T2": {
+    "n": 16,
+    "pages": 2,
+    "delta": 43.75,
+    "ci": [
+     25.0,
+     62.5
+    ],
+    "gained": 7,
+    "lost": 0,
+    "page_p": 0.5,
+    "mcnemar_p": 0.015625
+   },
+   "T3": {
+    "n": 16,
+    "pages": 2,
+    "delta": 37.5,
+    "ci": [
+     37.5,
+     37.5
+    ],
+    "gained": 6,
+    "lost": 0,
+    "page_p": 0.5,
+    "mcnemar_p": 0.03125
+   },
+   "T4": {
+    "n": 16,
+    "pages": 2,
+    "delta": 50.0,
+    "ci": [
+     50.0,
+     50.0
+    ],
+    "gained": 8,
+    "lost": 0,
+    "page_p": 0.5,
+    "mcnemar_p": 0.0078125
+   }
+  },
+  "ST vs S": {
+   "T1": {
+    "n": 16,
+    "pages": 2,
+    "delta": 0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "gained": 0,
+    "lost": 0,
+    "page_p": 1.0,
+    "mcnemar_p": 1.0
+   },
+   "T2": {
+    "n": 16,
+    "pages": 2,
+    "delta": 25.0,
+    "ci": [
+     12.5,
+     37.5
+    ],
+    "gained": 5,
+    "lost": 1,
+    "page_p": 0.5,
+    "mcnemar_p": 0.21875
+   },
+   "T3": {
+    "n": 16,
+    "pages": 2,
+    "delta": 6.25,
+    "ci": [
+     0.0,
+     12.5
+    ],
+    "gained": 2,
+    "lost": 1,
+    "page_p": 1.0,
+    "mcnemar_p": 1.0
+   },
+   "T4": {
+    "n": 16,
+    "pages": 2,
+    "delta": 12.5,
+    "ci": [
+     12.5,
+     12.5
+    ],
+    "gained": 2,
+    "lost": 0,
+    "page_p": 0.5,
+    "mcnemar_p": 0.5
+   }
   }
  },
  "without_T1": {
@@ -2209,6 +2467,32 @@
    "page_p": 0.25,
    "mcnemar_p": 0.109375
   },
+  "ST vs SF": {
+   "n": 48,
+   "pages": 6,
+   "delta": 43.75,
+   "ci": [
+    33.33,
+    54.17
+   ],
+   "gained": 21,
+   "lost": 0,
+   "page_p": 0.03125,
+   "mcnemar_p": 9.5367431640625e-07
+  },
+  "ST vs S": {
+   "n": 48,
+   "pages": 6,
+   "delta": 14.58,
+   "ci": [
+    6.25,
+    25.0
+   ],
+   "gained": 9,
+   "lost": 2,
+   "page_p": 0.0625,
+   "mcnemar_p": 0.0654296875
+  },
   "lookup(S) vs S": {
    "n": 48,
    "pages": 6,
@@ -2276,6 +2560,19 @@
    "page_p": 0.5,
    "mcnemar_p": 0.4239501953125
   },
+  "lookup(ST) vs lookup(S)": {
+   "n": 64,
+   "pages": 8,
+   "delta": 0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "gained": 0,
+   "lost": 0,
+   "page_p": 1.0,
+   "mcnemar_p": 1.0
+  },
   "lookup(S) vs SK": {
    "n": 64,
    "pages": 8,
@@ -2304,16 +2601,19 @@
     "BX": 15.0,
     "C": 22.5,
     "CK": 20.0,
+    "ST": 45.0,
     "S_gold": 52.5,
     "lookup(A11)": 0,
     "lookup(BX)": 15.0,
     "lookup(C)": 40.0,
+    "lookup(CK)": 0,
     "lookup(L)": 7.5,
     "lookup(L11)": 17.5,
     "lookup(S)": 90.0,
     "lookup(SF)": 0,
     "lookup(SK)": 0,
-    "lookup(SR)": 0
+    "lookup(SR)": 0,
+    "lookup(ST)": 90.0
    },
    "pairs": {
     "S vs SF": {
@@ -2510,6 +2810,283 @@
      "lost": 3,
      "page_p": 1.0,
      "mcnemar_p": 1.0
+    },
+    "ST vs SF": {
+     "n": 40,
+     "pages": 5,
+     "delta": 45.0,
+     "ci": [
+      35.0,
+      55.0
+     ],
+     "gained": 18,
+     "lost": 0,
+     "page_p": 0.0625,
+     "mcnemar_p": 7.62939453125e-06
+    },
+    "ST vs S": {
+     "n": 40,
+     "pages": 5,
+     "delta": 5.0,
+     "ci": [
+      0.0,
+      10.0
+     ],
+     "gained": 3,
+     "lost": 1,
+     "page_p": 0.5,
+     "mcnemar_p": 0.625
+    }
+   }
+  },
+  "ascii_T2-T4": {
+   "n": 24,
+   "pages": 3,
+   "em": {
+    "L": 8.3,
+    "A11": 0,
+    "L11": 4.2,
+    "S": 29.2,
+    "SF": 0,
+    "SK": 37.5,
+    "BX": 4.2,
+    "C": 4.2,
+    "CK": 8.3,
+    "ST": 37.5,
+    "S_gold": 50.0,
+    "lookup(A11)": 0,
+    "lookup(BX)": 4.2,
+    "lookup(C)": 20.8,
+    "lookup(CK)": 0,
+    "lookup(L)": 12.5,
+    "lookup(L11)": 20.8,
+    "lookup(S)": 87.5,
+    "lookup(SF)": 0,
+    "lookup(SK)": 0,
+    "lookup(SR)": 0,
+    "lookup(ST)": 87.5
+   },
+   "pairs": {
+    "S vs SF": {
+     "n": 24,
+     "pages": 3,
+     "delta": 29.17,
+     "ci": [
+      12.5,
+      37.5
+     ],
+     "gained": 7,
+     "lost": 0,
+     "page_p": 0.25,
+     "mcnemar_p": 0.015625
+    },
+    "L11 vs A11": {
+     "n": 24,
+     "pages": 3,
+     "delta": 4.17,
+     "ci": [
+      0.0,
+      12.5
+     ],
+     "gained": 1,
+     "lost": 0,
+     "page_p": 1.0,
+     "mcnemar_p": 1.0
+    },
+    "L11 vs L": {
+     "n": 24,
+     "pages": 3,
+     "delta": -4.17,
+     "ci": [
+      -25.0,
+      12.5
+     ],
+     "gained": 1,
+     "lost": 2,
+     "page_p": 1.0,
+     "mcnemar_p": 1.0
+    },
+    "L11 vs BX": {
+     "n": 24,
+     "pages": 3,
+     "delta": 0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "gained": 1,
+     "lost": 1,
+     "page_p": 1.0,
+     "mcnemar_p": 1.0
+    },
+    "C vs L11": {
+     "n": 24,
+     "pages": 3,
+     "delta": 0,
+     "ci": [
+      -12.5,
+      12.5
+     ],
+     "gained": 1,
+     "lost": 1,
+     "page_p": 1.0,
+     "mcnemar_p": 1.0
+    },
+    "CK vs C": {
+     "n": 24,
+     "pages": 3,
+     "delta": 4.17,
+     "ci": [
+      0.0,
+      12.5
+     ],
+     "gained": 1,
+     "lost": 0,
+     "page_p": 1.0,
+     "mcnemar_p": 1.0
+    },
+    "SK vs CK": {
+     "n": 24,
+     "pages": 3,
+     "delta": 29.17,
+     "ci": [
+      25.0,
+      37.5
+     ],
+     "gained": 8,
+     "lost": 1,
+     "page_p": 0.25,
+     "mcnemar_p": 0.0390625
+    },
+    "SK vs SF": {
+     "n": 24,
+     "pages": 3,
+     "delta": 37.5,
+     "ci": [
+      25.0,
+      50.0
+     ],
+     "gained": 9,
+     "lost": 0,
+     "page_p": 0.25,
+     "mcnemar_p": 0.00390625
+    },
+    "S vs C": {
+     "n": 24,
+     "pages": 3,
+     "delta": 25.0,
+     "ci": [
+      0.0,
+      37.5
+     ],
+     "gained": 7,
+     "lost": 1,
+     "page_p": 0.5,
+     "mcnemar_p": 0.0703125
+    },
+    "S vs L11": {
+     "n": 24,
+     "pages": 3,
+     "delta": 25.0,
+     "ci": [
+      12.5,
+      37.5
+     ],
+     "gained": 6,
+     "lost": 0,
+     "page_p": 0.25,
+     "mcnemar_p": 0.03125
+    },
+    "C vs SF": {
+     "n": 24,
+     "pages": 3,
+     "delta": 4.17,
+     "ci": [
+      0.0,
+      12.5
+     ],
+     "gained": 1,
+     "lost": 0,
+     "page_p": 1.0,
+     "mcnemar_p": 1.0
+    },
+    "C vs BX": {
+     "n": 24,
+     "pages": 3,
+     "delta": 0,
+     "ci": [
+      -12.5,
+      12.5
+     ],
+     "gained": 1,
+     "lost": 1,
+     "page_p": 1.0,
+     "mcnemar_p": 1.0
+    },
+    "S vs L": {
+     "n": 24,
+     "pages": 3,
+     "delta": 20.83,
+     "ci": [
+      12.5,
+      37.5
+     ],
+     "gained": 6,
+     "lost": 1,
+     "page_p": 0.25,
+     "mcnemar_p": 0.125
+    },
+    "C vs L": {
+     "n": 24,
+     "pages": 3,
+     "delta": -4.17,
+     "ci": [
+      -25.0,
+      12.5
+     ],
+     "gained": 1,
+     "lost": 2,
+     "page_p": 1.0,
+     "mcnemar_p": 1.0
+    },
+    "BX vs L": {
+     "n": 24,
+     "pages": 3,
+     "delta": -4.17,
+     "ci": [
+      -25.0,
+      12.5
+     ],
+     "gained": 1,
+     "lost": 2,
+     "page_p": 1.0,
+     "mcnemar_p": 1.0
+    },
+    "ST vs SF": {
+     "n": 24,
+     "pages": 3,
+     "delta": 37.5,
+     "ci": [
+      25.0,
+      50.0
+     ],
+     "gained": 9,
+     "lost": 0,
+     "page_p": 0.25,
+     "mcnemar_p": 0.00390625
+    },
+    "ST vs S": {
+     "n": 24,
+     "pages": 3,
+     "delta": 8.33,
+     "ci": [
+      0.0,
+      12.5
+     ],
+     "gained": 3,
+     "lost": 1,
+     "page_p": 0.5,
+     "mcnemar_p": 0.625
     }
    }
   },
@@ -2526,16 +3103,19 @@
     "BX": 8.3,
     "C": 25.0,
     "CK": 25.0,
+    "ST": 54.2,
     "S_gold": 70.8,
     "lookup(A11)": 0,
     "lookup(BX)": 12.5,
     "lookup(C)": 54.2,
+    "lookup(CK)": 0,
     "lookup(L)": 25.0,
     "lookup(L11)": 8.3,
     "lookup(S)": 62.5,
     "lookup(SF)": 0,
     "lookup(SK)": 0,
-    "lookup(SR)": 0
+    "lookup(SR)": 0,
+    "lookup(ST)": 62.5
    },
    "pairs": {
     "S vs SF": {
@@ -2732,11 +3312,260 @@
      "lost": 6,
      "page_p": 0.5,
      "mcnemar_p": 0.125
+    },
+    "ST vs SF": {
+     "n": 24,
+     "pages": 3,
+     "delta": 50.0,
+     "ci": [
+      37.5,
+      62.5
+     ],
+     "gained": 12,
+     "lost": 0,
+     "page_p": 0.25,
+     "mcnemar_p": 0.00048828125
+    },
+    "ST vs S": {
+     "n": 24,
+     "pages": 3,
+     "delta": 20.83,
+     "ci": [
+      12.5,
+      37.5
+     ],
+     "gained": 6,
+     "lost": 1,
+     "page_p": 0.25,
+     "mcnemar_p": 0.125
     }
    }
   }
  },
  "by_digits_lookup_3b": {},
+ "contains": {
+  "S vs SF": {
+   "n": 64,
+   "pages": 8,
+   "delta": 35.94,
+   "ci": [
+    26.56,
+    45.31
+   ],
+   "gained": 23,
+   "lost": 0,
+   "page_p": 0.0078125,
+   "mcnemar_p": 2.384185791015625e-07
+  },
+  "L11 vs A11": {
+   "n": 64,
+   "pages": 8,
+   "delta": 10.94,
+   "ci": [
+    4.69,
+    17.19
+   ],
+   "gained": 7,
+   "lost": 0,
+   "page_p": 0.0625,
+   "mcnemar_p": 0.015625
+  },
+  "L11 vs L": {
+   "n": 64,
+   "pages": 8,
+   "delta": -9.38,
+   "ci": [
+    -20.31,
+    0.0
+   ],
+   "gained": 4,
+   "lost": 10,
+   "page_p": 0.25,
+   "mcnemar_p": 0.1795654296875
+  },
+  "L11 vs BX": {
+   "n": 64,
+   "pages": 8,
+   "delta": -1.56,
+   "ci": [
+    -6.25,
+    3.12
+   ],
+   "gained": 4,
+   "lost": 5,
+   "page_p": 1.0,
+   "mcnemar_p": 1.0
+  },
+  "C vs L11": {
+   "n": 64,
+   "pages": 8,
+   "delta": 12.5,
+   "ci": [
+    0.0,
+    25.0
+   ],
+   "gained": 12,
+   "lost": 4,
+   "page_p": 0.1875,
+   "mcnemar_p": 0.076812744140625
+  },
+  "CK vs C": {
+   "n": 64,
+   "pages": 8,
+   "delta": -1.56,
+   "ci": [
+    -7.81,
+    4.69
+   ],
+   "gained": 4,
+   "lost": 5,
+   "page_p": 1.0,
+   "mcnemar_p": 1.0
+  },
+  "SK vs CK": {
+   "n": 64,
+   "pages": 8,
+   "delta": 37.5,
+   "ci": [
+    31.25,
+    45.31
+   ],
+   "gained": 27,
+   "lost": 3,
+   "page_p": 0.0078125,
+   "mcnemar_p": 8.430331945419312e-06
+  },
+  "SK vs SF": {
+   "n": 64,
+   "pages": 8,
+   "delta": 57.81,
+   "ci": [
+    46.88,
+    70.31
+   ],
+   "gained": 37,
+   "lost": 0,
+   "page_p": 0.0078125,
+   "mcnemar_p": 1.4551915228366852e-11
+  },
+  "S vs C": {
+   "n": 64,
+   "pages": 8,
+   "delta": 14.06,
+   "ci": [
+    1.56,
+    28.12
+   ],
+   "gained": 15,
+   "lost": 6,
+   "page_p": 0.1875,
+   "mcnemar_p": 0.0783538818359375
+  },
+  "S vs L11": {
+   "n": 64,
+   "pages": 8,
+   "delta": 26.56,
+   "ci": [
+    17.19,
+    34.38
+   ],
+   "gained": 20,
+   "lost": 3,
+   "page_p": 0.015625,
+   "mcnemar_p": 0.00048828125
+  },
+  "C vs SF": {
+   "n": 64,
+   "pages": 8,
+   "delta": 21.88,
+   "ci": [
+    7.81,
+    35.94
+   ],
+   "gained": 15,
+   "lost": 1,
+   "page_p": 0.0625,
+   "mcnemar_p": 0.000518798828125
+  },
+  "C vs BX": {
+   "n": 64,
+   "pages": 8,
+   "delta": 10.94,
+   "ci": [
+    1.56,
+    21.88
+   ],
+   "gained": 8,
+   "lost": 1,
+   "page_p": 0.15625,
+   "mcnemar_p": 0.0390625
+  },
+  "S vs L": {
+   "n": 64,
+   "pages": 8,
+   "delta": 17.19,
+   "ci": [
+    7.81,
+    26.56
+   ],
+   "gained": 15,
+   "lost": 4,
+   "page_p": 0.03125,
+   "mcnemar_p": 0.0192108154296875
+  },
+  "C vs L": {
+   "n": 64,
+   "pages": 8,
+   "delta": 3.12,
+   "ci": [
+    -9.38,
+    17.19
+   ],
+   "gained": 9,
+   "lost": 7,
+   "page_p": 0.84375,
+   "mcnemar_p": 0.803619384765625
+  },
+  "BX vs L": {
+   "n": 64,
+   "pages": 8,
+   "delta": -7.81,
+   "ci": [
+    -20.31,
+    3.12
+   ],
+   "gained": 4,
+   "lost": 9,
+   "page_p": 0.375,
+   "mcnemar_p": 0.266845703125
+  },
+  "ST vs SF": {
+   "n": 64,
+   "pages": 8,
+   "delta": 46.88,
+   "ci": [
+    39.06,
+    54.69
+   ],
+   "gained": 30,
+   "lost": 0,
+   "page_p": 0.0078125,
+   "mcnemar_p": 1.862645149230957e-09
+  },
+  "ST vs S": {
+   "n": 64,
+   "pages": 8,
+   "delta": 10.94,
+   "ci": [
+    4.69,
+    20.31
+   ],
+   "gained": 9,
+   "lost": 2,
+   "page_p": 0.0625,
+   "mcnemar_p": 0.0654296875
+  }
+ },
  "both_shown": {
   "S vs SF": {
    "n": 40,
@@ -2932,6 +3761,32 @@
    "lost": 2,
    "page_p": 0.75,
    "mcnemar_p": 0.6875
+  },
+  "ST vs SF": {
+   "n": 41,
+   "pages": 8,
+   "delta": 53.66,
+   "ci": [
+    42.11,
+    69.44
+   ],
+   "gained": 22,
+   "lost": 0,
+   "page_p": 0.015625,
+   "mcnemar_p": 4.76837158203125e-07
+  },
+  "ST vs S": {
+   "n": 51,
+   "pages": 8,
+   "delta": 7.84,
+   "ci": [
+    1.67,
+    19.15
+   ],
+   "gained": 6,
+   "lost": 2,
+   "page_p": 0.25,
+   "mcnemar_p": 0.2890625
   }
  },
  "plot_number_in_parse_by_digits": {

@@ -9,3 +9,29 @@ S {'n': 64, 'em': 0.796875, 'correct': 51, 'right_page': 55, 'no_row': 9}
 SF {'n': 64, 'em': 0.0, 'correct': 0, 'right_page': 0, 'no_row': 64}
 SK {'n': 64, 'em': 0.0, 'correct': 0, 'right_page': 0, 'no_row': 64}
 SR {'n': 64, 'em': 0.0, 'correct': 0, 'right_page': 0, 'no_row': 64}
+E:\AIUB\Research\zero-cloud-rag\scripts\rerun\common.py:11: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml
+A11 {'n': 64, 'em': 0.0, 'correct': 0, 'right_page': 0, 'no_row': 64}
+BX {'n': 64, 'em': 0.140625, 'correct': 9, 'right_page': 25, 'no_row': 39}
+C {'n': 64, 'em': 0.453125, 'correct': 29, 'right_page': 61, 'no_row': 3}
+CK {'n': 64, 'em': 0.0, 'correct': 0, 'right_page': 0, 'no_row': 64}
+L {'n': 64, 'em': 0.140625, 'correct': 9, 'right_page': 64, 'no_row': 0}
+L11 {'n': 64, 'em': 0.140625, 'correct': 9, 'right_page': 61, 'no_row': 3}
+S {'n': 64, 'em': 0.796875, 'correct': 51, 'right_page': 55, 'no_row': 9}
+SF {'n': 64, 'em': 0.0, 'correct': 0, 'right_page': 0, 'no_row': 64}
+SK {'n': 64, 'em': 0.0, 'correct': 0, 'right_page': 0, 'no_row': 64}
+SR {'n': 64, 'em': 0.0, 'correct': 0, 'right_page': 0, 'no_row': 64}
+ST {'n': 64, 'em': 0.796875, 'correct': 51, 'right_page': 55, 'no_row': 9}
+E:\AIUB\Research\zero-cloud-rag\scripts\rerun\common.py:11: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml
+A11 {'n': 64, 'em': 0.0, 'correct': 0, 'right_page': 0, 'no_row': 64}
+BX {'n': 64, 'em': 0.140625, 'correct': 9, 'right_page': 25, 'no_row': 39}
+C {'n': 64, 'em': 0.453125, 'correct': 29, 'right_page': 61, 'no_row': 3}
+CK {'n': 64, 'em': 0.0, 'correct': 0, 'right_page': 0, 'no_row': 64}
+L {'n': 64, 'em': 0.140625, 'correct': 9, 'right_page': 64, 'no_row': 0}
+L11 {'n': 64, 'em': 0.140625, 'correct': 9, 'right_page': 61, 'no_row': 3}
+S {'n': 64, 'em': 0.796875, 'correct': 51, 'right_page': 55, 'no_row': 9}
+SF {'n': 64, 'em': 0.0, 'correct': 0, 'right_page': 0, 'no_row': 64}
+SK {'n': 64, 'em': 0.0, 'correct': 0, 'right_page': 0, 'no_row': 64}
+SR {'n': 64, 'em': 0.0, 'correct': 0, 'right_page': 0, 'no_row': 64}
+ST {'n': 64, 'em': 0.796875, 'correct': 51, 'right_page': 55, 'no_row': 9}

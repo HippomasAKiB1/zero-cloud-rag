@@ -1370,6 +1370,463 @@
    }
   ]
  },
+ "CK": {
+  "n": 64,
+  "em": 0.0,
+  "correct": 0,
+  "right_page": 0,
+  "no_row": 64,
+  "records": [
+   {
+    "query_id": "t4_000",
+    "doc_id": "repdev_01",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_001",
+    "doc_id": "repdev_01",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_002",
+    "doc_id": "repdev_01",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_003",
+    "doc_id": "repdev_01",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_004",
+    "doc_id": "repdev_01",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_005",
+    "doc_id": "repdev_01",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_006",
+    "doc_id": "repdev_01",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_007",
+    "doc_id": "repdev_01",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_010",
+    "doc_id": "repdev_02",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_011",
+    "doc_id": "repdev_02",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_012",
+    "doc_id": "repdev_02",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_013",
+    "doc_id": "repdev_02",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_014",
+    "doc_id": "repdev_02",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_015",
+    "doc_id": "repdev_02",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_016",
+    "doc_id": "repdev_02",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_017",
+    "doc_id": "repdev_02",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_020",
+    "doc_id": "repdev_03",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_021",
+    "doc_id": "repdev_03",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_022",
+    "doc_id": "repdev_03",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_023",
+    "doc_id": "repdev_03",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_024",
+    "doc_id": "repdev_03",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_025",
+    "doc_id": "repdev_03",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_026",
+    "doc_id": "repdev_03",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_027",
+    "doc_id": "repdev_03",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_030",
+    "doc_id": "repdev_04",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_031",
+    "doc_id": "repdev_04",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_032",
+    "doc_id": "repdev_04",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_033",
+    "doc_id": "repdev_04",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_034",
+    "doc_id": "repdev_04",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_035",
+    "doc_id": "repdev_04",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_036",
+    "doc_id": "repdev_04",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_037",
+    "doc_id": "repdev_04",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_040",
+    "doc_id": "repdev_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_041",
+    "doc_id": "repdev_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_042",
+    "doc_id": "repdev_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_043",
+    "doc_id": "repdev_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_044",
+    "doc_id": "repdev_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_045",
+    "doc_id": "repdev_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_046",
+    "doc_id": "repdev_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_047",
+    "doc_id": "repdev_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_050",
+    "doc_id": "repdev_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_051",
+    "doc_id": "repdev_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_052",
+    "doc_id": "repdev_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_053",
+    "doc_id": "repdev_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_054",
+    "doc_id": "repdev_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_055",
+    "doc_id": "repdev_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_056",
+    "doc_id": "repdev_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_057",
+    "doc_id": "repdev_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_060",
+    "doc_id": "repdev_07",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_061",
+    "doc_id": "repdev_07",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_062",
+    "doc_id": "repdev_07",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_063",
+    "doc_id": "repdev_07",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_064",
+    "doc_id": "repdev_07",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_065",
+    "doc_id": "repdev_07",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_066",
+    "doc_id": "repdev_07",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_067",
+    "doc_id": "repdev_07",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_070",
+    "doc_id": "repdev_08",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_071",
+    "doc_id": "repdev_08",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_072",
+    "doc_id": "repdev_08",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_073",
+    "doc_id": "repdev_08",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_074",
+    "doc_id": "repdev_08",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_075",
+    "doc_id": "repdev_08",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_076",
+    "doc_id": "repdev_08",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_077",
+    "doc_id": "repdev_08",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   }
+  ]
+ },
  "L": {
   "n": 64,
   "em": 0.140625,
@@ -4109,6 +4566,463 @@
     "answer": "",
     "page": null,
     "em": 0.0
+   }
+  ]
+ },
+ "ST": {
+  "n": 64,
+  "em": 0.796875,
+  "correct": 51,
+  "right_page": 55,
+  "no_row": 9,
+  "records": [
+   {
+    "query_id": "t4_000",
+    "doc_id": "repdev_01",
+    "answer": "3 আনা 19 গণ্ডা",
+    "page": "repdev_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_001",
+    "doc_id": "repdev_01",
+    "answer": "দান সূত্রে প্রাপ্ত",
+    "page": "repdev_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_002",
+    "doc_id": "repdev_01",
+    "answer": "83 টাকা 75 পয়সা",
+    "page": "repdev_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_003",
+    "doc_id": "repdev_01",
+    "answer": "চালা",
+    "page": "repdev_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_004",
+    "doc_id": "repdev_01",
+    "answer": "15 টাকা 00 পয়সা",
+    "page": "repdev_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_005",
+    "doc_id": "repdev_01",
+    "answer": "নাল",
+    "page": "repdev_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_006",
+    "doc_id": "repdev_01",
+    "answer": "ইজারাকৃত",
+    "page": "repdev_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_007",
+    "doc_id": "repdev_01",
+    "answer": "1 আনা 16 গণ্ডা 1 কড়া",
+    "page": "repdev_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_010",
+    "doc_id": "repdev_02",
+    "answer": "6 আনা 13 গণ্ডা",
+    "page": "repdev_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_011",
+    "doc_id": "repdev_02",
+    "answer": "গোচারণ",
+    "page": "repdev_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_012",
+    "doc_id": "repdev_02",
+    "answer": "নাসির মিয়া",
+    "page": "repdev_02",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_013",
+    "doc_id": "repdev_02",
+    "answer": "83 টাকা 50 পয়সা",
+    "page": "repdev_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_014",
+    "doc_id": "repdev_02",
+    "answer": "ভিটি",
+    "page": "repdev_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_015",
+    "doc_id": "repdev_02",
+    "answer": "দখলীয়",
+    "page": "repdev_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_016",
+    "doc_id": "repdev_02",
+    "answer": "দান সূত্রে প্রাপ্ত",
+    "page": "repdev_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_017",
+    "doc_id": "repdev_02",
+    "answer": "15 আনা 12 গণ্ডা",
+    "page": "repdev_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_020",
+    "doc_id": "repdev_03",
+    "answer": "রেকর্ডীয়",
+    "page": "repdev_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_021",
+    "doc_id": "repdev_03",
+    "answer": "১৪ আনা ৮ গণ্ডা",
+    "page": "repdev_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_022",
+    "doc_id": "repdev_03",
+    "answer": "অর্পিত সম্পত্তি",
+    "page": "repdev_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_023",
+    "doc_id": "repdev_03",
+    "answer": "৮৬ টাকা ৫০ পয়সা",
+    "page": "repdev_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_024",
+    "doc_id": "repdev_03",
+    "answer": "নালা",
+    "page": "repdev_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_025",
+    "doc_id": "repdev_03",
+    "answer": "১৩ আনা ১৭ গণ্ডা ২ কড়া",
+    "page": "repdev_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_026",
+    "doc_id": "repdev_03",
+    "answer": "২৬ টাকা ২৫ পয়সা",
+    "page": "repdev_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_027",
+    "doc_id": "repdev_03",
+    "answer": "বাঁশঝাড়",
+    "page": "repdev_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_030",
+    "doc_id": "repdev_04",
+    "answer": "2 আনা 7 গণ্ডা",
+    "page": "repdev_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_031",
+    "doc_id": "repdev_04",
+    "answer": "বৰ্গা চাষকৃত",
+    "page": "repdev_04",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_032",
+    "doc_id": "repdev_04",
+    "answer": "নাল",
+    "page": "repdev_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_033",
+    "doc_id": "repdev_04",
+    "answer": "৪5 টাকা ০০ পয়সা",
+    "page": "repdev_04",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_034",
+    "doc_id": "repdev_04",
+    "answer": "এওয়াজ সূত্রে প্রাপ্ত",
+    "page": "repdev_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_035",
+    "doc_id": "repdev_04",
+    "answer": "61 টাকা 50 পয়সা",
+    "page": "repdev_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_036",
+    "doc_id": "repdev_04",
+    "answer": "3 আনা 19 গণ্ডা",
+    "page": "repdev_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_037",
+    "doc_id": "repdev_04",
+    "answer": "বাড়ি",
+    "page": "repdev_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_040",
+    "doc_id": "repdev_05",
+    "answer": "খাস খতিয়ানভুক্ত",
+    "page": "repdev_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_041",
+    "doc_id": "repdev_05",
+    "answer": "৭৮ টাকা ৭৫ পয়সা",
+    "page": "repdev_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_042",
+    "doc_id": "repdev_05",
+    "answer": "পতিত জমি",
+    "page": "repdev_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_043",
+    "doc_id": "repdev_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_044",
+    "doc_id": "repdev_05",
+    "answer": "দখলীয়",
+    "page": "repdev_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_045",
+    "doc_id": "repdev_05",
+    "answer": "১২ আনা ১৬ গণ্ডা ২ কড়া",
+    "page": "repdev_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_046",
+    "doc_id": "repdev_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_047",
+    "doc_id": "repdev_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_050",
+    "doc_id": "repdev_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_051",
+    "doc_id": "repdev_06",
+    "answer": "৫১ টাকা ০০ পয়সা",
+    "page": "repdev_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_052",
+    "doc_id": "repdev_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_053",
+    "doc_id": "repdev_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_054",
+    "doc_id": "repdev_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_055",
+    "doc_id": "repdev_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_056",
+    "doc_id": "repdev_06",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_057",
+    "doc_id": "repdev_06",
+    "answer": "৯ আনা ১২ গণ্ডা",
+    "page": "repdev_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_060",
+    "doc_id": "repdev_07",
+    "answer": "দান সূত্রে প্রাপ্ত",
+    "page": "repdev_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_061",
+    "doc_id": "repdev_07",
+    "answer": "কবরস্থান",
+    "page": "repdev_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_062",
+    "doc_id": "repdev_07",
+    "answer": "11 আনা 16 গণ্ডা 1 কড়া",
+    "page": "repdev_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_063",
+    "doc_id": "repdev_07",
+    "answer": "নাল",
+    "page": "repdev_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_064",
+    "doc_id": "repdev_07",
+    "answer": "66 টাকা ০০ পয়সা",
+    "page": "repdev_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_065",
+    "doc_id": "repdev_07",
+    "answer": "6 আনা 16 গণ্ডা 1 কড়া",
+    "page": "repdev_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_066",
+    "doc_id": "repdev_07",
+    "answer": "14 টাকা 00 পয়সা",
+    "page": "repdev_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_067",
+    "doc_id": "repdev_07",
+    "answer": "পৈতৃক সূত্রে প্রাপ্ত",
+    "page": "repdev_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_070",
+    "doc_id": "repdev_08",
+    "answer": "68 টাকা 00 পয়সা",
+    "page": "repdev_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_071",
+    "doc_id": "repdev_08",
+    "answer": "এওয়াজ সূত্রে প্রাপ্ত",
+    "page": "repdev_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_072",
+    "doc_id": "repdev_08",
+    "answer": "ধানী জমি",
+    "page": "repdev_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_073",
+    "doc_id": "repdev_08",
+    "answer": "ভিটি",
+    "page": "repdev_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_074",
+    "doc_id": "repdev_08",
+    "answer": "মামলাধীন",
+    "page": "repdev_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_075",
+    "doc_id": "repdev_08",
+    "answer": "৪০ টাকা 50 পয়সা",
+    "page": "repdev_08",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_076",
+    "doc_id": "repdev_08",
+    "answer": "4 আনা 6 গণ্ডা 1 কড়া",
+    "page": "repdev_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_077",
+    "doc_id": "repdev_08",
+    "answer": "4 আনা 3 গণ্ডা",
+    "page": "repdev_08",
+    "em": 1.0
    }
   ]
  }

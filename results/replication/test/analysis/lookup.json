@@ -26968,5 +26968,2702 @@
     "em": 0.0
    }
   ]
+ },
+ "ST": {
+  "n": 384,
+  "em": 0.770833,
+  "correct": 296,
+  "right_page": 327,
+  "no_row": 57,
+  "records": [
+   {
+    "query_id": "t4_000",
+    "doc_id": "rep_01",
+    "answer": "রেকর্ডীয়",
+    "page": "rep_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_001",
+    "doc_id": "rep_01",
+    "answer": "অর্পিত সম্পত্তি",
+    "page": "rep_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_002",
+    "doc_id": "rep_01",
+    "answer": "10 আনা ৪ গণ্ডা 1 কড়া",
+    "page": "rep_01",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_003",
+    "doc_id": "rep_01",
+    "answer": "চর জমি",
+    "page": "rep_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_004",
+    "doc_id": "rep_01",
+    "answer": "পুকুর",
+    "page": "rep_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_005",
+    "doc_id": "rep_01",
+    "answer": "22 টাকা 00 পয়সা",
+    "page": "rep_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_006",
+    "doc_id": "rep_01",
+    "answer": "95 টাকা 00 পয়সা",
+    "page": "rep_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_007",
+    "doc_id": "rep_01",
+    "answer": "12 আনা 4 গণ্ডা 3 কড়া",
+    "page": "rep_01",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_010",
+    "doc_id": "rep_02",
+    "answer": "হালট",
+    "page": "rep_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_011",
+    "doc_id": "rep_02",
+    "answer": "বউননামা মূলে",
+    "page": "rep_02",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_012",
+    "doc_id": "rep_02",
+    "answer": "ধানী জমি",
+    "page": "rep_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_013",
+    "doc_id": "rep_02",
+    "answer": "রেকর্ডীয়",
+    "page": "rep_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_014",
+    "doc_id": "rep_02",
+    "answer": "72 টাকা 25 পয়সা",
+    "page": "rep_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_015",
+    "doc_id": "rep_02",
+    "answer": "14 আনা 2 গণ্ডা 1 কড়া",
+    "page": "rep_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_016",
+    "doc_id": "rep_02",
+    "answer": "7 আনা 11 গণ্ডা",
+    "page": "rep_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_017",
+    "doc_id": "rep_02",
+    "answer": "74 টাকা 75 পয়সা",
+    "page": "rep_02",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_020",
+    "doc_id": "rep_03",
+    "answer": "9 টাকা 25 পয়সা",
+    "page": "rep_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_021",
+    "doc_id": "rep_03",
+    "answer": "মামলাধীন",
+    "page": "rep_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_022",
+    "doc_id": "rep_03",
+    "answer": "পতিত জমি",
+    "page": "rep_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_023",
+    "doc_id": "rep_03",
+    "answer": "5 আনা 14 গণ্ডা",
+    "page": "rep_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_024",
+    "doc_id": "rep_03",
+    "answer": "পৈতৃক সূত্রে প্রাপ্ত",
+    "page": "rep_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_025",
+    "doc_id": "rep_03",
+    "answer": "13 আনা 9 গণ্ডা",
+    "page": "rep_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_026",
+    "doc_id": "rep_03",
+    "answer": "বাঁশঝাড়",
+    "page": "rep_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_027",
+    "doc_id": "rep_03",
+    "answer": "72 টাকা 50 পয়সা",
+    "page": "rep_03",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_030",
+    "doc_id": "rep_04",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_031",
+    "doc_id": "rep_04",
+    "answer": "১০ আনা ৪ গণ্ডা ১ কড়া",
+    "page": "rep_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_032",
+    "doc_id": "rep_04",
+    "answer": "খেলার মাঠ",
+    "page": "rep_04",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_033",
+    "doc_id": "rep_04",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_034",
+    "doc_id": "rep_04",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_035",
+    "doc_id": "rep_04",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_036",
+    "doc_id": "rep_04",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_037",
+    "doc_id": "rep_04",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_040",
+    "doc_id": "rep_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_041",
+    "doc_id": "rep_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_042",
+    "doc_id": "rep_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_043",
+    "doc_id": "rep_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_044",
+    "doc_id": "rep_05",
+    "answer": "১৩ আনা ১৮ গণ্ডা ৩ কড়া",
+    "page": "rep_05",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_045",
+    "doc_id": "rep_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_046",
+    "doc_id": "rep_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_047",
+    "doc_id": "rep_05",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_050",
+    "doc_id": "rep_06",
+    "answer": "1 আনা 8 গণ্ডা 2 কড়া",
+    "page": "rep_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_051",
+    "doc_id": "rep_06",
+    "answer": "মামলাধীন",
+    "page": "rep_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_052",
+    "doc_id": "rep_06",
+    "answer": "৪ টাকা ০০ পয়সা",
+    "page": "rep_06",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_053",
+    "doc_id": "rep_06",
+    "answer": "66 টাকা 50 পয়সা",
+    "page": "rep_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_054",
+    "doc_id": "rep_06",
+    "answer": "বিক্রয় সূত্রে প্রাপ্ত",
+    "page": "rep_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_055",
+    "doc_id": "rep_06",
+    "answer": "4 আনা 12 গণা 2 কড়া",
+    "page": "rep_06",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_056",
+    "doc_id": "rep_06",
+    "answer": "পুকুর",
+    "page": "rep_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_057",
+    "doc_id": "rep_06",
+    "answer": "ভিটি",
+    "page": "rep_06",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_060",
+    "doc_id": "rep_07",
+    "answer": "৭৪ টাকা ৭৫ পয়সা",
+    "page": "rep_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_061",
+    "doc_id": "rep_07",
+    "answer": "নাল",
+    "page": "rep_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_062",
+    "doc_id": "rep_07",
+    "answer": "ইজারাকৃত",
+    "page": "rep_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_063",
+    "doc_id": "rep_07",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_064",
+    "doc_id": "rep_07",
+    "answer": "১০ টাকা ৭৫ পয়সা",
+    "page": "rep_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_065",
+    "doc_id": "rep_07",
+    "answer": "১১ আনা ১ গণ্ডা ৩ কডা",
+    "page": "rep_07",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_066",
+    "doc_id": "rep_07",
+    "answer": "বিক্রয় সূত্রে প্রাপ্ত",
+    "page": "rep_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_067",
+    "doc_id": "rep_07",
+    "answer": "ভিটি",
+    "page": "rep_07",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_070",
+    "doc_id": "rep_08",
+    "answer": "পৈতৃক সূত্রে প্রাপ্ত",
+    "page": "rep_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_071",
+    "doc_id": "rep_08",
+    "answer": "14 আনা 14 গণ্ডা",
+    "page": "rep_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_072",
+    "doc_id": "rep_08",
+    "answer": "7 আনা 1 গণ্ডা 3 কডা",
+    "page": "rep_08",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_073",
+    "doc_id": "rep_08",
+    "answer": "কবরস্থান",
+    "page": "rep_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_074",
+    "doc_id": "rep_08",
+    "answer": "রেকর্ডীয়",
+    "page": "rep_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_075",
+    "doc_id": "rep_08",
+    "answer": "5 টাকা 00 পয়সা",
+    "page": "rep_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_076",
+    "doc_id": "rep_08",
+    "answer": "পতিত জমি",
+    "page": "rep_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_077",
+    "doc_id": "rep_08",
+    "answer": "90 টাকা 25 পয়সা",
+    "page": "rep_08",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_080",
+    "doc_id": "rep_09",
+    "answer": "6 আনা 13 গণ্ডা 3 কড়া",
+    "page": "rep_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_081",
+    "doc_id": "rep_09",
+    "answer": "এওয়াজ সূত্রে প্রাপ্ত",
+    "page": "rep_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_082",
+    "doc_id": "rep_09",
+    "answer": "খেলার মাঠ",
+    "page": "rep_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_083",
+    "doc_id": "rep_09",
+    "answer": "5 টাকা ০০ পয়সা",
+    "page": "rep_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_084",
+    "doc_id": "rep_09",
+    "answer": "16 টাকা 00 পয়সা",
+    "page": "rep_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_085",
+    "doc_id": "rep_09",
+    "answer": "5 আনা 17 গণ্ডা 2 কড়া",
+    "page": "rep_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_086",
+    "doc_id": "rep_09",
+    "answer": "দান সূত্রে প্রাপ্ত",
+    "page": "rep_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_087",
+    "doc_id": "rep_09",
+    "answer": "রাস্তা",
+    "page": "rep_09",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_090",
+    "doc_id": "rep_10",
+    "answer": "21 টাকা 75 পয়সা",
+    "page": "rep_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_091",
+    "doc_id": "rep_10",
+    "answer": "7 টাকা 75 পয়সা",
+    "page": "rep_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_092",
+    "doc_id": "rep_10",
+    "answer": "অর্পিত সম্পত্তি",
+    "page": "rep_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_093",
+    "doc_id": "rep_10",
+    "answer": "9 আনা 19 গণ্ডা",
+    "page": "rep_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_094",
+    "doc_id": "rep_10",
+    "answer": "দোকান",
+    "page": "rep_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_095",
+    "doc_id": "rep_10",
+    "answer": "ওয়াকফ সম্পত্তি",
+    "page": "rep_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_096",
+    "doc_id": "rep_10",
+    "answer": "বাগান",
+    "page": "rep_10",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_097",
+    "doc_id": "rep_10",
+    "answer": "5 আনা 7 গগু 1 কড়া",
+    "page": "rep_10",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_100",
+    "doc_id": "rep_11",
+    "answer": "1 আনা 5 গণা 3 কড়া",
+    "page": "rep_11",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_101",
+    "doc_id": "rep_11",
+    "answer": "বৰ্গা চাষকৃত",
+    "page": "rep_11",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_102",
+    "doc_id": "rep_11",
+    "answer": "ডোবা",
+    "page": "rep_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_103",
+    "doc_id": "rep_11",
+    "answer": "19 টাকা 50 পয়সা",
+    "page": "rep_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_104",
+    "doc_id": "rep_11",
+    "answer": "49 টাকা 25 পয়সা",
+    "page": "rep_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_105",
+    "doc_id": "rep_11",
+    "answer": "অর্পিত সম্পত্তি",
+    "page": "rep_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_106",
+    "doc_id": "rep_11",
+    "answer": "পতিত জমি",
+    "page": "rep_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_107",
+    "doc_id": "rep_11",
+    "answer": "5 আনা 3 গণ্ডা",
+    "page": "rep_11",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_110",
+    "doc_id": "rep_12",
+    "answer": "বণ্টননামা মূলে",
+    "page": "rep_12",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_111",
+    "doc_id": "rep_12",
+    "answer": "খেলার মাঠ",
+    "page": "rep_12",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_112",
+    "doc_id": "rep_12",
+    "answer": "14 টাকা 75 পয়সা",
+    "page": "rep_12",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_113",
+    "doc_id": "rep_12",
+    "answer": "82 টাকা 50 পয়সা",
+    "page": "rep_12",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_114",
+    "doc_id": "rep_12",
+    "answer": "বৰ্গা চাষকৃত",
+    "page": "rep_12",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_115",
+    "doc_id": "rep_12",
+    "answer": "6 আনা 16 গণ্ডা 2 কড়া",
+    "page": "rep_12",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_116",
+    "doc_id": "rep_12",
+    "answer": "বাড়ি",
+    "page": "rep_12",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_117",
+    "doc_id": "rep_12",
+    "answer": "8 আনা 14 গণ্ডা 2 কড়া",
+    "page": "rep_12",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_120",
+    "doc_id": "rep_13",
+    "answer": "১৩ আনা ২ গণ্ডা",
+    "page": "rep_13",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_121",
+    "doc_id": "rep_13",
+    "answer": "৪ আনা ১৬ গণ্ডা",
+    "page": "rep_13",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_122",
+    "doc_id": "rep_13",
+    "answer": "রেকর্ডীয়",
+    "page": "rep_13",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_123",
+    "doc_id": "rep_13",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_124",
+    "doc_id": "rep_13",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_125",
+    "doc_id": "rep_13",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_126",
+    "doc_id": "rep_13",
+    "answer": "৮৬ টাকা ৫০ পয়সা",
+    "page": "rep_13",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_127",
+    "doc_id": "rep_13",
+    "answer": "নিলাম সূত্রে প্রাপ্ত",
+    "page": "rep_13",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_130",
+    "doc_id": "rep_14",
+    "answer": "বাড়ি",
+    "page": "rep_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_131",
+    "doc_id": "rep_14",
+    "answer": "93 টাকা 50 পয়সা",
+    "page": "rep_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_132",
+    "doc_id": "rep_14",
+    "answer": "9 আনা 0 গণ্ডা 3 কড়া",
+    "page": "rep_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_133",
+    "doc_id": "rep_14",
+    "answer": "1 আনা 11 গণ্ডা",
+    "page": "rep_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_134",
+    "doc_id": "rep_14",
+    "answer": "দখলীয়",
+    "page": "rep_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_135",
+    "doc_id": "rep_14",
+    "answer": "79 টাকা 75 পয়সা",
+    "page": "rep_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_136",
+    "doc_id": "rep_14",
+    "answer": "চালা",
+    "page": "rep_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_137",
+    "doc_id": "rep_14",
+    "answer": "অর্পিত সম্পত্তি",
+    "page": "rep_14",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_140",
+    "doc_id": "rep_15",
+    "answer": "হেবা দলিল মূলে",
+    "page": "rep_15",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_141",
+    "doc_id": "rep_15",
+    "answer": "12 আনা 11 গণ্ডা",
+    "page": "rep_15",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_142",
+    "doc_id": "rep_15",
+    "answer": "খেলার মাঠ",
+    "page": "rep_15",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_143",
+    "doc_id": "rep_15",
+    "answer": "14 আনা 7 গণ্ডা",
+    "page": "rep_15",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_144",
+    "doc_id": "rep_15",
+    "answer": "92 টাকা 25 পয়সা",
+    "page": "rep_15",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_145",
+    "doc_id": "rep_15",
+    "answer": "18 টাকা 75 পয়সা",
+    "page": "rep_15",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_146",
+    "doc_id": "rep_15",
+    "answer": "ইজারাকৃত",
+    "page": "rep_15",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_147",
+    "doc_id": "rep_15",
+    "answer": "নালা",
+    "page": "rep_15",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_150",
+    "doc_id": "rep_16",
+    "answer": "২ আনা ১ গণ্ডা",
+    "page": "rep_16",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_151",
+    "doc_id": "rep_16",
+    "answer": "৯২ টাকা ০০ পয়সা",
+    "page": "rep_16",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_152",
+    "doc_id": "rep_16",
+    "answer": "হেবা দলিল মূলে",
+    "page": "rep_16",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_153",
+    "doc_id": "rep_16",
+    "answer": "গোচারণ",
+    "page": "rep_16",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_154",
+    "doc_id": "rep_16",
+    "answer": "দান সূত্রে প্রাপ্ত",
+    "page": "rep_16",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_155",
+    "doc_id": "rep_16",
+    "answer": "৩৮ টাকা ০০ পয়সা",
+    "page": "rep_16",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_156",
+    "doc_id": "rep_16",
+    "answer": "৭ আনা ১১ গণ্ডা",
+    "page": "rep_16",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_157",
+    "doc_id": "rep_16",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_160",
+    "doc_id": "rep_17",
+    "answer": "6 টাকা 25 পয়সা",
+    "page": "rep_17",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_161",
+    "doc_id": "rep_17",
+    "answer": "বৰ্গা চাষকৃত",
+    "page": "rep_17",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_162",
+    "doc_id": "rep_17",
+    "answer": "6 আনা 3 গণ্ডা",
+    "page": "rep_17",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_163",
+    "doc_id": "rep_17",
+    "answer": "ভিটি",
+    "page": "rep_17",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_164",
+    "doc_id": "rep_17",
+    "answer": "12 আনা 9 গণ্ডা 3 কড়া",
+    "page": "rep_17",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_165",
+    "doc_id": "rep_17",
+    "answer": "পতিত জমি",
+    "page": "rep_17",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_166",
+    "doc_id": "rep_17",
+    "answer": "বন্ধকী",
+    "page": "rep_17",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_167",
+    "doc_id": "rep_17",
+    "answer": "48 টাকা 50 পয়সা",
+    "page": "rep_17",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_170",
+    "doc_id": "rep_18",
+    "answer": "বিক্রয় সূত্রে প্রাপ্ত",
+    "page": "rep_18",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_171",
+    "doc_id": "rep_18",
+    "answer": "18 টাকা 75 পয়সা",
+    "page": "rep_18",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_172",
+    "doc_id": "rep_18",
+    "answer": "14 টাকা 25 পয়সা",
+    "page": "rep_18",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_173",
+    "doc_id": "rep_18",
+    "answer": "খেলার মাঠ",
+    "page": "rep_18",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_174",
+    "doc_id": "rep_18",
+    "answer": "বৰ্গা চাষকৃত",
+    "page": "rep_18",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_175",
+    "doc_id": "rep_18",
+    "answer": "বাড়ি",
+    "page": "rep_18",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_176",
+    "doc_id": "rep_18",
+    "answer": "9 আনা 7 গণ্ডা 2 কড়া",
+    "page": "rep_18",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_177",
+    "doc_id": "rep_18",
+    "answer": "14 আনা 11 গণ্ডা 1 কড়া",
+    "page": "rep_18",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_180",
+    "doc_id": "rep_19",
+    "answer": "ডোবা",
+    "page": "rep_19",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_181",
+    "doc_id": "rep_19",
+    "answer": "৭ আনা ৪ গণ্ডা ৩ কড়া",
+    "page": "rep_19",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_182",
+    "doc_id": "rep_19",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_183",
+    "doc_id": "rep_19",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_184",
+    "doc_id": "rep_19",
+    "answer": "৬ টাকা ৭৫ পয়সা",
+    "page": "rep_19",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_185",
+    "doc_id": "rep_19",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_186",
+    "doc_id": "rep_19",
+    "answer": "রেকর্ডীয়",
+    "page": "rep_19",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_187",
+    "doc_id": "rep_19",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_190",
+    "doc_id": "rep_20",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_191",
+    "doc_id": "rep_20",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_192",
+    "doc_id": "rep_20",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_193",
+    "doc_id": "rep_20",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_194",
+    "doc_id": "rep_20",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_195",
+    "doc_id": "rep_20",
+    "answer": "নাল",
+    "page": "rep_20",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_196",
+    "doc_id": "rep_20",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_197",
+    "doc_id": "rep_20",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_200",
+    "doc_id": "rep_21",
+    "answer": "পতিত জমি",
+    "page": "rep_21",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_201",
+    "doc_id": "rep_21",
+    "answer": "6 আনা 7 গণ্ডা 1 কড়া",
+    "page": "rep_21",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_202",
+    "doc_id": "rep_21",
+    "answer": "84 টাকা 00 পয়সা",
+    "page": "rep_21",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_203",
+    "doc_id": "rep_21",
+    "answer": "খেলার মাঠ",
+    "page": "rep_21",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_204",
+    "doc_id": "rep_21",
+    "answer": "23 টাকা 50 পয়সা",
+    "page": "rep_21",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_205",
+    "doc_id": "rep_21",
+    "answer": "9 আনা 6 গণ্ডা 1 কড়া",
+    "page": "rep_21",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_206",
+    "doc_id": "rep_21",
+    "answer": "দখলীয়",
+    "page": "rep_21",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_207",
+    "doc_id": "rep_21",
+    "answer": "পৈতৃক সূত্রে প্রাপ্ত",
+    "page": "rep_21",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_210",
+    "doc_id": "rep_22",
+    "answer": "69 টাকা 75 পয়সা",
+    "page": "rep_22",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_211",
+    "doc_id": "rep_22",
+    "answer": "দান সূত্রে প্রাপ্ত",
+    "page": "rep_22",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_212",
+    "doc_id": "rep_22",
+    "answer": "8 আনা 13 গণ্ডা",
+    "page": "rep_22",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_213",
+    "doc_id": "rep_22",
+    "answer": "49 টাকা 00 পয়সা",
+    "page": "rep_22",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_214",
+    "doc_id": "rep_22",
+    "answer": "মামলাধীন",
+    "page": "rep_22",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_215",
+    "doc_id": "rep_22",
+    "answer": "7 আনা 19 গণ্ডা",
+    "page": "rep_22",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_216",
+    "doc_id": "rep_22",
+    "answer": "বাঁশঝাড়",
+    "page": "rep_22",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_217",
+    "doc_id": "rep_22",
+    "answer": "ধানী জমি",
+    "page": "rep_22",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_220",
+    "doc_id": "rep_23",
+    "answer": "5 আনা 3 গণ্ডা",
+    "page": "rep_23",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_221",
+    "doc_id": "rep_23",
+    "answer": "দান সূত্রে প্রাপ্ত",
+    "page": "rep_23",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_222",
+    "doc_id": "rep_23",
+    "answer": "ভিটি",
+    "page": "rep_23",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_223",
+    "doc_id": "rep_23",
+    "answer": "৪ আনা 4 গণ্ডা",
+    "page": "rep_23",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_224",
+    "doc_id": "rep_23",
+    "answer": "23 টাকা 50 পয়সা",
+    "page": "rep_23",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_225",
+    "doc_id": "rep_23",
+    "answer": "75 টাকা 25 পয়সা",
+    "page": "rep_23",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_226",
+    "doc_id": "rep_23",
+    "answer": "বন্ধকী",
+    "page": "rep_23",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_227",
+    "doc_id": "rep_23",
+    "answer": "পতিত জমি",
+    "page": "rep_23",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_230",
+    "doc_id": "rep_24",
+    "answer": "এওয়াজ সূত্রে প্রাপ্ত",
+    "page": "rep_24",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_231",
+    "doc_id": "rep_24",
+    "answer": "1 আনা 14 গণা 2 কড়া",
+    "page": "rep_24",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_232",
+    "doc_id": "rep_24",
+    "answer": "12 টাকা 00 পয়সা",
+    "page": "rep_24",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_233",
+    "doc_id": "rep_24",
+    "answer": "5 আনা 6 গণ্ডা 2 কড়া",
+    "page": "rep_24",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_234",
+    "doc_id": "rep_24",
+    "answer": "চর জমি",
+    "page": "rep_24",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_235",
+    "doc_id": "rep_24",
+    "answer": "পৈতৃক সূত্রে প্রাপ্ত",
+    "page": "rep_24",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_236",
+    "doc_id": "rep_24",
+    "answer": "বাড়ি",
+    "page": "rep_24",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_237",
+    "doc_id": "rep_24",
+    "answer": "87 টাকা 50 পয়সা",
+    "page": "rep_24",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_240",
+    "doc_id": "rep_25",
+    "answer": "বন্ধকী",
+    "page": "rep_25",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_241",
+    "doc_id": "rep_25",
+    "answer": "29 টাকা 75 পয়সা",
+    "page": "rep_25",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_242",
+    "doc_id": "rep_25",
+    "answer": "বৰ্গা চাষকৃত",
+    "page": "rep_25",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_243",
+    "doc_id": "rep_25",
+    "answer": "বাগান",
+    "page": "rep_25",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_244",
+    "doc_id": "rep_25",
+    "answer": "বাড়ি",
+    "page": "rep_25",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_245",
+    "doc_id": "rep_25",
+    "answer": "6 আনা 0 গণ্ডা 2 কড়া",
+    "page": "rep_25",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_246",
+    "doc_id": "rep_25",
+    "answer": "52 টাকা 25 পয়সা",
+    "page": "rep_25",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_247",
+    "doc_id": "rep_25",
+    "answer": "2 আনা 1 গণ্ডা",
+    "page": "rep_25",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_250",
+    "doc_id": "rep_26",
+    "answer": "ডোবা",
+    "page": "rep_26",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_251",
+    "doc_id": "rep_26",
+    "answer": "২৭ টাকা ৫০ পয়সা",
+    "page": "rep_26",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_252",
+    "doc_id": "rep_26",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_253",
+    "doc_id": "rep_26",
+    "answer": "১৫ আনা ০ গণ্ডা",
+    "page": "rep_26",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_254",
+    "doc_id": "rep_26",
+    "answer": "৭ আনা ০ গণ্ডা",
+    "page": "rep_26",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_255",
+    "doc_id": "rep_26",
+    "answer": "৪০ টাকা ২৫ পয়সা",
+    "page": "rep_26",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_256",
+    "doc_id": "rep_26",
+    "answer": "বাঁশঝাড়",
+    "page": "rep_26",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_257",
+    "doc_id": "rep_26",
+    "answer": "ওয়াকফ সম্পত্তি",
+    "page": "rep_26",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_260",
+    "doc_id": "rep_27",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_261",
+    "doc_id": "rep_27",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_262",
+    "doc_id": "rep_27",
+    "answer": "১৫ আনা ৩ গণ্ডা ৩ কড়া",
+    "page": "rep_27",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_263",
+    "doc_id": "rep_27",
+    "answer": "৯০ টাকা ২৫ পয়সা",
+    "page": "rep_27",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_264",
+    "doc_id": "rep_27",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_265",
+    "doc_id": "rep_27",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_266",
+    "doc_id": "rep_27",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_267",
+    "doc_id": "rep_27",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_270",
+    "doc_id": "rep_28",
+    "answer": "১৫ আনা ২ গণ্ডা ৩ কডা",
+    "page": "rep_28",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_271",
+    "doc_id": "rep_28",
+    "answer": "১৫ আনা ৮ গণ্ডা ২ কডা",
+    "page": "rep_28",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_272",
+    "doc_id": "rep_28",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_273",
+    "doc_id": "rep_28",
+    "answer": "দোকান",
+    "page": "rep_28",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_274",
+    "doc_id": "rep_28",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_275",
+    "doc_id": "rep_28",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_276",
+    "doc_id": "rep_28",
+    "answer": "৫১ টাকা ৭৫ পয়সা",
+    "page": "rep_28",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_277",
+    "doc_id": "rep_28",
+    "answer": "খেলার মাঠ",
+    "page": "rep_28",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_280",
+    "doc_id": "rep_29",
+    "answer": "7 আনা 9 গণ্ডা",
+    "page": "rep_29",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_281",
+    "doc_id": "rep_29",
+    "answer": "ডোবা",
+    "page": "rep_29",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_282",
+    "doc_id": "rep_29",
+    "answer": "ওয়াকফ সম্পত্তি",
+    "page": "rep_29",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_283",
+    "doc_id": "rep_29",
+    "answer": "26 টাকা 50 পয়সা",
+    "page": "rep_29",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_284",
+    "doc_id": "rep_29",
+    "answer": "61 টাকা 00 পয়সা",
+    "page": "rep_29",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_285",
+    "doc_id": "rep_29",
+    "answer": "11 আনা 7 গণ্ডা 3 কড়া",
+    "page": "rep_29",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_286",
+    "doc_id": "rep_29",
+    "answer": "দোকান",
+    "page": "rep_29",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_287",
+    "doc_id": "rep_29",
+    "answer": "দখলীয়",
+    "page": "rep_29",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_290",
+    "doc_id": "rep_30",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_291",
+    "doc_id": "rep_30",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_292",
+    "doc_id": "rep_30",
+    "answer": "খাস খতিয়ানভুক্ত",
+    "page": "rep_30",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_293",
+    "doc_id": "rep_30",
+    "answer": "১৩ আনা ৩ গণ্ডা ১ কড়া",
+    "page": "rep_30",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_294",
+    "doc_id": "rep_30",
+    "answer": "গোচারণ",
+    "page": "rep_30",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_295",
+    "doc_id": "rep_30",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_296",
+    "doc_id": "rep_30",
+    "answer": "১৫ আনা ১৪ গণ্ডা",
+    "page": "rep_30",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_297",
+    "doc_id": "rep_30",
+    "answer": "৩৩ টাকা ৭৫ পয়সা",
+    "page": "rep_30",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_300",
+    "doc_id": "rep_31",
+    "answer": "বৰ্গা চাষকৃত",
+    "page": "rep_31",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_301",
+    "doc_id": "rep_31",
+    "answer": "খাস খতিয়ানভুক্ত",
+    "page": "rep_31",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_302",
+    "doc_id": "rep_31",
+    "answer": "কবরস্থান",
+    "page": "rep_31",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_303",
+    "doc_id": "rep_31",
+    "answer": "নাল",
+    "page": "rep_31",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_304",
+    "doc_id": "rep_31",
+    "answer": "৪ আনা ৪ গণ্ডা 3 কড়া",
+    "page": "rep_31",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_305",
+    "doc_id": "rep_31",
+    "answer": "13 টাকা 25 পয়সা",
+    "page": "rep_31",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_306",
+    "doc_id": "rep_31",
+    "answer": "83 টাকা 00 পয়সা",
+    "page": "rep_31",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_307",
+    "doc_id": "rep_31",
+    "answer": "7 আনা 10 গণ্ডা",
+    "page": "rep_31",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_310",
+    "doc_id": "rep_32",
+    "answer": "5 আনা 5 গণ্ডা",
+    "page": "rep_32",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_311",
+    "doc_id": "rep_32",
+    "answer": "10 আনা 0 গণ্ডা 3 কডা",
+    "page": "rep_32",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_312",
+    "doc_id": "rep_32",
+    "answer": "74 টাকা 75 পয়সা",
+    "page": "rep_32",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_313",
+    "doc_id": "rep_32",
+    "answer": "খাস খতিয়ানভুক্ত",
+    "page": "rep_32",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_314",
+    "doc_id": "rep_32",
+    "answer": "নিলাম সূত্রে প্রাপ্ত",
+    "page": "rep_32",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_315",
+    "doc_id": "rep_32",
+    "answer": "পুকুর",
+    "page": "rep_32",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_316",
+    "doc_id": "rep_32",
+    "answer": "নাল",
+    "page": "rep_32",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_317",
+    "doc_id": "rep_32",
+    "answer": "৪6 টাকা ০০ পয়সা",
+    "page": "rep_32",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_320",
+    "doc_id": "rep_33",
+    "answer": "3 আনা 15 গণ্ডা",
+    "page": "rep_33",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_321",
+    "doc_id": "rep_33",
+    "answer": "দান সূত্রে প্রাপ্ত",
+    "page": "rep_33",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_322",
+    "doc_id": "rep_33",
+    "answer": "4 আনা 18 গণ্ডা",
+    "page": "rep_33",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_323",
+    "doc_id": "rep_33",
+    "answer": "4 টাকা 75 পয়সা",
+    "page": "rep_33",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_324",
+    "doc_id": "rep_33",
+    "answer": "12 টাকা 25 পয়সা",
+    "page": "rep_33",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_325",
+    "doc_id": "rep_33",
+    "answer": "ভিটি",
+    "page": "rep_33",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_326",
+    "doc_id": "rep_33",
+    "answer": "বন্টননামা মূলে",
+    "page": "rep_33",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_327",
+    "doc_id": "rep_33",
+    "answer": "বাগান",
+    "page": "rep_33",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_330",
+    "doc_id": "rep_34",
+    "answer": "1 আনা 1 গণা 2 কডা",
+    "page": "rep_34",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_331",
+    "doc_id": "rep_34",
+    "answer": "1 আনা 18 গভা 1 কডা",
+    "page": "rep_34",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_332",
+    "doc_id": "rep_34",
+    "answer": "দখলীয়",
+    "page": "rep_34",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_333",
+    "doc_id": "rep_34",
+    "answer": "বন্ধকী",
+    "page": "rep_34",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_334",
+    "doc_id": "rep_34",
+    "answer": "নালা",
+    "page": "rep_34",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_335",
+    "doc_id": "rep_34",
+    "answer": "13 টাকা 75 পয়সা",
+    "page": "rep_34",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_336",
+    "doc_id": "rep_34",
+    "answer": "পুকুর",
+    "page": "rep_34",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_337",
+    "doc_id": "rep_34",
+    "answer": "24 টাকা 50 পয়সা",
+    "page": "rep_34",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_340",
+    "doc_id": "rep_35",
+    "answer": "চর জমি",
+    "page": "rep_35",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_341",
+    "doc_id": "rep_35",
+    "answer": "নাল",
+    "page": "rep_35",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_342",
+    "doc_id": "rep_35",
+    "answer": "39 টাকা 00 পয়সা",
+    "page": "rep_35",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_343",
+    "doc_id": "rep_35",
+    "answer": "দখলীয়",
+    "page": "rep_35",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_344",
+    "doc_id": "rep_35",
+    "answer": "54 টাকা 00 পয়সা",
+    "page": "rep_35",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_345",
+    "doc_id": "rep_35",
+    "answer": "9 আনা 10 গণ্ডা",
+    "page": "rep_35",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_346",
+    "doc_id": "rep_35",
+    "answer": "ওয়াকফ সম্পত্তি",
+    "page": "rep_35",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_347",
+    "doc_id": "rep_35",
+    "answer": "14 আনা 12 গণ্ডা",
+    "page": "rep_35",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_350",
+    "doc_id": "rep_36",
+    "answer": "বাঁশঝাড়",
+    "page": "rep_36",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_351",
+    "doc_id": "rep_36",
+    "answer": "পতিত জমি",
+    "page": "rep_36",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_352",
+    "doc_id": "rep_36",
+    "answer": "৪ আনা ০ গণ্ডা",
+    "page": "rep_36",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_353",
+    "doc_id": "rep_36",
+    "answer": "নিলাম সূত্রে প্রাপ্ত",
+    "page": "rep_36",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_354",
+    "doc_id": "rep_36",
+    "answer": "4 আনা 2 গণ্ডা",
+    "page": "rep_36",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_355",
+    "doc_id": "rep_36",
+    "answer": "22 টাকা 50 পয়সা",
+    "page": "rep_36",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_356",
+    "doc_id": "rep_36",
+    "answer": "56 টাকা 75 পয়সা",
+    "page": "rep_36",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_357",
+    "doc_id": "rep_36",
+    "answer": "এওয়াজ সূত্রে প্রাপ্ত",
+    "page": "rep_36",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_360",
+    "doc_id": "rep_37",
+    "answer": "৮৯ টাকা ০০ পয়সা",
+    "page": "rep_37",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_361",
+    "doc_id": "rep_37",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_362",
+    "doc_id": "rep_37",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_363",
+    "doc_id": "rep_37",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_364",
+    "doc_id": "rep_37",
+    "answer": "হালট",
+    "page": "rep_37",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_365",
+    "doc_id": "rep_37",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_366",
+    "doc_id": "rep_37",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_367",
+    "doc_id": "rep_37",
+    "answer": "৪ আনা ৮ গণ্ডা ২ কডা",
+    "page": "rep_37",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_370",
+    "doc_id": "rep_38",
+    "answer": "মামলাধীন",
+    "page": "rep_38",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_371",
+    "doc_id": "rep_38",
+    "answer": "9 আনা 16 গণ্ডা 3 কড়া",
+    "page": "rep_38",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_372",
+    "doc_id": "rep_38",
+    "answer": "চালা",
+    "page": "rep_38",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_373",
+    "doc_id": "rep_38",
+    "answer": "7 আনা 6 গণ্ডা 1 কড়া",
+    "page": "rep_38",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_374",
+    "doc_id": "rep_38",
+    "answer": "61 টাকা 50 পয়সা",
+    "page": "rep_38",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_375",
+    "doc_id": "rep_38",
+    "answer": "নিলাম সূত্রে প্রাপ্ত",
+    "page": "rep_38",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_376",
+    "doc_id": "rep_38",
+    "answer": "40 টাকা 25 পয়সা",
+    "page": "rep_38",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_377",
+    "doc_id": "rep_38",
+    "answer": "রাস্তা",
+    "page": "rep_38",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_380",
+    "doc_id": "rep_39",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_381",
+    "doc_id": "rep_39",
+    "answer": "৭ টাকা ২৫ পয়সা",
+    "page": "rep_39",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_382",
+    "doc_id": "rep_39",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_383",
+    "doc_id": "rep_39",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_384",
+    "doc_id": "rep_39",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_385",
+    "doc_id": "rep_39",
+    "answer": "মামলাধীন",
+    "page": "rep_39",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_386",
+    "doc_id": "rep_39",
+    "answer": "১৩ আনা ৬ গণ্ডা ৩ কডা",
+    "page": "rep_39",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_387",
+    "doc_id": "rep_39",
+    "answer": "কবরস্থান",
+    "page": "rep_39",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_390",
+    "doc_id": "rep_40",
+    "answer": "হেবা দলিল মূলে",
+    "page": "rep_40",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_391",
+    "doc_id": "rep_40",
+    "answer": "13 আনা 17 গণ্ডা 1 কড়া",
+    "page": "rep_40",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_392",
+    "doc_id": "rep_40",
+    "answer": "27 টাকা 75 পয়সা",
+    "page": "rep_40",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_393",
+    "doc_id": "rep_40",
+    "answer": "15 আনা 5 গণ্ডা",
+    "page": "rep_40",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_394",
+    "doc_id": "rep_40",
+    "answer": "45 টাকা 00 পয়সা",
+    "page": "rep_40",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_395",
+    "doc_id": "rep_40",
+    "answer": "বন্ধকী",
+    "page": "rep_40",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_396",
+    "doc_id": "rep_40",
+    "answer": "চর জমি",
+    "page": "rep_40",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_397",
+    "doc_id": "rep_40",
+    "answer": "খেলার মাঠ",
+    "page": "rep_40",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_400",
+    "doc_id": "rep_41",
+    "answer": "15 আনা 2 গণ্ডা 2 কড়া",
+    "page": "rep_41",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_401",
+    "doc_id": "rep_41",
+    "answer": "চর জমি",
+    "page": "rep_41",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_402",
+    "doc_id": "rep_41",
+    "answer": "91 টাকা 50 পয়সা",
+    "page": "rep_41",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_403",
+    "doc_id": "rep_41",
+    "answer": "বণ্টননামা মূলে",
+    "page": "rep_41",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_404",
+    "doc_id": "rep_41",
+    "answer": "63 টাকা 50 পয়সা",
+    "page": "rep_41",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_405",
+    "doc_id": "rep_41",
+    "answer": "চালা",
+    "page": "rep_41",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_406",
+    "doc_id": "rep_41",
+    "answer": "2 আনা 10 গণ্ডা 1 কড়া",
+    "page": "rep_41",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_407",
+    "doc_id": "rep_41",
+    "answer": "খাস খতিয়ানভুক্ত",
+    "page": "rep_41",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_410",
+    "doc_id": "rep_42",
+    "answer": "বিক্রয় সূত্রে প্রাপ্ত",
+    "page": "rep_42",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_411",
+    "doc_id": "rep_42",
+    "answer": "14 আনা 19 গণ্ডা 2 কডা",
+    "page": "rep_42",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_412",
+    "doc_id": "rep_42",
+    "answer": "বাড়ি",
+    "page": "rep_42",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_413",
+    "doc_id": "rep_42",
+    "answer": "47 টাকা 50 পয়সা",
+    "page": "rep_42",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_414",
+    "doc_id": "rep_42",
+    "answer": "৪৭ টাকা ১০ পয়সা",
+    "page": "rep_42",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_415",
+    "doc_id": "rep_42",
+    "answer": "কবরস্থান",
+    "page": "rep_42",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_416",
+    "doc_id": "rep_42",
+    "answer": "12 আনা 7 গণ্ডা",
+    "page": "rep_42",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_417",
+    "doc_id": "rep_42",
+    "answer": "অর্পিত সম্পত্তি",
+    "page": "rep_42",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_420",
+    "doc_id": "rep_43",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_421",
+    "doc_id": "rep_43",
+    "answer": "৬ টাকা ৭৫ পয়সা",
+    "page": "rep_43",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_422",
+    "doc_id": "rep_43",
+    "answer": "বণ্টননামা মূলে",
+    "page": "rep_43",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_423",
+    "doc_id": "rep_43",
+    "answer": "৩ আনা ৩ গগু ১ কড়া",
+    "page": "rep_43",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_424",
+    "doc_id": "rep_43",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_425",
+    "doc_id": "rep_43",
+    "answer": "বাড়ি",
+    "page": "rep_43",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_426",
+    "doc_id": "rep_43",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_427",
+    "doc_id": "rep_43",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_430",
+    "doc_id": "rep_44",
+    "answer": "১১ আনা ১৪ গণ্ডা ৩ কড়া",
+    "page": "rep_44",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_431",
+    "doc_id": "rep_44",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_432",
+    "doc_id": "rep_44",
+    "answer": "১৩ আনা ১৩ গণ্ডা ২ কড়া",
+    "page": "rep_44",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_433",
+    "doc_id": "rep_44",
+    "answer": "",
+    "page": null,
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_434",
+    "doc_id": "rep_44",
+    "answer": "পতিত জমি",
+    "page": "rep_44",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_435",
+    "doc_id": "rep_44",
+    "answer": "কবরস্থান",
+    "page": "rep_44",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_436",
+    "doc_id": "rep_44",
+    "answer": "রেকর্ডীয়",
+    "page": "rep_44",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_437",
+    "doc_id": "rep_44",
+    "answer": "৮৯ টাকা ২৫ পয়সা",
+    "page": "rep_44",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_440",
+    "doc_id": "rep_45",
+    "answer": "পৈতৃক সূত্রে প্রাপ্ত",
+    "page": "rep_45",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_441",
+    "doc_id": "rep_45",
+    "answer": "৬১ টাকা ০০ পয়সা",
+    "page": "rep_45",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_442",
+    "doc_id": "rep_45",
+    "answer": "৭ আনা ১৬ গণ্ডা",
+    "page": "rep_45",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_443",
+    "doc_id": "rep_45",
+    "answer": "৮২ টাকা ৭৫ পয়সা",
+    "page": "rep_45",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_444",
+    "doc_id": "rep_45",
+    "answer": "১৩ আনা ০ গণ্ডা",
+    "page": "rep_45",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_445",
+    "doc_id": "rep_45",
+    "answer": "চর জমি",
+    "page": "rep_45",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_446",
+    "doc_id": "rep_45",
+    "answer": "দখলীয়",
+    "page": "rep_45",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_447",
+    "doc_id": "rep_45",
+    "answer": "দোকান",
+    "page": "rep_45",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_450",
+    "doc_id": "rep_46",
+    "answer": "ইজারাকৃত",
+    "page": "rep_46",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_451",
+    "doc_id": "rep_46",
+    "answer": "9 টাকা 25 পয়সা",
+    "page": "rep_46",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_452",
+    "doc_id": "rep_46",
+    "answer": "রাস্তা",
+    "page": "rep_46",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_453",
+    "doc_id": "rep_46",
+    "answer": "3 আনা 19 গণ্ডা",
+    "page": "rep_46",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_454",
+    "doc_id": "rep_46",
+    "answer": "15 আনা 7 গণ্ডা",
+    "page": "rep_46",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_455",
+    "doc_id": "rep_46",
+    "answer": "27 টাকা 75 পয়সা",
+    "page": "rep_46",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_456",
+    "doc_id": "rep_46",
+    "answer": "খাস খতিয়ানভুক্ত",
+    "page": "rep_46",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_457",
+    "doc_id": "rep_46",
+    "answer": "দোকান",
+    "page": "rep_46",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_460",
+    "doc_id": "rep_47",
+    "answer": "ইজারাকৃত",
+    "page": "rep_47",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_461",
+    "doc_id": "rep_47",
+    "answer": "পতিত জমি",
+    "page": "rep_47",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_462",
+    "doc_id": "rep_47",
+    "answer": "94 টাকা 00 পয়সা",
+    "page": "rep_47",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_463",
+    "doc_id": "rep_47",
+    "answer": "মামলাধীন",
+    "page": "rep_47",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_464",
+    "doc_id": "rep_47",
+    "answer": "11 টাকা 25 পয়সা",
+    "page": "rep_47",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_465",
+    "doc_id": "rep_47",
+    "answer": "চর জমি",
+    "page": "rep_47",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_466",
+    "doc_id": "rep_47",
+    "answer": "13 আনা 5 গণ্ডা",
+    "page": "rep_47",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_467",
+    "doc_id": "rep_47",
+    "answer": "12 আনা 16 গণ্ডা 3 কড়া",
+    "page": "rep_47",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_470",
+    "doc_id": "rep_48",
+    "answer": "9 টাকা 75 পয়সা",
+    "page": "rep_48",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_471",
+    "doc_id": "rep_48",
+    "answer": "ধানী জমি",
+    "page": "rep_48",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_472",
+    "doc_id": "rep_48",
+    "answer": "9 আনা 6 গণ্ডা 2 কড়া",
+    "page": "rep_48",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_473",
+    "doc_id": "rep_48",
+    "answer": "3 আনা 16 গণ্ডা",
+    "page": "rep_48",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_474",
+    "doc_id": "rep_48",
+    "answer": "বাড়ি",
+    "page": "rep_48",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_475",
+    "doc_id": "rep_48",
+    "answer": "৪6 টাকা ০০ পয়সা",
+    "page": "rep_48",
+    "em": 0.0
+   },
+   {
+    "query_id": "t4_476",
+    "doc_id": "rep_48",
+    "answer": "এওয়াজ সূত্রে প্রাপ্ত",
+    "page": "rep_48",
+    "em": 1.0
+   },
+   {
+    "query_id": "t4_477",
+    "doc_id": "rep_48",
+    "answer": "হেবা দলিল মূলে",
+    "page": "rep_48",
+    "em": 1.0
+   }
+  ]
  }
 }

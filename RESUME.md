@@ -1,8 +1,7 @@
-# RESUME (state of 2026-12-20 22:00)
+# RESUME (state of 2026-12-21 00:08)
 
-Review round 2 is answered in `reviews/REBUTTAL.md` (area chair 63/100, `reviews/round2/META_REVIEW.md`). R.3 is complete and in the paper (24 pages, ledger 460 rows).
+Review round 2 is answered in `reviews/REBUTTAL.md` (area chair 63/100, `reviews/round2/META_REVIEW.md`). R.3 and R.4 are complete and in the paper (24 pages, ledger 472 rows). No run is pending.
 One GPU job at a time:
-1. R.4: `bash scripts/rerun/run_st.sh dev` (practice, started 2026-12-20 21:53; if the table model returns no rows, set `ST_FLAGS=--fp32` and log it), then `bash scripts/rerun/run_st.sh test`; apply the R.4 rule, write it into 3.1 and 5.1.
 2. `analysis/make_paper_assets.py`, `analysis/fig_track3.py`, `analysis/check_claims.py`, build, word count (at most 10,000; now 9,987), abstract at most 300.
 3. Real-form questions: the first draft from the co-author is in `handoff/` (not in git). Nothing may be run on it until its origin is confirmed, a second native speaker has answered it blind, and the final file is registered with its hash.
 4. Round 3 with new reviewers. Then Gate 2, Phase 7 and 8 without pushing. Leave stale files (`sections/08_future_work.tex`, old tables) out of the source package.
