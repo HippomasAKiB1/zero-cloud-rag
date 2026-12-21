@@ -1,0 +1,19 @@
+E:\Anaconda\envs\zerocloud\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4x_S_e5h_RES_1.5b_m48_nfc_w2 t4_008 9208.5 'দান সূত্রে প্রাপ্ত'
+t4x_S_e5h_RES_1.5b_m48_nfc_w2 t4_009 7784.2 '৬৯ টাকা ৭৫ পয়সা'
+t4x_S_e5h_RES_1.5b_m48_nfc_w2 t4_018 7960.8 '13'
+t4x_S_e5h_RES_1.5b_m48_nfc_w2 t4_019 8092.9 'চর জমি'
+t4x_S_e5h_RES_1.5b_m48_nfc_w2 t4_028 6232.5 '১৫ আনা ১৮ গণ্ডা'
+t4x_S_e5h_RES_1.5b_m48_nfc_w2 t4_029 8585.9 'বাংলাদেশ ফরম নং ৫৪৬৩ / খতিয়ান (স্বত্বলি'
+t4x_S_e5h_RES_1.5b_m48_nfc_w2 t4_038 10016.1 '৪৪ টাকা ০০ পয়সা'
+t4x_S_e5h_RES_1.5b_m48_nfc_w2 t4_039 7907.1 '২ আনা ১০ গণ্ডা ১ কড়া'
+t4x_S_e5h_RES_1.5b_m48_nfc_w2 t4_048 4642.2 'খাস খতিয়ানভুক্ত'
+t4x_S_e5h_RES_1.5b_m48_nfc_w2 t4_049 3858.2 'বাগান'
+t4x_S_e5h_RES_1.5b_m48_nfc_w2 t4_058 5852.4 '৯৬৯৮'
+t4x_S_e5h_RES_1.5b_m48_nfc_w2 t4_059 7345.2 '৩৫ টাকা ২৫ পয়সা'
+t4x_S_e5h_RES_1.5b_m48_nfc_w2 t4_068 8964.5 '66 টাকা ০০ পয়সা'
+t4x_S_e5h_RES_1.5b_m48_nfc_w2 t4_069 3644.1 'নাল'
+t4x_S_e5h_RES_1.5b_m48_nfc_w2 t4_078 7142.4 '13 আনা 3 গণ্ডা'
+t4x_S_e5h_RES_1.5b_m48_nfc_w2 t4_079 4925.6 '13 আনা 3 গণ্ডা 2 কড়া'

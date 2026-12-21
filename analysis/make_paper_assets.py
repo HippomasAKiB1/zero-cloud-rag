@@ -311,7 +311,7 @@ def table_columns(t):
                      "were known, except for S / SF with hybrid retrieval, where the row ``All but rent'' is the registered test of H9.")
 
 
-REP_ROWS = (("L", "L, Tesseract, default mode"), ("A11", "A11, sparse-text, flat"), ("L11", "L11, sparse-text, layout"), ("BX", "BX, Florence-2 regions, 4{,}096 tokens"),
+REP_ROWS = (("A", "A, Tesseract, default, flat"), ("L", "L, Tesseract, default mode"), ("A11", "A11, sparse-text, flat"), ("L11", "L11, sparse-text, layout"), ("BX", "BX, Florence-2 regions, 4{,}096 tokens"),
             ("C", "C, ruled-cell crops"), ("CK", "CK, as C, name--value lines"), ("SF", "SF, Surya, flat"), ("SR", "SR, Surya, rows without marks"), ("SK", "SK, Surya, name--value lines"), ("ST", "ST, Surya, its own table model"), ("S", "S, Surya, Markdown table"))
 
 
@@ -326,16 +326,22 @@ def table_replication(rep="test"):
     write_table("table12_replication.tex", f"Replication on {r['confirmatory']['R1']['pages']} new pages in four layouts: exact match on {n} cell-lookup questions (\\%). With the same words, every form that marks off or names the cells (S, SK) scores far above the forms that do not (SF, SR).", "tab:replication",
                 "lrcrrrrrrrrr", "Condition & EM & 95\\,\\% CI & T1 & T2 & T3 & T4 & \\shortstack[r]{ASCII\\\\digits} & \\shortstack[r]{Bengali\\\\digits} & \\shortstack[r]{Key\\\\lookup} & \\shortstack[r]{EM,\\\\3B} & \\shortstack[r]{Key and\\\\answer}", rows, star=True,
                 note="Hybrid retrieval, 1.5B generator unless stated. Brackets: pages resampled. T1: the layout of Track-3; T2: other column order; T3: khatian number in the page heading only; T4: no inner rules. "
-                     f"Raw answers before the entailment gate; Bengali and ASCII digits count as equal. SR, ST, the 3B run of L and the split by digits (pages of T2 to T4 only, because every T1 page has ASCII digits) were added after the registered results were known. Last column: questions (of {n}) whose plot number and answer are both in the text shown to the generator; the rest were lost in recognition or retrieval. --: not run, or no table for the key lookup to read.")
+                     f"Raw answers before the entailment gate; Bengali and ASCII digits count as equal. A, SR, ST, the 3B run of L and the split by digits (pages of T2 to T4 only, because every T1 page has ASCII digits) were added after the registered results were known. Last column: questions (of {n}) whose plot number and answer are both in the text shown to the generator; the rest were lost in recognition or retrieval. --: not run, or no table for the key lookup to read.")
     nm = {"R1": "S $-$ SF", "R2": "L11 $-$ A11", "R3": "L11 $-$ L", "R4": "L11 $-$ BX", "R5": "C $-$ L11", "R6": "S $-$ SF, outside rent", "R7": "lookup on S $-$ generator on S", "R8": "SK $-$ S"}
     rows = []
     for h in nm:
         x = r["confirmatory"].get(h) or r.get(h)
         if x:
             rows.append([h, nm[h], str(x["n"]), f"{x['delta']:+.1f}", f"[{x['ci'][0]:.1f}, {x['ci'][1]:.1f}]", f"{x['gained']} : {x['lost']}", pval(x.get("holm_p", x["page_p"])), x["verdict"]])
+    added = (("S $-$ SF, generator reloaded", r.get("fresh", {}).get("S vs SF")), ("S $-$ SF, Gemma~2 2B", r.get("secondary_gemma", {}).get("S vs SF")),
+             ("S $-$ SF, second wording", r.get("secondary_w2", {}).get("S vs SF")), ("L $-$ A", r["secondary"].get("L vs A")), ("L $-$ A, 3B", r["secondary_3b"].get("L vs A")))
+    for lab, x in added:  # checks added after the registered results, each under a rule written before its run
+        if x:
+            shown = "reported" if lab.startswith("L ") else "shown" if x["delta"] >= 5 and x["page_p"] < 0.05 else "not shown"
+            rows.append(["+", lab, str(x["n"]), f"{x['delta']:+.1f}", f"[{x['ci'][0]:.1f}, {x['ci'][1]:.1f}]", f"{x['gained']} : {x['lost']}", pval(x["page_p"]), shown])
     write_table("table13_replication_tests.tex", "Registered tests of the replication.", "tab:reptests", "llrrcrrl",
                 "ID & Comparison & $n$ & $\\Delta$EM & 95\\,\\% CI & Questions & $p$ & Verdict", rows, star=True,
-                note="Two-sided exact sign-flip test on page totals; R1 to R5 with Holm correction, R6 to R8 unadjusted. Supported: at least 5 points and $p<0.05$. Questions: answered only by the first : only by the second.")
+                note="Two-sided exact sign-flip test on page totals; R1 to R5 with Holm correction, R6 to R8 unadjusted. Supported: at least 5 points and $p<0.05$. Rows marked +: checks added after these results were known, each written down before its run; shown under the same rule, and L $-$ A reported whatever it showed. 1.5B generator unless stated. Questions: answered only by the first : only by the second.")
 
 
 def table_attain():

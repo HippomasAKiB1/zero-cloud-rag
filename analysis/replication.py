@@ -140,6 +140,9 @@ def main():
         ok = [compute_exact_match(norm(r["raw"]), norm(allq[r["query_id"]]["reference"])) == 100 for r in x if r["qtype"] == "paraphrase"]
         no = [r for r in x if r["qtype"] == "absent"]
         out[key] = {"paraphrase_em": 100 * st.mean(ok), "n": len(ok), "absent_n": len(no), "absent_generator_refuses": sum(r["raw_refusal"] for r in no), "absent_withheld_by_gate": sum(r["abstained"] for r in no)}
+        main = OUT / "qa" / f"t4_S_e5h_RES_1.5b_m48_nfc{'_w2' if key.endswith('w2') else ''}.jsonl"
+        if main.exists():  # R.6: answerable questions the generator itself declined
+            out[key]["answerable_generator_refuses"] = sum(r["raw_refusal"] for r in read(main))
     out["by_layout_3b"] = {f"{b} vs {a}": {g: compare(em[a + "_3b"], em[b + "_3b"], qs, [i for i, q in qs.items() if q["layout"] in g.split("+")]) for g in ("T1", "T2", "T3", "T4", "T2+T3")}
                            for a, b in pairs if a + "_3b" in em and b + "_3b" in em}  # post hoc (R.5)
     if "L_3b" in em and "C_3b" in em:  # post hoc (R.5): (C - L with 3B) minus (C - L with 1.5B); gained and lost have no meaning here

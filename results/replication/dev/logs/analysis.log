@@ -56,3 +56,43 @@ R5 C vs L11 12.5 [0.0, 25.0] 12:4 page p 0.1875 Holm 0.5625 not supported
 R6 R6 S vs SF outside rent 33.33 [18.75, 47.92] 16:0 page p 0.01562 Holm None supported
 R7 R7 lookup(S) vs generator on S 42.19 [21.88, 60.94] 30:3 page p 0.01562 Holm None supported
 R8 R8 SK vs S 18.75 [6.25, 31.25] 16:4 page p 0.04688 Holm None supported
+E:\AIUB\Research\zero-cloud-rag\scripts\rerun\common.py:11: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml
+L               20.3 {'T1': 25.0, 'T2': 18.75, 'T3': 12.5, 'T4': 25.0}
+A11              0.0 {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0}
+L11             10.9 {'T1': 18.75, 'T2': 0, 'T3': 18.75, 'T4': 6.25}
+S               37.5 {'T1': 56.25, 'T2': 25.0, 'T3': 31.25, 'T4': 37.5}
+SF               1.6 {'T1': 0, 'T2': 6.25, 'T3': 0, 'T4': 0}
+SK              56.2 {'T1': 68.75, 'T2': 50.0, 'T3': 62.5, 'T4': 43.75}
+BX              12.5 {'T1': 31.25, 'T2': 0, 'T3': 18.75, 'T4': 0}
+C               23.4 {'T1': 50.0, 'T2': 25.0, 'T3': 18.75, 'T4': 0}
+CK              21.9 {'T1': 37.5, 'T2': 18.75, 'T3': 31.25, 'T4': 0}
+ST              48.4 {'T1': 56.25, 'T2': 50.0, 'T3': 37.5, 'T4': 50.0}
+A                1.6 {'T1': 0, 'T2': 6.25, 'T3': 0, 'T4': 0}
+S_gold          59.4 {'T1': 56.25, 'T2': 56.25, 'T3': 62.5, 'T4': 62.5}
+L_gemma         23.4 {'T1': 31.25, 'T2': 12.5, 'T3': 37.5, 'T4': 12.5}
+S_gemma         51.6 {'T1': 56.25, 'T2': 25.0, 'T3': 75.0, 'T4': 50.0}
+SF_gemma         7.8 {'T1': 25.0, 'T2': 0, 'T3': 0, 'T4': 6.25}
+SR_gemma        17.2 {'T1': 6.25, 'T2': 6.25, 'T3': 43.75, 'T4': 12.5}
+S_w2            54.7 {'T1': 68.75, 'T2': 37.5, 'T3': 56.25, 'T4': 56.25}
+SF_w2            7.8 {'T1': 6.25, 'T2': 12.5, 'T3': 6.25, 'T4': 6.25}
+SR_w2            7.8 {'T1': 6.25, 'T2': 6.25, 'T3': 6.25, 'T4': 12.5}
+lookup(A11)      0.0 {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0}
+lookup(BX)      14.1 {'T1': 31.25, 'T2': 18.75, 'T3': 0, 'T4': 6.25}
+lookup(C)       45.3 {'T1': 68.75, 'T2': 68.75, 'T3': 31.25, 'T4': 12.5}
+lookup(CK)       0.0 {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0}
+lookup(L)       14.1 {'T1': 0, 'T2': 18.75, 'T3': 6.25, 'T4': 31.25}
+lookup(L11)     14.1 {'T1': 12.5, 'T2': 18.75, 'T3': 12.5, 'T4': 12.5}
+lookup(S)       79.7 {'T1': 93.75, 'T2': 56.25, 'T3': 100, 'T4': 68.75}
+lookup(SF)       0.0 {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0}
+lookup(SK)       0.0 {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0}
+lookup(SR)       0.0 {'T1': 0, 'T2': 0, 'T3': 0, 'T4': 0}
+lookup(ST)      79.7 {'T1': 93.75, 'T2': 56.25, 'T3': 100, 'T4': 68.75}
+R1 S vs SF 35.94 [26.56, 45.31] 23:0 page p 0.00781 Holm 0.039062 supported
+R2 L11 vs A11 10.94 [4.69, 17.19] 7:0 page p 0.0625 Holm 0.25 not supported
+R3 L11 vs L -9.38 [-20.31, 0.0] 4:10 page p 0.25 Holm 0.5625 not supported
+R4 L11 vs BX -1.56 [-6.25, 3.12] 4:5 page p 1.0 Holm 1.0 not supported
+R5 C vs L11 12.5 [0.0, 25.0] 12:4 page p 0.1875 Holm 0.5625 not supported
+R6 R6 S vs SF outside rent 33.33 [18.75, 47.92] 16:0 page p 0.01562 Holm None supported
+R7 R7 lookup(S) vs generator on S 42.19 [21.88, 60.94] 30:3 page p 0.01562 Holm None supported
+R8 R8 SK vs S 18.75 [6.25, 31.25] 16:4 page p 0.04688 Holm None supported

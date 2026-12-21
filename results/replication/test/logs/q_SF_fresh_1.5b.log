@@ -1,0 +1,770 @@
+E:\Anaconda\envs\zerocloud\Lib\site-packages\torch\cuda\__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_000 10240.0 'জে. এল. নং: ৬৮'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_001 7661.6 'জামাল শেখ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_002 9382.9 'হোসেন খান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_003 9677.5 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_004 9994.8 'বাড়ি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_005 11171.9 '3616'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_006 12103.4 'বার্ষিক খাজনা 6773'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_007 12378.0 'হোসেন খান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_010 8575.9 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_011 10757.3 'হাসান প্রামানিক'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_012 9804.9 'ধানী জমি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_013 10177.4 'হাসান প্রামানিক'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_014 9185.3 '5066'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_015 7221.7 'রতন হাওলাদার'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_016 8560.4 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_017 8240.6 '5273'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_020 6475.4 '8447'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_021 7883.9 'খাস খতিয়ানভুক্ত'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_022 7360.9 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_023 7823.6 'নাসির তালুকদার'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_024 7506.5 '4597'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_025 6784.4 'রফিক খান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_026 7398.3 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_027 6724.7 '962'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_030 8468.7 '৭৯০৭'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_031 9152.6 'হেবা দলিল মূলে'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_032 9422.9 'খাস খতিয়ানভুক্ত'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_033 7671.1 'জামাল খান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_034 6223.7 '৭৯০৭'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_035 6791.2 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_036 7620.8 'জামাল খান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_037 8739.7 'মালিকের নাম: হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_040 11634.1 'বাংলাদেশ ফরম নং ৫৪৬৩ / খতিয়ান (স্বত্বলি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_041 10360.3 '৬৭২৮'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_042 7660.7 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_043 10235.2 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_044 9493.7 'নাসির মন্ডল'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_045 7539.0 '৭৯০৩'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_046 7395.5 'নাসির মন্ডল'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_047 7052.3 '৬৭২৮'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_050 7479.2 'হাসান হাওলাদার'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_051 8154.1 'নাল'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_052 8031.7 '২৮৩৬'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_053 7761.1 '৮৩৪'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_054 8381.6 'মন্তব্য'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_055 7898.6 'হাসান ভূইয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_056 9192.8 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_057 7616.9 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_060 9257.4 '৬৮৮৩'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_061 11787.7 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_062 11965.7 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_063 11722.6 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_064 11443.5 '৮৩৯৪'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_065 9373.9 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_066 11861.2 'মন্তব্য: খাস খতিয়ানভুক্ত'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_067 9678.9 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_070 8572.8 'জে. এল. নং: ৬৮'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_071 11769.4 'অংশ / হিস্যা: ময়মনসিংহ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_072 11154.9 'হেবা দলিল মূলে'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_073 10404.2 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_074 12184.8 'বন্ধকী'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_075 9765.6 '4818'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_076 10915.7 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_077 8562.3 '8823'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_080 7477.0 'হেবা দলিল মূলে'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_081 9355.7 'জব্বার ভূঁইয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_082 8880.6 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_083 7822.1 '১৩'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_084 8936.1 '2652'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_085 7902.7 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_086 9615.8 '2713'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_087 9247.3 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_090 8756.6 '৫৫১৮'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_091 8292.6 '4975'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_092 9444.8 '4468'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_093 8333.1 'জামাল মন্ডল'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_094 8014.3 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_095 7906.2 '4468'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_096 7067.9 'বাগান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_097 7162.2 'জামাল মন্ডল'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_100 7936.5 'হেবা দলিল মূলে'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_101 9576.7 'জেলা: কুমিল্লা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_102 8119.7 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_103 9798.0 '9224'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_104 10245.7 '9266'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_105 10459.7 'জামাল খান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_106 9608.9 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_107 9557.8 'রতন প্রামানিক'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_110 11418.3 'মন্তব্য: 11 আনা 3 গণ্ডা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_111 8578.9 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_112 8359.1 '5483'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_113 7980.5 '৫৪৮৩'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_114 9095.5 'মন্তব্য: 3827 6536'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_115 8517.4 'নাসির মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_116 9036.0 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_117 9091.3 'নাসির মন্ডল'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_120 10030.4 'হোসেন শেখ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_121 10235.7 'হোসেন শেখ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_122 11673.2 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_123 6357.8 '৮০৯০'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_124 6731.6 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_125 6458.9 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_126 9657.1 '১৩ আনা ১২ গণ্ডা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_127 11663.0 'নিলাম সূত্রে প্রাপ্ত'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_130 8807.1 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_131 7289.5 '792'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_132 7344.9 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_133 7463.6 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_134 9699.1 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_135 7734.6 '2406'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_136 7611.3 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_137 9568.7 '2406'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_140 9606.7 'হাসান মন্ডল'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_141 8825.6 'নাসির মন্ডল'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_142 8895.7 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_143 8707.3 'হেবা দলিল মূলে'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_144 9235.9 '3188'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_145 9224.1 '৬২৩৮'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_146 10421.7 'বাদল মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_147 7455.5 'হাসান মন্ডল'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_150 12253.9 'হাসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_151 10810.2 '৭২৮২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_152 12824.9 'বার্ষিক খাজনা ৬২৮২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_153 11218.2 'মালিকের নাম: করিম শেখ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_154 13189.5 'বাংলাদেশ ফরম নং ৫৪৬৩ / খতিয়ান (স্বত্বলি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_155 10791.5 '৬২৮২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_156 10833.2 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_157 8577.9 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_160 12716.9 '৩৬১৪'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_161 10768.9 '1380 9899'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_162 9367.2 'হালট'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_163 7827.4 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_164 8839.6 'জামাল শেখ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_165 8630.3 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_166 10545.4 'নিলাম সূত্রে প্রাপ্ত 3610, 9007'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_167 9858.7 '৪৪২৭'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_170 9286.2 'বিক্রয় সূত্রে প্রাপ্ত'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_171 7208.4 '9788'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_172 6600.4 '9 আনা 7 গণ্ডা 2 কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_173 6442.4 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_174 7274.8 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_175 6465.6 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_176 7714.0 'কামাল মোল্লা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_177 7633.2 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_180 8704.8 'ডোবা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_181 9104.8 'হেবা দলিল মূলে'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_182 8746.2 '৫২৫৫'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_183 9109.0 'জামাল খান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_184 9070.1 '৭২৫৭'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_185 6376.6 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_186 10034.4 'হালট'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_187 8901.6 '৭২৩৫'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_190 9981.3 '১৫ আনা ২ গণ্ডা ২ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_191 7482.1 '৭৯০৭'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_192 8473.7 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_193 8609.1 'নাসির মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_194 9050.1 'হালট'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_195 8236.3 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_196 9319.5 '১২৫'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_197 8346.5 '৮৩৮'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_200 8910.9 'দাগ নং 5835'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_201 12406.6 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_202 11080.1 '৪৮৯৬'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_203 10734.6 'বাঁক্ষারী'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_204 10330.3 '৮৫৯'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_205 7896.5 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_206 9125.1 'জামাল শেখ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_207 9070.8 'জেলা: কুমিল্লা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_210 7696.9 '5823'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_211 7580.5 '3142'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_212 8240.3 'রতন তালুকদার'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_213 8705.6 '5681'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_214 9785.8 'বাদল খান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_215 8656.4 'হোসেন তালুকদার'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_216 7991.9 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_217 8089.2 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_220 9419.4 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_221 8256.8 'জামাল খান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_222 8675.1 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_223 8848.3 'হাসান মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_224 9291.0 '২৩৫৭'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_225 9915.2 '4818'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_226 11928.1 'খতিয়ান নং 1130, দাগ নং 5370 এর মন্তব্য '
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_227 10616.2 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_230 8925.0 '4818'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_231 8243.4 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_232 8064.5 '২৩৭'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_233 8853.8 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_234 7956.4 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_235 8649.9 'নাসির মন্ডল'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_236 8025.6 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_237 7454.1 '4818'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_240 8210.8 'জে. এল. নং: ৬৮'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_241 9100.5 '7391'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_242 9616.7 'জে. এল. নং: ৬৮'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_243 9413.4 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_244 8936.4 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_245 9077.9 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_246 9841.3 '৯৬৯৮'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_247 9981.1 'হোসেন খান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_250 8748.1 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_251 7837.6 '১৫ আনা ০ গণ্ডা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_252 7620.4 '২৩৭'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_253 6735.4 'নাসির মন্ডল'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_254 7122.8 'নাসির ভূঁইয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_255 8934.0 '৭৯০৭'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_256 6752.8 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_257 8436.1 '১ আনা ১৫ গণ্ডা ৩ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_260 10515.0 '৫৮৬৬'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_261 9646.9 'জামাল শেখ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_262 10386.8 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_263 9437.3 '২২৬৯'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_264 6623.0 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_265 7548.4 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_266 9633.6 'জে. এল. নং: ৬৮'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_267 8053.9 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_270 8745.4 'হাসান সরকার'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_271 10342.9 'হাসান সরকার'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_272 10471.4 '৩৩৩৩'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_273 10331.1 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_274 9009.7 'জেলা: কুমিল্লা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_275 8224.0 'জেলা: কুমিল্লা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_276 9179.8 '৭০৯৭'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_277 9568.0 'জমির শ্রেণী: বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_280 11129.6 'হেবা দলিল মূলে'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_281 9943.7 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_282 12166.5 '6 আনা 5 গণ্ডা 3 কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_283 11296.3 '৪ আনা 9 গণ্ডা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_284 9494.7 '৪ আনা 6 গণ্ডা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_285 9042.5 'আনোয়ার হাওলাদার'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_286 8535.3 'চালা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_287 9976.2 'জামাল খান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_290 10913.7 '৫০৭৩'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_291 8036.2 'জেলা: কুমিল্লা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_292 7668.8 'জামাল শেখ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_293 10866.0 'হোসেন হাওলাদার'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_294 12217.8 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_295 7791.8 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_296 12471.1 'হোসেন হাওলাদার'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_297 11809.0 '৪০৩৮'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_300 9236.2 'খতিয়ান নং 3720, দাগ নং 5174'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_301 8844.9 'খাস খতিয়ানভুক্ত'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_302 7504.7 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_303 7342.8 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_304 8217.3 'হাসান খান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_305 8207.5 '4529'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_306 9215.5 '৪১৩৫'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_307 7101.0 'হাসান খান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_310 10853.6 'হোসেন তালুকদার'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_311 11437.6 'হেবা দলিল মূলে'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_312 11231.9 'বার্ষিক খাজনা 8528'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_313 12371.9 'খাস খতিয়ানভুক্ত'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_314 11995.2 'খেলার মাঠ ৪6 টাকা ০০ পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_315 10119.4 'চর জমি'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_316 8684.2 'মিলন'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_317 8565.7 '5668'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_320 7236.9 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_321 11042.3 'নালা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_322 9004.3 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_323 8585.2 '5892'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_324 7730.0 '5996'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_325 8864.0 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_326 10407.4 'নালা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_327 8453.6 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_330 9872.5 'হালট'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_331 8161.2 'হালট'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_332 9784.5 '66 টাকা ০০ পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_333 7819.9 'জামাল খান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_334 8007.6 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_335 7815.5 '9'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_336 9268.2 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_337 7428.5 '3635'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_340 10862.9 'জমির শ্রেণী: হালট'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_341 10459.5 'জমির শ্রেণী: বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_342 8333.2 '5668'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_343 8111.0 'জামাল শেখ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_344 9383.0 '8344'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_345 9633.3 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_346 8125.0 'জামাল শেখ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_347 6254.4 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_350 6493.3 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_351 6922.7 'মালিকের নাম: শফিক শেখ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_352 7743.8 'রতন শেখ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_353 9624.2 'বন্ধকী 57 টাকা 00 পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_354 6413.7 'নালা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_355 6940.2 '8831'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_356 8007.6 '8846'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_357 7979.0 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_360 11606.8 '২৩৭'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_361 7251.8 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_362 9992.7 '৬০৮৫'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_363 9394.9 'হালট'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_364 10243.0 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_365 8827.0 'জেলা: কুমিল্লা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_366 9102.0 'জেলা: কুমিল্লা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_367 9659.1 'হেবা দলিল মূলে'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_370 8462.5 'জামাল শেখ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_371 8297.5 'জমির শ্রেণী'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_372 9473.3 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_373 9756.1 'নাসির মন্ডল'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_374 7972.6 '923'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_375 11024.7 'বাদল ভূঁইয়া 9 আনা 16 গণ্ডা 3 কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_376 8752.1 '২৩৭'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_377 8845.7 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_380 9691.7 '৫৯১০'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_381 10524.6 '৫৯১০'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_382 8238.5 'জামাল খান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_383 10744.4 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_384 8574.6 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_385 11901.3 '১৫ টাকা ০০ পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_386 11481.1 'হোসেন মোল্লা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_387 9979.3 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_390 10958.1 'বাদল সরকার'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_391 9452.8 'হেবা দলিল মূলে'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_392 9413.3 '1436'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_393 10164.6 'হেবা দলিল মূলে'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_394 9931.5 '৭৬৬৩'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_395 9035.0 'জামাল খান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_396 10008.8 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_397 9186.0 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_400 6518.8 'রতন শেখ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_401 6986.5 'মালিকের নাম: মন্তব্য'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_402 7489.9 '5279'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_403 9975.7 'খাস খতিয়ানভুক্ত'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_404 7601.5 '5668'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_405 9165.7 'মালিকের নাম: সুমন তালুকদার'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_406 9527.9 'নাসির মন্ডল'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_407 10152.1 'খাস খতিয়ানভুক্ত'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_410 14630.7 'নির্দিষ্ট সময় অন্তর অন্তর নিরাপত্তা যাচ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_411 10700.8 'হাসান শেখ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_412 11698.9 'জমির শ্রেণী: বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_413 11511.0 '5261'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_414 11316.1 '5261'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_415 11507.9 'জমির শ্রেণী: বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_416 11452.6 'হাসান শেখ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_417 13019.1 'নির্দিষ্ট সময় অন্তর অন্তর নিরাপত্তা যাচ'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_420 8823.1 'নাসির মোল্লা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_421 8483.3 '৫৮৩২'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_422 9846.7 '৪৬৯১'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_423 8481.9 'নাসির মোল্লা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_424 8706.7 '৮৯৭৫'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_425 8126.9 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_426 9270.4 '৮৯৭৫'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_427 6902.4 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_430 8887.9 'হোসেন খান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_431 10671.1 '৭৮২৭'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_432 10088.2 'হোসেন খান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_433 9783.2 'জেলা: কুমিল্লা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_434 10409.6 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_435 11498.2 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_436 11685.4 'হোসেন খান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_437 9970.0 '৭৩৮৮'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_440 9003.4 'নাসির ভূঁইয়া ৭ আনা ১৭ গণ্ডা ২ কড়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_441 6473.2 '৮০৯০'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_442 7790.4 'নাসির মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_443 8766.6 '৮০৯০'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_444 8494.7 'নাসির মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_445 9772.0 'মালিকের নাম: নাসির মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_446 9553.0 'নাসির মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_447 9410.8 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_450 11052.5 'জামাল মোল্লা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_451 9454.3 '৭৯০৭'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_452 8590.4 'বার্ষিক খাজনা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_453 8727.2 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_454 8465.0 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_455 7318.6 'বার্ষিক খাজনা 7037'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_456 8203.4 'খাস খতিয়ানভুক্ত'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_457 6748.9 'চর'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_460 7916.3 'জামাল খান'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_461 10335.5 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_462 9648.4 '6914'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_463 11566.3 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_464 9647.5 '6353'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_465 11834.4 'মালিকের নাম'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_466 10452.9 'হালট'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_467 9797.9 'হোসেন মিয়া'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_470 9761.5 '৪৬ টাকা ০০ পয়সা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_471 8523.6 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_472 8233.6 'হেবা দলিল মূলে'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_473 8372.7 'সুমন প্রামানিক'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_474 6374.5 'বাঁশঝাড়'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_475 9512.7 '১০৭৭'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_476 8363.3 'নালা'
+llama_new_context_with_model: n_ctx_per_seq (8192) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+t4_SF_e5h_P2_1.5b_m48_nfc t4_477 8733.9 'নাল'

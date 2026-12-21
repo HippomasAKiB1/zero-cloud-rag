@@ -1,0 +1,10 @@
+{
+  "run": "t4_SF_e5h_RES_gemma2b_m48_nfc",
+  "n": 64,
+  "baseline_mb_at_start": 387.7,
+  "nvml_peak_mb": 3456.3,
+  "initial_load_s": 4.18,
+  "oom": 0,
+  "errors": 0,
+  "note": "em/f1 None = unanswerable; abstained answerable scored 0"
+}
