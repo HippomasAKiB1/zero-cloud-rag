@@ -182,3 +182,12 @@ Reason: every positive result on arrangement so far comes from pages we generate
 **Score.** Token F1 of the raw answer before the entailment gate, maximum over all accepted references, Bengali and ASCII digits folded, in points; exact match is reported beside it. **Primary set**: the questions on which the annotators agree (all 120 under the fallback). Analysis: `analysis/realforms.py` (self-test included), pages as the unit of every test and interval.
 
 **Rule T5-1** (confirmatory, the only test of this section): with the 1.5B generator and hybrid retrieval, S - SF in mean F1 over the primary set. If it is at least 5 points with a two-sided exact sign-flip p < .05 over page totals, the paper says that the advantage of the Markdown table was also shown on real forms. Otherwise it says that it was not shown on real forms, and every statement of the arrangement effect stays limited to synthetic tables. Exploratory, unadjusted, reported whatever they show: the same difference with the 3B generator and on the correct page; S - L, SR - SF and S - SR; exact match; the subsets of answers printed word for word and of answers in a table cell.
+
+### R.7a Order of generation and scoring for Track-5, written 2026-12-21 10:00, before any run on these questions
+
+Reason: the second annotator has not yet answered, and the GPU is idle. Generating answers does not use the references, so the runs of R.7 start now and only the scoring waits. Nothing else in R.7 changes: questions, conditions, rule T5-1, primary set and analysis stay as written.
+
+1. The runs read `data/s9_realforms/track5.jsonl` with SHA-256 8eef0aae9fb05328f3d514a1fb03190d1c7bf31a024314e0c19263f503b8af5f, the file registered in R.7, and `scripts/rerun/run_t5.sh` no longer calls the analysis.
+2. When the runs end, the SHA-256 of every answer file is committed. Until the merged reference file and its SHA-256 are committed, nobody opens the answer files, their logs or their summaries; only exit codes are read. The second annotator works from the blind sheet alone and gets no access to the answers.
+3. The query program stores scores against the first annotator's answers in each record. The analysis ignores them and scores every raw answer again against the merged references, as R.7 says.
+4. Under the fallback of R.7 (a co-author checks every reference against the image), that check is also finished, and the resulting file and its SHA-256 committed, before anyone opens the answers.
