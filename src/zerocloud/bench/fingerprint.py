@@ -295,7 +295,7 @@ def collect_hardware_fingerprint(
     try:
         import torch
 
-        torch_version = torch.__version__
+        torch_version = str(torch.__version__)
     except ImportError:
         torch_version = "None"
 

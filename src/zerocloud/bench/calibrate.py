@@ -128,7 +128,7 @@ def run_parser_scenario(scenario: Dict[str, Any], abort_temp_c: float) -> Dict[s
             model_id,
             torch_dtype=torch.float16,
             trust_remote_code=True,
-        ).to("cuda")
+        ).to("cuda")  # type: ignore[arg-type,unused-ignore]  # transformers stubs differ across versions
     except Exception as e:
         raise RuntimeError(
             f"Failed to load {model_id} on CUDA: {e}. "
