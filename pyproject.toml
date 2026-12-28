@@ -68,7 +68,7 @@ where = ["src"]
 minversion = "7.0"
 addopts = "-ra -q"
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 markers = [
     "gpu: marks tests that require physical GPU hardware",
     "requires_gpu: marks tests that require physical GPU hardware",
