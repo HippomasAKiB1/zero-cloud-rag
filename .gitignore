@@ -55,3 +55,12 @@ Thumbs.db
 *.tmp
 temp_*
 handoff/
+
+# Track-5 answer files, withheld from the public repository until the blind second
+# annotator has returned the sheet and the merged reference file is committed (D62).
+# Their SHA-256 hashes are in results/rerun/qa/t5_answers.sha256.
+data/s9_realforms/track5.jsonl
+data/s9_realforms/source/questions_coauthor.xlsx
+results/rerun/qa/t5_*
+!results/rerun/qa/t5_answers.sha256
+results/rerun/logs/t5_*
