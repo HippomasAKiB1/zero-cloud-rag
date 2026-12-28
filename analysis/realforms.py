@@ -23,7 +23,7 @@ def score(ans, refs):
 def compare(x, y, qs, ids):
     d = [y[i] - x[i] for i in ids]
     page = [qs[i]["doc_id"] for i in ids]
-    return {"n": len(ids), "pages": len(set(page)), "delta": round(st.mean(d), 2), "ci": [round(v, 2) for v in cluster_ci(d, page)],
+    return {"n": len(ids), "pages": len(set(page)), "delta": round(st.mean(d), 3), "delta_exact": st.mean(d), "ci": [round(v, 3) for v in cluster_ci(d, page)],
             "better": sum(v > 0 for v in d), "worse": sum(v < 0 for v in d), "page_p": signflip_exact([10 * v for v in d], page)}  # tenths of a point: signflip_exact rounds each value to an integer (R.7b)
 
 
@@ -37,7 +37,7 @@ def analyse(qs, runs, ret=None):
             "primary_f1_80": [i for i in qs if qs[i].get("f1_between", 0) >= 80]}  # R.7c: stricter agreement
     res = {"n_questions": len(qs), "n_primary": len(sets["primary"]), "agreement": {
         "agree": sum(bool(q.get("agree")) for q in qs.values()), "mean_f1_between_annotators": round(st.mean(q.get("f1_between", 0) for q in qs.values()), 2),
-        "agree_exact": sum(q.get("f1_between", 0) == 100 for q in qs.values())},
+        "agree_exact": sum(bool(q.get("refs2")) and max(compute_exact_match(q["refs2"][0].translate(FOLD), x.translate(FOLD)) for x in q["refs1"]) > 0 for q in qs.values())},
         "retrieval": {n: {"top1": round(100 * st.mean(qs[i]["doc_id"] in r[i][:1] for i in r), 1), "top2": round(100 * st.mean(qs[i]["doc_id"] in r[i][:2] for i in r), 1)} for n, r in (ret or {}).items()},
         "f1": {n: {s: round(st.mean(v[i] for i in ids), 2) for s, ids in sets.items() if ids} for n, v in f1.items()},
         "em": {n: {s: round(st.mean(v[i] for i in ids), 2) for s, ids in sets.items() if ids} for n, v in em.items()}, "pairs": {}}
@@ -48,7 +48,7 @@ def analyse(qs, runs, ret=None):
     a, b = PRIMARY
     if a in runs and b in runs:
         r = compare(f1[a], f1[b], qs, sets["primary"])
-        r["verdict"] = "shown" if r["delta"] >= MIN_EFFECT and r["page_p"] < ALPHA else "not shown"
+        r["verdict"] = "shown" if r["delta_exact"] >= MIN_EFFECT and r["page_p"] < ALPHA else "not shown"
         res["T5-1 S - SF, 1.5B, hybrid"] = r
     return res
 
@@ -79,8 +79,20 @@ def selftest():
     assert r["T5-1 S - SF, 1.5B, hybrid"]["verdict"] == "not shown"
     frac = compare({i: 0.0 for i in qs}, {i: 0.3 for i in qs}, qs, list(qs))  # fractional F1 differences must not round away (R.7b)
     assert frac["delta"] == 0.3 and frac["page_p"] < 0.001, frac
+    edge = compare({i: 0.0 for i in qs}, {i: 4.9996 for i in qs}, qs, list(qs))  # rounds to 5.0 but is below the margin
+    assert edge["delta"] == 5.0 and edge["delta_exact"] < MIN_EFFECT, edge
     print("selftest ok")
 
 
+def design():
+    """Counts that need no answers and no second annotator (R.7b item 6): forms whose S text has no Markdown table row."""
+    qs = [json.loads(l) for l in open(ROOT / "data/s9_realforms/track5.jsonl", encoding="utf-8")]
+    has = {q["doc_id"]: bool(re.search(r"^\s*\|.*\|\s*$", (ROOT / "results/rerun/parse/S" / f"{q['doc_id']}.md").read_text(encoding="utf-8"), re.M)) for q in qs}
+    res = {"forms": len(has), "forms_without_table_in_S": sum(not v for v in has.values()),
+           "questions_on_forms_without_table": sum(not has[q["doc_id"]] for q in qs), "questions_on_forms_with_table": sum(has[q["doc_id"]] for q in qs)}
+    (OUT.parent / "t5_design.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    print(res)
+
+
 if __name__ == "__main__":
-    selftest() if "--selftest" in sys.argv else main()
+    selftest() if "--selftest" in sys.argv else design() if "--design" in sys.argv else main()
