@@ -22,7 +22,8 @@ bash scripts/package_paper.sh OUTDIR                           # PDFs, journal s
 `git diff --stat paper_vjai_v2/tables` should then be empty. `paper_vjai_v2/CLAIMS.tsv` lists the main numbers in the text with the
 JSON file and key that hold it; the check compares the ledger with the records and does not read the manuscript. In PowerShell, set the variable first: `$env:RERUN_DEDUP = 1`.
 
-The manuscript builds with `xelatex main.tex; bibtex main; xelatex main.tex; xelatex main.tex` in `paper_vjai_v2/`.
+The manuscript (`paper_vjai_v2/`) is not yet in the public repository; it is added on submission. Until then the steps that
+write to it or read `CLAIMS.tsv` need that folder. The manuscript builds with `xelatex main.tex; bibtex main; xelatex main.tex; xelatex main.tex` in `paper_vjai_v2/`.
 
 ## 2. Repeating the runs (NVIDIA GPU with 4 GB)
 

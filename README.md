@@ -10,7 +10,7 @@ what a GPU parser and model placement cost on a 4 GB card, and whether an entail
 
 **What to keep in mind.** The positive question-answering results come from synthetic land-record (Khatian) tables: 15 pages for
 development and 48 new pages for the registered replication. On the 60 real BaFCo forms, no parser could be told apart from
-another. Verdicts, including the tests that failed, are in `paper_vjai_v2/`, `results/rerun/analysis/verdicts.json` and
+another. Verdicts, including the tests that failed, are in `results/rerun/analysis/verdicts.json` and
 `results/replication/test/analysis/replication.json`.
 
 > **Earlier version withdrawn.** Commits and tags up to `s6-final`, `results/s0` to `results/s6`, `paper_vjai/` and the scripts
@@ -21,7 +21,7 @@ another. Verdicts, including the tests that failed, are in `paper_vjai_v2/`, `re
 
 | Path | Content |
 |---|---|
-| `paper_vjai_v2/` | manuscript source, tables, figures, `CLAIMS.tsv` (the main numbers and their sources) |
+| `paper_vjai_v2/` | manuscript source, tables, figures, `CLAIMS.tsv` (the main numbers and their sources); not yet public, added on submission |
 | `PREREGISTRATION.md`, `docs/prereg_amendment_2026-12-13.md` | registration index and the dated amendment with H1 to H9, the replication (R1 to R8) and every exploratory run |
 | `EXPERIMENT_LOG.md`, `AUDIT.md` | runs, deviations and corrections; audit of the earlier draft |
 | `data/s2_corpus/` | 60 BaFCo pages (CC BY-NC 4.0) and 15 synthetic Khatian pages with their tables |

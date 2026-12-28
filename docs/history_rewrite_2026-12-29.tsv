@@ -1,105 +1,127 @@
-# History rewrite of 2026-12-29 (decision D62 in RESEARCH_STATE.md)
-# Before the first push of these commits, the unpushed range was rewritten once with git-filter-repo:
+# History rewrite of 2026-12-29 (decisions D62 and D63 in RESEARCH_STATE.md)
+# Before the first push of these commits, the unpushed range was rewritten with git-filter-repo:
 # (1) a teammate's Kaggle account name and local path were replaced by placeholders;
 # (2) the Track-5 answer files were removed from history, to be added back after the blind
-#     second annotation is merged (their SHA-256 hashes stay in results/rerun/qa/t5_answers.sha256).
-# Author and commit dates are unchanged. Commit hashes cited in older files (for example in
-# docs/prereg_amendment_2026-12-13.md) are the old ones; this table maps them to the new ones.
-# Tags v3.7-prereg-h7, v3.8-prereg-h8 and v3.9-prereg-h9 were moved to the new commits.
+#     second annotation is merged (their SHA-256 hashes stay in results/rerun/qa/t5_answers.sha256);
+# (3) the manuscript folders paper_vjai/ and paper_vjai_v2/ were removed, to be added on submission.
+# Author and commit dates and messages are unchanged; commits that touched only removed files are kept, now empty.
+# Commit hashes cited in older files (for example docs/prereg_amendment_2026-12-13.md) are the old ones; this table
+# maps them to the new ones. Tags v3.6-prereg-audit-reruns, v3.7-prereg-h7, v3.8-prereg-h8 and v3.9-prereg-h9 point to the new commits.
 old_commit	new_commit	date	subject
-0463bb807daaa50f59585911de717492c94bb2c9	f6bf515017fbc26b4805d101d83c0e63865882df	2026-12-15 23:35:55 +0600	paper: new results, introduction, related work, discussion and conclusion after H8/H8b; tables from records; working title
-0641c6188f537b67d53ebf604bb6f7ca4fb345cb	fdc5de6acc03ef7dacffed1cfa940ea4b751d9ea	2026-12-19 13:22:15 +0600	New title; submission status confirmed by the authors; hand-off folder ignored
-0c2ab9f1305fa2e2867dbddad0f14906afbc2933	285eee0ac9a65ff25ebad376c1b6f4f3006b6395	2026-12-15 22:28:18 +0600	prereg: sparse-text Tesseract conditions A11 and L11 with H8 and H8b, before any run; attainability flag, NFC and presence readouts
-0c39190a8e846584006f8041e3b3adb4b75d7a3b	93911c9ee9c09aefb20b11d6d61b67b384767aa2	2026-12-21 04:27:42 +0600	Real-form question file stored byte for byte, so its registered hash holds in any clone
-0cfff67b9d8f00f1526484d605cf7e3466dd07d7	92173c62e1b8c35b08ece8acb42b4b4155f4cc1a	2026-12-21 10:00:26 +0600	Log: R.6 reporting, trims, tests, R.7a and Track-5 start
-0e79a21946032f2f5d6a5d3c498ace25628e9c14	132b9f72787125083bac68e14da647abacc2b354	2026-12-16 20:17:14 +0600	paper: all runs in; tables regenerated; clean CPU timing; declarations name the hosted GPU and Surya's licence
-10fce474455470636f9b0a6ab596142724cb4947	23d988c17a7ca18d8abf3333ffa332449a0e7f30	2026-12-21 00:54:07 +0600	Time of the last log entry corrected
-113127d4f538746f69d044542f8036c9f9ba180e	a17bdd8e6a605208fb2764e4cf086b0936a05fe3	2026-12-13 20:17:51 +0600	rerun: Surya arm (Kaggle kernel, local S builder, follow-up queue); failure breakdown logged
-1279e66844317440a60182f2a23245e6517720c7	020981001c27b2d492722fd51e946728ef9297c4	2026-12-15 22:22:10 +0600	results: Track-3 runs and verdicts (H7, H7b not supported); encoding fault in condition O
-16af55b264633797b2b29da2aefd6972bb6e43b1	c63ad3a8a7acb8d7f9f6c022a938962ebd76a1c6	2026-12-19 13:08:25 +0600	prereg: R.2, post hoc check of the page frame as the cause of the failed R3, before it is run
-17156111e16add5b29430ed3d029d3e3f14da1b4	812a1f451ec3b91ea034d46540cd6be1588d1d4b	2026-12-19 13:54:51 +0600	Round 2: claims narrowed in abstract, results and conclusion; digit split within layouts; ledger 429 rows
-18c5bffb731290e84a4785cc776106036f6f5e99	46b3f685e7ca248491a65141e2bec3e46955826c	2026-12-21 04:28:31 +0600	R.5 in the paper (passes its rule); provenance of Track-2 labels stated as the authors gave it
-1ad8d7380d42c60086bfc849a6690d18cf0837ed	a095ba83f07c8d1924585a527cfe1ca5b3b4a562	2026-12-20 21:52:38 +0600	R.3 complete: SR with 3B 41.1 %, SR on the correct page 12.2 %, default Tesseract with 3B 44.0 %
-1e8b262aaf8fdd5563729688b1f632d0cdfc6ef9	792358e438873445c8dd0ff297704535774a3aed	2026-12-28 13:22:30 +0600	Track-5 described in 4.x; its results marked TBA pending the blind second annotator; CRediT corrected (first author checked Track-2 labels); third author placeholder
-1f5a36bf254b0a49662c719b4d9524021b08f478	6e8856ca42b28cde03dd7252fd0995cbd6d151b6	2026-12-16 05:37:52 +0600	results: H9 supported; prereg: condition SR (rows on one line without table marks)
-1fe1632b39bbc631ddff901c187446a9223f4b41	0756518fa334802268b072072eafe3bdd64572bc	2026-12-13 20:18:23 +0600	prereg: blind IAA sample (60 queries) and scoring script registered before labels
-21498c13fc59d7c5e1f733f35a36c5c72f1c95c5	3d3f7cbd0d486f6d06fb7ddf4b78777269e96765	2026-12-16 08:31:28 +0600	paper: 3B and damaged-page results; claims limited to the 1.5B generator and clean pages
-22340f3440f9eff291c51523c0d8442599fa2b78	c3967cb843057becab3b7407b5b1f50127be816d	2026-12-16 05:14:26 +0600	results: normalisation arm confirms the U+09DF cut-off in O; Surya half-precision probe fails; fallback order registered
-24bdb5c2e19e63e79540fbb5f8f52869b8335fa0	47a16565963e96114fb78a83fb218bde9df19c44	2026-12-17 10:18:04 +0600	Replication results, registered part: R1 R2 R5 R6 R7 supported, R3 R4 R8 not
-25a04c559d7daaf037a6f597147626b1628e0eaa	7d9d9e6e71bebb047060e2e2ba6ef50b19c4507e	2026-12-16 20:37:33 +0600	docs: README, artifact guide, licences and environments describe the present study
-26279376408cca48ad9e80caa53d5ecd2c15d33b	47ea7b4f89f5daea66163a989ca54f33f03e1c32	2026-12-16 22:04:13 +0600	BX results: the detector claim survives its registered withdrawal rule; parses of BX and C
-26a3546e0e3efdf9e68362e6686437e9b90391a2	c74422dd9750f39a039b2e00b2e470878161c0a4	2026-12-28 13:59:35 +0600	R.7b registered before any Track-5 scoring: new blind second annotator; merged refs in a separate file; sign-flip at 0.1 point; general analysis skips t5_*; Track-5 files stored byte-exact so hashes reproduce; dilution note (11 of 60 forms without a table in S)
-27bb29173121ee1506147f5d44cada77cdae9097	8eeb880d3d4652e7d4728ab3008c8a4bd6411ef8	2026-12-16 19:45:26 +0600	results: 3B and scan-like runs complete; Surya memory claim corrected (bursts, not whole run); body under 10,000 words
-2cd957e2ea7f822bfdca300f8c410854e9e65c97	75f2aa718cc386fffd11f643a52a2ad5ca82e159	2026-12-19 13:14:19 +0600	Draft 2: paper rewritten around the replication; frame check; cover letter and response to round 1
-2f1d1a4efdc580670cd3dadbce1ad17fe9bf256d	ff313c9ad098a7eaf0003e5f86adf482edbc5be2	2026-12-15 22:24:56 +0600	prereg: NFC arm and local Surya feasibility probe registered before running
-322ebc532a9124869b98cd2a9f4b6e41948d42dc	46bf1cf02f96f3e2ec982ce13a4e46da63308639	2026-12-19 13:24:12 +0600	prereg: R.3, exploratory runs after the second internal review (SR, L with 3B), before they are run
-35fdce3322340561493bac92501377515a654540	d5c58fec3e74781ab786c32d3b18668be5817418	2026-12-21 00:09:07 +0600	R.4 complete and in the paper: Surya's own table recogniser against our layout routine, no difference shown
-3868b7f5774e67cb56b8ca23b6399b9bad67cf1f	012ea7bcfced178807a6d2de92a17cb19b74846f	2026-12-17 00:23:41 +0600	prereg: fingerprints of the generated test pages
-3fc592aac10f1f14f48a63fda13f4d3064aeda39	4baf53bf9a0db8ce3b4016cca1179ed970d6b6c3	2026-12-13 20:18:39 +0600	state: decisions D14-D20 and next steps
-3ff2afedbb84959a6d097d13246978768b783772	6e5773064c2e7a54ec4702fc78b03dbed17abfa8	2026-12-20 21:56:43 +0600	R.3 in the paper: rows without marks help the 3B generator in part; cell crops beat default Tesseract with 3B only
-41198636391d14d3c15bdd6c1d3433901b3de025	764a61b625c1d55f1b2cde866e7684c9c355cba9	2026-12-16 16:29:53 +0600	paper: abstract within 300 words; memory claim limited to the registered policies
-44c1ce3fc92439fe6d3b24d4c8a241d8689c21e1	d1ce42c7866b0f29e74da2cde861ce304f024b13	2026-12-16 16:26:41 +0600	results: Track-2 with the correct page shows no parser difference on real forms; grid routing, fresh generator, B4k gate; double rounding fixed
-4cf6b216e2d6c9a6efdf9ff2100a24f5bfb9296b	14174484dd4a35b744a9cdd49302f43b39267200	2026-12-16 05:46:08 +0600	paper: numbers in the text match the refreshed tables
-4eefe9256fd39c53dac1e2d6642950f21be44665	850aebc6c3068e2ed33631e5c8c4b29cf85c26d2	2026-12-21 10:02:44 +0600	Log: first Track-5 start stopped after 2 answers; restarted
-5283a43f860faf4fe91e1fb8f237ca3e297b6b30	b57105cdafa9d747085d9e14ba56fd33c1e15b99	2026-12-21 04:30:22 +0600	arXiv font lines guarded so the package also compiles with pdfLaTeX; arxiv_check passes
-61d0aba2dad89679c18969354f863bc6656ba8bd	5ae6e004d2d41757599886cb00a88e4ddcf3d0a6	2026-12-16 05:22:51 +0600	analysis: column split, H9 rule, Track-2 sparse-text comparison; results: Track-2 loss of sparse-text mode
-639a081c8a43b0cb090361e0da6f1914ea08de33	1a487a0936d86bd028288dee5ef0f8105c40ffac	2026-12-16 20:39:55 +0600	prereg: exact withdrawal rule for BX and page-level sign-flip test, before any BX question is run
-65a1839ce6cfe9934024f02a10db068541db7075	443e882fde2bc1f30c5724941ee0391f97f09a9f	2026-12-19 13:28:39 +0600	prereg: R.4, Surya's own table recogniser (ST), before it has read any page
-7050e0964d629c3ffc0203773190486433c4b7ef	6cb845524a29ccd86c3e19656343e629b6108f2b	2026-12-28 14:14:12 +0600	R.7c registered before any Track-5 scoring: power stated as an assumption; exploratory sets (98 questions on forms with a table, exact-match and F1>=80 agreement, retrieval ranks) coded in realforms.py; fractional self-test; hash check of 800298d blobs logged; log count corrected; registration index updated
-72573f85ecaed1c9a6245722015e7f061ef762df	e59b099dcd40da05bf65f1a1290335f98bc98024	2026-12-16 05:57:53 +0600	paper: size of the row effect stated for both retrieval settings
-73a501d5d2958b5112043651529185a5eeed604e	3350375991c30821f83eecae397c807156556158	2026-12-16 05:20:55 +0600	prereg: H9 and condition SF (Surya text without row marks); column split of H8b and Track-2 loss of sparse-text mode logged
-78275a8dea042a220f79ddbcfb8bbe0822cf6a80	1d4e2019f5d969ae28e86b0ac3549b70ce5b180a	2026-12-16 21:11:34 +0600	paper: methods, design, systems and declarations revised after review round 1 (replication results pending)
-78d3b893569476f95939456ee404449ee7bae4f4	0d5cb3c7316dda2ffb016de46eb224fb7d13ecf9	2026-12-29 01:20:13 +0600	State: blind-annotation pack for the new second annotator (D61)
-7b62e4bfed32be739ea21ec8f64cb5bddb23bdb3	cd570bca622c8982008e2fa6e6c487dd588944af	2026-12-19 13:42:34 +0600	Reproducibility fixes: label provenance stated as the records show it, private details out of the current files, ledger checker, rebuild list
-8346226f02acbc9d5203ec580d190b4d8f715419	d757b473f3ce28eca67351c5a1e0013332a84618	2026-12-16 08:29:52 +0600	results: 3B generator and damaged pages; follow-up runs registered
-834bb2a4a449ba17960ac1e4fcd32e6ec0933772	17bb6a27eab7f73990e4be448f53c1bc9baeb620	2026-12-21 09:59:38 +0600	Gemma and second-wording SR results reported; wording defined in 3.4; text trimmed to 9,901 words; PY overridable in two runners
-84f29e610836f8d1703d7e8d7480b2777ecdca91	963aeeccb7bf011529fdf4cc20bb51b0fcb69d1d	2026-12-16 21:17:35 +0600	log: condition C parsed on the development pages
-85990888804d24342b1170bd2b98ba5cd3094f86	501d89ac60b5fb92335fe00762e25377508b6f24	2026-12-28 14:16:27 +0600	State: round 4 done, next steps after the blind annotator
-8924258b0c779d21d351f0dc6e6d5fd1f1621bbc	a86e762a178841e1b9100e516eb1404314211a75	2026-12-21 00:22:00 +0600	R.5 and R.6 registered before their runs: fresh generator, second model family, plain default text, second prompt wording
-89f73a43701b296adc242aec05f670d401614aeb	cfe86109f3b70fc7e49dd1e8c99564856bf5b769	2026-12-15 22:30:28 +0600	paper: conditions A11, L11 and S, hypotheses H8 and H8b; resume notes; run queue
-8daf5c447ae49ad1415fe0fd705b540cb6bea003	4d6bb738231e345c607f6e392b0fcfa71d3940b5	2026-12-20 21:57:21 +0600	R.4 practice: ST added to the corpus names of the query script
-8e6b25e83ecbd72c170e1e8c0be80558a4e97ce2	d9db626780e3500e018e6a6331422f72d7d73681	2026-12-21 00:58:54 +0600	Packaging script for the journal and arXiv versions, fonts found by file name
-8ea47a502369cb9b633204599d8f055f6350eaae	ea9c6bbb22e444a12bb2a7ddbd80b52318a46f82	2026-12-15 18:16:32 +0600	prereg: Track-3 cell-lookup test (H7, H7b) with frozen data and analysis, before any run; corrections on condition O
-8ffd812106b17bca6046f58ce245c6be6ec65be8	fd8479b5954c563214140f97b3af6fcb5d9cc269	2026-12-21 00:10:54 +0600	Type errors that would fail the release check fixed, behaviour unchanged
-9ac7df62640b4f0e3ab32d62f7bccd51ef0bc8a4	625614aec1a1bd9d84d105e793957e7b0ee4ead4	2026-12-16 05:45:40 +0600	paper: readable cells and intact rows (H9), main figure, column table; working title changed
-9b87280046a7e39cb0520f93eb944021169cb2a0	8f3874aeac7400d88830b25d80396cc6df1864df	2026-12-21 00:26:26 +0600	Count of printed 8 read as Bengali four in share and rent cells (post hoc)
-9bf11f4a7dffafe583c067847e74e35e12e77806	8b1d405d3989a410ed3f5e9a3e1676c690f30d8c	2026-12-21 00:53:57 +0600	Review round 3 answered in the text: digit and cell-crop claims corrected, arrangements figure, supplement, score definition, practical limits
-9eab162654ce1f5440ec092cf12457476416616d	66c6151b592fcd5ba076640ac34d0633327d6771	2026-12-19 13:29:03 +0600	Track-4 files stored byte for byte, so the registered SHA-256 holds on every platform
-a7239a380d812598759438cfa21d7631c49e9b46	8a68c2588b6fb91349a5fd019209811b7d8c7547	2026-12-16 05:16:32 +0600	paper: Unicode normalisation finding (section 5.3, discussion, introduction); tokenizer comparison
-a9e15e76055fb02a8d4937795bc633f69b148957	ca0eb5bbfa6374ed261e550c444d7d86f6489cfc	2026-12-21 04:27:29 +0600	R.7 registered before any run: 120 real-form questions on the 60 BaFCo pages, blind second annotator, F1 rule T5-1
-abd1b98ad625dbb690fd87d5674a30f3c7ebca45	7e771c45f821a95998a177e489aa70d5cf260f0b	2026-12-15 23:07:37 +0600	prereg: robustness runs for H8/H8b (3B generator, degraded pages); error classification in the analysis
-ac4ef6677e6155d5e3c0e42c65fb3d41b223d5b3	ce61b8e42c80d16cb76426332aa9c8e6abce6802	2026-12-15 18:20:33 +0600	log: RAM state after other applications were closed
-b37a03470d8c7eaa6f7c02b2d5ec0b72ed663b75	a2a6fed7b3b27fc8439d1d1f7ea601aaae52cc4c	2026-12-16 09:46:37 +0600	results: Surya reads all pages on the laptop but overflows 4 GB; shared-memory analysis fixed after reboot
-b50bf67160a415267f074d8f27ee005ab45b41f5	742a958ba09ee4bb9199440f4d41d4a6a8775fa0	2026-12-19 13:02:56 +0600	Replication results, 3B part
-b57329f8342ff2b0160c47fb8b22ce2e93bad997	2b4f3a9feed4ab0758767fb04fa3fb0dc64c2cc4	2026-12-16 05:17:30 +0600	tables: normalised oracle, fresh-generator check for H8b, A11/L11 on Track-2
-b706afe43f842221da1e83c1ddb6019a33867dff	0f28be9a565f33c42e0a62848b7ec737a1bec702	2026-12-16 05:57:42 +0600	results: SR separates rows from cell marks; text made precise
-ba5a58aeb28576e5b2be692592fdc8b6d9df8739	46b62fe708674ae3d68dabea3d1825e9733c56f9	2026-12-19 13:32:27 +0600	Round 2 fixes in progress: C against L, digit script, narrower lookup claim, two close papers
-be2a1c36bd61ffa4aa3e62253afc8f618be2caa6	4091f8fa5ccb9756733ec7c0a8266e76aff31b8d	2026-12-21 09:51:08 +0600	Time of the R.6 log entries corrected
-be2c37c30fb2bea1963be63792123f6189478bad	40c0b5902a913efb32c6aebeaf6c3aac0a40d4bf	2026-12-15 18:13:30 +0600	prereg: post-hoc attainability analysis and M96 arm registered before running; Surya output (75 pages)
-bfb6bfeca8c3c11a47a89d927a123e053e363ecd	1c87a1352ad8fff73552f2958006d7de0329fdac	2026-12-16 09:49:33 +0600	paper: claims ledger with 212 checked numbers; text-only numbers reproducible; state notes updated
-c076a80fac645e4ac5d410639e78ba52b6a86d94	d9d9fde0992b6e9c7f273fb225038cdb1ce2c30a	2026-12-19 13:55:21 +0600	Resume notes after review round 2
-c213bfd2f3d1adf2f60aa8331bf4804453aee939	56ae33426798836591e87e33b19a7169d85503a2	2026-12-19 14:04:38 +0600	R.3 first result: rows on one line without cell marks are not enough for the 1.5B generator (6.2 against 38.5 %)
-c3be9d3c8ef53dcf9564caa76e387c5e90050b83	a5d478354377fbe7eeba1525ced13f246301df8f	2026-12-16 21:09:04 +0600	reproducibility fixes from review round 1: pinned models, oracle text saved, tests and lint run in a clone, page-level and unique-answer analyses
-c6a385a6758b936dab6e51cfa61ed08a3fbbd697	92c4121022ed8cce57cb1958c5b219b22f1ce252	2026-12-13 22:48:07 +0600	pause: partial E3 results, resume script and RESUME.md (run stopped at t2 P5 gold 54/300)
-c79b7cc7ae1d61adc3742f30474f29648de00e8d	cbf12bf022e95d96a0bff6ca2fcc208de9de7b7e	2026-12-16 20:31:11 +0600	prereg: exploratory condition BX, Florence-2 with a 4,096-token cap on the Khatian pages (registered before running)
-c8ed3c6e5252c540cfa2f7146aa74127b6bbb770	b8aa702449f560d5995b58bda2f6ada58eba79c8	2026-12-16 20:46:00 +0600	prereg: key-lookup baseline and ruled-cell condition C (development set); related work corrected
-cb478af8bba98ed556873a0b64e8e3ac837cc30b	334c5c69b1422c1d921ed5997ff9562cafd0ce69	2026-12-15 23:07:54 +0600	state: new framing after H8 and H8b
-dd10934b122fae16709cf1ef426d6ec034f029b2	800298d296cec85783c359532bcefa2f17578cc1	2026-12-21 14:31:51 +0600	Track-5 answers generated (R.7a): 12 runs exit 0; SHA-256 of all answer files, summaries and logs committed unopened
-dd10d343eec0867df519d67324363561b5dae656	6e0b39f5f914cdaf02748b5fffc641aa97399412	2026-12-16 16:28:18 +0600	paper: Track-1 split by page type; no parser difference on real forms in either track
-df47cda20cf3038fb8b660882f790fa7b1377c6e	7b363efa9c61458556fbbe19a4116eaaaa92829f	2026-12-16 06:04:42 +0600	paper: abstract, keywords, highlights and significance rewritten from the records; figure and table layout
-e1eecc2c3ab2ad58847b6dcadf610f4c33818940	055ff9470319d69284b60e4dad2715994a138365	2026-12-21 10:00:08 +0600	R.7a registered: Track-5 answers generated now, scored only after the merged references are committed
-e35504d767d4774ef68531ae5b55d08b897215b3	fc943e59e401f07f116dbee0ae3f32bd213e069b	2026-12-16 06:04:51 +0600	abstract: name the retrieval setting
-e459c0c9b3b0b5abb4271b55e94ef2ca36abbfb8	e73ead1f43d08ab4caa7401279cb58c8df3336b7	2026-12-28 14:14:34 +0600	Round 4: reviewers 77/77/72.5, area chair 70. Fixed 28.7->28.6, Track-5 aim, abstract labels, missing registered results, Track-5 design details, order-noise and VLM caveats, data statement, H2/H6 detail; condition list to Table 1; body 9,793 words; abstract 280
-e49073bdcb4083b5cbdd4ebe45e66fe812f0bfd9	2a82351ea9773d20646289bd2847c535fc7bea25	2026-12-16 20:18:47 +0600	paper: draft for review round 1; float layout, page range and captions fixed
-e4df7e90d71177396801528532eeded3d1b9aa04	17e83484ac0a9043ef79f24830f2094fcced53a3	2026-12-17 00:22:43 +0600	prereg: R.1, changes after the practice run (SK bug, R8, CK, gold-page runs), before the test pages exist; practice records
-e7cec429e3266a528917df394b9c83a2aec9f99b	6c9ac382579e1552e2b49e1b2b62de1846f271c4	2026-12-13 20:20:02 +0600	kaggle: pin transformers for surya 0.17.1 (v1 failed before any output)
-e8fdfe9742e53db5ea7a0facb858b892ffd36b97	181c055149722fee3af8c11ac035ea00b0721c68	2026-12-21 09:51:03 +0600	R.6 results: the S-SF gap holds for Gemma 2 2B and a second wording; L-A reported; no declines
-ec214e7fe64493c2d4454a617092ceff8222421a	a712b6e3a9a8b3aad37c4fa626a10ef1d7f5c180	2026-12-15 18:17:26 +0600	paper: correct condition O, context-cut claim and Track-2 limits; describe Track-3 and H7/H7b
-ec9574807f86f11e71107386b6d26b2a2798b19c	4f8c28cf12571d63bfad4e09607431defc699247	2026-12-15 23:05:26 +0600	results: H8 and H8b supported on Track-3 (sparse-text Tesseract, layout effect with readable text)
-f088c8e43f0f3c536ea4540fabd03a4d04f57214	3ec3c7547dc20d32296ff16538c3579316cf5255	2026-12-21 04:28:39 +0600	Time of the decision entries corrected
-f8b52cbd33302130d92699191d5cfd9e125bc9eb	99a362a1d8768fdc690068dd89d3f50823e1e068	2026-12-21 00:43:46 +0600	Reproducibility fixes from review round 3: installable environment, Surya checkpoints listed, rebuild scripts, paths from the environment, two decimals stored
-f8e3f473ac0390d85d5fcc2a0836ef41a80c9b25	100edc5a0a3f9e4077b4874fecf44324ec53cff4	2026-12-28 14:20:05 +0600	Before Track-5 scoring: T5-1 verdict on the unrounded mean, exact-match agreement, design counts file; paper: sources for 212/124 MiB and 11/22, intro citation wording, data statement on e-mail and phone numbers in BaFCo text
-facb609e316d1f77dfe39e710d8257ba7d01f933	d49aa214e680f4387cb8429709abf90ae69d9f18	2026-12-15 21:18:55 +0600	results: remaining pre-registered runs and verdicts; prereg: Track-3 fresh-generator robustness run; fix determinism claim
-feea9665d8fe3e8f0c6a6e9ed054c989cfcf2c16	9dee59f0f6b1c35dd39bc77d020ec672f9e51d7c	2026-12-16 16:29:42 +0600	paper: background and methods shortened; real-form result in abstract and conclusion
-ff3ceae92a8bade7d79f329d9efc882b6e21bb28	ec11e2fb7ba6da55603e9b5dea3468fe34853cff	2026-12-16 21:02:16 +0600	prereg: section R, replication on 48 new pages in four layouts (registered before the test pages exist); code frozen on development pages
-fff137894395f51c64276abd0238b944e1b8ba32	fcf20d4e3a27d2438c8aa837613a029b8805da52	2026-12-16 21:11:52 +0600	state: plan after review round 1
+9a71ca37c6722061a61bdbea6ace2e1f6d86efdf	059190cfdef79fa125cd96d6c0069f3f797bd235	2026-12-04 12:50:18 +0600	docs(vjai): add parallel VJAI manuscript and submission bundle
+9d6ee0c2b1d33935d2aaed0280a6235978fe8dc6	30c33624c31252436f500f699b59d433eeeb9020	2026-12-13 14:27:55 +0600	prereg(v3.6): audit of VJAI manuscript and amendment A-2026-12-13 for measured re-runs
+a8f6ab53b2d74276940520268e472764d2b60f38	1bddc82e97d9ee5d8d31928ce9f67ef79f1bb477	2026-12-13 14:36:55 +0600	prereg(v3.6): thermal-guard deviation logged before any re-run data
+b4181d477abec735d6d27efe0d4820204c8da966	4ff1f97851a1b4e25d0e1d0e3e94ea78dfde7ec5	2026-12-13 14:42:47 +0600	rerun: OOM fallback in Florence loader (pre-data, logged)
+08ea33f593d40d89ae2e65c77b5f8a1443c04a75	d017a90ab3ef38d74064fb9ec1ed1c7e4b3db7dc	2026-12-13 14:46:28 +0600	lit: verified bibliography for VJAI v2 (31 ok, 22 fixed, 1 dropped, 8 added)
+477297296ceaf7b8f41291b04b78e2d0e1768b92	f27e5a31bf03fc03941e485c322d5f7efa44b67f	2026-12-13 14:53:44 +0600	rerun: P0 ingestion results, GPU-state logging, 3B hash
+244cedfc429c5284c324aef575b7f5e2d1e5a7e6	2d53136ca517ea1910373c6fb14e82941daea893	2026-12-13 14:58:42 +0600	rerun: log classifier collapse (75/75 GPU), add shared-memory sampler, register exploratory grid-routing arm
+bacfaa66a1438e180ccbe12ce8b42c9eb4f89a1e	6beef21b20237c7da5d75c9463068b86f7d76b32	2026-12-13 14:59:36 +0600	vjai v2: related work rewritten on verified bib; corpus G (exploratory X1) wired
+539a58d9713100f997e7b0d98378b97b9e7712eb	9d408cc17cd4bf63651aecead73108210b3de1cd	2026-12-13 15:04:13 +0600	vjai v2: methods and design rewritten from code; generated hardware table; amendment errata logged
+9609e26540dcff92c607c89eda14088540c61761	b9ec90f28ac870ba081f8d7997e7d785954d896a	2026-12-13 15:05:42 +0600	analysis: tau floor fix, exploratory analyses (pre-data)
+471bcc73781a0d76923636f9bb38d5d3f80ba439	ddd424baababa1c09cc03cfa732b0e28af69452b	2026-12-13 15:06:47 +0600	vjai v2: declarations rewritten (licences checked, AI-use covers revision); BaFCo licence corrected
+6de796c98a6270bfe64c72b81ac3f880467f0498	30cf5e3d053fdb9eab0b7ca13953b4e915b47108	2026-12-13 19:49:41 +0600	rerun: ingestion P2/P3/P5 + probe results, X1 routes, duplicate-query finding, dedup sensitivity mode
+0d62bfb74f1f65339b11c4d1ee7c3f5ab600e2d2	535f66762facda0d48ef6f125c6fec3a9d9e0d7e	2026-12-13 19:51:54 +0600	prereg: post-hoc B4k sensitivity arm registered before any B4k output
+ac9cab9bb5f825986cdbaf62ab763954120baf1f	f5d342fb11eb173a2788a88faa831c9de2de71cd	2026-12-13 19:52:00 +0600	prereg: fix B4k timestamp (19:51)
+d643bc88a34a50895a953f1ce5264bb91edf72d7	bb99a046fe0f6e6eb3d6ec2e87e7759852f69341	2026-12-13 19:53:00 +0600	rerun: B4k plumbing (env cap, EOS/dup fields), pilot gate, follow-up script
+aa664b86607bb27e97fcaebae4b885dc4d390f37	668e212634379e902a145a971ea0a935d44ea748	2026-12-13 19:56:47 +0600	analysis: post-hoc em_gold_page; results table generators
+5eeeb94ff8c7c2026dfdb5addf90491611ff89d9	aaface6fa4af54fffb1656f0a5d589f08484c214	2026-12-13 19:57:49 +0600	vjai v2: qualitative figure generated from saved outputs; generated results tables (partial data)
+bfe49ab3de1a62857c92fe29ff197848c95ede01	c8aecf0dd5f32dbc4cd258fb587ff5c8bef5f4c9	2026-12-13 20:10:47 +0600	prereg: post-hoc failure-attribution diagnostic registered before computing
+df73b8bc8c893faf6a2a8cccc543b0b9bec13eee	953760c91010d8cd03e3c4e279ab938120b2587e	2026-12-13 20:11:04 +0600	prereg: timestamp fix
+d6eb6729ca0670fbce1ed26f02041ce6225a9ed4	14938580aecf7b35faa578794601f0655bf5f92e	2026-12-13 20:12:36 +0600	prereg: exploratory Surya (Bengali OCR) arm on Kaggle registered before running; failure breakdown code
+c997b15a90b3227ae4ffb5743001fd38b77bdc41	3fcb5ae44b04b1d2233bd52066da9df85e6673ab	2026-12-13 20:12:40 +0600	prereg: timestamp fix (20:12)
+113127d4f538746f69d044542f8036c9f9ba180e	e8d143d2a3cfd1a73a9e88559cc792c443584def	2026-12-13 20:17:51 +0600	rerun: Surya arm (Kaggle kernel, local S builder, follow-up queue); failure breakdown logged
+1fe1632b39bbc631ddff901c187446a9223f4b41	6f1a8ebb31abeacc0ef7c1527884e854dd9bf102	2026-12-13 20:18:23 +0600	prereg: blind IAA sample (60 queries) and scoring script registered before labels
+3fc592aac10f1f14f48a63fda13f4d3064aeda39	c39358f5b1ef9c12c3f908c9b813851f6040298e	2026-12-13 20:18:39 +0600	state: decisions D14-D20 and next steps
+e7cec429e3266a528917df394b9c83a2aec9f99b	e86895b5ef4904a9f7adfdb572865733a3f1d996	2026-12-13 20:20:02 +0600	kaggle: pin transformers for surya 0.17.1 (v1 failed before any output)
+c6a385a6758b936dab6e51cfa61ed08a3fbbd697	978641c990ad683cf8ffa6f5f238197a315ea79b	2026-12-13 22:48:07 +0600	pause: partial E3 results, resume script and RESUME.md (run stopped at t2 P5 gold 54/300)
+be2c37c30fb2bea1963be63792123f6189478bad	526a8fa02e4ffd9e9b24b65017fde083ba8e1418	2026-12-15 18:13:30 +0600	prereg: post-hoc attainability analysis and M96 arm registered before running; Surya output (75 pages)
+8ea47a502369cb9b633204599d8f055f6350eaae	e5b2fd306e54d98b78571b42621a7d3ac9e76d84	2026-12-15 18:16:32 +0600	prereg: Track-3 cell-lookup test (H7, H7b) with frozen data and analysis, before any run; corrections on condition O
+ec214e7fe64493c2d4454a617092ceff8222421a	85009040c63268f6de0d233efd31f62ce0d0a67d	2026-12-15 18:17:26 +0600	paper: correct condition O, context-cut claim and Track-2 limits; describe Track-3 and H7/H7b
+ac4ef6677e6155d5e3c0e42c65fb3d41b223d5b3	0c2d085c02eeb64f922741eed1cdca598bf2372f	2026-12-15 18:20:33 +0600	log: RAM state after other applications were closed
+facb609e316d1f77dfe39e710d8257ba7d01f933	619a4b4efa656ad4d40e1f6650cc982fdfd27c70	2026-12-15 21:18:55 +0600	results: remaining pre-registered runs and verdicts; prereg: Track-3 fresh-generator robustness run; fix determinism claim
+1279e66844317440a60182f2a23245e6517720c7	e27e891409f42c540b8a9bc767917a375010cb07	2026-12-15 22:22:10 +0600	results: Track-3 runs and verdicts (H7, H7b not supported); encoding fault in condition O
+2f1d1a4efdc580670cd3dadbce1ad17fe9bf256d	42e6de8daf12dbf665ff47be438facf398e57e2a	2026-12-15 22:24:56 +0600	prereg: NFC arm and local Surya feasibility probe registered before running
+0c2ab9f1305fa2e2867dbddad0f14906afbc2933	285458adf1f464c0ea20db4b61567138fe37a926	2026-12-15 22:28:18 +0600	prereg: sparse-text Tesseract conditions A11 and L11 with H8 and H8b, before any run; attainability flag, NFC and presence readouts
+89f73a43701b296adc242aec05f670d401614aeb	a423d344f8e9b88208d455fa79f6054f36272cf3	2026-12-15 22:30:28 +0600	paper: conditions A11, L11 and S, hypotheses H8 and H8b; resume notes; run queue
+ec9574807f86f11e71107386b6d26b2a2798b19c	4ebc62f335fe4ccd8dd0c6b56169f2500cb28669	2026-12-15 23:05:26 +0600	results: H8 and H8b supported on Track-3 (sparse-text Tesseract, layout effect with readable text)
+abd1b98ad625dbb690fd87d5674a30f3c7ebca45	f14ffe8c41a00892ad0125c6dafb1d84c5fe14a8	2026-12-15 23:07:37 +0600	prereg: robustness runs for H8/H8b (3B generator, degraded pages); error classification in the analysis
+cb478af8bba98ed556873a0b64e8e3ac837cc30b	51f105de15ab0549080b673b6d309d5f5d360c5b	2026-12-15 23:07:54 +0600	state: new framing after H8 and H8b
+0463bb807daaa50f59585911de717492c94bb2c9	d65fe87f233271ebc0aeeecd0a77c27776608806	2026-12-15 23:35:55 +0600	paper: new results, introduction, related work, discussion and conclusion after H8/H8b; tables from records; working title
+22340f3440f9eff291c51523c0d8442599fa2b78	6e334d688c8156bb0ae59561155cb4d07451a372	2026-12-16 05:14:26 +0600	results: normalisation arm confirms the U+09DF cut-off in O; Surya half-precision probe fails; fallback order registered
+a7239a380d812598759438cfa21d7631c49e9b46	4c05b399818f83ddefd8a2efeaf7eca04414d830	2026-12-16 05:16:32 +0600	paper: Unicode normalisation finding (section 5.3, discussion, introduction); tokenizer comparison
+b57329f8342ff2b0160c47fb8b22ce2e93bad997	9170e6b5dea23449d7b2c2962072b517fb7c9079	2026-12-16 05:17:30 +0600	tables: normalised oracle, fresh-generator check for H8b, A11/L11 on Track-2
+73a501d5d2958b5112043651529185a5eeed604e	af43189e5a4b40569bc4006a3e1b9d9a5851b701	2026-12-16 05:20:55 +0600	prereg: H9 and condition SF (Surya text without row marks); column split of H8b and Track-2 loss of sparse-text mode logged
+61d0aba2dad89679c18969354f863bc6656ba8bd	819dc57c252c9d2362f2f2d9b9ec3b1d07d45146	2026-12-16 05:22:51 +0600	analysis: column split, H9 rule, Track-2 sparse-text comparison; results: Track-2 loss of sparse-text mode
+1f5a36bf254b0a49662c719b4d9524021b08f478	468491304d288fd573ff469598538a5aefda135f	2026-12-16 05:37:52 +0600	results: H9 supported; prereg: condition SR (rows on one line without table marks)
+9ac7df62640b4f0e3ab32d62f7bccd51ef0bc8a4	a97c1b75c910b7c55ec3c002248f45fb6dca9c6d	2026-12-16 05:45:40 +0600	paper: readable cells and intact rows (H9), main figure, column table; working title changed
+4cf6b216e2d6c9a6efdf9ff2100a24f5bfb9296b	5e4ae3cff0ddd33bb7df620220b1e4aca1f01313	2026-12-16 05:46:08 +0600	paper: numbers in the text match the refreshed tables
+b706afe43f842221da1e83c1ddb6019a33867dff	4e7d9b39d8a156021abf7d4477f97662437115d9	2026-12-16 05:57:42 +0600	results: SR separates rows from cell marks; text made precise
+72573f85ecaed1c9a6245722015e7f061ef762df	84f2a6697f127457e11662f7a8ec761ea0d65ca3	2026-12-16 05:57:53 +0600	paper: size of the row effect stated for both retrieval settings
+df47cda20cf3038fb8b660882f790fa7b1377c6e	b014297c096f36c298f3b49cf754c021e97d321c	2026-12-16 06:04:42 +0600	paper: abstract, keywords, highlights and significance rewritten from the records; figure and table layout
+e35504d767d4774ef68531ae5b55d08b897215b3	029dd6b5e1aaf67e521fd5d8ba0d7d4fe8505ae9	2026-12-16 06:04:51 +0600	abstract: name the retrieval setting
+8346226f02acbc9d5203ec580d190b4d8f715419	71a6e7ac8d5386c50a3aa8ecc7dc0a27fc4dc0c9	2026-12-16 08:29:52 +0600	results: 3B generator and damaged pages; follow-up runs registered
+21498c13fc59d7c5e1f733f35a36c5c72f1c95c5	b4abe21ee505c25a10d26bcfd7b6820f19455d01	2026-12-16 08:31:28 +0600	paper: 3B and damaged-page results; claims limited to the 1.5B generator and clean pages
+b37a03470d8c7eaa6f7c02b2d5ec0b72ed663b75	d5ee666bc4e40162b5f02ed72ae0becf39d6dc0c	2026-12-16 09:46:37 +0600	results: Surya reads all pages on the laptop but overflows 4 GB; shared-memory analysis fixed after reboot
+bfb6bfeca8c3c11a47a89d927a123e053e363ecd	7fe5a4d5fed118708a8171336b8f98938ee4de6e	2026-12-16 09:49:33 +0600	paper: claims ledger with 212 checked numbers; text-only numbers reproducible; state notes updated
+44c1ce3fc92439fe6d3b24d4c8a241d8689c21e1	0b6ff8c7c648f65aaddf69ff4efd4a2cd2751580	2026-12-16 16:26:41 +0600	results: Track-2 with the correct page shows no parser difference on real forms; grid routing, fresh generator, B4k gate; double rounding fixed
+dd10d343eec0867df519d67324363561b5dae656	3c7653f2d51eb10354bb05bab7624ff418bfd2eb	2026-12-16 16:28:18 +0600	paper: Track-1 split by page type; no parser difference on real forms in either track
+feea9665d8fe3e8f0c6a6e9ed054c989cfcf2c16	5251f2249c6c1d23dd6d418e798ff1713ad99247	2026-12-16 16:29:42 +0600	paper: background and methods shortened; real-form result in abstract and conclusion
+41198636391d14d3c15bdd6c1d3433901b3de025	d13b4d38a5c87ebe5f6d6d7ddb7df2cf2ccc46c3	2026-12-16 16:29:53 +0600	paper: abstract within 300 words; memory claim limited to the registered policies
+27bb29173121ee1506147f5d44cada77cdae9097	f12e449838c739fda4dca5aaa2ba0e5c7d03a96f	2026-12-16 19:45:26 +0600	results: 3B and scan-like runs complete; Surya memory claim corrected (bursts, not whole run); body under 10,000 words
+0e79a21946032f2f5d6a5d3c498ace25628e9c14	e959f8e2ecd8aaf81787f5b6470bb4c17569c8be	2026-12-16 20:17:14 +0600	paper: all runs in; tables regenerated; clean CPU timing; declarations name the hosted GPU and Surya's licence
+e49073bdcb4083b5cbdd4ebe45e66fe812f0bfd9	65c627bcec673cc1903b1b249745c45369506dd6	2026-12-16 20:18:47 +0600	paper: draft for review round 1; float layout, page range and captions fixed
+c79b7cc7ae1d61adc3742f30474f29648de00e8d	a9f2881e090d901791776bd9a72818a81837a311	2026-12-16 20:31:11 +0600	prereg: exploratory condition BX, Florence-2 with a 4,096-token cap on the Khatian pages (registered before running)
+25a04c559d7daaf037a6f597147626b1628e0eaa	45fccea55af48bd76cfd57f65675e9e83924aebd	2026-12-16 20:37:33 +0600	docs: README, artifact guide, licences and environments describe the present study
+639a081c8a43b0cb090361e0da6f1914ea08de33	3b70457b9059fabecdad941f6664d14c548d9571	2026-12-16 20:39:55 +0600	prereg: exact withdrawal rule for BX and page-level sign-flip test, before any BX question is run
+c8ed3c6e5252c540cfa2f7146aa74127b6bbb770	1c312ab45eb90717c82a187f6c8a114db64955f2	2026-12-16 20:46:00 +0600	prereg: key-lookup baseline and ruled-cell condition C (development set); related work corrected
+ff3ceae92a8bade7d79f329d9efc882b6e21bb28	5672ea7c931970c47d8d87ee8358a7c99fd30f67	2026-12-16 21:02:16 +0600	prereg: section R, replication on 48 new pages in four layouts (registered before the test pages exist); code frozen on development pages
+c3be9d3c8ef53dcf9564caa76e387c5e90050b83	8079399ab26c32a03f3ddb7cfab0d28b2963781d	2026-12-16 21:09:04 +0600	reproducibility fixes from review round 1: pinned models, oracle text saved, tests and lint run in a clone, page-level and unique-answer analyses
+78275a8dea042a220f79ddbcfb8bbe0822cf6a80	325f098660db1f7c759b658ff325fc55d5523631	2026-12-16 21:11:34 +0600	paper: methods, design, systems and declarations revised after review round 1 (replication results pending)
+fff137894395f51c64276abd0238b944e1b8ba32	b2408172fb52c4489a7ad638d4baf286c2af0f33	2026-12-16 21:11:52 +0600	state: plan after review round 1
+84f29e610836f8d1703d7e8d7480b2777ecdca91	c671cd1a55af5cda0a572543e5b4bc92e989d076	2026-12-16 21:17:35 +0600	log: condition C parsed on the development pages
+26279376408cca48ad9e80caa53d5ecd2c15d33b	a7f4007765ff020531416bf2204fa9dfccbb0e8e	2026-12-16 22:04:13 +0600	BX results: the detector claim survives its registered withdrawal rule; parses of BX and C
+e4df7e90d71177396801528532eeded3d1b9aa04	5cf51d9240e1dc2393a2b31dd86b998b4d6f9d0f	2026-12-17 00:22:43 +0600	prereg: R.1, changes after the practice run (SK bug, R8, CK, gold-page runs), before the test pages exist; practice records
+3868b7f5774e67cb56b8ca23b6399b9bad67cf1f	6f16499f0e987c209f92d66eec328ded898af041	2026-12-17 00:23:41 +0600	prereg: fingerprints of the generated test pages
+24bdb5c2e19e63e79540fbb5f8f52869b8335fa0	0f624e964fae882d4d7712c09e7172ea81f90e33	2026-12-17 10:18:04 +0600	Replication results, registered part: R1 R2 R5 R6 R7 supported, R3 R4 R8 not
+b50bf67160a415267f074d8f27ee005ab45b41f5	1842e15e80b56767e92344c1defd183319a655c9	2026-12-19 13:02:56 +0600	Replication results, 3B part
+16af55b264633797b2b29da2aefd6972bb6e43b1	b36c1ca911292b1ba09f10fa9f2f95dee5ff0267	2026-12-19 13:08:25 +0600	prereg: R.2, post hoc check of the page frame as the cause of the failed R3, before it is run
+2cd957e2ea7f822bfdca300f8c410854e9e65c97	455b42e689711b6370b4087bba9a5ea319008772	2026-12-19 13:14:19 +0600	Draft 2: paper rewritten around the replication; frame check; cover letter and response to round 1
+0641c6188f537b67d53ebf604bb6f7ca4fb345cb	a2c280ef4f4f9a09baa9c8a22cd9441f63fd6d43	2026-12-19 13:22:15 +0600	New title; submission status confirmed by the authors; hand-off folder ignored
+322ebc532a9124869b98cd2a9f4b6e41948d42dc	81b5714f4df47570e9146997d5f450ea4abac333	2026-12-19 13:24:12 +0600	prereg: R.3, exploratory runs after the second internal review (SR, L with 3B), before they are run
+65a1839ce6cfe9934024f02a10db068541db7075	e043ca0bce4009c889b183a4a3d2c377133bbb27	2026-12-19 13:28:39 +0600	prereg: R.4, Surya's own table recogniser (ST), before it has read any page
+9eab162654ce1f5440ec092cf12457476416616d	71799bcdbae6b12299759c1a790b79a8591ee53c	2026-12-19 13:29:03 +0600	Track-4 files stored byte for byte, so the registered SHA-256 holds on every platform
+ba5a58aeb28576e5b2be692592fdc8b6d9df8739	0fce4a7107a3b1fecce448cdbabb6884983ad287	2026-12-19 13:32:27 +0600	Round 2 fixes in progress: C against L, digit script, narrower lookup claim, two close papers
+7b62e4bfed32be739ea21ec8f64cb5bddb23bdb3	455054f8477036f9a26800dec5f0bc701310937c	2026-12-19 13:42:34 +0600	Reproducibility fixes: label provenance stated as the records show it, private details out of the current files, ledger checker, rebuild list
+17156111e16add5b29430ed3d029d3e3f14da1b4	1d05586226323c9b0a3e00495183303ed9494e4b	2026-12-19 13:54:51 +0600	Round 2: claims narrowed in abstract, results and conclusion; digit split within layouts; ledger 429 rows
+c076a80fac645e4ac5d410639e78ba52b6a86d94	bbcee995379ef526e0db1ab1aa65a840cba39f97	2026-12-19 13:55:21 +0600	Resume notes after review round 2
+c213bfd2f3d1adf2f60aa8331bf4804453aee939	ac6049911414e0643a06a357b809d877f56be0d4	2026-12-19 14:04:38 +0600	R.3 first result: rows on one line without cell marks are not enough for the 1.5B generator (6.2 against 38.5 %)
+1ad8d7380d42c60086bfc849a6690d18cf0837ed	06802af68a9ceb5c756c22b571d0e6585ee2c74b	2026-12-20 21:52:38 +0600	R.3 complete: SR with 3B 41.1 %, SR on the correct page 12.2 %, default Tesseract with 3B 44.0 %
+3ff2afedbb84959a6d097d13246978768b783772	f6e70da6ab4673320ca29e222f5b29338bac536c	2026-12-20 21:56:43 +0600	R.3 in the paper: rows without marks help the 3B generator in part; cell crops beat default Tesseract with 3B only
+8daf5c447ae49ad1415fe0fd705b540cb6bea003	df9b671e929f6779fc922e8b5bad00eeee8ae8c9	2026-12-20 21:57:21 +0600	R.4 practice: ST added to the corpus names of the query script
+35fdce3322340561493bac92501377515a654540	4a75755e2f5213770a202b2b422b70d4e41906e1	2026-12-21 00:09:07 +0600	R.4 complete and in the paper: Surya's own table recogniser against our layout routine, no difference shown
+8ffd812106b17bca6046f58ce245c6be6ec65be8	7a4e9c31445b9f023138beffcaa68bce32aafc71	2026-12-21 00:10:54 +0600	Type errors that would fail the release check fixed, behaviour unchanged
+8924258b0c779d21d351f0dc6e6d5fd1f1621bbc	c0752aebb6dc56fa98fc739bd305301d9c61fcbc	2026-12-21 00:22:00 +0600	R.5 and R.6 registered before their runs: fresh generator, second model family, plain default text, second prompt wording
+9b87280046a7e39cb0520f93eb944021169cb2a0	c58038dfb6c5e2a5c315c3389c1353a5f341d0cc	2026-12-21 00:26:26 +0600	Count of printed 8 read as Bengali four in share and rent cells (post hoc)
+f8b52cbd33302130d92699191d5cfd9e125bc9eb	020173994dc9bb0ae1fc6227979f6cf395c5cdee	2026-12-21 00:43:46 +0600	Reproducibility fixes from review round 3: installable environment, Surya checkpoints listed, rebuild scripts, paths from the environment, two decimals stored
+9bf11f4a7dffafe583c067847e74e35e12e77806	d572bd70090210ab67e9d462aefcc7167abc7a15	2026-12-21 00:53:57 +0600	Review round 3 answered in the text: digit and cell-crop claims corrected, arrangements figure, supplement, score definition, practical limits
+10fce474455470636f9b0a6ab596142724cb4947	c1304dea882daad86ea04295e30cc5558a37d805	2026-12-21 00:54:07 +0600	Time of the last log entry corrected
+8e6b25e83ecbd72c170e1e8c0be80558a4e97ce2	93a849a258f71f90b9520ac0c6cbe6b981f41f01	2026-12-21 00:58:54 +0600	Packaging script for the journal and arXiv versions, fonts found by file name
+a9e15e76055fb02a8d4937795bc633f69b148957	1091a34d363250c2d96ea1633161bb23e48b809b	2026-12-21 04:27:29 +0600	R.7 registered before any run: 120 real-form questions on the 60 BaFCo pages, blind second annotator, F1 rule T5-1
+0c39190a8e846584006f8041e3b3adb4b75d7a3b	5fa375484f1fe20a27c87491cc7ab0d1cdb0bb17	2026-12-21 04:27:42 +0600	Real-form question file stored byte for byte, so its registered hash holds in any clone
+18c5bffb731290e84a4785cc776106036f6f5e99	6bc16007c7938da965badfa547574071e5b1b54c	2026-12-21 04:28:31 +0600	R.5 in the paper (passes its rule); provenance of Track-2 labels stated as the authors gave it
+f088c8e43f0f3c536ea4540fabd03a4d04f57214	4082d80e6bf534d200e4aee9557b32e8a40324df	2026-12-21 04:28:39 +0600	Time of the decision entries corrected
+5283a43f860faf4fe91e1fb8f237ca3e297b6b30	d7ac869253637a11a19c468d90992ab2934e1227	2026-12-21 04:30:22 +0600	arXiv font lines guarded so the package also compiles with pdfLaTeX; arxiv_check passes
+e8fdfe9742e53db5ea7a0facb858b892ffd36b97	fbc73e30704761f8ee5f44b4cfd56a7460cd1abe	2026-12-21 09:51:03 +0600	R.6 results: the S-SF gap holds for Gemma 2 2B and a second wording; L-A reported; no declines
+be2a1c36bd61ffa4aa3e62253afc8f618be2caa6	39eac792db8ee075c368e90c14037ef3754b3fca	2026-12-21 09:51:08 +0600	Time of the R.6 log entries corrected
+834bb2a4a449ba17960ac1e4fcd32e6ec0933772	dda064f21d51f5ce27c61646c347745d013c1712	2026-12-21 09:59:38 +0600	Gemma and second-wording SR results reported; wording defined in 3.4; text trimmed to 9,901 words; PY overridable in two runners
+e1eecc2c3ab2ad58847b6dcadf610f4c33818940	c6eb9e046f7b72589ec7da449ca761a1f8e04c32	2026-12-21 10:00:08 +0600	R.7a registered: Track-5 answers generated now, scored only after the merged references are committed
+0cfff67b9d8f00f1526484d605cf7e3466dd07d7	b3625e6d819fa87d55f17fb2d8b5a00f04889da4	2026-12-21 10:00:26 +0600	Log: R.6 reporting, trims, tests, R.7a and Track-5 start
+4eefe9256fd39c53dac1e2d6642950f21be44665	7adf966cb32386f05842e7e43c1f7c13d8ef0ca0	2026-12-21 10:02:44 +0600	Log: first Track-5 start stopped after 2 answers; restarted
+dd10934b122fae16709cf1ef426d6ec034f029b2	eb08e155b907b6563a7560aed7e88d3655902435	2026-12-21 14:31:51 +0600	Track-5 answers generated (R.7a): 12 runs exit 0; SHA-256 of all answer files, summaries and logs committed unopened
+1e8b262aaf8fdd5563729688b1f632d0cdfc6ef9	6af4467aae92ccdab1720e23392a31dc8cd0c412	2026-12-28 13:22:30 +0600	Track-5 described in 4.x; its results marked TBA pending the blind second annotator; CRediT corrected (first author checked Track-2 labels); third author placeholder
+26a3546e0e3efdf9e68362e6686437e9b90391a2	ad5fd808fc059e5b6a48bcdbed87501c8da79b24	2026-12-28 13:59:35 +0600	R.7b registered before any Track-5 scoring: new blind second annotator; merged refs in a separate file; sign-flip at 0.1 point; general analysis skips t5_*; Track-5 files stored byte-exact so hashes reproduce; dilution note (11 of 60 forms without a table in S)
+7050e0964d629c3ffc0203773190486433c4b7ef	659df82aeb920a4d5db62078be8725599f2108c7	2026-12-28 14:14:12 +0600	R.7c registered before any Track-5 scoring: power stated as an assumption; exploratory sets (98 questions on forms with a table, exact-match and F1>=80 agreement, retrieval ranks) coded in realforms.py; fractional self-test; hash check of eb08e15 blobs logged; log count corrected; registration index updated
+e459c0c9b3b0b5abb4271b55e94ef2ca36abbfb8	5b74e4dcd64267e0dc555bb976c513fb8e3892fa	2026-12-28 14:14:34 +0600	Round 4: reviewers 77/77/72.5, area chair 70. Fixed 28.7->28.6, Track-5 aim, abstract labels, missing registered results, Track-5 design details, order-noise and VLM caveats, data statement, H2/H6 detail; condition list to Table 1; body 9,793 words; abstract 280
+85990888804d24342b1170bd2b98ba5cd3094f86	bbf717403f84940aae70472da0d9f01f88dbd477	2026-12-28 14:16:27 +0600	State: round 4 done, next steps after the blind annotator
+f8e3f473ac0390d85d5fcc2a0836ef41a80c9b25	28c23d3b89d082a9ecafd63d82edfc3fbf8ca7f9	2026-12-28 14:20:05 +0600	Before Track-5 scoring: T5-1 verdict on the unrounded mean, exact-match agreement, design counts file; paper: sources for 212/124 MiB and 11/22, intro citation wording, data statement on e-mail and phone numbers in BaFCo text
+78d3b893569476f95939456ee404449ee7bae4f4	5723f8fb75afe28cebfec2206e3886fe7ec02acb	2026-12-29 01:20:13 +0600	State: blind-annotation pack for the new second annotator (D61)
