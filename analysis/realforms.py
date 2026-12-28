@@ -1,7 +1,7 @@
 """Track-5, real-form questions (amendment R.7): python analysis/realforms.py [--selftest]
 Score: token F1 of the raw answer against every accepted reference (both annotators), digits folded, in points 0-100.
 Primary set: questions whose two annotators agree (F1 between their answers >= 50). Pages are the unit of every test and interval."""
-import json, statistics as st, sys
+import json, re, statistics as st, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,14 +27,18 @@ def compare(x, y, qs, ids):
             "better": sum(v > 0 for v in d), "worse": sum(v < 0 for v in d), "page_p": signflip_exact([10 * v for v in d], page)}  # tenths of a point: signflip_exact rounds each value to an integer (R.7b)
 
 
-def analyse(qs, runs):
-    """qs: query_id -> question record; runs: name -> {query_id: raw answer}."""
+def analyse(qs, runs, ret=None):
+    """qs: query_id -> question record; runs: name -> {query_id: raw answer}; ret: name -> {query_id: retrieved page ids}."""
     f1 = {n: {i: score(a, qs[i]["refs"])[0] for i, a in r.items()} for n, r in runs.items()}
     em = {n: {i: score(a, qs[i]["refs"])[1] for i, a in r.items()} for n, r in runs.items()}
     sets = {"primary": [i for i in qs if qs[i].get("agree")], "all": list(qs),
-            "verbatim": [i for i in qs if qs[i].get("agree") and qs[i].get("verbatim")], "table_cell": [i for i in qs if qs[i].get("agree") and qs[i].get("in_table")]}
+            "verbatim": [i for i in qs if qs[i].get("agree") and qs[i].get("verbatim")], "table_cell": [i for i in qs if qs[i].get("agree") and qs[i].get("in_table")],
+            "with_table": [i for i in qs if qs[i].get("s_has_table")],  # R.7c: forms whose S text has a Markdown table
+            "primary_f1_80": [i for i in qs if qs[i].get("f1_between", 0) >= 80]}  # R.7c: stricter agreement
     res = {"n_questions": len(qs), "n_primary": len(sets["primary"]), "agreement": {
-        "agree": sum(bool(q.get("agree")) for q in qs.values()), "mean_f1_between_annotators": round(st.mean(q.get("f1_between", 0) for q in qs.values()), 2)},
+        "agree": sum(bool(q.get("agree")) for q in qs.values()), "mean_f1_between_annotators": round(st.mean(q.get("f1_between", 0) for q in qs.values()), 2),
+        "agree_exact": sum(q.get("f1_between", 0) == 100 for q in qs.values())},
+        "retrieval": {n: {"top1": round(100 * st.mean(qs[i]["doc_id"] in r[i][:1] for i in r), 1), "top2": round(100 * st.mean(qs[i]["doc_id"] in r[i][:2] for i in r), 1)} for n, r in (ret or {}).items()},
         "f1": {n: {s: round(st.mean(v[i] for i in ids), 2) for s, ids in sets.items() if ids} for n, v in f1.items()},
         "em": {n: {s: round(st.mean(v[i] for i in ids), 2) for s, ids in sets.items() if ids} for n, v in em.items()}, "pairs": {}}
     for n1 in runs:
@@ -51,12 +55,15 @@ def analyse(qs, runs):
 
 def main():
     qs = {q["query_id"]: q for q in map(json.loads, open(ROOT / "data/s9_realforms/track5_merged.jsonl", encoding="utf-8"))}
-    runs = {}
+    for q in qs.values():  # R.7c: does the S text of this form contain a Markdown table row?
+        q["s_has_table"] = bool(re.search(r"^\s*\|.*\|\s*$", (ROOT / "results/rerun/parse/S" / f"{q['doc_id']}.md").read_text(encoding="utf-8"), re.M))
+    runs, ret = {}, {}
     for p in sorted(QA.glob("t5_*.jsonl")):
         recs = [json.loads(l) for l in open(p, encoding="utf-8")]
         assert len({r["query_id"] for r in recs}) == len(qs), f"{p.name} is incomplete"
         runs[p.stem] = {r["query_id"]: r.get("raw") or "" for r in recs}
-    res = analyse(qs, runs)
+        ret[p.stem] = {r["query_id"]: r.get("retrieval", {}).get("top10", []) for r in recs}
+    res = analyse(qs, runs, ret)
     OUT.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: v for k, v in res.items() if k != "pairs"}, ensure_ascii=False, indent=1))
 
@@ -70,6 +77,8 @@ def selftest():
     assert r["n_primary"] == 39 and r["f1"]["t5_S_e5h_RES_1.5b_m96_nfc"]["primary"] == 100 and t["delta"] == 100 and t["verdict"] == "shown", r
     r = analyse(qs, {"t5_S_e5h_RES_1.5b_m96_nfc": good, "t5_SF_e5h_RES_1.5b_m96_nfc": good})
     assert r["T5-1 S - SF, 1.5B, hybrid"]["verdict"] == "not shown"
+    frac = compare({i: 0.0 for i in qs}, {i: 0.3 for i in qs}, qs, list(qs))  # fractional F1 differences must not round away (R.7b)
+    assert frac["delta"] == 0.3 and frac["page_p"] < 0.001, frac
     print("selftest ok")
 
 
