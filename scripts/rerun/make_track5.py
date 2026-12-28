@@ -56,9 +56,9 @@ def main():
     recs = records()
     if a.merge:
         recs = merge(recs, a.merge)
-    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+    with open(OUT.with_name("track5_merged.jsonl") if a.merge else OUT, "w", encoding="utf-8", newline="\n") as f:  # never overwrite the registered file (R.7b)
         f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in recs)
-    print(f"{len(recs)} questions on {len({r['doc_id'] for r in recs})} pages -> {OUT}")
+    print(f"{len(recs)} questions on {len({r['doc_id'] for r in recs})} pages -> {OUT.with_name('track5_merged.jsonl') if a.merge else OUT}")
     if a.blind:
         from openpyxl import Workbook
         from openpyxl.styles import Alignment, Font

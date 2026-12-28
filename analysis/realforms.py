@@ -24,7 +24,7 @@ def compare(x, y, qs, ids):
     d = [y[i] - x[i] for i in ids]
     page = [qs[i]["doc_id"] for i in ids]
     return {"n": len(ids), "pages": len(set(page)), "delta": round(st.mean(d), 2), "ci": [round(v, 2) for v in cluster_ci(d, page)],
-            "better": sum(v > 0 for v in d), "worse": sum(v < 0 for v in d), "page_p": signflip_exact(d, page)}
+            "better": sum(v > 0 for v in d), "worse": sum(v < 0 for v in d), "page_p": signflip_exact([10 * v for v in d], page)}  # tenths of a point: signflip_exact rounds each value to an integer (R.7b)
 
 
 def analyse(qs, runs):
@@ -50,7 +50,7 @@ def analyse(qs, runs):
 
 
 def main():
-    qs = {q["query_id"]: q for q in map(json.loads, open(ROOT / "data/s9_realforms/track5.jsonl", encoding="utf-8"))}
+    qs = {q["query_id"]: q for q in map(json.loads, open(ROOT / "data/s9_realforms/track5_merged.jsonl", encoding="utf-8"))}
     runs = {}
     for p in sorted(QA.glob("t5_*.jsonl")):
         recs = [json.loads(l) for l in open(p, encoding="utf-8")]

@@ -824,7 +824,7 @@ def verdicts(S, struct):
 
 def main():
     AN.mkdir(parents=True, exist_ok=True)
-    S = {f.stem: summarize(f.stem) for f in sorted(QA.glob("*.jsonl"))}
+    S = {f.stem: summarize(f.stem) for f in sorted(QA.glob("*.jsonl")) if not f.name.startswith("t5_")}  # Track-5 is scored only by realforms.py (R.7b)
     (AN / "qa_summaries.json").write_text(json.dumps(S, ensure_ascii=False, indent=2), encoding="utf-8")
     struct = structure()
     (AN / "structure.json").write_text(json.dumps(struct, ensure_ascii=False, indent=2), encoding="utf-8")

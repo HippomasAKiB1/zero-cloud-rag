@@ -4,3 +4,5 @@ docs/prereg*.md text eol=lf
 data/s8_replication/**/*.jsonl -text
 data/s8_replication/**/*.json -text
 data/s9_realforms/track5.jsonl -text
+results/rerun/qa/t5_* -text
+results/rerun/logs/t5_* -text
