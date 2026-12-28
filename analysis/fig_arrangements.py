@@ -27,6 +27,7 @@ def main():
     Image.open(ROOT / f"data/s8_replication/test/{PAGE}.png").crop((40, 180, 1256, 412)).save(FIG / "arrangements_crop.png")
     body = lambda ls: r"\\ ".join(tex(x) if x else r"\rule{0pt}{3pt}" for x in ls)  # noqa: E731
     box = lambda t, ls: rf"\textbf{{{t}}}\\[1pt]{{\bn {body(ls)}}}"  # noqa: E731
+    sr_sp = [x.replace("  ", r"\ \ ") for x in sr]  # outside the f-string: Python 3.11 forbids backslashes there
     src = rf"""\documentclass[border=3pt]{{standalone}}
 \usepackage{{fontspec,graphicx}}\setmainfont{{Times New Roman}}\newfontfamily\bn[Script=Bengali]{{Nirmala UI}}
 \begin{{document}}\fontsize{{8}}{{10.5}}\selectfont
@@ -34,7 +35,7 @@ def main():
 \textbf{{Page (detail)}}\\[2pt]\includegraphics[width=17cm]{{arrangements_crop.png}}\\[5pt]
 \begin{{minipage}}[t]{{12.7cm}}\raggedright
 {box("S, Markdown table", s)}\\[6pt]
-{box("SR, rows without marks", [x.replace("  ", r"\ \ ") for x in sr])}\\[6pt]
+{box("SR, rows without marks", sr_sp)}\\[6pt]
 {box("SK, name--value lines", [lines("SK")[one["SK"]]])}
 \end{{minipage}}\hfill
 \begin{{minipage}}[t]{{3.6cm}}\raggedright\fontsize{{8}}{{9}}\selectfont

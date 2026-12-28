@@ -2,7 +2,7 @@
 # Before the first push of these commits, the unpushed range was rewritten with git-filter-repo:
 # (1) a teammate's Kaggle account name and local path were replaced by placeholders;
 # (2) the Track-5 answer files were removed from history, to be added back after the blind
-#     second annotation is merged (their SHA-256 hashes stay in results/rerun/qa/t5_answers.sha256);
+#     second annotation is merged (hashes: results/rerun/qa/t5_answers.sha256 and docs/prereg_amendment_2026-12-13.md);
 # (3) the manuscript folders paper_vjai/ and paper_vjai_v2/ were removed, to be added on submission.
 # Author and commit dates and messages are unchanged; commits that touched only removed files are kept, now empty.
 # Commit hashes cited in older files (for example docs/prereg_amendment_2026-12-13.md) are the old ones; this table
